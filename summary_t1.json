@@ -1,0 +1,12 @@
+{
+ "günlükteki_tahmin": 0,
+ "sonuçlanan": 0,
+ "son_çalıştırma": {
+  "run_at": "2026-12-11T06:38:16+00:00",
+  "data_sha256": "cfb33acb06404e96",
+  "status": "tamam",
+  "new_predictions": 0,
+  "reasons": ""
+ },
+ "yürürlükteki_sürüm": "v1"
+}
