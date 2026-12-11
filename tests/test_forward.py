@@ -60,3 +60,10 @@ def test_forward_log_blocked_on_critical_error(tmp_path):
     log = pd.read_csv(tmp_path / "predictions_t1.csv")
     assert len(log) == 0
     assert json.load(open(tmp_path / "summary_t1.json", encoding="utf-8"))["günlükteki_tahmin"] == 0
+
+
+def test_untested_leagues_are_labelled():
+    from futbol_lab.versions import incumbent_for, incumbent_status
+    assert incumbent_status("Premier League") == "kilitli sette sınandı"
+    assert incumbent_for("Championship") == "v1"
+    assert incumbent_status("Championship").startswith("sınanmadı")

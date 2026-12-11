@@ -88,7 +88,7 @@ Eşik ilk yarıda yanlış alarm ≤ %1 olacak şekilde seçildi, sonuçlar ikin
 ## 4. Sonraki adımlar
 
 1. ~~v4 için ön kayıt ve kilitli set B~~ → yapıldı, sonuç BELİRSİZ.
-2. ~~İleriye dönük günlük~~ → `forward.yml` ile her gün çalışıyor (`prospective-log` dalı).
+2. ~~İleriye dönük günlük~~ → `forward.yml` ile her gün çalışıyor (`prospective-log` dalı). Kapsam beş ikinci lige genişletildi: kaynağın fikstür dosyası çoğu zaman yalnızca alt ligleri içeriyor, bu ligler gerçek zaman damgalı tahminlerin daha hızlı birikmesini sağlıyor. Modeller bu liglerde hiç sınanmadı; özetlerde "sınanmadı" etiketi var.
 3. Kayıt zamanı olan bir oran kaynağı bulunursa H4'ü (oran girdisinin katkısı) test etmek. İleriye dönük günlükteki `odds_known_by` alanı bu verinin kendisini biriktiriyor.
 4. ~~Kilitli setlerin gücünü artırmak~~ → beş lig eklendi, kilitli set D ile v6 yürürlüğe alındı.
 5. Süper Lig'de v6'yı sınamak: kilitli set C (126 maç) tek başına güçsüz. İleriye dönük günlükte yeterli maç (ön kayıtta belirlenecek) biriktiğinde değerlendirmek.

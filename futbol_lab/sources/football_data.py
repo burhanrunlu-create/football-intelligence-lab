@@ -28,7 +28,8 @@ TEAM_ALIASES = {
     "Erzurum BB": ("Erzurumspor", "BB Erzurumspor 2022'de Erzurumspor FK adını aldı; aynı kulüp."),
 }
 
-LEAGUE_NAMES = {"T1": "Süper Lig", "E0": "Premier League", "SP1": "La Liga", "I1": "Serie A", "D1": "Bundesliga", "F1": "Ligue 1"}
+LEAGUE_NAMES = {"T1": "Süper Lig", "E0": "Premier League", "SP1": "La Liga", "I1": "Serie A", "D1": "Bundesliga", "F1": "Ligue 1",
+                "E1": "Championship", "SP2": "La Liga 2", "I2": "Serie B", "D2": "2. Bundesliga", "F2": "Ligue 2"}
 
 
 def _pick(df: pd.DataFrame, sets) -> tuple | None:

@@ -37,11 +37,14 @@ from futbol_lab.gate import PredictionBlocked  # noqa: E402
 from futbol_lab.model import rps  # noqa: E402
 from futbol_lab.schema import outcome  # noqa: E402
 from futbol_lab.sources import football_data as fd  # noqa: E402
-from futbol_lab.versions import incumbent_for  # noqa: E402
+from futbol_lab.versions import incumbent_for, incumbent_status  # noqa: E402
 
 BASE = "https://www.football-data.co.uk/"
 FIRST_SEASON = 2017
-DEFAULT_DIVS = ["T1", "E0", "SP1", "I1", "D1", "F1"]
+DEFAULT_DIVS = ["T1", "E0", "SP1", "I1", "D1", "F1",
+                # İkinci ligler: modeller burada hiç sınanmadı; günlük, ileride dürüst bir değerlendirme
+                # için gerçek zaman damgalı tahmin biriktirir.
+                "E1", "SP2", "I2", "D2", "F2"]
 PRED_COLS = ["match_id", "season", "kickoff", "home_team", "away_team", "p_home", "p_draw", "p_away",
              "model", "predicted_at", "odds_home", "odds_draw", "odds_away", "odds_known_by", "data_sha256", "code_commit"]
 
@@ -128,7 +131,8 @@ def run(log_dir: str, now: datetime | None = None, texts: list | None = None, ca
 
     summary = score(log, df)
     league = fd.LEAGUE_NAMES.get(div, div)
-    summary.update({"lig": league, "son_çalıştırma": run_row, "yürürlükteki_sürüm": incumbent_for(league)})
+    summary.update({"lig": league, "son_çalıştırma": run_row, "yürürlükteki_sürüm": incumbent_for(league),
+                    "sürüm_durumu": incumbent_status(league)})
     json.dump(summary, open(os.path.join(log_dir, f"summary_{tag}.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     return summary
 

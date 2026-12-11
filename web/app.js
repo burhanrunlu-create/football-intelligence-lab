@@ -124,7 +124,7 @@ function renderCheck(o) {
     ? `<p class="bad">Kritik veri hatası veya yetersiz puan nedeniyle tahmin üretilmedi.</p>`
     : !o["tahminler"].length ? `<p class="sub">Skoru olmayan (oynanmamış) maç yok. Yaklaşan maçlar için football-data.co.uk <code>fixtures.csv</code> dosyasını da yükleyin.</p>`
     : table(o["tahminler"], ["league", "kickoff", "home_team", "away_team", "Ev sahibi kazanır", "Beraberlik", "Deplasman kazanır", "model", "history_home", "history_away", "odds_timing"])
-      + `<p class="sub">model: o lig için kilitli set değerlendirmesiyle yürürlüğe alınmış sürüm (Süper Lig v1; beş büyük lig v6). history_*: takımın son form penceresindeki maç sayısı (en çok 5). odds_timing: oranların kayıt zamanı durumu.</p>`);
+      + `<p class="sub">model: o lig için kilitli set değerlendirmesiyle yürürlüğe alınmış sürüm (Süper Lig v1; beş büyük lig v6). Sınanmamış liglerde varsayılan v1 kullanılır. history_*: takımın son form penceresindeki maç sayısı (en çok 5). odds_timing: oranların kayıt zamanı durumu.</p>`);
 }
 
 function verdictClass(v) { return v.startsWith("DAHA") || v.startsWith("KÖTÜLEŞME YOK") ? "ok" : v.startsWith("BELİRSİZ") || v.startsWith("KÜÇÜK") ? "warn" : "bad"; }
@@ -193,7 +193,7 @@ async function loadForward() {
     }
     const rows = Object.entries(all).map(([div, s]) => {
       const last = s["son_çalıştırma"] || {};
-      return { "lig": s["lig"] || div, "sürüm": s["yürürlükteki_sürüm"] || "", "son çalıştırma": (last.run_at || "").slice(0, 16).replace("T", " "),
+      return { "lig": s["lig"] || div, "sürüm": s["yürürlükteki_sürüm"] || "", "sürüm durumu": s["sürüm_durumu"] || "", "son çalıştırma": (last.run_at || "").slice(0, 16).replace("T", " "),
         "durum": s["hata"] ? "hata: " + s["hata"] : (last.status || "") + (last.reasons ? " · " + last.reasons : ""),
         "kayıtlı tahmin": s["günlükteki_tahmin"] ?? "", "sonuçlanan": s["sonuçlanan"] ?? "",
         "model RPS": s["model_rps_aynı_maçlar"] ?? s["model_rps"] ?? "", "piyasa RPS (aynı maçlar)": s["piyasa_rps_aynı_maçlar"] ?? "" };

@@ -86,6 +86,6 @@ Zorunlu: `match_id, league, season, kickoff, home_team, away_team`
 
 ## Doğrulama durumu
 
-- 34 otomatik test geçiyor (her kural için en az bir test).
+- 35 otomatik Python testi ve bir gerçek tarayıcı testi geçiyor (her kural için en az bir test).
 - Tarayıcı uygulaması Chromium + Pyodide 0.27.2 (pandas 2.2.3) ile sentetik ve gerçek Süper Lig dosyalarıyla uçtan uca denendi.
 - Üç ön kayıtlı kilitli set değerlendirmesi yapıldı: Süper Lig'de v3 reddedildi, v4 belirsiz (v1 yürürlükte); beş büyük ligde v6 daha iyi çıktı ve yürürlüğe alındı.

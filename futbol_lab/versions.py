@@ -163,3 +163,10 @@ INCUMBENT_BY_LEAGUE = {
 
 def incumbent_for(league) -> str:
     return INCUMBENT_BY_LEAGUE.get(str(league), INCUMBENT)
+
+
+def incumbent_status(league) -> str:
+    """Bu ligdeki sürüm kilitli sette sınanarak mı seçildi, yoksa varsayılan mı?"""
+    if str(league) in INCUMBENT_BY_LEAGUE:
+        return "kilitli sette sınandı"
+    return "sınanmadı (varsayılan sürüm)"

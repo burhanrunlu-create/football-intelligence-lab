@@ -113,7 +113,7 @@ U01 oynanmış maçın skoru yok · U02 oran eksik · U03 oran kayıt zamanı bi
 - F6 Sürüm deneyi ve kilitli set defteri (tarayıcıda kalıcı; komut satırında JSON dosyası).
 - F7 Anomali deneyi: eşik tablosu, seçilen eşik, bağımsız yarı sonuçları, hata türüne göre yakalama.
 - F8 football-data.co.uk sezon ve fikstür dosyalarının doğrudan yüklenmesi (çoklu dosya, otomatik tanıma; fikstürden yalnızca sonuç verisi yüklenmiş ligler alınır).
-- F10 İleriye dönük tahmin günlüğü: günlük otomatik çalışır, tahmin anını (`predicted_at`) gerçek kayıt zamanı olarak saklar; fikstür oranları için `odds_known_by` bir üst sınırdır. Kritik veri hatasında tahmin yazılmaz, çalıştırma "engellendi" olarak kaydedilir.
+- F10 İleriye dönük tahmin günlüğü: günlük otomatik çalışır, tahmin anını (`predicted_at`) gerçek kayıt zamanı olarak saklar; fikstür oranları için `odds_known_by` bir üst sınırdır. Kritik veri hatasında tahmin yazılmaz, çalıştırma "engellendi" olarak kaydedilir. Kapsam: Süper Lig, beş büyük lig ve beş ikinci lig (E1, SP2, I2, D2, F2). İkinci liglerde hiçbir sürüm sınanmadığı için varsayılan v1 kullanılır ve özette "sınanmadı" diye işaretlenir.
 - F12 Yürürlükteki sürüm lig bazında belirlenir: yalnızca o ligi kapsayan ön kayıtlı bir kilitli set sonucu sürümü değiştirebilir.
 - F11 Testleri geçen geliştirme commit'leri `main`'e yalnızca ileri sarma ile otomatik aktarılır; site otomatik güncellenir.
 - F9 Mühürlü kilitli setler: gelecekteki ön kayıtlı değerlendirmeler için ayrılır; depodaki defter tarayıcıda da uygulanır.
