@@ -1,0 +1,82 @@
+{
+ "kilitli_set": "67bc8c4c8896f6ff",
+ "amaç": "T1 kilitli set A: v3 vs v1 (ön kayıt 9e97513)",
+ "maç_sayısı": 722,
+ "eski": "v1",
+ "yeni": "v3",
+ "rps": {
+  "metric": "RPS",
+  "n": 722,
+  "mean_old": 0.19099,
+  "mean_new": 0.19281,
+  "diff": 0.00182,
+  "ci_low": 0.0004,
+  "ci_high": 0.00325,
+  "margin": 0.002,
+  "verdict": "KÖTÜLEŞME",
+  "explanation": "Fark aralığının tamamı sıfırın üstünde."
+ },
+ "log_loss": {
+  "metric": "log-loss",
+  "n": 722,
+  "mean_old": 0.95503,
+  "mean_new": 0.96102,
+  "diff": 0.00598,
+  "ci_low": 0.00176,
+  "ci_high": 0.01007,
+  "margin": 0.01,
+  "verdict": "KÖTÜLEŞME",
+  "explanation": "Fark aralığının tamamı sıfırın üstünde."
+ },
+ "piyasa_referansı": {
+  "kapanış_öncesi_piyasa": {
+   "maç": 722,
+   "piyasa_rps": 0.18497,
+   "v3_rps": 0.19281,
+   "v1_rps": 0.19099,
+   "fark_yeni_eksi_piyasa": {
+    "metric": "RPS",
+    "n": 722,
+    "mean_old": 0.18497,
+    "mean_new": 0.19281,
+    "diff": 0.00785,
+    "ci_low": 0.00389,
+    "ci_high": 0.01164,
+    "margin": 0.0,
+    "verdict": "KÖTÜLEŞME (pratikte önemli)",
+    "explanation": "Alt sınır (0.00389) bile tolerans payını aşıyor."
+   }
+  },
+  "kapanış_piyasası": {
+   "maç": 722,
+   "piyasa_rps": 0.1832,
+   "v3_rps": 0.19281,
+   "v1_rps": 0.19099,
+   "fark_yeni_eksi_piyasa": {
+    "metric": "RPS",
+    "n": 722,
+    "mean_old": 0.1832,
+    "mean_new": 0.19281,
+    "diff": 0.00962,
+    "ci_low": 0.00511,
+    "ci_high": 0.01389,
+    "margin": 0.0,
+    "verdict": "KÖTÜLEŞME (pratikte önemli)",
+    "explanation": "Alt sınır (0.00511) bile tolerans payını aşıyor."
+   }
+  }
+ },
+ "ön_kayıt_commit": "9e975130f416f7795d03254599f58072d885eb1a",
+ "eğitim_sezonları": [
+  "2017/2018",
+  "2018/2019",
+  "2019/2020",
+  "2020/2021",
+  "2021/2022",
+  "2022/2023"
+ ],
+ "kilitli_sezonlar": [
+  "2023/2024",
+  "2024/2025"
+ ]
+}

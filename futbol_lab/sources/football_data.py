@@ -56,17 +56,19 @@ def convert(csv_text: str, season: str, source_name: str = "football-data.co.uk"
     kickoff = kickoff.dt.tz_localize("UTC")
 
     div = str(raw["Div"].iloc[0]) if len(raw) else "?"
+    home = raw["HomeTeam"].astype(str).str.strip().map(lambda t: TEAM_ALIASES.get(t, (t,))[0])
+    away = raw["AwayTeam"].astype(str).str.strip().map(lambda t: TEAM_ALIASES.get(t, (t,))[0])
     out = pd.DataFrame({
         "match_id": [f"{div}-{season.replace('/', '')}-{d:%Y%m%d}-{h}-{a}".replace(" ", "_")
-                     if pd.notna(d) else None for d, h, a in zip(date, raw["HomeTeam"], raw["AwayTeam"])],
+                     if pd.notna(d) else None for d, h, a in zip(date, home, away)],
         "league": LEAGUE_NAMES.get(div, div),
         "season": season,
         "kickoff": kickoff.map(lambda x: x.isoformat() if pd.notna(x) else None),
         "kickoff_precision": precision,
-        "home_team": raw["HomeTeam"].astype(str).str.strip().map(lambda t: TEAM_ALIASES.get(t, (t,))[0]),
-        "away_team": raw["AwayTeam"].astype(str).str.strip().map(lambda t: TEAM_ALIASES.get(t, (t,))[0]),
-        "home_goals": pd.to_numeric(raw.get("FTHG"), errors="coerce"),
-        "away_goals": pd.to_numeric(raw.get("FTAG"), errors="coerce"),
+        "home_team": home,
+        "away_team": away,
+        "home_goals": pd.to_numeric(raw["FTHG"], errors="coerce") if "FTHG" in raw.columns else float("nan"),
+        "away_goals": pd.to_numeric(raw["FTAG"], errors="coerce") if "FTAG" in raw.columns else float("nan"),
     })
     s = _pick(raw, ODDS_SETS)
     for dst, src in zip(["odds_home", "odds_draw", "odds_away"], s or (None,) * 3):
@@ -96,6 +98,46 @@ def _infer_status(out: pd.DataFrame):
     basis = pd.Series("kaynak skoru", index=out.index).where(~forfeit, "çıkarım: 3-0 skor + oran yok")
     basis = basis.where(score | forfeit, "skor yok")
     return status, basis
+
+
+def is_football_data(csv_text: str) -> bool:
+    head = csv_text.lstrip("\ufeff").split("\n", 1)[0]
+    return head.startswith("Div,") and "HomeTeam" in head
+
+
+def infer_season(csv_text: str) -> str:
+    """Sezonu maç tarihlerinden çıkarır (Temmuz ve sonrası = yeni sezon)."""
+    raw = pd.read_csv(io.StringIO(csv_text.lstrip("\ufeff")), usecols=["Date"])
+    d = pd.to_datetime(raw["Date"], dayfirst=True, errors="coerce", format="mixed").dropna()
+    y = int(d.min().year if d.min().month >= 7 else d.min().year - 1)
+    return f"{y}/{y + 1}"
+
+
+def convert_auto(texts: list) -> pd.DataFrame:
+    """Birden çok football-data dosyasını (sezon/fikstür) birleştirir; fikstürdeki
+    maç sonuç dosyasında da varsa sonuç dosyasındaki satır tutulur."""
+    parts = []
+    divs_of = [set(pd.read_csv(io.StringIO(t.lstrip("\ufeff")), usecols=["Div"])["Div"].dropna()) for t in texts]
+    has_result = [_has_results(t) for t in texts]
+    # Fikstür dosyası birçok lig içerir: yalnızca sonuç verisi yüklenmiş ligler alınır.
+    result_divs = set().union(*[d for d, r in zip(divs_of, has_result) if r]) if any(has_result) else set().union(*divs_of)
+    for t, divs in zip(texts, divs_of):
+        for div in sorted(divs & result_divs):
+            sub = _filter_div(t, div)
+            parts.append(convert(sub, infer_season(sub)))
+    out = pd.concat(parts, ignore_index=True)
+    out = out.sort_values("home_goals", na_position="last").drop_duplicates("match_id", keep="first")
+    return out.sort_values("kickoff").reset_index(drop=True)
+
+
+def _has_results(csv_text: str) -> bool:
+    head = csv_text.lstrip("\ufeff").split("\n", 1)[0].split(",")
+    return "FTHG" in head
+
+
+def _filter_div(csv_text: str, div: str) -> str:
+    lines = csv_text.lstrip("\ufeff").splitlines()
+    return "\n".join([lines[0]] + [ln for ln in lines[1:] if ln.startswith(div + ",")]) + "\n"
 
 
 def load_many(files: dict) -> pd.DataFrame:

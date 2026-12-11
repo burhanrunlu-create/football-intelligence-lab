@@ -91,8 +91,13 @@ def evaluate_versions(registry: LockboxRegistry, data: pd.DataFrame, train_ids, 
                     "piyasa_rps": round(float(rps(pm, y[ok]).mean()), 5),
                     f"{challenger.name}_rps": round(float(rps(p_new[ok], y[ok]).mean()), 5),
                     f"{incumbent.name}_rps": round(float(rps(p_old[ok], y[ok]).mean()), 5),
-                    "fark_yeni_eksi_piyasa": compare(rps(pm, y[ok]), rps(p_new[ok], y[ok]), 0.0, "RPS", seed=seed,
+                    "fark_yeni_eksi_piyasa": compare(rps(pm, y[ok]), rps(p_new[ok], y[ok]), margin_rps, "RPS", seed=seed,
                                                      blocks=weeks[ok]).to_dict(),
                 }
     out["piyasa_referansı"] = ref
     return out
+
+
+# Yürürlükteki sürüm. Değişiklik yalnızca ön kayıtlı bir kilitli set sonucuyla yapılır.
+# research/results/lockbox_t1_A.json: v3, v1'den kötü çıktı (RPS +0.0018, %90 aralık [0.0004, 0.0033]).
+INCUMBENT = "v1"

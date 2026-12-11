@@ -65,3 +65,16 @@ def test_promoted_team_starts_at_relegated_mean():
     mid_gain = tuned[tuned["home_team"] == "Mid"].iloc[-1]["elo_home"] - 1500.0  # Elo sıfır toplamlı
     weak_final = last_weak["elo_away"] - mid_gain
     assert abs(row_t["elo_away"] - weak_final) < 1e-6 and row_t["elo_away"] < 1500
+
+
+def test_fixtures_only_for_loaded_leagues():
+    results = _csv(ROWS)
+    fixtures = "Div,Date,Time,HomeTeam,AwayTeam,AvgH,AvgD,AvgA\nT1,20/08/2022,19:00,T1a,T2a,2,3,4\nI2,20/08/2022,19:00,Pisa,Bari,2,3,4\n"
+    df = fd.convert_auto([results, fixtures])
+    assert set(df["league"]) == {"Süper Lig"}
+    assert df["home_goals"].isna().sum() == 1  # yalnızca T1 fikstürü eklendi
+
+
+def test_alias_applied_to_match_id():
+    df = fd.convert(_csv(ROWS), "2022/2023")
+    assert not df["match_id"].str.contains("Erzurum_BB").any()

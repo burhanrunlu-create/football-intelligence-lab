@@ -37,8 +37,8 @@ jobs:
       - name: Siteyi hazırla
         run: |
           mkdir -p _site/futbol_lab
-          cp web/* _site/
-          cp futbol_lab/*.py _site/futbol_lab/
+          cp web/* _site/ && cp research/lockbox_registry.json _site/
+          mkdir -p _site/futbol_lab/sources && cp futbol_lab/*.py _site/futbol_lab/ && cp futbol_lab/sources/*.py _site/futbol_lab/sources/
       - uses: actions/configure-pages@v5
         with:
           enablement: true

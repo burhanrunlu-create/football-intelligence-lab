@@ -40,12 +40,16 @@
   <section class="card">
     <h2>1. Veri</h2>
     <div class="row">
-      <label>CSV dosyası <input type="file" id="file" accept=".csv,text/csv"></label>
+      <label>CSV dosyaları (birden fazla seçilebilir) <input type="file" id="file" accept=".csv,text/csv" multiple></label>
       <button id="demo">Sentetik örnek veriyi yükle</button>
       <label>Analiz anı (UTC, boş = şimdi) <input id="asof" placeholder="2025-05-20T00:00"></label>
       <label>En düşük analiz puanı <input id="minscore" type="number" value="50" min="0" max="100" style="width:90px"></label>
     </div>
     <p id="dataInfo" class="sub" style="margin:10px 0 0"></p>
+    <details><summary>Gerçek veri nasıl yüklenir?</summary>
+      <p>football-data.co.uk sitesinden bir lig için sezon dosyalarını (ör. Süper Lig: <code>https://www.football-data.co.uk/mmz4281/2526/T1.csv</code>; 2526 = 2025/26) ve isterseniz yaklaşan maçlar için <code>fixtures.csv</code> dosyasını indirip hepsini birlikte seçin. Dosyalar otomatik tanınır.
+      Bu kaynakta oranların kayıt zamanı bulunmadığından oranlar modele girdi yapılmaz; hükmen sonuçlar (3-0 ve oran yok) otomatik ayıklanır.</p>
+    </details>
     <details><summary>Beklenen sütunlar</summary>
       <p><b>Zorunlu:</b> match_id, league, season, kickoff (ISO tarih-saat), home_team, away_team<br>
       <b>İsteğe bağlı:</b> home_goals, away_goals (oynanmamış maçta boş), odds_home, odds_draw, odds_away, odds_known_at (oranların gerçekten kaydedildiği an; bilinmiyorsa <b>boş bırakın</b>, tahmin edip doldurmayın).</p>

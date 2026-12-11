@@ -1,0 +1,323 @@
+{
+ "eklenen_hata": 60,
+ "satır": 2031,
+ "yanlış_alarm_bütçesi": 0.01,
+ "seçilen_eşik": 3.75,
+ "ayarlama_yarısı": {
+  "eşik": 3.75,
+  "yakalama_oranı": 0.724,
+  "yanlış_alarm_oranı": 0.0061,
+  "kesinlik": 0.778,
+  "yanlış_alarm_sayısı": 6,
+  "kaçırılan_hata": 8,
+  "temiz_satır": 986,
+  "hatalı_satır": 29,
+  "türe_göre_yakalama": {
+   "oran_ondalık_kayması": 1.0,
+   "oran_yer_değişimi": 0.571,
+   "skor_basamak_hatası": 0.545
+  }
+ },
+ "bağımsız_değerlendirme_yarısı": {
+  "eşik": 3.75,
+  "yakalama_oranı": 0.806,
+  "yanlış_alarm_oranı": 0.0041,
+  "kesinlik": 0.862,
+  "yanlış_alarm_sayısı": 4,
+  "kaçırılan_hata": 6,
+  "temiz_satır": 985,
+  "hatalı_satır": 31,
+  "türe_göre_yakalama": {
+   "oran_ondalık_kayması": 1.0,
+   "oran_yer_değişimi": 0.889,
+   "skor_basamak_hatası": 0.444
+  }
+ },
+ "eşik_tablosu_bağımsız_yarı": [
+  {
+   "eşik": 2,
+   "yakalama_oranı": 1.0,
+   "yanlış_alarm_oranı": 0.0985,
+   "kesinlik": 0.242,
+   "yanlış_alarm_sayısı": 97,
+   "kaçırılan_hata": 0,
+   "temiz_satır": 985,
+   "hatalı_satır": 31,
+   "türe_göre_yakalama": {
+    "oran_ondalık_kayması": 1.0,
+    "oran_yer_değişimi": 1.0,
+    "skor_basamak_hatası": 1.0
+   }
+  },
+  {
+   "eşik": 3,
+   "yakalama_oranı": 0.968,
+   "yanlış_alarm_oranı": 0.0122,
+   "kesinlik": 0.714,
+   "yanlış_alarm_sayısı": 12,
+   "kaçırılan_hata": 1,
+   "temiz_satır": 985,
+   "hatalı_satır": 31,
+   "türe_göre_yakalama": {
+    "oran_ondalık_kayması": 1.0,
+    "oran_yer_değişimi": 0.889,
+    "skor_basamak_hatası": 1.0
+   }
+  },
+  {
+   "eşik": 4,
+   "yakalama_oranı": 0.806,
+   "yanlış_alarm_oranı": 0.002,
+   "kesinlik": 0.926,
+   "yanlış_alarm_sayısı": 2,
+   "kaçırılan_hata": 6,
+   "temiz_satır": 985,
+   "hatalı_satır": 31,
+   "türe_göre_yakalama": {
+    "oran_ondalık_kayması": 1.0,
+    "oran_yer_değişimi": 0.889,
+    "skor_basamak_hatası": 0.444
+   }
+  },
+  {
+   "eşik": 5,
+   "yakalama_oranı": 0.645,
+   "yanlış_alarm_oranı": 0.0,
+   "kesinlik": 1.0,
+   "yanlış_alarm_sayısı": 0,
+   "kaçırılan_hata": 11,
+   "temiz_satır": 985,
+   "hatalı_satır": 31,
+   "türe_göre_yakalama": {
+    "oran_ondalık_kayması": 1.0,
+    "oran_yer_değişimi": 0.667,
+    "skor_basamak_hatası": 0.111
+   }
+  },
+  {
+   "eşik": 6,
+   "yakalama_oranı": 0.613,
+   "yanlış_alarm_oranı": 0.0,
+   "kesinlik": 1.0,
+   "yanlış_alarm_sayısı": 0,
+   "kaçırılan_hata": 12,
+   "temiz_satır": 985,
+   "hatalı_satır": 31,
+   "türe_göre_yakalama": {
+    "oran_ondalık_kayması": 1.0,
+    "oran_yer_değişimi": 0.556,
+    "skor_basamak_hatası": 0.111
+   }
+  },
+  {
+   "eşik": 8,
+   "yakalama_oranı": 0.452,
+   "yanlış_alarm_oranı": 0.0,
+   "kesinlik": 1.0,
+   "yanlış_alarm_sayısı": 0,
+   "kaçırılan_hata": 17,
+   "temiz_satır": 985,
+   "hatalı_satır": 31,
+   "türe_göre_yakalama": {
+    "oran_ondalık_kayması": 1.0,
+    "oran_yer_değişimi": 0.111,
+    "skor_basamak_hatası": 0.0
+   }
+  }
+ ],
+ "not": "Sezon içi ölçekleme, tüm sezonlarla çalıştırılan denemede 2025/26 marj kaymasının %16 yanlış alarm üretmesi üzerine eklendi. Önceki küresel ölçekli sürüm (tohum 1, geliştirme sezonları): yakalama 0.846, yanlış alarm 0.001.",
+ "ham_veride_işaretlenen": [
+  {
+   "match_id": "T1-20182019-20190520-Ankaragucu-Sivasspor",
+   "kickoff": "2019-05-20 00:00:00+00:00",
+   "home_goals": 3,
+   "away_goals": 1,
+   "odds_home": 2.72,
+   "odds_draw": 2.28,
+   "odds_away": 3.59,
+   "elo_diff": 50.189,
+   "history_home": 5,
+   "history_away": 5,
+   "marj_z": 6.041,
+   "gol_kuyruk": 0.5,
+   "piyasa_güç_z": 1.632,
+   "puan": 6.041
+  },
+  {
+   "match_id": "T1-20222023-20230607-Istanbulspor-Umraniyespor",
+   "kickoff": "2023-06-07 18:00:00+00:00",
+   "home_goals": 4,
+   "away_goals": 0,
+   "odds_home": 1.47,
+   "odds_draw": 4.61,
+   "odds_away": 5.73,
+   "elo_diff": 85.702,
+   "history_home": 5,
+   "history_away": 5,
+   "marj_z": 4.585,
+   "gol_kuyruk": 0.5,
+   "piyasa_güç_z": 2.411,
+   "puan": 4.585
+  },
+  {
+   "match_id": "T1-20212022-20220115-Karagumruk-Rizespor",
+   "kickoff": "2022-01-15 13:00:00+00:00",
+   "home_goals": 2,
+   "away_goals": 0,
+   "odds_home": 1.85,
+   "odds_draw": 3.56,
+   "odds_away": 3.98,
+   "elo_diff": 155.171,
+   "history_home": 5,
+   "history_away": 5,
+   "marj_z": 4.466,
+   "gol_kuyruk": 0.111,
+   "piyasa_güç_z": 0.916,
+   "puan": 4.466
+  },
+  {
+   "match_id": "T1-20202021-20201123-Galatasaray-Kayserispor",
+   "kickoff": "2020-11-23 16:30:00+00:00",
+   "home_goals": 1,
+   "away_goals": 1,
+   "odds_home": 1.46,
+   "odds_draw": 4.44,
+   "odds_away": 6.0,
+   "elo_diff": 304.546,
+   "history_home": 5,
+   "history_away": 5,
+   "marj_z": 4.347,
+   "gol_kuyruk": 0.111,
+   "piyasa_güç_z": 0.872,
+   "puan": 4.347
+  },
+  {
+   "match_id": "T1-20182019-20190526-Goztep-Ankaragucu",
+   "kickoff": "2019-05-26 00:00:00+00:00",
+   "home_goals": 2,
+   "away_goals": 1,
+   "odds_home": 1.34,
+   "odds_draw": 4.93,
+   "odds_away": 8.3,
+   "elo_diff": 40.315,
+   "history_home": 5,
+   "history_away": 5,
+   "marj_z": 0.76,
+   "gol_kuyruk": 0.268,
+   "piyasa_güç_z": 4.293,
+   "puan": 4.293
+  },
+  {
+   "match_id": "T1-20192020-20200302-Buyuksehyr-Gaziantep",
+   "kickoff": "2020-03-02 17:00:00+00:00",
+   "home_goals": 3,
+   "away_goals": 1,
+   "odds_home": 1.41,
+   "odds_draw": 4.52,
+   "odds_away": 6.92,
+   "elo_diff": 225.382,
+   "history_home": 5,
+   "history_away": 5,
+   "marj_z": 4.158,
+   "gol_kuyruk": 0.5,
+   "piyasa_güç_z": 0.071,
+   "puan": 4.158
+  },
+  {
+   "match_id": "T1-20182019-20180812-Goztep-Yeni_Malatyaspor",
+   "kickoff": "2018-08-12 00:00:00+00:00",
+   "home_goals": 1,
+   "away_goals": 3,
+   "odds_home": 1.96,
+   "odds_draw": 3.33,
+   "odds_away": 3.72,
+   "elo_diff": 69.569,
+   "history_home": 5,
+   "history_away": 5,
+   "marj_z": 4.14,
+   "gol_kuyruk": 0.5,
+   "piyasa_güç_z": 0.064,
+   "puan": 4.14
+  },
+  {
+   "match_id": "T1-20172018-20171016-Bursaspor-Osmanlispor",
+   "kickoff": "2017-10-16 00:00:00+00:00",
+   "home_goals": 3,
+   "away_goals": 1,
+   "odds_home": 2.41,
+   "odds_draw": 3.27,
+   "odds_away": 2.77,
+   "elo_diff": 115.856,
+   "history_home": 5,
+   "history_away": 5,
+   "marj_z": 4.086,
+   "gol_kuyruk": 0.5,
+   "piyasa_güç_z": 1.398,
+   "puan": 4.086
+  },
+  {
+   "match_id": "T1-20172018-20180514-Karabukspor-Fenerbahce",
+   "kickoff": "2018-05-14 00:00:00+00:00",
+   "home_goals": 0,
+   "away_goals": 7,
+   "odds_home": 29.8,
+   "odds_draw": 14.64,
+   "odds_away": 1.04,
+   "elo_diff": -314.239,
+   "history_home": 5,
+   "history_away": 5,
+   "marj_z": 3.913,
+   "gol_kuyruk": 1.587,
+   "piyasa_güç_z": 0.26,
+   "puan": 3.913
+  },
+  {
+   "match_id": "T1-20212022-20211101-Giresunspor-Antalyaspor",
+   "kickoff": "2021-11-01 17:00:00+00:00",
+   "home_goals": 1,
+   "away_goals": 2,
+   "odds_home": 2.14,
+   "odds_draw": 3.23,
+   "odds_away": 3.4,
+   "elo_diff": 93.759,
+   "history_home": 5,
+   "history_away": 5,
+   "marj_z": 3.828,
+   "gol_kuyruk": 0.268,
+   "piyasa_güç_z": 0.76,
+   "puan": 3.828
+  },
+  {
+   "match_id": "T1-20202021-20210118-Kasimpasa-Erzurumspor",
+   "kickoff": "2021-01-18 16:00:00+00:00",
+   "home_goals": 1,
+   "away_goals": 2,
+   "odds_home": 1.92,
+   "odds_draw": 3.59,
+   "odds_away": 3.91,
+   "elo_diff": 127.298,
+   "history_home": 5,
+   "history_away": 5,
+   "marj_z": 3.812,
+   "gol_kuyruk": 0.268,
+   "piyasa_güç_z": 0.382,
+   "puan": 3.812
+  },
+  {
+   "match_id": "T1-20222023-20230410-Karagumruk-Fenerbahce",
+   "kickoff": "2023-04-10 18:30:00+00:00",
+   "home_goals": 1,
+   "away_goals": 2,
+   "odds_home": 4.59,
+   "odds_draw": 4.13,
+   "odds_away": 1.64,
+   "elo_diff": -80.072,
+   "history_home": 5,
+   "history_away": 5,
+   "marj_z": 3.761,
+   "gol_kuyruk": 0.268,
+   "piyasa_güç_z": 0.787,
+   "puan": 3.761
+  }
+ ]
+}

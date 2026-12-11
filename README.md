@@ -41,14 +41,33 @@ python -m futbol_lab check ornek.csv --as-of 2025-03-28T00:00
 python -m futbol_lab experiment ornek.csv --registry lockbox_registry.json
 ```
 
+## Gerçek veriyle kullanım
+
+Tarayıcı uygulamasında football-data.co.uk dosyaları doğrudan yüklenebilir. Örneğin Süper Lig için
+`https://www.football-data.co.uk/mmz4281/2526/T1.csv` (2526 = 2025/26) gibi sezon dosyaları ve yaklaşan maçlar için
+`https://www.football-data.co.uk/fixtures.csv` dosyası indirilip birlikte seçilebilir.
+
+Araştırma betikleri (Codespaces terminalinde, `research/` klasöründen):
+
+```bash
+cd research && PYTHONPATH=.. python3 develop_t1.py
+```
+
+```bash
+cd research && PYTHONPATH=.. python3 anomaly_t1.py
+```
+
+Güncel sonuçlar ve yorum: [research/FINDINGS.md](research/FINDINGS.md). Kilitli set defteri:
+[research/lockbox_registry.json](research/lockbox_registry.json) (A açıldı; B ve C mühürlü).
+
 ## Uygulamada ne var
 
 | Bölüm | Ne yapar |
 |---|---|
-| Veri denetimi | 11 kritik hata (K01–K11) ve 5 uyarı (U01–U05) |
+| Veri denetimi | 11 kritik hata (K01–K11) ve 6 uyarı (U01–U06; U06 = hükmen sonuç) |
 | Tahmin kapısı | Kritik hata varsa analiz edilebilirlik puanı ne olursa olsun tahmin üretilmez |
 | Zaman denetimi | Oranların kayıt zamanı (`odds_known_at`) yoksa uydurulmaz; o oranlar modele girmez |
-| Tahmin | Elo güç farkı + son 5 maç formu ile ev/beraberlik/deplasman olasılıkları |
+| Tahmin | Yürürlükteki sürüm (v1, Elo güç farkı) ile ev/beraberlik/deplasman olasılıkları |
 | Sürüm karşılaştırması | Her sürüm yeni bir kilitli test setiyle; tolerans paylı "kötü olmama" testi |
 | Anomali tespiti | Yakalama oranı, yanlış alarm oranı ve kesinlik birlikte; eşik ayrı veride seçilir |
 
@@ -59,6 +78,6 @@ Zorunlu: `match_id, league, season, kickoff, home_team, away_team`
 
 ## Doğrulama durumu
 
-- 18 otomatik test (her kural için en az bir test) geçiyor.
-- Tarayıcı uygulaması Chromium + Pyodide 0.27.2 (pandas 2.2.3) ile uçtan uca denendi.
-- Tüm sayısal sonuçlar **sentetik veriden**; gerçek maç verisiyle henüz doğrulanmadı.
+- 25 otomatik test geçiyor (her kural için en az bir test).
+- Tarayıcı uygulaması Chromium + Pyodide 0.27.2 (pandas 2.2.3) ile sentetik ve gerçek Süper Lig dosyalarıyla uçtan uca denendi.
+- Süper Lig'de ön kayıtlı ilk kilitli set değerlendirmesi yapıldı: aday sürüm (v3) reddedildi, v1 yürürlükte.

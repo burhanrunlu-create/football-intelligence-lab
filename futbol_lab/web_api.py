@@ -19,6 +19,18 @@ def _clean(obj):
     return json.loads(json.dumps(obj, ensure_ascii=False, default=str))
 
 
+def prepare_input(texts_json: str) -> str:
+    """Tarayıcıdan gelen dosya metinlerini (JSON liste) proje şemasında tek CSV'ye çevirir.
+    football-data.co.uk dosyaları otomatik tanınır; diğerleri proje şemasında kabul edilir."""
+    from .sources import football_data as fd
+
+    texts = json.loads(texts_json)
+    fd_texts = [t for t in texts if fd.is_football_data(t)]
+    own = [pd.read_csv(io.StringIO(t)) for t in texts if not fd.is_football_data(t)]
+    parts = own + ([fd.convert_auto(fd_texts)] if fd_texts else [])
+    return pd.concat(parts, ignore_index=True).to_csv(index=False)
+
+
 def run_check(csv_text: str, as_of: str = "", min_score: float = 50.0) -> str:
     df = pd.read_csv(io.StringIO(csv_text))
     as_of_ts = pd.Timestamp(as_of, tz="UTC") if as_of else None

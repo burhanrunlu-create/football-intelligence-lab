@@ -2,7 +2,7 @@
 const params = new URLSearchParams(location.search);
 const PYODIDE_BASE = params.get("pyodide") || "https://cdn.jsdelivr.net/pyodide/v0.27.2/full/";
 const MODULES = ["__init__", "schema", "validation", "gate", "features", "model", "evaluation",
-                 "anomaly", "synthetic", "pipeline", "web_api"];
+                 "anomaly", "synthetic", "pipeline", "versions", "web_api", "sources/__init__", "sources/football_data"];
 const REG_KEY = "futbol_lab_lockbox_registry";
 const $ = (id) => document.getElementById(id);
 let py = null, csvText = null;
@@ -28,7 +28,7 @@ async function boot() {
   py = await loadPyodide({ indexURL: PYODIDE_BASE });
   setStatus("numpy ve pandas yükleniyor…");
   await py.loadPackage(["numpy", "pandas"]);
-  py.FS.mkdirTree("/home/pyodide/futbol_lab");
+  py.FS.mkdirTree("/home/pyodide/futbol_lab/sources");
   for (const m of MODULES) {
     const r = await fetch(`futbol_lab/${m}.py`);
     if (!r.ok) throw new Error(`futbol_lab/${m}.py bulunamadı`);
@@ -48,8 +48,17 @@ function setData(text, name) {
 }
 
 $("file").addEventListener("change", async (e) => {
-  const f = e.target.files[0];
-  if (f) setData(await f.text(), f.name);
+  const files = [...e.target.files];
+  if (!files.length) return;
+  busy(true); setStatus("Dosyalar dönüştürülüyor…");
+  try {
+    const texts = await Promise.all(files.map((f) => f.text()));
+    py.globals.set("_texts", JSON.stringify(texts));
+    const csv = py.runPython("web_api.prepare_input(_texts)");
+    setData(csv, files.length === 1 ? files[0].name : `${files.length} dosya`);
+    $("asof").value = "";
+    setStatus("Hazır.");
+  } catch (err) { setStatus("Dosya okunamadı: " + err.message); console.error(err); busy(false); }
 });
 
 $("demo").addEventListener("click", () => {
@@ -76,7 +85,11 @@ $("runExp").addEventListener("click", async () => {
   await new Promise((r) => setTimeout(r, 30));
   try {
     py.globals.set("_csv", csvText);
-    py.globals.set("_reg", localStorage.getItem(REG_KEY) || "{}");
+    // Depodaki ortak defter (açılmış ve mühürlü setler) + bu tarayıcının defteri
+    let shared = {};
+    try { const r = await fetch("lockbox_registry.json"); if (r.ok) shared = await r.json(); } catch (_) {}
+    const merged = { ...shared, ...JSON.parse(localStorage.getItem(REG_KEY) || "{}") };
+    py.globals.set("_reg", JSON.stringify(merged));
     const out = JSON.parse(py.runPython("web_api.run_experiments(_csv, _reg)"));
     localStorage.setItem(REG_KEY, JSON.stringify(out["defter"], null, 1));
     showRegistry();
@@ -109,6 +122,7 @@ function renderCheck(o) {
   $("predCard").hidden = false;
   $("predCard").innerHTML = `<h2>4. Tahminler</h2>` + (o["tahminler"] === null
     ? `<p class="bad">Kritik veri hatası veya yetersiz puan nedeniyle tahmin üretilmedi.</p>`
+    : !o["tahminler"].length ? `<p class="sub">Skoru olmayan (oynanmamış) maç yok. Yaklaşan maçlar için football-data.co.uk <code>fixtures.csv</code> dosyasını da yükleyin.</p>`
     : table(o["tahminler"], ["match_id", "kickoff", "home_team", "away_team", "Ev sahibi kazanır", "Beraberlik", "Deplasman kazanır", "history_home", "history_away", "odds_timing"])
       + `<p class="sub">history_*: takımın modele giren geçmiş maç sayısı (en çok 5). odds_timing: oranların kayıt zamanı durumu.</p>`);
 }

@@ -6,7 +6,7 @@ import pandas as pd
 
 from .anomaly import detection_metrics, inject_errors, score_anomalies, threshold_table
 from .evaluation import LockboxRegistry, LockboxReuseError, evaluate_on_lockbox
-from .features import FEATURES_BASE, build_features
+from .features import FEATURES_BASE, build_features, is_played
 from .gate import PredictionBlocked, analyzability, prediction_gate
 from .model import FrequencyBaseline, LogisticModel
 from .schema import OUTCOME_LABELS, normalize
@@ -21,22 +21,24 @@ def check(df_raw: pd.DataFrame, as_of=None, min_score: float = 50.0) -> dict:
     return {"df": df, "report": report, "score": score, "gate": gate}
 
 
-def predict_upcoming(df_raw: pd.DataFrame, as_of=None, min_score: float = 50.0) -> dict:
+def predict_upcoming(df_raw: pd.DataFrame, as_of=None, min_score: float = 50.0, version_name: str | None = None) -> dict:
     """Kapı kapalıysa PredictionBlocked fırlatır; puan ne olursa olsun."""
     c = check(df_raw, as_of=as_of, min_score=min_score)
     if not c["gate"].allowed:
         raise PredictionBlocked(c["gate"])
-    feats = build_features(c["df"])
-    played = feats["is_played"]
+    from .versions import INCUMBENT, VERSIONS
+
+    version = VERSIONS[version_name or INCUMBENT]
+    feats = version.featurize(c["df"]).reset_index()
     target = feats["home_goals"].isna() & feats["away_goals"].isna()
     if not target.any():
-        return {"check": c, "predictions": pd.DataFrame()}
-    model = LogisticModel(FEATURES_BASE, version="v2").fit(feats[played])
-    p = model.predict_proba(feats[target])
+        return {"check": c, "predictions": pd.DataFrame(), "version": version.name}
+    version.fit(feats.set_index("match_id"), feats.loc[feats["is_played"], "match_id"])
+    p = version.model.predict_proba(feats[target])
     out = feats.loc[target, ["match_id", "kickoff", "home_team", "away_team", "history_home", "history_away", "odds_timing"]].copy()
     for k, lab in OUTCOME_LABELS.items():
         out[lab] = np.round(p[:, k], 3)
-    out["model"] = model.name
+    out["model"] = version.name
     return {"check": c, "predictions": out.reset_index(drop=True)}
 
 
@@ -79,7 +81,7 @@ def anomaly_experiment(df_raw: pd.DataFrame, rate: float = 0.03, seed: int = 1, 
     """Eşik, verinin ilk yarısında (zaman sırasıyla) seçilir; yakalama ve yanlış
     alarm oranları, eşiğin hiç görmediği ikinci yarıda raporlanır."""
     df = normalize(df_raw)
-    df = df[df["home_goals"].notna()].sort_values("kickoff").reset_index(drop=True)
+    df = df[is_played(df)].sort_values("kickoff").reset_index(drop=True)
     bad, labels = inject_errors(df, rate=rate, seed=seed)
     feats = build_features(bad, use_odds="none").set_index("match_id").loc[bad["match_id"]].reset_index()
     scores = score_anomalies(feats)["puan"]

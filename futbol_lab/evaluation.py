@@ -50,11 +50,26 @@ class LockboxRegistry:
             with open(self.path, "w", encoding="utf-8") as fh:
                 json.dump(self.entries, fh, ensure_ascii=False, indent=2)
 
-    def overlaps(self, match_ids) -> list:
+    def overlaps(self, match_ids, exclude: str | None = None) -> list:
         ids = set(map(str, match_ids))
-        return [k for k, v in self.entries.items() if ids & set(v["match_ids"])]
+        return [k for k, v in self.entries.items() if k != exclude and ids & set(v["match_ids"])]
 
-    def open(self, match_ids, purpose: str) -> str:
+    def reserve(self, match_ids, purpose: str) -> str:
+        """Bir seti gelecekteki ön kayıtlı bir değerlendirme için MÜHÜRLER.
+        Mühürlü sete, yalnızca `open(..., reservation=<anahtar>)` ile erişilebilir."""
+        lid = "mühür:" + lockbox_id(match_ids)
+        ov = self.overlaps(match_ids)
+        if ov:
+            raise LockboxReuseError(f"Mühürlenecek set mevcut setlerle ({', '.join(ov)}) maç paylaşıyor.")
+        self.entries[lid] = {
+            "status": "mühürlü", "purpose": purpose,
+            "opened_at": None, "reserved_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "match_ids": sorted(map(str, match_ids)),
+        }
+        self._save()
+        return lid
+
+    def open(self, match_ids, purpose: str, reservation: str | None = None) -> str:
         lid = lockbox_id(match_ids)
         if lid in self.entries:
             prev = self.entries[lid]
@@ -62,11 +77,20 @@ class LockboxRegistry:
                 f"Kilitli set {lid} daha önce açıldı ({prev['purpose']}, {prev['opened_at']}). "
                 "Aynı set başka bir model sürümü için kullanılamaz; yeni ve hiç açılmamış bir set gerekir."
             )
-        ov = self.overlaps(match_ids)
+        if reservation is not None:
+            res = self.entries.get(reservation)
+            if not res or res.get("status") != "mühürlü" or set(res["match_ids"]) != set(map(str, match_ids)):
+                raise LockboxReuseError(f"Geçersiz mühür: {reservation}")
+        ov = self.overlaps(match_ids, exclude=reservation)
         if ov:
-            raise LockboxReuseError(f"Yeni set daha önce açılmış setlerle ({', '.join(ov)}) maç paylaşıyor.")
+            kinds = ["mühürlü" if self.entries[k].get("status") == "mühürlü" else "açılmış" for k in ov]
+            raise LockboxReuseError(
+                f"Yeni set daha önce {'/'.join(sorted(set(kinds)))} setlerle ({', '.join(ov)}) maç paylaşıyor. "
+                "Mühürlü setler yalnızca kendi ön kayıtlı değerlendirmeleri için açılabilir.")
+        if reservation is not None:
+            del self.entries[reservation]
         self.entries[lid] = {
-            "purpose": purpose,
+            "status": "açıldı", "purpose": purpose,
             "opened_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "match_ids": sorted(map(str, match_ids)),
         }

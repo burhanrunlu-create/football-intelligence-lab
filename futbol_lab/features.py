@@ -83,9 +83,12 @@ def build_features(df: pd.DataFrame, use_odds: str = "verified_only", elo_cfg: E
     form = defaultdict(lambda: deque(maxlen=FORM_N))
     pending: list = []  # yığın: (kullanılabilir_an, sıra, ev, dep, hg, ag)
 
-    seasons = list(dict.fromkeys(d["season"]))  # kronolojik sırada
-    teams_of = {s: set(d.loc[d["season"] == s, "home_team"]) | set(d.loc[d["season"] == s, "away_team"]) for s in seasons}
-    current_season = None
+    # Katılımcılar lig + sezon bazında; sezon geçişleri her lig için ayrı izlenir.
+    keys = d[["league", "season"]].astype(str).agg("|".join, axis=1).to_numpy()
+    teams_of: dict = {}
+    for key, h, a in zip(keys, d["home_team"], d["away_team"]):
+        teams_of.setdefault(key, set()).update((h, a))
+    current_season: dict = {}
 
     rows = []
     for i, r in enumerate(d.itertuples(index=False)):
@@ -100,12 +103,13 @@ def build_features(df: pd.DataFrame, use_odds: str = "verified_only", elo_cfg: E
             form[h].append((3 if hg > ag else 1 if hg == ag else 0, hg - ag))
             form[a].append((3 if ag > hg else 1 if hg == ag else 0, ag - hg))
 
-        if r.season != current_season:
+        league, key = str(r.league), keys[i]
+        if current_season.get(league) != key:
             # Sezon geçişi: katılımcı listesi sezon başında bilinir (fikstür ilan edilir).
-            prev = current_season
-            current_season = r.season
+            prev = current_season.get(league)
+            current_season[league] = key
             if prev is not None:
-                now, before = teams_of[r.season], teams_of[prev]
+                now, before = teams_of[key], teams_of[prev]
                 relegated = before - now
                 promoted = now - before
                 for t in before & now:

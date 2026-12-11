@@ -32,15 +32,28 @@ def _poisson_sf(k: np.ndarray, lam: float) -> np.ndarray:
     return np.array(out)
 
 
+def _group_z(x: pd.Series, groups) -> pd.Series:
+    if groups is None:
+        return _robust_z(x)
+    return x.groupby(groups, group_keys=False).apply(_robust_z).reindex(x.index)
+
+
 def score_anomalies(feats: pd.DataFrame) -> pd.DataFrame:
     """Her satır için anomali sinyalleri ve birleşik puan (büyük = şüpheli).
 
     feats: build_features çıktısı (elo_diff gerekli).
+    Marj ve piyasa-güç sinyalleri lig+sezon içinde ölçeklenir: kaynakta bahis
+    şirketi kümesi değişince marj düzeyi kayar (ör. Süper Lig 2025/26) ve küresel
+    ölçek bütün sezonu "anormal" gösterir. Bu bir geriye dönük veri denetimidir;
+    sezon istatistiği tahmin girdisi olarak kullanılmaz.
     """
     s = pd.DataFrame(index=feats.index)
+    groups = None
+    if {"league", "season"} <= set(feats.columns):
+        groups = feats["league"].astype(str) + "|" + feats["season"].astype(str)
     odds = feats[["odds_home", "odds_draw", "odds_away"]]
     over = (1.0 / odds).sum(axis=1, min_count=3)
-    s["marj_z"] = _robust_z(over).abs()
+    s["marj_z"] = _group_z(over, groups).abs()
 
     total = feats["home_goals"] + feats["away_goals"]
     lam = float(total.mean()) if total.notna().any() else 2.6
@@ -51,7 +64,7 @@ def score_anomalies(feats: pd.DataFrame) -> pd.DataFrame:
     p_home_mkt = (1 / odds["odds_home"]) / (1.0 / odds).sum(axis=1, min_count=3)
     p_home_elo = 1 / (1 + 10 ** (-feats["elo_diff"] / 400))
     gap = p_home_mkt - p_home_elo
-    s["piyasa_güç_z"] = _robust_z(gap).abs()
+    s["piyasa_güç_z"] = _group_z(gap, groups).abs()
 
     s["puan"] = s[["marj_z", "gol_kuyruk", "piyasa_güç_z"]].fillna(0).max(axis=1)
     return s

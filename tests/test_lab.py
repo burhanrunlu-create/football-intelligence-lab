@@ -165,3 +165,15 @@ def test_analyzability_counts_unknown_timing(data, as_of):
     df = normalize(data)
     s = analyzability(df, validate(df, as_of=as_of), as_of=as_of)
     assert s["bileşenler"]["oran_zamanı_doğrulanmış"] < 0.5
+
+
+def test_reserved_lockbox_only_opens_with_its_reservation():
+    reg = LockboxRegistry()
+    key = reg.reserve(["x", "y"], "v4 için")
+    with pytest.raises(LockboxReuseError):
+        reg.open(["x", "y"], "rastgele deneme")
+    with pytest.raises(LockboxReuseError):
+        reg.open(["y", "z"], "kısmi örtüşme")
+    reg.open(["x", "y"], "v4 vs v1", reservation=key)
+    with pytest.raises(LockboxReuseError):
+        reg.open(["x", "y"], "tekrar")
