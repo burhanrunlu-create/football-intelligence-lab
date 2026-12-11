@@ -3,3 +3,4 @@ __pycache__/
 .pytest_cache/
 _site/
 lockbox_registry.json.bak
+data/raw/

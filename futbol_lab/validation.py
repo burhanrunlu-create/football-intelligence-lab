@@ -164,4 +164,13 @@ def validate(df: pd.DataFrame, as_of: pd.Timestamp | None = None) -> ValidationR
     if extreme.any():
         issues.append(Issue("U05", WARNING, "Toplam gol 10'un üzerinde; giriş hatası olabilir.", _ids(df, extreme)))
 
+    if "match_status" in df.columns:
+        forfeit = df["match_status"].eq("hükmen")
+        if forfeit.any():
+            issues.append(Issue(
+                "U06", WARNING,
+                "Hükmen sonuç (sahada oynanmamış). Takım gücü, form, eğitim ve değerlendirme hesaplarına alınmaz.",
+                _ids(df, forfeit),
+            ))
+
     return ValidationReport(issues, len(df))

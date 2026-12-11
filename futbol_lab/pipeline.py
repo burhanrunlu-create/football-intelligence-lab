@@ -27,8 +27,8 @@ def predict_upcoming(df_raw: pd.DataFrame, as_of=None, min_score: float = 50.0) 
     if not c["gate"].allowed:
         raise PredictionBlocked(c["gate"])
     feats = build_features(c["df"])
-    played = feats["home_goals"].notna() & feats["away_goals"].notna()
-    target = ~played
+    played = feats["is_played"]
+    target = feats["home_goals"].isna() & feats["away_goals"].isna()
     if not target.any():
         return {"check": c, "predictions": pd.DataFrame()}
     model = LogisticModel(FEATURES_BASE, version="v2").fit(feats[played])
@@ -49,7 +49,7 @@ def version_experiment(df_raw: pd.DataFrame, registry: LockboxRegistry | None = 
     """
     registry = registry or LockboxRegistry()
     feats = build_features(normalize(df_raw))
-    feats = feats[feats["home_goals"].notna()]
+    feats = feats[feats["is_played"]]
     seasons = sorted(feats["season"].unique())
     if len(seasons) < 3:
         raise ValueError("Deney için en az 3 sezon gerekir (eğitim + iki ayrı kilitli set).")

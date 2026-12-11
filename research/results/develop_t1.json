@@ -1,0 +1,115 @@
+{
+ "en_iyi_10": [
+  {
+   "k": 15,
+   "home": 80,
+   "season_carry": 1.0,
+   "promoted_start": "düşenlerin_ortalaması",
+   "girdiler": "elo",
+   "doğrulama_rps": 0.20724603124632351,
+   "n": 313
+  },
+  {
+   "k": 15,
+   "home": 60,
+   "season_carry": 1.0,
+   "promoted_start": "düşenlerin_ortalaması",
+   "girdiler": "elo",
+   "doğrulama_rps": 0.20735438091964678,
+   "n": 313
+  },
+  {
+   "k": 15,
+   "home": 40,
+   "season_carry": 1.0,
+   "promoted_start": "düşenlerin_ortalaması",
+   "girdiler": "elo",
+   "doğrulama_rps": 0.20746216185596622,
+   "n": 313
+  },
+  {
+   "k": 15,
+   "home": 80,
+   "season_carry": 1.0,
+   "promoted_start": "sabit",
+   "girdiler": "elo",
+   "doğrulama_rps": 0.20746306305792098,
+   "n": 313
+  },
+  {
+   "k": 15,
+   "home": 80,
+   "season_carry": 0.8,
+   "promoted_start": "düşenlerin_ortalaması",
+   "girdiler": "elo",
+   "doğrulama_rps": 0.20752144464533215,
+   "n": 313
+  },
+  {
+   "k": 15,
+   "home": 60,
+   "season_carry": 1.0,
+   "promoted_start": "sabit",
+   "girdiler": "elo",
+   "doğrulama_rps": 0.20759467029653889,
+   "n": 313
+  },
+  {
+   "k": 20,
+   "home": 80,
+   "season_carry": 1.0,
+   "promoted_start": "düşenlerin_ortalaması",
+   "girdiler": "elo",
+   "doğrulama_rps": 0.2076131214327126,
+   "n": 313
+  },
+  {
+   "k": 15,
+   "home": 60,
+   "season_carry": 0.8,
+   "promoted_start": "düşenlerin_ortalaması",
+   "girdiler": "elo",
+   "doğrulama_rps": 0.20761383603282155,
+   "n": 313
+  },
+  {
+   "k": 20,
+   "home": 80,
+   "season_carry": 0.8,
+   "promoted_start": "düşenlerin_ortalaması",
+   "girdiler": "elo",
+   "doğrulama_rps": 0.2077056787138384,
+   "n": 313
+  },
+  {
+   "k": 15,
+   "home": 40,
+   "season_carry": 0.8,
+   "promoted_start": "düşenlerin_ortalaması",
+   "girdiler": "elo",
+   "doğrulama_rps": 0.20770966123433995,
+   "n": 313
+  }
+ ],
+ "varsayılan_ayar": [
+  {
+   "k": 20,
+   "home": 60,
+   "season_carry": 1.0,
+   "promoted_start": "sabit",
+   "girdiler": "elo",
+   "doğrulama_rps": 0.20840106605765588,
+   "n": 313
+  },
+  {
+   "k": 20,
+   "home": 60,
+   "season_carry": 1.0,
+   "promoted_start": "sabit",
+   "girdiler": "elo+form",
+   "doğrulama_rps": 0.20985850386954313,
+   "n": 313
+  }
+ ],
+ "denenen_ayar": 108
+}
