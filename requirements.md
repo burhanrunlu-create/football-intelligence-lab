@@ -94,11 +94,12 @@ U01 oynanmış maçın skoru yok · U02 oran eksik · U03 oran kayıt zamanı bi
 | H2 | Form bilgisi, güç farkının üzerine anlamlı katkı sağlar. | Ön kayıtlı kilitli set, v2 vs v1 | Süper Lig doğrulama sezonunda form eklemek RPS'i kötüleştirdi (0,2099 > 0,2084); kilitli setle test edilmedi |
 | H3 | Ev avantajı dönemsel olarak değişir ve sabit kabul etmek tahmini bozar. | Dönemsel ev avantajı terimli sürüm vs sabit; yeni kilitli set | Açık |
 | H4 | Zamanı doğrulanmış piyasa oranları model doğruluğunu artırır; zamanı bilinmeyenlerle elde edilen kazanç sızıntı kaynaklı olabilir. | Yalnızca `odds_known_at` dolu dönemde, oranlı vs oransız sürüm | Açık: mevcut kaynakta kayıt zamanı yok. Referans olarak piyasa, modellerden ≈0,006–0,008 RPS daha iyi |
-| H5 | Düşük skor bağımlılığı modellenirse beraberlik tahmini iyileşir. | Dixon-Coles sürümü vs v2, beraberlik kalibrasyonu | Açık |
+| H5 | Düşük skor bağımlılığı modellenirse beraberlik tahmini iyileşir. | Dixon-Coles düzeltmeli Poisson vs düzeltmesiz | Süper Lig doğrulama sezonunda desteklenmedi (ρ = −0,08 RPS'i iyileştirmedi) |
 | H6 | Dinlenme günü farkı sonucu etkiler. | Dinlenme farkı özelliği eklenmiş sürüm | Açık |
 | H7 | Analiz edilebilirlik puanı düşük maçlarda model hatası yüksektir. | Puan dilimlerine göre RPS | Açık |
 | H8 | Anomali dedektörü, kabul edilebilir yanlış alarm bütçesinde (≤ %1) veri giriş hatalarının çoğunu yakalar. | Bağımsız yarıda yakalama/yanlış alarm | Süper Lig (kilitli olmayan sezonlar, bağımsız yarı): yakalama %80,6, yanlış alarm %0,41, kesinlik %86,2. Ev/deplasman oranı yer değişimi en zayıf tür |
 | H9 | Yükselen takımı düşenlerin ortalama gücüyle başlatmak ve Elo ayarlarını değiştirmek (v3) tahmini iyileştirir. | Ön kayıtlı kilitli set A (2023/24+2024/25), v3 vs v1 | **Reddedildi:** v3 kötüleşme (RPS +0,0018, %90 aralık [0,0004; 0,0033]). Doğrulamadaki iyileşme aşırı ayar kaynaklıydı |
+| H11 | Zaman ağırlıklı, gol sayısına dayalı Poisson modeli (v4), Elo tabanlı v1'den iyidir. | Ön kayıtlı kilitli set B (2025/26), v4 vs v1 | **BELİRSİZ:** RPS +0,0021, %90 aralık [−0,0020; +0,0062]. v1 yürürlükte; tek sezonluk set yetersiz güçte |
 | H10 | Basit güç farkı modeli piyasa olasılıklarına yakın doğrulukta olabilir. | Kilitli sette piyasa referansı | Desteklenmedi: v1 kapanış öncesi piyasadan ≈0,006 RPS geride |
 
 ## 6. İşlevsel gereksinimler

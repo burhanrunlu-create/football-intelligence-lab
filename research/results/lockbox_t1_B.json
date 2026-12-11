@@ -1,0 +1,81 @@
+{
+ "kilitli_set": "f631739199d61c39",
+ "amaç": "T1 kilitli set B: v4 vs v1 (ön kayıt 9c92535)",
+ "maç_sayısı": 306,
+ "eski": "v1",
+ "yeni": "v4",
+ "rps": {
+  "metric": "RPS",
+  "n": 306,
+  "mean_old": 0.19287,
+  "mean_new": 0.19496,
+  "diff": 0.00209,
+  "ci_low": -0.002,
+  "ci_high": 0.00617,
+  "margin": 0.002,
+  "verdict": "BELİRSİZ",
+  "explanation": "Kötüleşmenin üst sınırı (0.00617) tolerans payını (0.002) aşıyor. Anlamlı kötüleşme bulunmaması kötüleşme olmadığını göstermez; daha fazla veri (yeni bir kilitli set) gerekir."
+ },
+ "log_loss": {
+  "metric": "log-loss",
+  "n": 306,
+  "mean_old": 0.98851,
+  "mean_new": 1.00086,
+  "diff": 0.01235,
+  "ci_low": -0.00382,
+  "ci_high": 0.0278,
+  "margin": 0.01,
+  "verdict": "BELİRSİZ",
+  "explanation": "Kötüleşmenin üst sınırı (0.02780) tolerans payını (0.01) aşıyor. Anlamlı kötüleşme bulunmaması kötüleşme olmadığını göstermez; daha fazla veri (yeni bir kilitli set) gerekir."
+ },
+ "piyasa_referansı": {
+  "kapanış_öncesi_piyasa": {
+   "maç": 306,
+   "piyasa_rps": 0.18605,
+   "v4_rps": 0.19496,
+   "v1_rps": 0.19287,
+   "fark_yeni_eksi_piyasa": {
+    "metric": "RPS",
+    "n": 306,
+    "mean_old": 0.18605,
+    "mean_new": 0.19496,
+    "diff": 0.00891,
+    "ci_low": 0.00297,
+    "ci_high": 0.01528,
+    "margin": 0.002,
+    "verdict": "KÖTÜLEŞME (pratikte önemli)",
+    "explanation": "Alt sınır (0.00297) bile tolerans payını aşıyor."
+   }
+  },
+  "kapanış_piyasası": {
+   "maç": 306,
+   "piyasa_rps": 0.1858,
+   "v4_rps": 0.19496,
+   "v1_rps": 0.19287,
+   "fark_yeni_eksi_piyasa": {
+    "metric": "RPS",
+    "n": 306,
+    "mean_old": 0.1858,
+    "mean_new": 0.19496,
+    "diff": 0.00916,
+    "ci_low": 0.0031,
+    "ci_high": 0.01559,
+    "margin": 0.002,
+    "verdict": "KÖTÜLEŞME (pratikte önemli)",
+    "explanation": "Alt sınır (0.00310) bile tolerans payını aşıyor."
+   }
+  }
+ },
+ "ön_kayıt_commit": "9c925359df1605c5338f21d1ffa5f9ca88ebf9b9",
+ "eğitim_sezonları": [
+  "2017/2018",
+  "2018/2019",
+  "2019/2020",
+  "2020/2021",
+  "2021/2022",
+  "2022/2023",
+  "2023/2024",
+  "2024/2025"
+ ],
+ "kilitli_sezon": "2025/2026"
+}
