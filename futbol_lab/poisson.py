@@ -30,19 +30,36 @@ class PoissonConfig:
     l2: float = 5.0            # hücum/savunma ceza katsayısı
     rho: float = 0.0           # düşük skor düzeltmesi
     window_days: int = 1500    # bundan eski maçlar hiç kullanılmaz
+    promoted_prior: bool = False  # yükselen takımı ortalamaya değil, düşenlerin ortalamasına çek
+    crowdless_split: bool = False  # seyircisiz dönem maçları için ayrı ev avantajı terimi
+
+
+# VARSAYIM: COVID-19 nedeniyle büyük Avrupa liglerinde maçların seyircisiz (veya çok sınırlı
+# seyirciyle) oynandığı yaklaşık dönem. Ligden lige birkaç hafta fark eder; kesin maç bazlı
+# seyirci verisi kaynakta yoktur. Bu bilgi maçtan önce bilinen bir durumdur (sızıntı değil).
+CROWDLESS_START = pd.Timestamp("2020-03-08", tz="UTC")
+CROWDLESS_END = pd.Timestamp("2021-06-30", tz="UTC")
+
+
+def crowdless(kickoff: pd.Series) -> np.ndarray:
+    return ((kickoff >= CROWDLESS_START) & (kickoff <= CROWDLESS_END)).to_numpy()
 
     def to_dict(self) -> dict:
         return asdict(self)
 
 
-def _fit(home_idx, away_idx, hg, ag, w, n_teams, l2, theta0=None, iters=25):
-    """Ağırlıklı, cezalı Poisson GLM — Newton yöntemi. θ = [μ, h, hücum(n), savunma(n)]."""
+def _fit(home_idx, away_idx, hg, ag, w, n_teams, l2, theta0=None, iters=25, center=None, empty=None):
+    """Ağırlıklı, cezalı Poisson GLM — Newton yöntemi.
+    θ = [μ, h, hücum(n), savunma(n)] ve empty verilirse sonda h_seyircisiz (ek ev avantajı farkı)."""
     m = len(hg)
-    p = 2 + 2 * n_teams
+    extra = empty is not None
+    p = 2 + 2 * n_teams + (1 if extra else 0)
     rows = np.arange(m)
     X = np.zeros((2 * m, p))
     X[:, 0] = 1.0
     X[:m, 1] = 1.0
+    if extra:
+        X[:m, -1] = empty.astype(float)
     X[rows, 2 + home_idx] = 1.0
     X[rows, 2 + n_teams + away_idx] = -1.0
     X[m + rows, 2 + away_idx] = 1.0
@@ -51,13 +68,15 @@ def _fit(home_idx, away_idx, hg, ag, w, n_teams, l2, theta0=None, iters=25):
     ww = np.concatenate([w, w])
     pen = np.full(p, l2)
     pen[:2] = 1e-6
+    if extra:
+        pen[-1] = 1e-6
     theta = np.zeros(p) if theta0 is None else theta0.copy()
     if theta0 is None:
         theta[0] = math.log(max(y @ ww / ww.sum(), 0.1))
     for _ in range(iters):
         eta = np.clip(X @ theta, -10, 5)
         lam = np.exp(eta)
-        grad = X.T @ (ww * (y - lam)) - pen * theta
+        grad = X.T @ (ww * (y - lam)) - pen * (theta - (0.0 if center is None else center))
         H = (X * (ww * lam)[:, None]).T @ X + np.diag(pen)
         step = np.linalg.solve(H, grad)
         theta += step
@@ -86,11 +105,18 @@ def predict_point_in_time(df: pd.DataFrame, cfg: PoissonConfig, target_ids=None)
     """Her hedef maç için, maç gününden önce bilinen sonuçlarla kurulmuş modelin
     ev/beraberlik/deplasman olasılıkları. Sonuç: match_id indeksli tablo."""
     d = df.copy() if pd.api.types.is_datetime64_any_dtype(df["kickoff"]) else normalize(df)
+    if "league" in d.columns and d["league"].nunique() > 1:
+        # Ligler arası maç yok: her lig kendi ortalaması ve ev avantajıyla ayrı kurulur.
+        parts = [predict_point_in_time(g, cfg, target_ids) for _, g in d.groupby("league")]
+        return pd.concat(parts)
     d = d.sort_values(["kickoff", "match_id"]).reset_index(drop=True)
     played = is_played(d).to_numpy()
     avail = pd.to_datetime(pd.Series([_available_from(r) for r in d.itertuples(index=False)], dtype=object), utc=True)
     avail = avail.dt.tz_localize(None).to_numpy()
     kick = d["kickoff"].dt.tz_convert("UTC").dt.tz_localize(None).to_numpy()
+    seasons = list(dict.fromkeys(d["season"]))
+    participants = {se: set(d.loc[d["season"] == se, "home_team"]) | set(d.loc[d["season"] == se, "away_team"]) for se in seasons}
+    prev_season = {se: (seasons[i - 1] if i else None) for i, se in enumerate(seasons)}
     targets = d.index if target_ids is None else d.index[d["match_id"].isin(set(target_ids))]
     day = d["kickoff"].dt.floor("D")
     out = {}
@@ -109,16 +135,41 @@ def predict_point_in_time(df: pd.DataFrame, cfg: PoissonConfig, target_ids=None)
         theta0 = None
         if theta_prev is not None and team_prev.equals(teams):
             theta0 = theta_prev
-        theta = _fit(teams.get_indexer(hist["home_team"]), teams.get_indexer(hist["away_team"]),
-                     hist["home_goals"].to_numpy(float), hist["away_goals"].to_numpy(float), w, len(teams), cfg.l2, theta0)
-        theta_prev, team_prev = theta, teams
+        empty = crowdless(hist["kickoff"]) if cfg.crowdless_split else None
+        if empty is not None and not empty.any():
+            empty = None
+        if empty is None and theta0 is not None and len(theta0) != 2 + 2 * len(teams):
+            theta0 = None
+        if empty is not None and theta0 is not None and len(theta0) != 3 + 2 * len(teams):
+            theta0 = None
+        args = (teams.get_indexer(hist["home_team"]), teams.get_indexer(hist["away_team"]),
+                hist["home_goals"].to_numpy(float), hist["away_goals"].to_numpy(float), w, len(teams), cfg.l2)
+        theta = _fit(*args, theta0, empty=empty)
         n = len(teams)
+        prior_att = prior_def = 0.0
+        if cfg.promoted_prior:
+            season = d.at[idx[0], "season"]
+            now_teams, prev_teams = participants.get(season, set()), participants.get(prev_season.get(season), set())
+            promoted, relegated = now_teams - prev_teams, prev_teams - now_teams
+            rel = [teams.get_loc(t) for t in relegated if t in teams]
+            if prev_teams and promoted and rel:
+                prior_att = float(np.mean(theta[2 + np.array(rel)]))
+                prior_def = float(np.mean(theta[2 + n + np.array(rel)]))
+                center = np.zeros_like(theta)
+                for t in promoted:
+                    if t in teams:
+                        center[2 + teams.get_loc(t)] = prior_att
+                        center[2 + n + teams.get_loc(t)] = prior_def
+                theta = _fit(*args, theta, center=center, empty=empty)
+        theta_prev, team_prev = theta, teams
         att = dict(zip(teams, theta[2:2 + n]))
-        dfn = dict(zip(teams, theta[2 + n:]))
+        dfn = dict(zip(teams, theta[2 + n:2 + 2 * n]))
+        h_empty = theta[-1] if empty is not None else 0.0
         for i in idx:
             h, a = d.at[i, "home_team"], d.at[i, "away_team"]
-            lh = math.exp(theta[0] + theta[1] + att.get(h, 0.0) - dfn.get(a, 0.0))
-            la = math.exp(theta[0] + att.get(a, 0.0) - dfn.get(h, 0.0))
+            target_empty = cfg.crowdless_split and CROWDLESS_START <= d.at[i, "kickoff"] <= CROWDLESS_END
+            lh = math.exp(theta[0] + theta[1] + (h_empty if target_empty else 0.0) + att.get(h, prior_att) - dfn.get(a, prior_def))
+            la = math.exp(theta[0] + att.get(a, prior_att) - dfn.get(h, prior_def))
             p = _score_probs(lh, la, cfg.rho)
             out[d.at[i, "match_id"]] = (p[0], p[1], p[2], lh, la)
     res = pd.DataFrame.from_dict(out, orient="index", columns=["p_home", "p_draw", "p_away", "lambda_home", "lambda_away"])

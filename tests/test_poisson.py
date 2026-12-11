@@ -32,3 +32,26 @@ def test_poisson_version_interface():
     v.fit(f)
     p = v.predict(f, up)
     assert p.shape == (len(up), 3) and np.allclose(p.sum(1), 1)
+
+
+def test_ensemble_is_average_of_components():
+    from futbol_lab.versions import VERSIONS
+
+    df = synthetic.generate(seasons=(2021, 2022))
+    v6 = VERSIONS["v6"]
+    f = v6.featurize(df)
+    up = f.index[f["home_goals"].isna()]
+    v6.fit(f)
+    p = v6.predict(f, up)
+    pa = v6.a.model.predict_proba(f.loc[up])
+    pb = f.loc[up, ["b_p_home", "b_p_draw", "b_p_away"]].to_numpy()
+    assert np.allclose(p, (pa + pb) / 2) and np.allclose(p.sum(1), 1)
+
+
+def test_crowdless_term_only_changes_crowdless_targets():
+    df = normalize(synthetic.generate(seasons=(2019, 2020, 2021), upcoming=0))
+    late = df.loc[df["kickoff"] > pd.Timestamp("2021-09-01", tz="UTC"), "match_id"].iloc[:5]
+    a = predict_point_in_time(df, PoissonConfig(), late)
+    b = predict_point_in_time(df, PoissonConfig(crowdless_split=True), late)
+    assert not np.allclose(a.to_numpy(), b.to_numpy())  # dönem verisi artık normal ev avantajını bastırmaz
+    assert np.allclose(b[["p_home", "p_draw", "p_away"]].sum(axis=1), 1)

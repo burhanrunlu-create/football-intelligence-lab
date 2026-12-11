@@ -88,4 +88,4 @@ Zorunlu: `match_id, league, season, kickoff, home_team, away_team`
 
 - 31 otomatik test geçiyor (her kural için en az bir test).
 - Tarayıcı uygulaması Chromium + Pyodide 0.27.2 (pandas 2.2.3) ile sentetik ve gerçek Süper Lig dosyalarıyla uçtan uca denendi.
-- Süper Lig.de iki ön kayıtlı kilitli set değerlendirmesi yapıldı: v3 reddedildi (kötüleşme), v4 belirsiz; v1 yürürlükte.
+- Süper Lig'de iki ön kayıtlı kilitli set değerlendirmesi yapıldı: v3 reddedildi (kötüleşme), v4 belirsiz; v1 yürürlükte.

@@ -1,0 +1,23 @@
+{
+ "doğrulama_maçı": 1826,
+ "v1_rps": 0.203,
+ "v2_rps": 0.20295,
+ "v4_rps": 0.20609,
+ "piyasa_rps": 0.20002,
+ "v2_eksi_v1": {
+  "fark": -5e-05,
+  "aralık": [
+   -0.00073,
+   0.00061
+  ],
+  "karar": "KÖTÜLEŞME YOK (pay içinde)"
+ },
+ "v4_eksi_v1": {
+  "fark": 0.00309,
+  "aralık": [
+   0.00151,
+   0.0048
+  ],
+  "karar": "KÖTÜLEŞME"
+ }
+}

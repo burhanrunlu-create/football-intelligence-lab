@@ -106,6 +106,45 @@ VERSIONS["v4"] = PoissonVersion(
     "v4", PoissonConfig(xi=0.0015, l2=2.0, rho=0.0),
     description="Gol sayısına dayalı Poisson; zaman ağırlıklı (yarı ömür ≈ 460 gün), her maç günü yeniden kurulur")
 
+# v5: v4 + seyircisiz dönem için ayrı ev avantajı terimi + yükselen takımın düşenlerin ortalamasına
+# çekilmesi. Yeni ayar YOK (ξ ve ceza v4'ten). Gerekçe: research/FINDINGS.md, beş lig teşhisi.
+VERSIONS["v5"] = PoissonVersion(
+    "v5", PoissonConfig(xi=0.0015, l2=2.0, rho=0.0, promoted_prior=True, crowdless_split=True),
+    description="v4 + seyircisiz dönem ev avantajı terimi + yükselen takım önseli")
+
+
+class EnsembleVersion:
+    """İki sürümün olasılıklarının eşit ağırlıklı ortalaması (ağırlık ayarı yok)."""
+
+    features: list = []
+
+    def __init__(self, name: str, a: ModelVersion, b, description: str = ""):
+        self.name, self.a, self.b, self.description = name, a, b, description
+
+    def featurize(self, data: pd.DataFrame, target_ids=None) -> pd.DataFrame:
+        fa = self.a.featurize(data)
+        fb = self.b.featurize(data, target_ids)[["p_home", "p_draw", "p_away"]]
+        return fa.join(fb.rename(columns=lambda c: "b_" + c))
+
+    def fit(self, feats: pd.DataFrame, train_ids=None):
+        if train_ids is None:
+            train_ids = feats.index[feats["is_played"]]
+        self.a.fit(feats, train_ids)
+        self.model = self
+        return self
+
+    def predict_proba(self, rows: pd.DataFrame) -> np.ndarray:
+        pa = self.a.model.predict_proba(rows)
+        pb = rows[["b_p_home", "b_p_draw", "b_p_away"]].to_numpy(float)
+        return (pa + pb) / 2
+
+    def predict(self, feats: pd.DataFrame, ids) -> np.ndarray:
+        return self.predict_proba(feats.loc[list(ids)])
+
+
+VERSIONS["v6"] = EnsembleVersion("v6", ModelVersion("v1", ["elo_diff"]), VERSIONS["v5"],
+                                 description="v1 ve v5 olasılıklarının eşit ağırlıklı ortalaması")
+
 # Yürürlükteki sürüm. Değişiklik yalnızca ön kayıtlı bir kilitli set sonucuyla yapılır.
 # research/results/lockbox_t1_A.json: v3, v1'den kötü çıktı (RPS +0.0018, %90 aralık [0.0004, 0.0033]).
 INCUMBENT = "v1"
