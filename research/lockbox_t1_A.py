@@ -21,6 +21,7 @@ prereg = subprocess.run(["git", "log", "-1", "--format=%H", "--", os.path.join(H
                         capture_output=True, text=True).stdout.strip()
 res = evaluate_versions(reg, df, ids(TRAIN), ids(LOCKBOX_A), VERSIONS["v1"], VERSIONS["v3"],
                         margin_rps=0.002, margin_ll=0.010, purpose=f"T1 kilitli set A: v3 vs v1 (ön kayıt {prereg[:7]})")
+res.pop("_maç_bazında", None)
 res["ön_kayıt_commit"] = prereg
 res["eğitim_sezonları"], res["kilitli_sezonlar"] = TRAIN, LOCKBOX_A
 json.dump(res, open(os.path.join(HERE, "results", "lockbox_t1_A.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)

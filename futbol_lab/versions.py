@@ -24,7 +24,8 @@ class ModelVersion:
     l2: float = 1e-2
     description: str = ""
 
-    def featurize(self, data: pd.DataFrame) -> pd.DataFrame:
+    def featurize(self, data: pd.DataFrame, target_ids=None) -> pd.DataFrame:
+        # target_ids yalnızca arayüz uyumu için: güç/form tüm geçmişten sırayla hesaplanır.
         return build_features(normalize(data), use_odds="none", elo_cfg=self.elo).set_index("match_id")
 
     def fit(self, feats: pd.DataFrame, train_ids):
@@ -95,6 +96,8 @@ def evaluate_versions(registry: LockboxRegistry, data: pd.DataFrame, train_ids, 
                                                      blocks=weeks[ok]).to_dict(),
                 }
     out["piyasa_referansı"] = ref
+    out["_maç_bazında"] = pd.DataFrame({"match_id": lockbox_ids, "league": box["league"].to_numpy(),
+                                        "rps_eski": rps(p_old, y), "rps_yeni": rps(p_new, y)})
     return out
 
 
@@ -145,6 +148,18 @@ class EnsembleVersion:
 VERSIONS["v6"] = EnsembleVersion("v6", ModelVersion("v1", ["elo_diff"]), VERSIONS["v5"],
                                  description="v1 ve v5 olasılıklarının eşit ağırlıklı ortalaması")
 
-# Yürürlükteki sürüm. Değişiklik yalnızca ön kayıtlı bir kilitli set sonucuyla yapılır.
-# research/results/lockbox_t1_A.json: v3, v1'den kötü çıktı (RPS +0.0018, %90 aralık [0.0004, 0.0033]).
-INCUMBENT = "v1"
+# Yürürlükteki sürüm. Değişiklik yalnızca ön kayıtlı bir kilitli set sonucuyla ve yalnızca o
+# değerlendirmenin kapsadığı liglerde yapılır.
+#  - Süper Lig: v1. Kilitli set A'da v3 kötü (research/results/lockbox_t1_A.json); B'de v4 belirsiz
+#    (lockbox_t1_B.json). v6 Süper Lig'de test edilmedi.
+#  - Beş büyük lig: v6. Kilitli set D'de DAHA İYİ (RPS −0,00069, %90 aralık [−0,00122; −0,00014];
+#    research/results/lockbox_multi_D.json).
+INCUMBENT = "v1"  # bilinmeyen lig ve sentetik veri için varsayılan
+INCUMBENT_BY_LEAGUE = {
+    "Süper Lig": "v1",
+    "Premier League": "v6", "La Liga": "v6", "Serie A": "v6", "Bundesliga": "v6", "Ligue 1": "v6",
+}
+
+
+def incumbent_for(league) -> str:
+    return INCUMBENT_BY_LEAGUE.get(str(league), INCUMBENT)

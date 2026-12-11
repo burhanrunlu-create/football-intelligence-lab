@@ -70,7 +70,7 @@ U01 oynanmış maçın skoru yok · U02 oran eksik · U03 oran kayıt zamanı bi
 
 | No | Dinamik | Durum |
 |---|---|---|
-| D1 | Ev sahibi avantajı; dönemsel değişimi (ör. seyircisiz maçlar) | Elo'da sabit ev avantajı + modelin sabit terimi; dönemsel değişim henüz modellenmedi |
+| D1 | Ev sahibi avantajı; dönemsel değişimi (ör. seyircisiz maçlar) | Beş ligde doğrulandı: gerçekleşen ev avantajı seyircisiz 2020/21'de yaklaşık yarıya düştü. v5'te seyircisiz dönem için ayrı terim var (tarih aralığı yaklaşık bir varsayım) |
 | D2 | Takım gücü zamanla değişir (transfer, teknik direktör, sakatlık) | Elo ile sürekli güncellenen güç; sezon geçişinde ortalamaya dönüş ayarı (`season_carry`) |
 | D3 | Kısa dönem form ve ortalamaya dönüş | Son 5 maç puan/averaj farkı (v2); Süper Lig doğrulama sezonunda katkı sağlamadı |
 | D4 | Gol sayıları düşük ve kesiklidir; düşük skorlarda bağımlılık (0-0, 1-1 sıklığı) | Henüz yok (Poisson / Dixon-Coles adayı) |
@@ -78,7 +78,7 @@ U01 oynanmış maçın skoru yok · U02 oran eksik · U03 oran kayıt zamanı bi
 | D6 | Bahis piyasası güçlü bir referanstır; oranlar çok bilgi taşır | Yalnızca kayıt zamanı doğrulanmış oranlar kullanılabilir |
 | D7 | Maç yoğunluğu ve dinlenme günü | Henüz yok |
 | D8 | Sezon sonu motivasyon farkı (küme düşme / şampiyonluk / hedefsizlik) | Henüz modelde yok; anomali taramasında sezon sonu maçları piyasa–güç tutarsızlığı olarak öne çıktı |
-| D9 | Ligden lige farklı gol ve ev avantajı düzeyi | Lig bazında ayrım henüz yok |
+| D9 | Ligden lige farklı gol ve ev avantajı düzeyi | Poisson modeli lig bazında ayrı kurulur; yürürlükteki sürüm lig bazında belirlenir |
 | D10 | Yeni yükselen takımlar için az geçmiş bilgisi | `history_home/away`; başlangıç gücü ayarı (`promoted_start`: sabit / düşenlerin ortalaması) |
 | D11 | Kırmızı kart, penaltı gibi maç içi olayların sonucu oynatması (tahmin edilemez gürültü) | Değerlendirmede gürültü kaynağı olarak kabul |
 | D12 | Lig dışı olaylar: çekilen takımlar ve hükmen sonuçlar (Süper Lig 2022/23, deprem sonrası 29 maç) | Çıkarımla işaretlenir (U06); güç, form, eğitim ve değerlendirmeye girmez |
@@ -92,7 +92,7 @@ U01 oynanmış maçın skoru yok · U02 oran eksik · U03 oran kayıt zamanı bi
 |---|---|---|---|
 | H1 | Güç farkı (Elo) temelli model, sıklık tabanından daha iyidir. | Ön kayıtlı kilitli set | Gerçek veride kilitli setle test edilmedi (kilitli set A v3–v1 için kullanıldı) |
 | H2 | Form bilgisi, güç farkının üzerine anlamlı katkı sağlar. | Ön kayıtlı kilitli set, v2 vs v1 | Süper Lig doğrulama sezonunda form eklemek RPS'i kötüleştirdi (0,2099 > 0,2084); kilitli setle test edilmedi |
-| H3 | Ev avantajı dönemsel olarak değişir ve sabit kabul etmek tahmini bozar. | Dönemsel ev avantajı terimli sürüm vs sabit; yeni kilitli set | Açık |
+| H3 | Ev avantajı dönemsel olarak değişir ve sabit kabul etmek tahmini bozar. | Dönemsel ev avantajı terimli sürüm vs sabit; yeni kilitli set | Değişim geliştirme verisinde açıkça görülüyor; seyircisiz dönem teriminin tek başına tahmine katkısı küçük (≈0,0001–0,0002 RPS). Ayrı bir kilitli setle test edilmedi |
 | H4 | Zamanı doğrulanmış piyasa oranları model doğruluğunu artırır; zamanı bilinmeyenlerle elde edilen kazanç sızıntı kaynaklı olabilir. | Yalnızca `odds_known_at` dolu dönemde, oranlı vs oransız sürüm | Açık: mevcut kaynakta kayıt zamanı yok. Referans olarak piyasa, modellerden ≈0,006–0,008 RPS daha iyi |
 | H5 | Düşük skor bağımlılığı modellenirse beraberlik tahmini iyileşir. | Dixon-Coles düzeltmeli Poisson vs düzeltmesiz | Süper Lig doğrulama sezonunda desteklenmedi (ρ = −0,08 RPS'i iyileştirmedi) |
 | H6 | Dinlenme günü farkı sonucu etkiler. | Dinlenme farkı özelliği eklenmiş sürüm | Açık |
@@ -100,6 +100,7 @@ U01 oynanmış maçın skoru yok · U02 oran eksik · U03 oran kayıt zamanı bi
 | H8 | Anomali dedektörü, kabul edilebilir yanlış alarm bütçesinde (≤ %1) veri giriş hatalarının çoğunu yakalar. | Bağımsız yarıda yakalama/yanlış alarm | Süper Lig (kilitli olmayan sezonlar, bağımsız yarı): yakalama %80,6, yanlış alarm %0,41, kesinlik %86,2. Ev/deplasman oranı yer değişimi en zayıf tür |
 | H9 | Yükselen takımı düşenlerin ortalama gücüyle başlatmak ve Elo ayarlarını değiştirmek (v3) tahmini iyileştirir. | Ön kayıtlı kilitli set A (2023/24+2024/25), v3 vs v1 | **Reddedildi:** v3 kötüleşme (RPS +0,0018, %90 aralık [0,0004; 0,0033]). Doğrulamadaki iyileşme aşırı ayar kaynaklıydı |
 | H11 | Zaman ağırlıklı, gol sayısına dayalı Poisson modeli (v4), Elo tabanlı v1'den iyidir. | Ön kayıtlı kilitli set B (2025/26), v4 vs v1 | **BELİRSİZ:** RPS +0,0021, %90 aralık [−0,0020; +0,0062]. v1 yürürlükte; tek sezonluk set yetersiz güçte |
+| H12 | Güç farkı (v1) ile gol sayısına dayalı modelin (v5) eşit ağırlıklı ortalaması (v6) v1'den iyidir. | Ön kayıtlı beş lig kilitli set D (3504 maç) | **Desteklendi:** RPS −0,00069 [−0,00122; −0,00014]; log-loss da daha iyi. v6 beş ligde yürürlükte |
 | H10 | Basit güç farkı modeli piyasa olasılıklarına yakın doğrulukta olabilir. | Kilitli sette piyasa referansı | Desteklenmedi: v1 kapanış öncesi piyasadan ≈0,006 RPS geride |
 
 ## 6. İşlevsel gereksinimler
@@ -113,6 +114,7 @@ U01 oynanmış maçın skoru yok · U02 oran eksik · U03 oran kayıt zamanı bi
 - F7 Anomali deneyi: eşik tablosu, seçilen eşik, bağımsız yarı sonuçları, hata türüne göre yakalama.
 - F8 football-data.co.uk sezon ve fikstür dosyalarının doğrudan yüklenmesi (çoklu dosya, otomatik tanıma; fikstürden yalnızca sonuç verisi yüklenmiş ligler alınır).
 - F10 İleriye dönük tahmin günlüğü: günlük otomatik çalışır, tahmin anını (`predicted_at`) gerçek kayıt zamanı olarak saklar; fikstür oranları için `odds_known_by` bir üst sınırdır. Kritik veri hatasında tahmin yazılmaz, çalıştırma "engellendi" olarak kaydedilir.
+- F12 Yürürlükteki sürüm lig bazında belirlenir: yalnızca o ligi kapsayan ön kayıtlı bir kilitli set sonucu sürümü değiştirebilir.
 - F11 Testleri geçen geliştirme commit'leri `main`'e yalnızca ileri sarma ile otomatik aktarılır; site otomatik güncellenir.
 - F9 Mühürlü kilitli setler: gelecekteki ön kayıtlı değerlendirmeler için ayrılır; depodaki defter tarayıcıda da uygulanır.
 
@@ -124,7 +126,7 @@ U01 oynanmış maçın skoru yok · U02 oran eksik · U03 oran kayıt zamanı bi
 
 ## 8. Bilinen sınırlamalar ve sonraki adımlar
 
-- Gerçek veri: yalnızca Süper Lig (football-data.co.uk). Oranların kayıt zamanı ve başlama saatinin saat dilimi kaynakta yok.
+- Gerçek veri: Süper Lig ve beş büyük lig (football-data.co.uk). Oranların kayıt zamanı ve başlama saatinin saat dilimi kaynakta yok.
 - Sonuç bilinirlik zamanı çıkarımdır (başlama + 2s15dk); erteleme/uzatma gibi durumlar için kayıtlı zaman tercih edilmeli.
 - Model basittir (lojistik regresyon). Poisson/Dixon-Coles, lig ayrımı, dinlenme ve motivasyon özellikleri sıradaki işlerdir.
 - Kilitli set defteri tarayıcıda `localStorage`'da tutulur; tarayıcı verisi silinirse koruma kaybolur. Ekip kullanımında defter depoya (`lockbox_registry.json`) işlenmelidir.

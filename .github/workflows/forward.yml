@@ -1,12 +1,14 @@
 name: İleriye dönük tahmin günlüğü
 
-# Her gün, yaklaşan Süper Lig maçları için yürürlükteki sürümün tahminini gerçek
+# Günde iki kez (kaynak hafta sonu fikstürünü cuma, hafta içini salı öğleden sonra yayınlar;
+# akşam çalıştırması ertesi günün maçlarını yakalar), altı ligde yaklaşan maçlar için yürürlükteki sürümün tahminini gerçek
 # zaman damgasıyla `prospective-log` dalına ekler. Kod main dalından çalışır;
 # günlük ayrı dalda tutulduğu için main'in geçmişi ve otomatik aktarım etkilenmez.
 
 on:
   schedule:
     - cron: "17 5 * * *"
+    - cron: "17 17 * * *"
   workflow_dispatch:
 
 permissions:

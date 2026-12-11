@@ -1,4 +1,4 @@
-"""İleriye dönük tahmin günlüğü (Süper Lig).
+"""İleriye dönük tahmin günlüğü (Süper Lig + beş büyük lig).
 
 Her çalıştırmada:
 - Güncel sezon ve fikstür dosyaları yeniden indirilir.
@@ -13,7 +13,9 @@ Her çalıştırmada:
 - Sonucu belli olan tahminler puanlanır. Bu, betimleyici bir izlemedir. Biçimsel sürüm
   karşılaştırması yalnızca ön kayıtlı bir ara noktada yapılır (ör. 150 maç).
 
-Kullanım: LOG_DIR=<klasör> python research/forward_t1.py
+Kullanım: LOG_DIR=<klasör> [FORWARD_DIVS=T1,E0,...] python research/forward_t1.py
+Her lig için ayrı dosyalar yazılır: predictions_<lig>.csv, runs_<lig>.csv, summary_<lig>.json;
+ayrıca hepsinin özeti summary_all.json.
 """
 from __future__ import annotations
 
@@ -35,10 +37,11 @@ from futbol_lab.gate import PredictionBlocked  # noqa: E402
 from futbol_lab.model import rps  # noqa: E402
 from futbol_lab.schema import outcome  # noqa: E402
 from futbol_lab.sources import football_data as fd  # noqa: E402
-from futbol_lab.versions import INCUMBENT  # noqa: E402
+from futbol_lab.versions import incumbent_for  # noqa: E402
 
 BASE = "https://www.football-data.co.uk/"
 FIRST_SEASON = 2017
+DEFAULT_DIVS = ["T1", "E0", "SP1", "I1", "D1", "F1"]
 PRED_COLS = ["match_id", "season", "kickoff", "home_team", "away_team", "p_home", "p_draw", "p_away",
              "model", "predicted_at", "odds_home", "odds_draw", "odds_away", "odds_known_by", "data_sha256", "code_commit"]
 
@@ -53,21 +56,21 @@ def current_start_year(now: datetime) -> int:
     return now.year if now.month >= 7 else now.year - 1
 
 
-def fetch_texts(now: datetime, cache_dir: str | None) -> list:
+def fetch_texts(now: datetime, cache_dir: str | None, div: str = "T1", fixtures: str | None = None) -> list:
     texts = []
     last = current_start_year(now)
     for y in range(FIRST_SEASON, last + 1):
         code = fd.season_code(y)
-        path = os.path.join(cache_dir, f"T1_{code}.csv") if cache_dir else None
+        path = os.path.join(cache_dir, f"{div}_{code}.csv") if cache_dir else None
         if path and os.path.exists(path) and y < last:
             texts.append(open(path, encoding="utf-8", errors="replace").read())
             continue
-        t = _get(f"{BASE}mmz4281/{code}/T1.csv")
+        t = _get(f"{BASE}mmz4281/{code}/{div}.csv")
         if path:
             os.makedirs(cache_dir, exist_ok=True)
             open(path, "w", encoding="utf-8").write(t)
         texts.append(t)
-    texts.append(_get(BASE + "fixtures.csv"))
+    texts.append(fixtures if fixtures is not None else _get(BASE + "fixtures.csv"))
     return texts
 
 
@@ -76,15 +79,17 @@ def pair_key(df: pd.DataFrame) -> pd.Series:
     return df["season"].astype(str) + "|" + df["home_team"].astype(str) + "|" + df["away_team"].astype(str)
 
 
-def run(log_dir: str, now: datetime | None = None, texts: list | None = None, cache_dir: str | None = None) -> dict:
+def run(log_dir: str, now: datetime | None = None, texts: list | None = None, cache_dir: str | None = None,
+        div: str = "T1", fixtures: str | None = None) -> dict:
     now = now or datetime.now(timezone.utc)
     stamp = now.isoformat(timespec="seconds")
-    texts = texts if texts is not None else fetch_texts(now, cache_dir)
+    texts = texts if texts is not None else fetch_texts(now, cache_dir, div, fixtures)
     data_sha = hashlib.sha256("\n".join(texts).encode()).hexdigest()[:16]
     df = fd.convert_auto(texts)
     os.makedirs(log_dir, exist_ok=True)
-    pred_path = os.path.join(log_dir, "predictions_t1.csv")
-    runs_path = os.path.join(log_dir, "runs_t1.csv")
+    tag = div.lower()
+    pred_path = os.path.join(log_dir, f"predictions_{tag}.csv")
+    runs_path = os.path.join(log_dir, f"runs_{tag}.csv")
     log = pd.read_csv(pred_path) if os.path.exists(pred_path) else pd.DataFrame(columns=PRED_COLS)
 
     run_row = {"run_at": stamp, "data_sha256": data_sha, "status": "", "new_predictions": 0, "reasons": ""}
@@ -122,9 +127,24 @@ def run(log_dir: str, now: datetime | None = None, texts: list | None = None, ca
     pd.concat([runs, pd.DataFrame([run_row])], ignore_index=True).to_csv(runs_path, index=False)
 
     summary = score(log, df)
-    summary.update({"son_çalıştırma": run_row, "yürürlükteki_sürüm": INCUMBENT})
-    json.dump(summary, open(os.path.join(log_dir, "summary_t1.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    league = fd.LEAGUE_NAMES.get(div, div)
+    summary.update({"lig": league, "son_çalıştırma": run_row, "yürürlükteki_sürüm": incumbent_for(league)})
+    json.dump(summary, open(os.path.join(log_dir, f"summary_{tag}.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     return summary
+
+
+def run_all(log_dir: str, divs=None, cache_dir: str | None = None, now: datetime | None = None) -> dict:
+    """Bir lig hata verirse diğerleri yine çalışır; hata özete yazılır."""
+    now = now or datetime.now(timezone.utc)
+    fixtures = _get(BASE + "fixtures.csv")
+    out = {}
+    for div in divs or DEFAULT_DIVS:
+        try:
+            out[div] = run(log_dir, now=now, cache_dir=cache_dir, div=div, fixtures=fixtures)
+        except Exception as e:  # noqa: BLE001 — günlükte görünür olsun, diğer ligleri durdurmasın
+            out[div] = {"lig": fd.LEAGUE_NAMES.get(div, div), "hata": f"{type(e).__name__}: {e}"}
+    json.dump(out, open(os.path.join(log_dir, "summary_all.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    return out
 
 
 def score(log: pd.DataFrame, df: pd.DataFrame) -> dict:
@@ -159,5 +179,8 @@ def score(log: pd.DataFrame, df: pd.DataFrame) -> dict:
 
 
 if __name__ == "__main__":
-    s = run(os.environ.get("LOG_DIR", os.path.join(ROOT, "forward_log")), cache_dir=os.environ.get("CACHE_DIR"))
+    divs = [d.strip() for d in os.environ.get("FORWARD_DIVS", ",".join(DEFAULT_DIVS)).split(",") if d.strip()]
+    s = run_all(os.environ.get("LOG_DIR", os.path.join(ROOT, "forward_log")), divs, cache_dir=os.environ.get("CACHE_DIR"))
     print(json.dumps(s, ensure_ascii=False, indent=1))
+    if all("hata" in v for v in s.values()):
+        sys.exit(1)

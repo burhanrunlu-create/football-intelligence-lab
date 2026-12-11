@@ -1,0 +1,102 @@
+{
+ "kilitli_set": "2123a729d99a4f1e",
+ "amaç": "5 lig kilitli set D: v6 vs v1 (ön kayıt 42ca820)",
+ "maç_sayısı": 3504,
+ "eski": "v1",
+ "yeni": "v6",
+ "rps": {
+  "metric": "RPS",
+  "n": 3504,
+  "mean_old": 0.19762,
+  "mean_new": 0.19693,
+  "diff": -0.00069,
+  "ci_low": -0.00122,
+  "ci_high": -0.00014,
+  "margin": 0.002,
+  "verdict": "DAHA İYİ",
+  "explanation": "Fark aralığının tamamı sıfırın altında."
+ },
+ "log_loss": {
+  "metric": "log-loss",
+  "n": 3504,
+  "mean_old": 0.98074,
+  "mean_new": 0.97832,
+  "diff": -0.00242,
+  "ci_low": -0.00406,
+  "ci_high": -0.00075,
+  "margin": 0.01,
+  "verdict": "DAHA İYİ",
+  "explanation": "Fark aralığının tamamı sıfırın altında."
+ },
+ "piyasa_referansı": {
+  "kapanış_öncesi_piyasa": {
+   "maç": 3504,
+   "piyasa_rps": 0.19121,
+   "v6_rps": 0.19693,
+   "v1_rps": 0.19762,
+   "fark_yeni_eksi_piyasa": {
+    "metric": "RPS",
+    "n": 3504,
+    "mean_old": 0.19121,
+    "mean_new": 0.19693,
+    "diff": 0.00573,
+    "ci_low": 0.00453,
+    "ci_high": 0.00695,
+    "margin": 0.002,
+    "verdict": "KÖTÜLEŞME (pratikte önemli)",
+    "explanation": "Alt sınır (0.00453) bile tolerans payını aşıyor."
+   }
+  },
+  "kapanış_piyasası": {
+   "maç": 3504,
+   "piyasa_rps": 0.19036,
+   "v6_rps": 0.19693,
+   "v1_rps": 0.19762,
+   "fark_yeni_eksi_piyasa": {
+    "metric": "RPS",
+    "n": 3504,
+    "mean_old": 0.19036,
+    "mean_new": 0.19693,
+    "diff": 0.00657,
+    "ci_low": 0.00513,
+    "ci_high": 0.00802,
+    "margin": 0.002,
+    "verdict": "KÖTÜLEŞME (pratikte önemli)",
+    "explanation": "Alt sınır (0.00513) bile tolerans payını aşıyor."
+   }
+  }
+ },
+ "lig_bazında_betimleyici": {
+  "Bundesliga": {
+   "maç": 612,
+   "v1_rps": 0.20315,
+   "v6_rps": 0.20207,
+   "fark": -0.00109
+  },
+  "La Liga": {
+   "maç": 760,
+   "v1_rps": 0.19107,
+   "v6_rps": 0.19048,
+   "fark": -0.00059
+  },
+  "Ligue 1": {
+   "maç": 612,
+   "v1_rps": 0.2093,
+   "v6_rps": 0.20891,
+   "fark": -0.00039
+  },
+  "Premier League": {
+   "maç": 760,
+   "v1_rps": 0.19803,
+   "v6_rps": 0.19645,
+   "fark": -0.00158
+  },
+  "Serie A": {
+   "maç": 760,
+   "v1_rps": 0.1899,
+   "v6_rps": 0.19009,
+   "fark": 0.0002
+  }
+ },
+ "ön_kayıt_commit": "42ca82032491ef6ba895536c3e7b788c324db2ed"
+}

@@ -26,19 +26,29 @@ def predict_upcoming(df_raw: pd.DataFrame, as_of=None, min_score: float = 50.0, 
     c = check(df_raw, as_of=as_of, min_score=min_score)
     if not c["gate"].allowed:
         raise PredictionBlocked(c["gate"])
-    from .versions import INCUMBENT, VERSIONS
+    from .versions import VERSIONS, incumbent_for
 
-    version = VERSIONS[version_name or INCUMBENT]
-    feats = version.featurize(c["df"]).reset_index()
-    target = feats["home_goals"].isna() & feats["away_goals"].isna()
-    if not target.any():
-        return {"check": c, "predictions": pd.DataFrame(), "version": version.name}
-    version.fit(feats.set_index("match_id"), feats.loc[feats["is_played"], "match_id"])
-    p = version.model.predict_proba(feats[target])
-    out = feats.loc[target, ["match_id", "kickoff", "home_team", "away_team", "history_home", "history_away", "odds_timing"]].copy()
-    for k, lab in OUTCOME_LABELS.items():
-        out[lab] = np.round(p[:, k], 3)
-    out["model"] = version.name
+    df = c["df"]
+    leagues = df.loc[df["home_goals"].isna() & df["away_goals"].isna(), "league"].dropna().unique()
+    parts = []
+    for league in leagues:
+        version = VERSIONS[version_name or incumbent_for(league)]
+        sub = df[df["league"] == league]
+        upcoming_ids = sub.loc[sub["home_goals"].isna() & sub["away_goals"].isna(), "match_id"]
+        feats = version.featurize(sub, upcoming_ids).reset_index()
+        target = feats["home_goals"].isna() & feats["away_goals"].isna()
+        version.fit(feats.set_index("match_id"), feats.loc[feats["is_played"], "match_id"])
+        p = version.model.predict_proba(feats[target].set_index("match_id"))
+        cols = [c_ for c_ in ["match_id", "league", "kickoff", "home_team", "away_team", "history_home", "history_away", "odds_timing"]
+                if c_ in feats.columns]
+        part = feats.loc[target, cols].copy()
+        for k, lab in OUTCOME_LABELS.items():
+            part[lab] = np.round(p[:, k], 3)
+        part["model"] = version.name
+        parts.append(part)
+    if not parts:
+        return {"check": c, "predictions": pd.DataFrame()}
+    out = pd.concat(parts)
     return {"check": c, "predictions": out.reset_index(drop=True)}
 
 

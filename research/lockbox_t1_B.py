@@ -20,6 +20,7 @@ assert prereg, "Ön kayıt commit'lenmeden kilitli set açılamaz"
 train_ids = df.loc[df["season"].isin(TRAIN), "match_id"].tolist()
 res = evaluate_versions(reg, df, train_ids, box_ids, VERSIONS["v1"], VERSIONS["v4"], margin_rps=0.002, margin_ll=0.010,
                         purpose=f"T1 kilitli set B: v4 vs v1 (ön kayıt {prereg[:7]})", reservation=RESERVATION)
+res.pop("_maç_bazında", None)
 res["ön_kayıt_commit"] = prereg
 res["eğitim_sezonları"], res["kilitli_sezon"] = TRAIN, "2025/2026"
 json.dump(res, open(os.path.join(HERE, "results", "lockbox_t1_B.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)

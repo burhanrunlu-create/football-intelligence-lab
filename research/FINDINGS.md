@@ -1,4 +1,4 @@
-# Bulgular — Süper Lig (gerçek veri)
+# Bulgular — gerçek veri (Süper Lig ve beş büyük lig)
 
 Tarih: 2026-12-11 · Kaynak: football-data.co.uk, T1, 2017/18 – 2026/27 (7 Aralık 2026'ya kadar), 3214 maç.
 
@@ -47,6 +47,32 @@ Tarih: 2026-12-11 · Kaynak: football-data.co.uk, T1, 2017/18 – 2026/27 (7 Ara
 - **Yöntem dersi:** Ön kayıtta %90 aralığın yarı genişliğini ≈ 0,002–0,003 öngörmüştüm; gerçekte ≈ 0,004 çıktı. Tek sezonluk (≈300 maç) kilitli setler, 0,001–0,002 RPS düzeyindeki gerçek farkları ayırt etmeye yetmiyor. Sonraki karşılaştırmalar için daha büyük kilitli setler gerekiyor: birden fazla sezonu birleştirmek, başka ligler eklemek veya ileriye dönük günlükte maç biriktirmek.
 - Geliştirme aşamasında düşük skor düzeltmesi (ρ = −0,08) doğrulama sonucunu iyileştirmedi (H5 desteklenmedi).
 
+## 2c. Beş büyük lig (Premier League, La Liga, Serie A, Bundesliga, Ligue 1)
+
+### Geliştirme (2017/18 – 2022/23; yeni ayar yapılmadan)
+- 2022/23 doğrulamasında (1826 maç) v4, v1'den açıkça kötü (+0,0031 RPS). Süper Lig'de seçilen ayar diğer liglere taşınmadı. Form ekleme (v2) v1'le pratikte aynı (−0,00005).
+- Kayıp sezon başında (Ağustos–Ekim +0,0075), yükselen takımların maçlarında ve Premier League'de yoğunlaşıyordu.
+- **Ev avantajı dinamiği (D1):** Gerçekleşen ev avantajı (log ev/deplasman gol) 2018/19'da 0,248, seyircisiz 2020/21'de 0,109, 2022/23'te 0,254. Zaman ağırlıklı Poisson, 2022 yazında ev avantajını 0,183 tahmin ediyordu.
+- Seyircisiz dönem terimi ve yükselen takım önseli (v5) yönü doğru düzeltti, ancak etkisi küçüktü (≈0,0001–0,0002 RPS).
+- v4 bir sezonda v1'den iyi, diğerinde kötüydü. Eşit ağırlıklı ortalama (v6) üç geliştirme sezonunun ikisinde açıkça daha iyi, birinde sınırda kötüydü.
+
+### Kilitli set D (2023/24 + 2024/25, 3504 maç): v6 vs v1
+Ön kayıt: `preregistration_multi_D.md` (commit `42ca820`). Sonuç: `results/lockbox_multi_D.json`.
+
+| | RPS | log-loss |
+|---|---|---|
+| v1 | 0,19762 | 0,98074 |
+| v6 = ½(v1 + v5) | 0,19693 | 0,97832 |
+| Fark (%90 aralık) | −0,00069 [−0,00122; −0,00014] | −0,00242 [−0,00406; −0,00075] |
+| Karar | **DAHA İYİ** | **DAHA İYİ** |
+| Kapanış öncesi / kapanış piyasası | 0,19121 / 0,19036 | |
+
+- Kurala göre **v6, beş ligde yürürlüğe alındı**. Süper Lig'de test edilmediği için orada v1 sürüyor (`INCUMBENT_BY_LEAGUE`).
+- Etki küçük: piyasa hâlâ yaklaşık 0,006 RPS önde.
+- Lig bazında (betimleyici): Bundesliga −0,0011, La Liga −0,0006, Ligue 1 −0,0004, Premier League −0,0016, Serie A +0,0002.
+- Büyük kilitli set beklenen gücü verdi: %90 aralığın yarı genişliği ≈ 0,0005 (Süper Lig B'de ≈ 0,004).
+- Mühürlü kalanlar: E (2025/26, 1752 maç), F (2026/27'nin 657 maçı), Süper Lig C (126 maç).
+
 ## 3. Anomali tespiti (yalnızca kilitli olmayan sezonlar, eklenmiş bilinen hatalarla)
 
 Eşik ilk yarıda yanlış alarm ≤ %1 olacak şekilde seçildi, sonuçlar ikinci yarıdan (`results/anomaly_t1.json`):
@@ -64,4 +90,6 @@ Eşik ilk yarıda yanlış alarm ≤ %1 olacak şekilde seçildi, sonuçlar ikin
 1. ~~v4 için ön kayıt ve kilitli set B~~ → yapıldı, sonuç BELİRSİZ.
 2. ~~İleriye dönük günlük~~ → `forward.yml` ile her gün çalışıyor (`prospective-log` dalı).
 3. Kayıt zamanı olan bir oran kaynağı bulunursa H4'ü (oran girdisinin katkısı) test etmek. İleriye dönük günlükteki `odds_known_by` alanı bu verinin kendisini biriktiriyor.
-4. Kilitli setlerin gücünü artırmak: aynı yöntemi başka liglere (ör. Premier League, La Liga) uygulayıp ligler arası birleşik kilitli setler kurmak.
+4. ~~Kilitli setlerin gücünü artırmak~~ → beş lig eklendi, kilitli set D ile v6 yürürlüğe alındı.
+5. Süper Lig'de v6'yı sınamak: kilitli set C (126 maç) tek başına güçsüz. İleriye dönük günlükte yeterli maç (ön kayıtta belirlenecek) biriktiğinde değerlendirmek.
+6. Kilitli set E (2025/26, 1752 maç) için bir sonraki aday: ör. ev avantajının dönemsel değişimini doğrudan izleyen bir terim (2024/25'te gerçekleşen ev avantajı belirgin biçimde düşüktü: 0,122).

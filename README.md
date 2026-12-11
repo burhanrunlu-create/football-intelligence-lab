@@ -66,7 +66,7 @@ Güncel sonuçlar ve yorum: [research/FINDINGS.md](research/FINDINGS.md). Kilitl
 |---|---|---|
 | `ci-pages.yml` | Her push | Testleri çalıştırır; `main` üzerinde siteyi yayınlar |
 | `promote.yml` | Geliştirme dalında testler geçince | Test edilen commit dalın sonuysa ve `main` onun atasıysa `main`'i **yalnızca ileri sararak** günceller, ardından yayını başlatır. Geçmiş yeniden yazılmaz; ileri sarma mümkün değilse durur ve hata verir |
-| `forward.yml` | Her gün 05:17 UTC | Yaklaşan Süper Lig maçları için tahminleri gerçek zaman damgasıyla `prospective-log` dalına ekler; sonuçlananları puanlar |
+| `forward.yml` | Her gün 05:17 ve 17:17 UTC | Altı ligde yaklaşan maçlar için tahminleri gerçek zaman damgasıyla `prospective-log` dalına ekler; sonuçlananları puanlar |
 
 ## Uygulamada ne var
 
@@ -75,7 +75,7 @@ Güncel sonuçlar ve yorum: [research/FINDINGS.md](research/FINDINGS.md). Kilitl
 | Veri denetimi | 11 kritik hata (K01–K11) ve 6 uyarı (U01–U06; U06 = hükmen sonuç) |
 | Tahmin kapısı | Kritik hata varsa analiz edilebilirlik puanı ne olursa olsun tahmin üretilmez |
 | Zaman denetimi | Oranların kayıt zamanı (`odds_known_at`) yoksa uydurulmaz; o oranlar modele girmez |
-| Tahmin | Yürürlükteki sürüm (v1, Elo güç farkı) ile ev/beraberlik/deplasman olasılıkları |
+| Tahmin | Lig bazında yürürlükteki sürümle ev/beraberlik/deplasman olasılıkları (Süper Lig: v1 güç farkı; beş büyük lig: v6 = güç farkı ve gol modeli ortalaması) |
 | Sürüm karşılaştırması | Her sürüm yeni bir kilitli test setiyle; tolerans paylı "kötü olmama" testi |
 | Anomali tespiti | Yakalama oranı, yanlış alarm oranı ve kesinlik birlikte; eşik ayrı veride seçilir |
 
@@ -86,6 +86,6 @@ Zorunlu: `match_id, league, season, kickoff, home_team, away_team`
 
 ## Doğrulama durumu
 
-- 31 otomatik test geçiyor (her kural için en az bir test).
+- 34 otomatik test geçiyor (her kural için en az bir test).
 - Tarayıcı uygulaması Chromium + Pyodide 0.27.2 (pandas 2.2.3) ile sentetik ve gerçek Süper Lig dosyalarıyla uçtan uca denendi.
-- Süper Lig'de iki ön kayıtlı kilitli set değerlendirmesi yapıldı: v3 reddedildi (kötüleşme), v4 belirsiz; v1 yürürlükte.
+- Üç ön kayıtlı kilitli set değerlendirmesi yapıldı: Süper Lig'de v3 reddedildi, v4 belirsiz (v1 yürürlükte); beş büyük ligde v6 daha iyi çıktı ve yürürlüğe alındı.

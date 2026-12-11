@@ -2,7 +2,7 @@
 const params = new URLSearchParams(location.search);
 const PYODIDE_BASE = params.get("pyodide") || "https://cdn.jsdelivr.net/pyodide/v0.27.2/full/";
 const MODULES = ["__init__", "schema", "validation", "gate", "features", "model", "evaluation",
-                 "anomaly", "synthetic", "pipeline", "versions", "web_api", "sources/__init__", "sources/football_data"];
+                 "anomaly", "synthetic", "pipeline", "poisson", "versions", "web_api", "sources/__init__", "sources/football_data"];
 const REG_KEY = "futbol_lab_lockbox_registry";
 const $ = (id) => document.getElementById(id);
 let py = null, csvText = null;
@@ -123,8 +123,8 @@ function renderCheck(o) {
   $("predCard").innerHTML = `<h2>4. Tahminler</h2>` + (o["tahminler"] === null
     ? `<p class="bad">Kritik veri hatası veya yetersiz puan nedeniyle tahmin üretilmedi.</p>`
     : !o["tahminler"].length ? `<p class="sub">Skoru olmayan (oynanmamış) maç yok. Yaklaşan maçlar için football-data.co.uk <code>fixtures.csv</code> dosyasını da yükleyin.</p>`
-    : table(o["tahminler"], ["match_id", "kickoff", "home_team", "away_team", "Ev sahibi kazanır", "Beraberlik", "Deplasman kazanır", "history_home", "history_away", "odds_timing"])
-      + `<p class="sub">history_*: takımın modele giren geçmiş maç sayısı (en çok 5). odds_timing: oranların kayıt zamanı durumu.</p>`);
+    : table(o["tahminler"], ["league", "kickoff", "home_team", "away_team", "Ev sahibi kazanır", "Beraberlik", "Deplasman kazanır", "model", "history_home", "history_away", "odds_timing"])
+      + `<p class="sub">model: o lig için kilitli set değerlendirmesiyle yürürlüğe alınmış sürüm (Süper Lig v1; beş büyük lig v6). history_*: takımın son form penceresindeki maç sayısı (en çok 5). odds_timing: oranların kayıt zamanı durumu.</p>`);
 }
 
 function verdictClass(v) { return v.startsWith("DAHA") || v.startsWith("KÖTÜLEŞME YOK") ? "ok" : v.startsWith("BELİRSİZ") || v.startsWith("KÜÇÜK") ? "warn" : "bad"; }
@@ -183,18 +183,29 @@ async function loadForward() {
   const base = logBase();
   if (!base) { $("fwdBody").textContent = "Günlük yalnızca GitHub Pages üzerinde (veya ?log=<adres> ile) gösterilir."; return; }
   try {
-    const [sr, pr] = await Promise.all([fetch(base + "summary_t1.json", { cache: "no-store" }), fetch(base + "predictions_t1.csv", { cache: "no-store" })]);
-    if (!sr.ok) { $("fwdBody").textContent = "Günlük henüz oluşturulmadı (ilk otomatik çalıştırma bekleniyor)."; return; }
-    const s = await sr.json(), last = s["son_çalıştırma"] || {};
-    const preds = pr.ok ? parseCsv(await pr.text()) : [];
-    const stat = (k, v, n) => `<div class="stat"><div class="k">${esc(k)}</div><div class="big">${esc(v ?? "–")}</div>${n ? `<div class="k">${esc(n)}</div>` : ""}</div>`;
-    $("fwdBody").innerHTML = `<div class="grid">
-        ${stat("Son çalıştırma", (last.run_at || "").slice(0, 16).replace("T", " "), `${last.status || ""}${last.reasons ? " · " + last.reasons : ""}`)}
-        ${stat("Kayıtlı tahmin", s["günlükteki_tahmin"], `yürürlükteki sürüm: ${s["yürürlükteki_sürüm"] || "?"}`)}
-        ${stat("Sonuçlanan", s["sonuçlanan"])}
-        ${stat("Model RPS", s["model_rps_aynı_maçlar"] ?? s["model_rps"], s["piyasa_rps_aynı_maçlar"] != null ? `aynı maçlarda piyasa: ${s["piyasa_rps_aynı_maçlar"]}` : "")}
-      </div>` + (preds.length ? `<p class="sub" style="margin-top:12px">Son 20 kayıt</p>` + table(preds.slice(-20).reverse(),
-        ["kickoff", "home_team", "away_team", "p_home", "p_draw", "p_away", "model", "predicted_at"]) : "<p class='sub'>Henüz yaklaşan Süper Lig maçı kaydedilmedi.</p>");
+    let all = null;
+    const ar = await fetch(base + "summary_all.json", { cache: "no-store" });
+    if (ar.ok) all = await ar.json();
+    else {
+      const sr = await fetch(base + "summary_t1.json", { cache: "no-store" });
+      if (!sr.ok) { $("fwdBody").textContent = "Günlük henüz oluşturulmadı (ilk otomatik çalıştırma bekleniyor)."; return; }
+      all = { T1: await sr.json() };
+    }
+    const rows = Object.entries(all).map(([div, s]) => {
+      const last = s["son_çalıştırma"] || {};
+      return { "lig": s["lig"] || div, "sürüm": s["yürürlükteki_sürüm"] || "", "son çalıştırma": (last.run_at || "").slice(0, 16).replace("T", " "),
+        "durum": s["hata"] ? "hata: " + s["hata"] : (last.status || "") + (last.reasons ? " · " + last.reasons : ""),
+        "kayıtlı tahmin": s["günlükteki_tahmin"] ?? "", "sonuçlanan": s["sonuçlanan"] ?? "",
+        "model RPS": s["model_rps_aynı_maçlar"] ?? s["model_rps"] ?? "", "piyasa RPS (aynı maçlar)": s["piyasa_rps_aynı_maçlar"] ?? "" };
+    });
+    const preds = [];
+    await Promise.all(Object.keys(all).map(async (div) => {
+      const r = await fetch(base + `predictions_${div.toLowerCase()}.csv`, { cache: "no-store" });
+      if (r.ok) parseCsv(await r.text()).forEach((p) => preds.push({ ...p, lig: all[div]["lig"] || div }));
+    }));
+    preds.sort((a, b) => (a.kickoff < b.kickoff ? 1 : -1));
+    $("fwdBody").innerHTML = table(rows) + (preds.length ? `<p class="sub" style="margin-top:12px">Son 30 kayıt</p>` + table(preds.slice(0, 30),
+        ["lig", "kickoff", "home_team", "away_team", "p_home", "p_draw", "p_away", "model", "predicted_at"]) : "<p class='sub'>Henüz yaklaşan maç kaydedilmedi; kaynak fikstürü genellikle cuma ve salı öğleden sonra yayınlar.</p>");
   } catch (e) { $("fwdBody").textContent = "Günlük okunamadı: " + e.message; }
 }
 
