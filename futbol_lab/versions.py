@@ -58,7 +58,7 @@ def market_probs(df: pd.DataFrame, cols) -> np.ndarray:
 
 def evaluate_versions(registry: LockboxRegistry, data: pd.DataFrame, train_ids, lockbox_ids,
                       incumbent: ModelVersion, challenger: ModelVersion, margin_rps: float, margin_ll: float,
-                      purpose: str, seed: int = 0) -> dict:
+                      purpose: str, seed: int = 0, reservation: str | None = None) -> dict:
     """Kilitli seti tek seferlik açar; iki sürümü aynı maçlarda karşılaştırır.
     Kapanış ve kapanış öncesi piyasa oranları yalnızca REFERANS olarak raporlanır
     (modele girdi değildir)."""
@@ -68,7 +68,7 @@ def evaluate_versions(registry: LockboxRegistry, data: pd.DataFrame, train_ids, 
     incumbent.fit(f_old, train_ids)
     challenger.fit(f_new, train_ids)
 
-    lid = registry.open(lockbox_ids, purpose)  # bu noktadan sonra set "kullanılmış" sayılır
+    lid = registry.open(lockbox_ids, purpose, reservation=reservation)  # bu noktadan sonra set "kullanılmış" sayılır
     box = f_old.loc[lockbox_ids]
     y = outcome(box["home_goals"], box["away_goals"])
     p_old, p_new = incumbent.predict(f_old, lockbox_ids), challenger.predict(f_new, lockbox_ids)
@@ -97,6 +97,14 @@ def evaluate_versions(registry: LockboxRegistry, data: pd.DataFrame, train_ids, 
     out["piyasa_referansı"] = ref
     return out
 
+
+from .poisson import PoissonConfig, PoissonVersion  # noqa: E402
+
+# v4: research/develop_v4_t1.py ile YALNIZCA 2022/23 doğrulama sezonunda 12 ayar arasından seçildi.
+# Ön kayıt: research/preregistration_t1_B.md
+VERSIONS["v4"] = PoissonVersion(
+    "v4", PoissonConfig(xi=0.0015, l2=2.0, rho=0.0),
+    description="Gol sayısına dayalı Poisson; zaman ağırlıklı (yarı ömür ≈ 460 gün), her maç günü yeniden kurulur")
 
 # Yürürlükteki sürüm. Değişiklik yalnızca ön kayıtlı bir kilitli set sonucuyla yapılır.
 # research/results/lockbox_t1_A.json: v3, v1'den kötü çıktı (RPS +0.0018, %90 aralık [0.0004, 0.0033]).
