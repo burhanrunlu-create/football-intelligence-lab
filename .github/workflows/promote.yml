@@ -1,0 +1,51 @@
+name: Testleri geçen geliştirmeyi main'e aktar
+
+# Geliştirme dalında "Test ve tarayıcı uygulamasını yayınla" iş akışı başarıyla bittiğinde:
+#  1. Test edilen commit hâlâ dalın en son commit'i mi? (değilse yeni çalışma beklenir)
+#  2. main bu commit'in atası mı? (yalnızca ileri sarma; geçmiş asla yeniden yazılmaz)
+#  3. main'i bu commit'e taşı ve yayın iş akışını main üzerinde başlat.
+# GITHUB_TOKEN ile yapılan push başka iş akışlarını tetiklemediği için yayın
+# workflow_dispatch ile açıkça başlatılır.
+
+on:
+  workflow_run:
+    workflows: ["Test ve tarayıcı uygulamasını yayınla"]
+    types: [completed]
+    branches: ["claude/**"]
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: promote-main
+  cancel-in-progress: false
+
+jobs:
+  promote:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Yalnızca ileri sarma ile main'e aktar
+        env:
+          SHA: ${{ github.event.workflow_run.head_sha }}
+          BRANCH: ${{ github.event.workflow_run.head_branch }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git fetch origin "$BRANCH" main
+          tip=$(git rev-parse "origin/$BRANCH")
+          if [ "$tip" != "$SHA" ]; then
+            echo "Test edilen commit ($SHA) dalın sonu değil ($tip); yeni commit'in testi beklenecek."; exit 0
+          fi
+          main=$(git rev-parse origin/main)
+          if [ "$main" = "$SHA" ]; then echo "main zaten güncel."; exit 0; fi
+          if ! git merge-base --is-ancestor origin/main "$SHA"; then
+            echo "::error::main bu commit'in atası değil; ileri sarma mümkün değil. Elle inceleme gerekir."; exit 1
+          fi
+          git push origin "$SHA:refs/heads/main"
+          gh workflow run ci-pages.yml --ref main
+          echo "main -> $SHA aktarıldı; yayın başlatıldı."

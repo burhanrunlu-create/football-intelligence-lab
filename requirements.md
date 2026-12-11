@@ -34,6 +34,7 @@ kötü olup olmadığını ve verinin tahmine uygun olup olmadığını güvenil
 | Z5 | Gerçek `known_at` bilgisi olmayan tarihsel veride bu bilgi uydurulmaz. Boş kalır, "bilinmiyor" olarak işaretlenir ve o oranlar varsayılan olarak model girdisi yapılmaz. | `features.build_features` (`odds_timing`), uyarı U03 | `test_missing_known_at_is_never_filled`, `test_analyzability_counts_unknown_timing` |
 | Z6 | Özellikler yalnızca maçtan önce sonucu bilinir hale gelmiş maçlardan üretilir. Sonucun ne zaman bilindiği kayıtlı değilse kullanılan "başlama + 2s15dk" varsayımı **çıkarım** olarak etiketlenir, `known_at` alanına yazılmaz. | `features.build_features` | `test_features_use_only_prior_results` |
 | Z7 | Kurulum ve kullanım tarayıcıdan yapılabilir; yerel bilgisayara kurulum gerekmez. | `web/` (Pyodide), GitHub Pages, Codespaces | Playwright ile uçtan uca denendi (sentetik ve gerçek Süper Lig dosyaları) |
+| Z9 | İleriye dönük günlükte bir maç için yalnızca ilk tahmin geçerlidir; kayıt sonradan değiştirilmez, ara puanlara bakılarak sürüm değiştirilmez. | `research/forward_t1.py`, `prospective-log` dalı | `tests/test_forward.py` |
 | Z8 | Kilitli set yalnızca önceden yazılıp commit'lenmiş bir ön kayıttan sonra açılır; sonraki sürümler için ayrılan setler mühürlenir. | `research/preregistration_*.md`, `LockboxRegistry.reserve` | `test_reserved_lockbox_only_opens_with_its_reservation` |
 
 ### 3.1 Kritik hatalar (tahmini durdurur)
@@ -110,6 +111,8 @@ U01 oynanmış maçın skoru yok · U02 oran eksik · U03 oran kayıt zamanı bi
 - F6 Sürüm deneyi ve kilitli set defteri (tarayıcıda kalıcı; komut satırında JSON dosyası).
 - F7 Anomali deneyi: eşik tablosu, seçilen eşik, bağımsız yarı sonuçları, hata türüne göre yakalama.
 - F8 football-data.co.uk sezon ve fikstür dosyalarının doğrudan yüklenmesi (çoklu dosya, otomatik tanıma; fikstürden yalnızca sonuç verisi yüklenmiş ligler alınır).
+- F10 İleriye dönük tahmin günlüğü: günlük otomatik çalışır, tahmin anını (`predicted_at`) gerçek kayıt zamanı olarak saklar; fikstür oranları için `odds_known_by` bir üst sınırdır. Kritik veri hatasında tahmin yazılmaz, çalıştırma "engellendi" olarak kaydedilir.
+- F11 Testleri geçen geliştirme commit'leri `main`'e yalnızca ileri sarma ile otomatik aktarılır; site otomatik güncellenir.
 - F9 Mühürlü kilitli setler: gelecekteki ön kayıtlı değerlendirmeler için ayrılır; depodaki defter tarayıcıda da uygulanır.
 
 ## 7. İşlevsel olmayan gereksinimler

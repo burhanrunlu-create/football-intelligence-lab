@@ -1,0 +1,163 @@
+"""İleriye dönük tahmin günlüğü (Süper Lig).
+
+Her çalıştırmada:
+- Güncel sezon ve fikstür dosyaları yeniden indirilir.
+- Doğrulama + tahmin kapısı uygulanır; kritik hata varsa tahmin YAZILMAZ, çalıştırma
+  günlüğüne gerekçesiyle "engellendi" yazılır.
+- Tarihi bugünden (UTC) sonra olan ve daha önce günlüğe girmemiş maçlar için
+  yürürlükteki sürümün tahmini, GERÇEK kayıt zamanıyla (`predicted_at`) eklenir.
+  Bir maç için yalnızca ilk tahmin geçerlidir; sonradan değiştirilmez.
+- Fikstürdeki oranlar da kaydedilir. Kaynağın oranları ne zaman topladığı bilinmez;
+  ancak bu çalıştırma anında bilindikleri kesindir. Bu yüzden `odds_known_by` bir ÜST
+  SINIRDIR ("en geç bu anda biliniyordu").
+- Sonucu belli olan tahminler puanlanır. Bu, betimleyici bir izlemedir. Biçimsel sürüm
+  karşılaştırması yalnızca ön kayıtlı bir ara noktada yapılır (ör. 150 maç).
+
+Kullanım: LOG_DIR=<klasör> python research/forward_t1.py
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import sys
+import urllib.request
+from datetime import datetime, timezone
+
+import numpy as np
+import pandas as pd
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+
+from futbol_lab import pipeline  # noqa: E402
+from futbol_lab.gate import PredictionBlocked  # noqa: E402
+from futbol_lab.model import rps  # noqa: E402
+from futbol_lab.schema import outcome  # noqa: E402
+from futbol_lab.sources import football_data as fd  # noqa: E402
+from futbol_lab.versions import INCUMBENT  # noqa: E402
+
+BASE = "https://www.football-data.co.uk/"
+FIRST_SEASON = 2017
+PRED_COLS = ["match_id", "season", "kickoff", "home_team", "away_team", "p_home", "p_draw", "p_away",
+             "model", "predicted_at", "odds_home", "odds_draw", "odds_away", "odds_known_by", "data_sha256", "code_commit"]
+
+
+def _get(url: str) -> str:
+    req = urllib.request.Request(url, headers={"User-Agent": "futbol-lab-forward-log"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return r.read().decode("utf-8", errors="replace")
+
+
+def current_start_year(now: datetime) -> int:
+    return now.year if now.month >= 7 else now.year - 1
+
+
+def fetch_texts(now: datetime, cache_dir: str | None) -> list:
+    texts = []
+    last = current_start_year(now)
+    for y in range(FIRST_SEASON, last + 1):
+        code = fd.season_code(y)
+        path = os.path.join(cache_dir, f"T1_{code}.csv") if cache_dir else None
+        if path and os.path.exists(path) and y < last:
+            texts.append(open(path, encoding="utf-8", errors="replace").read())
+            continue
+        t = _get(f"{BASE}mmz4281/{code}/T1.csv")
+        if path:
+            os.makedirs(cache_dir, exist_ok=True)
+            open(path, "w", encoding="utf-8").write(t)
+        texts.append(t)
+    texts.append(_get(BASE + "fixtures.csv"))
+    return texts
+
+
+def pair_key(df: pd.DataFrame) -> pd.Series:
+    """Ertelenen maçta tarih değişebilir; eşleşme sezon + ev + deplasman ile yapılır."""
+    return df["season"].astype(str) + "|" + df["home_team"].astype(str) + "|" + df["away_team"].astype(str)
+
+
+def run(log_dir: str, now: datetime | None = None, texts: list | None = None, cache_dir: str | None = None) -> dict:
+    now = now or datetime.now(timezone.utc)
+    stamp = now.isoformat(timespec="seconds")
+    texts = texts if texts is not None else fetch_texts(now, cache_dir)
+    data_sha = hashlib.sha256("\n".join(texts).encode()).hexdigest()[:16]
+    df = fd.convert_auto(texts)
+    os.makedirs(log_dir, exist_ok=True)
+    pred_path = os.path.join(log_dir, "predictions_t1.csv")
+    runs_path = os.path.join(log_dir, "runs_t1.csv")
+    log = pd.read_csv(pred_path) if os.path.exists(pred_path) else pd.DataFrame(columns=PRED_COLS)
+
+    run_row = {"run_at": stamp, "data_sha256": data_sha, "status": "", "new_predictions": 0, "reasons": ""}
+    try:
+        r = pipeline.predict_upcoming(df, as_of=pd.Timestamp(now))
+        preds = r["predictions"]
+        run_row["status"] = "tamam"
+    except PredictionBlocked as e:
+        preds = pd.DataFrame()
+        run_row["status"] = "engellendi"
+        run_row["reasons"] = " | ".join(e.decision.reasons)
+
+    if len(preds):
+        meta = df.set_index("match_id")
+        today = pd.Timestamp(now).tz_convert("UTC").floor("D")
+        preds = preds[pd.to_datetime(preds["kickoff"], utc=True).dt.floor("D") > today]  # saat dilimi belirsiz: yalnızca yarın ve sonrası
+        known = set(pair_key(log)) if len(log) else set()
+        preds = preds.assign(season=meta.loc[preds["match_id"], "season"].to_numpy())
+        preds = preds[~pair_key(preds).isin(known)]
+        if len(preds):
+            odds = meta.loc[preds["match_id"], ["odds_home", "odds_draw", "odds_away"]].to_numpy()
+            new = pd.DataFrame({
+                "match_id": preds["match_id"], "season": preds["season"], "kickoff": preds["kickoff"].astype(str),
+                "home_team": preds["home_team"], "away_team": preds["away_team"],
+                "p_home": preds["Ev sahibi kazanır"], "p_draw": preds["Beraberlik"], "p_away": preds["Deplasman kazanır"],
+                "model": preds["model"], "predicted_at": stamp,
+                "odds_home": odds[:, 0], "odds_draw": odds[:, 1], "odds_away": odds[:, 2],
+                "odds_known_by": np.where(np.isfinite(odds.astype(float)).all(1), stamp, ""),
+                "data_sha256": data_sha, "code_commit": os.environ.get("GITHUB_SHA", "yerel")[:12],
+            })
+            log = pd.concat([log, new], ignore_index=True)
+            run_row["new_predictions"] = len(new)
+    log.to_csv(pred_path, index=False)
+    runs = pd.read_csv(runs_path) if os.path.exists(runs_path) else pd.DataFrame(columns=list(run_row))
+    pd.concat([runs, pd.DataFrame([run_row])], ignore_index=True).to_csv(runs_path, index=False)
+
+    summary = score(log, df)
+    summary.update({"son_çalıştırma": run_row, "yürürlükteki_sürüm": INCUMBENT})
+    json.dump(summary, open(os.path.join(log_dir, "summary_t1.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    return summary
+
+
+def score(log: pd.DataFrame, df: pd.DataFrame) -> dict:
+    out = {"günlükteki_tahmin": int(len(log)), "sonuçlanan": 0}
+    if not len(log):
+        return out
+    played = df[df["match_status"] == "oynandı"].copy()
+    played["key"] = pair_key(played)
+    res = played.drop_duplicates("key").set_index("key")
+    lg = log.copy()
+    lg["key"] = pair_key(lg)
+    lg = lg[lg["key"].isin(res.index)]
+    hükmen = df[df["match_status"] == "hükmen"]
+    out["hükmen_nedeniyle_puanlanmayan"] = int(pair_key(log).isin(set(pair_key(hükmen))).sum())
+    if not len(lg):
+        return out
+    y = outcome(res.loc[lg["key"], "home_goals"], res.loc[lg["key"], "away_goals"])
+    p = lg[["p_home", "p_draw", "p_away"]].to_numpy(dtype=float)
+    out["sonuçlanan"] = int(len(lg))
+    out["model_rps"] = round(float(rps(p, y).mean()), 5)
+    o = lg[["odds_home", "odds_draw", "odds_away"]].to_numpy(dtype=float)
+    ok = np.isfinite(o).all(1)
+    if ok.any():
+        inv = 1 / o[ok]
+        pm = inv / inv.sum(1, keepdims=True)
+        out["oranlı_maç"] = int(ok.sum())
+        out["piyasa_rps_aynı_maçlar"] = round(float(rps(pm, y[ok]).mean()), 5)
+        out["model_rps_aynı_maçlar"] = round(float(rps(p[ok], y[ok]).mean()), 5)
+    out["not"] = ("Betimleyici izleme. Biçimsel karşılaştırma yalnızca ön kayıtlı ara noktada yapılır; "
+                  "ara sonuçlara bakarak sürüm değiştirilmez.")
+    return out
+
+
+if __name__ == "__main__":
+    s = run(os.environ.get("LOG_DIR", os.path.join(ROOT, "forward_log")), cache_dir=os.environ.get("CACHE_DIR"))
+    print(json.dumps(s, ensure_ascii=False, indent=1))

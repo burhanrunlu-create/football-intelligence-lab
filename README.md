@@ -60,6 +60,14 @@ cd research && PYTHONPATH=.. python3 anomaly_t1.py
 Güncel sonuçlar ve yorum: [research/FINDINGS.md](research/FINDINGS.md). Kilitli set defteri:
 [research/lockbox_registry.json](research/lockbox_registry.json) (A açıldı; B ve C mühürlü).
 
+## Otomasyon
+
+| İş akışı | Ne zaman | Ne yapar |
+|---|---|---|
+| `ci-pages.yml` | Her push | Testleri çalıştırır; `main` üzerinde siteyi yayınlar |
+| `promote.yml` | Geliştirme dalında testler geçince | Test edilen commit dalın sonuysa ve `main` onun atasıysa `main`'i **yalnızca ileri sararak** günceller, ardından yayını başlatır. Geçmiş yeniden yazılmaz; ileri sarma mümkün değilse durur ve hata verir |
+| `forward.yml` | Her gün 05:17 UTC | Yaklaşan Süper Lig maçları için tahminleri gerçek zaman damgasıyla `prospective-log` dalına ekler; sonuçlananları puanlar |
+
 ## Uygulamada ne var
 
 | Bölüm | Ne yapar |
@@ -78,6 +86,6 @@ Zorunlu: `match_id, league, season, kickoff, home_team, away_team`
 
 ## Doğrulama durumu
 
-- 25 otomatik test geçiyor (her kural için en az bir test).
+- 28 otomatik test geçiyor (her kural için en az bir test).
 - Tarayıcı uygulaması Chromium + Pyodide 0.27.2 (pandas 2.2.3) ile sentetik ve gerçek Süper Lig dosyalarıyla uçtan uca denendi.
 - Süper Lig'de ön kayıtlı ilk kilitli set değerlendirmesi yapıldı: aday sürüm (v3) reddedildi, v1 yürürlükte.

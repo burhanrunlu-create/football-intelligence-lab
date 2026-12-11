@@ -160,4 +160,43 @@ function renderExp(o) {
     <details><summary>Eşik tablosu (bağımsız yarı)</summary>${table(a["eşik_tablosu_bağımsız_yarı"], ["eşik", "yakalama_oranı", "yanlış_alarm_oranı", "kesinlik", "yanlış_alarm_sayısı", "kaçırılan_hata"])}</details>`;
 }
 
+function logBase() {
+  if (params.get("log")) return params.get("log");
+  const m = location.hostname.match(/^([^.]+)\.github\.io$/);
+  const repo = location.pathname.split("/").filter(Boolean)[0];
+  return m && repo ? `https://raw.githubusercontent.com/${m[1]}/${repo}/prospective-log/` : null;
+}
+
+function parseCsv(text) {
+  const rows = []; let row = [], cur = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"' && text[i + 1] === '"') { cur += '"'; i++; } else if (c === '"') q = false; else cur += c; }
+    else if (c === '"') q = true; else if (c === ",") { row.push(cur); cur = ""; }
+    else if (c === "\n") { row.push(cur); rows.push(row); row = []; cur = ""; } else if (c !== "\r") cur += c;
+  }
+  if (cur || row.length) { row.push(cur); rows.push(row); }
+  const [h, ...rest] = rows; return rest.filter((r) => r.length === h.length).map((r) => Object.fromEntries(h.map((k, i) => [k, r[i]])));
+}
+
+async function loadForward() {
+  const base = logBase();
+  if (!base) { $("fwdBody").textContent = "Günlük yalnızca GitHub Pages üzerinde (veya ?log=<adres> ile) gösterilir."; return; }
+  try {
+    const [sr, pr] = await Promise.all([fetch(base + "summary_t1.json", { cache: "no-store" }), fetch(base + "predictions_t1.csv", { cache: "no-store" })]);
+    if (!sr.ok) { $("fwdBody").textContent = "Günlük henüz oluşturulmadı (ilk otomatik çalıştırma bekleniyor)."; return; }
+    const s = await sr.json(), last = s["son_çalıştırma"] || {};
+    const preds = pr.ok ? parseCsv(await pr.text()) : [];
+    const stat = (k, v, n) => `<div class="stat"><div class="k">${esc(k)}</div><div class="big">${esc(v ?? "–")}</div>${n ? `<div class="k">${esc(n)}</div>` : ""}</div>`;
+    $("fwdBody").innerHTML = `<div class="grid">
+        ${stat("Son çalıştırma", (last.run_at || "").slice(0, 16).replace("T", " "), `${last.status || ""}${last.reasons ? " · " + last.reasons : ""}`)}
+        ${stat("Kayıtlı tahmin", s["günlükteki_tahmin"], `yürürlükteki sürüm: ${s["yürürlükteki_sürüm"] || "?"}`)}
+        ${stat("Sonuçlanan", s["sonuçlanan"])}
+        ${stat("Model RPS", s["model_rps_aynı_maçlar"] ?? s["model_rps"], s["piyasa_rps_aynı_maçlar"] != null ? `aynı maçlarda piyasa: ${s["piyasa_rps_aynı_maçlar"]}` : "")}
+      </div>` + (preds.length ? `<p class="sub" style="margin-top:12px">Son 20 kayıt</p>` + table(preds.slice(-20).reverse(),
+        ["kickoff", "home_team", "away_team", "p_home", "p_draw", "p_away", "model", "predicted_at"]) : "<p class='sub'>Henüz yaklaşan Süper Lig maçı kaydedilmedi.</p>");
+  } catch (e) { $("fwdBody").textContent = "Günlük okunamadı: " + e.message; }
+}
+
+loadForward();
 boot().catch((e) => setStatus("Başlatılamadı: " + e.message));

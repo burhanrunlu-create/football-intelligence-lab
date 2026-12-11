@@ -1,0 +1,54 @@
+name: İleriye dönük tahmin günlüğü
+
+# Her gün, yaklaşan Süper Lig maçları için yürürlükteki sürümün tahminini gerçek
+# zaman damgasıyla `prospective-log` dalına ekler. Kod main dalından çalışır;
+# günlük ayrı dalda tutulduğu için main'in geçmişi ve otomatik aktarım etkilenmez.
+
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: forward-log
+  cancel-in-progress: false
+
+jobs:
+  log:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy pandas
+      - name: Günlük dalını hazırla
+        run: |
+          set -euo pipefail
+          if git ls-remote --exit-code --heads origin prospective-log >/dev/null; then
+            git fetch origin prospective-log
+            git worktree add log origin/prospective-log
+            (cd log && git checkout -B prospective-log)
+          else
+            git worktree add --detach log
+            (cd log && git checkout --orphan prospective-log && git rm -rf -q . && \
+              printf '# İleriye dönük tahmin günlüğü\n\nBu dal otomatik yazılır. Her tahmin maçtan önce `predicted_at` anında kaydedilmiştir ve sonradan değiştirilmez.\n' > README.md)
+          fi
+      - name: Tahminleri kaydet ve puanla
+        env:
+          LOG_DIR: log
+        run: python research/forward_t1.py
+      - name: Günlüğü gönder
+        run: |
+          set -euo pipefail
+          cd log
+          git config user.name "futbol-lab-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Günlük: $(date -u +%Y-%m-%dT%H:%MZ)" || { echo "Değişiklik yok"; exit 0; }
+          git push origin prospective-log
