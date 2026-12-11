@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Futbol Analiz Laboratuvarı</title>
+<style>
+  :root { --bg:#f7f7f5; --card:#fff; --ink:#1d1d1b; --muted:#6b6b66; --line:#e3e2dd; --ok:#1f7a4d; --bad:#b3261e; --warn:#8a5a00; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#161614; --card:#1f1f1d; --ink:#ecebe6; --muted:#a3a29b; --line:#33332f; --ok:#5cc28f; --bad:#ff8a80; --warn:#f2c46d; } }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--ink); }
+  main { max-width:1080px; margin:0 auto; padding:24px 16px 64px; }
+  h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:17px; margin:0 0 12px; }
+  .sub { color:var(--muted); margin:0 0 20px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; margin-bottom:16px; }
+  .row { display:flex; flex-wrap:wrap; gap:12px; align-items:end; }
+  label { display:flex; flex-direction:column; font-size:13px; color:var(--muted); gap:4px; }
+  input, button { font:inherit; padding:7px 10px; border-radius:7px; border:1px solid var(--line); background:var(--card); color:var(--ink); }
+  button { cursor:pointer; } button.primary { background:var(--ink); color:var(--bg); border-color:var(--ink); }
+  button:disabled { opacity:.5; cursor:wait; }
+  table { border-collapse:collapse; width:100%; font-size:13.5px; font-variant-numeric:tabular-nums; }
+  th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; }
+  .pill { display:inline-block; padding:2px 8px; border-radius:99px; font-weight:600; font-size:13px; }
+  .ok { color:var(--ok); } .bad { color:var(--bad); } .warn { color:var(--warn); }
+  .big { font-size:28px; font-weight:700; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; }
+  .stat { border:1px solid var(--line); border-radius:8px; padding:10px 12px; }
+  .stat .k { font-size:12.5px; color:var(--muted); }
+  #status { color:var(--muted); font-size:13px; }
+  details summary { cursor:pointer; color:var(--muted); }
+  .scroll { overflow-x:auto; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Futbol Analiz Laboratuvarı</h1>
+  <p class="sub">Veri kalitesi denetimi, maç öncesi bilgi zamanlaması, tahmin ve model sürümü karşılaştırması. Tüm hesaplama bu tarayıcıda yapılır; veriniz hiçbir sunucuya gönderilmez.</p>
+
+  <section class="card">
+    <h2>1. Veri</h2>
+    <div class="row">
+      <label>CSV dosyası <input type="file" id="file" accept=".csv,text/csv"></label>
+      <button id="demo">Sentetik örnek veriyi yükle</button>
+      <label>Analiz anı (UTC, boş = şimdi) <input id="asof" placeholder="2025-05-20T00:00"></label>
+      <label>En düşük analiz puanı <input id="minscore" type="number" value="50" min="0" max="100" style="width:90px"></label>
+    </div>
+    <p id="dataInfo" class="sub" style="margin:10px 0 0"></p>
+    <details><summary>Beklenen sütunlar</summary>
+      <p><b>Zorunlu:</b> match_id, league, season, kickoff (ISO tarih-saat), home_team, away_team<br>
+      <b>İsteğe bağlı:</b> home_goals, away_goals (oynanmamış maçta boş), odds_home, odds_draw, odds_away, odds_known_at (oranların gerçekten kaydedildiği an; bilinmiyorsa <b>boş bırakın</b>, tahmin edip doldurmayın).</p>
+    </details>
+  </section>
+
+  <section class="card">
+    <div class="row"><button class="primary" id="runCheck" disabled>Denetle ve tahmin et</button>
+      <button id="runExp" disabled>Sürüm ve anomali deneylerini çalıştır</button>
+      <span id="status">Python ortamı yükleniyor…</span></div>
+  </section>
+
+  <section class="card" id="gateCard" hidden></section>
+  <section class="card" id="issuesCard" hidden></section>
+  <section class="card" id="predCard" hidden></section>
+  <section class="card" id="expCard" hidden></section>
+  <section class="card" id="anomCard" hidden></section>
+
+  <section class="card">
+    <details><summary>Kilitli test seti defteri (bu tarayıcıda saklanır)</summary>
+      <p class="sub">Bir kilitli set bir kez açıldıktan sonra başka bir model sürümü için kullanılamaz. Defteri silmek bu güvenceyi ortadan kaldırır; yalnızca yeni bir proje başlatırken yapın.</p>
+      <pre id="registry" style="white-space:pre-wrap;font-size:12px"></pre>
+      <button id="clearReg">Defteri sil</button>
+    </details>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
