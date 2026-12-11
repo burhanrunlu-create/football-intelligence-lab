@@ -92,4 +92,20 @@ Eşik ilk yarıda yanlış alarm ≤ %1 olacak şekilde seçildi, sonuçlar ikin
 3. Kayıt zamanı olan bir oran kaynağı bulunursa H4'ü (oran girdisinin katkısı) test etmek. İleriye dönük günlükteki `odds_known_by` alanı bu verinin kendisini biriktiriyor.
 4. ~~Kilitli setlerin gücünü artırmak~~ → beş lig eklendi, kilitli set D ile v6 yürürlüğe alındı.
 5. Süper Lig'de v6'yı sınamak: kilitli set C (126 maç) tek başına güçsüz. İleriye dönük günlükte yeterli maç (ön kayıtta belirlenecek) biriktiğinde değerlendirmek.
-6. Kilitli set E (2025/26, 1752 maç) için bir sonraki aday: ör. ev avantajının dönemsel değişimini doğrudan izleyen bir terim (2024/25'te gerçekleşen ev avantajı belirgin biçimde düşüktü: 0,122).
+6. ~~Kilitli set E için aday: ev avantajını hızlı izleyen terim (v7)~~ → geliştirmede elendi, E açılmadı (aşağıda).
+
+## 5. v7 geliştirmesi: ev avantajını daha hızlı izlemek (beş lig, 2021/22–2024/25)
+
+Poisson bileşeninde takım güçleri sabit tutulup ev avantajı daha kısa yarı ömürlü ağırlıklarla (120 / 240 / 365 gün) yeniden tahmin edildi; v7 = ½(v1 + bu Poisson). 2023/24–2024/25 kilitli set D'ydi; burada yalnızca geliştirme verisi olarak kullanıldı. Sonuç: `results/develop_v7_multi.json`.
+
+| Sezon | v6 RPS | v7 (120 gün) − v6 | %90 aralık |
+|---|---|---|---|
+| 2021/22 | 0,20071 | +0,00004 | [−0,00001; +0,00009] |
+| 2022/23 | 0,20349 | +0,00002 | [−0,00002; +0,00007] |
+| 2023/24 | 0,19377 | −0,00001 | [−0,00008; +0,00005] |
+| 2024/25 | 0,20009 | −0,00005 | [−0,00012; +0,00001] |
+
+- Etki dört sezonda da ±0,00005 RPS civarında. Bu, önemli kabul edilen en küçük farkın (0,002) yaklaşık kırkta biri ve iki sezonda yönü bile ters. Yarı ömür kısaldıkça ne etki büyüyor ne de tutarlı hale geliyor.
+- **Karar: v7 kilitli set E'ye götürülmedi.** Kilitli set tek kullanımlık. Beklenen etkisi ölçülemeyecek kadar küçük bir aday için harcanması, ileride daha umut verici bir aday için gereken sınamayı imkânsız kılar.
+- **Ders (D1):** Ev avantajı sezonlar arasında belirgin biçimde değişse de bu değişim, takım güçlerinin zaman ağırlıklı tahmini ve v1 ile ortalama tarafından zaten büyük ölçüde soğuruluyor. Kalan fark tahmin isabetine yansımıyor.
+- `home_xi` seçeneği kodda kalıyor; varsayılan kapalı, yürürlükteki sürümlerin çıktısı değişmiyor.
