@@ -1,0 +1,13 @@
+{
+ "günlükteki_tahmin": 0,
+ "sonuçlanan": 0,
+ "lig": "Ligue 1",
+ "son_çalıştırma": {
+  "run_at": "2026-12-11T06:56:00+00:00",
+  "data_sha256": "6adec902cef54335",
+  "status": "tamam",
+  "new_predictions": 0,
+  "reasons": ""
+ },
+ "yürürlükteki_sürüm": "v6"
+}

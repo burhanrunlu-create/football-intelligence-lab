@@ -1,0 +1,80 @@
+{
+ "T1": {
+  "günlükteki_tahmin": 0,
+  "sonuçlanan": 0,
+  "lig": "Süper Lig",
+  "son_çalıştırma": {
+   "run_at": "2026-12-11T06:56:00+00:00",
+   "data_sha256": "cfb33acb06404e96",
+   "status": "tamam",
+   "new_predictions": 0,
+   "reasons": ""
+  },
+  "yürürlükteki_sürüm": "v1"
+ },
+ "E0": {
+  "günlükteki_tahmin": 0,
+  "sonuçlanan": 0,
+  "lig": "Premier League",
+  "son_çalıştırma": {
+   "run_at": "2026-12-11T06:56:00+00:00",
+   "data_sha256": "d07dc5e8dda4e547",
+   "status": "tamam",
+   "new_predictions": 0,
+   "reasons": ""
+  },
+  "yürürlükteki_sürüm": "v6"
+ },
+ "SP1": {
+  "günlükteki_tahmin": 0,
+  "sonuçlanan": 0,
+  "lig": "La Liga",
+  "son_çalıştırma": {
+   "run_at": "2026-12-11T06:56:00+00:00",
+   "data_sha256": "077a0f9d680fb1c1",
+   "status": "tamam",
+   "new_predictions": 0,
+   "reasons": ""
+  },
+  "yürürlükteki_sürüm": "v6"
+ },
+ "I1": {
+  "günlükteki_tahmin": 0,
+  "sonuçlanan": 0,
+  "lig": "Serie A",
+  "son_çalıştırma": {
+   "run_at": "2026-12-11T06:56:00+00:00",
+   "data_sha256": "6daafd22cbe308fe",
+   "status": "tamam",
+   "new_predictions": 0,
+   "reasons": ""
+  },
+  "yürürlükteki_sürüm": "v6"
+ },
+ "D1": {
+  "günlükteki_tahmin": 0,
+  "sonuçlanan": 0,
+  "lig": "Bundesliga",
+  "son_çalıştırma": {
+   "run_at": "2026-12-11T06:56:00+00:00",
+   "data_sha256": "a9cec194dceba660",
+   "status": "tamam",
+   "new_predictions": 0,
+   "reasons": ""
+  },
+  "yürürlükteki_sürüm": "v6"
+ },
+ "F1": {
+  "günlükteki_tahmin": 0,
+  "sonuçlanan": 0,
+  "lig": "Ligue 1",
+  "son_çalıştırma": {
+   "run_at": "2026-12-11T06:56:00+00:00",
+   "data_sha256": "6adec902cef54335",
+   "status": "tamam",
+   "new_predictions": 0,
+   "reasons": ""
+  },
+  "yürürlükteki_sürüm": "v6"
+ }
+}
