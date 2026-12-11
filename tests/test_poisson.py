@@ -55,3 +55,16 @@ def test_crowdless_term_only_changes_crowdless_targets():
     b = predict_point_in_time(df, PoissonConfig(crowdless_split=True), late)
     assert not np.allclose(a.to_numpy(), b.to_numpy())  # dönem verisi artık normal ev avantajını bastırmaz
     assert np.allclose(b[["p_home", "p_draw", "p_away"]].sum(axis=1), 1)
+
+
+def test_home_xi_tracks_recent_home_advantage_drop():
+    # Son 120 günde ev sahibi golleri azaltılır: hızlı izleyen ev avantajı bunu daha çok yansıtmalı.
+    df = normalize(synthetic.generate(seasons=(2021, 2022), upcoming=0))
+    df = df.sort_values("kickoff").reset_index(drop=True)
+    target = df.iloc[-1]
+    recent = df["kickoff"] >= target.kickoff - pd.Timedelta(days=120)
+    df.loc[recent & (df["home_goals"] > 0), "home_goals"] -= 1
+    slow = predict_point_in_time(df, PoissonConfig(), [target.match_id])
+    fast = predict_point_in_time(df, PoissonConfig(home_xi=0.693 / 60), [target.match_id])
+    assert fast["lambda_home"].iloc[0] < slow["lambda_home"].iloc[0]
+    assert np.isclose(fast["lambda_away"].iloc[0], slow["lambda_away"].iloc[0])

@@ -32,6 +32,8 @@ class PoissonConfig:
     window_days: int = 1500    # bundan eski maçlar hiç kullanılmaz
     promoted_prior: bool = False  # yükselen takımı ortalamaya değil, düşenlerin ortalamasına çek
     crowdless_split: bool = False  # seyircisiz dönem maçları için ayrı ev avantajı terimi
+    home_xi: float | None = None  # verilirse ev avantajı, daha hızlı unutan ağırlıklarla yeniden tahmin edilir
+    home_shrink: float = 200.0    # bu yeniden tahminin ana tahmine çekilme gücü (etkin maç sayısı)
 
 
 # VARSAYIM: COVID-19 nedeniyle büyük Avrupa liglerinde maçların seyircisiz (veya çok sınırlı
@@ -162,6 +164,16 @@ def predict_point_in_time(df: pd.DataFrame, cfg: PoissonConfig, target_ids=None)
                         center[2 + n + teams.get_loc(t)] = prior_def
                 theta = _fit(*args, theta, center=center, empty=empty)
         theta_prev, team_prev = theta, teams
+        if cfg.home_xi is not None:
+            # Takım güçleri sabit tutulur; yalnızca ev avantajı yakın geçmişe ağırlık verilerek
+            # yeniden tahmin edilir (kapalı biçim) ve etkin maç sayısına göre ana tahmine çekilir.
+            theta = theta.copy()
+            hi, ai = args[0], args[1]
+            base = theta[0] + theta[2 + hi] - theta[2 + n + ai] + (theta[-1] * empty if empty is not None else 0.0)
+            w2 = np.exp(-cfg.home_xi * age)
+            h_new = math.log(max(float(w2 @ args[2]), 1e-9) / float(w2 @ np.exp(base)))
+            n_eff = float(w2.sum())
+            theta[1] += n_eff / (n_eff + cfg.home_shrink) * (h_new - theta[1])
         att = dict(zip(teams, theta[2:2 + n]))
         dfn = dict(zip(teams, theta[2 + n:2 + 2 * n]))
         h_empty = theta[-1] if empty is not None else 0.0
