@@ -13,7 +13,10 @@ const fail = (m) => { console.error("BAŞARISIZ:", m); process.exit(1); };
   const p = await b.newPage();
   const errs = [];
   p.on("pageerror", (e) => errs.push(e.message));
-  p.on("console", (m) => { if (m.type() === "error") errs.push(m.text()); });
+  // Sitenin kendi dosyalarındaki yükleme hataları başarısızlıktır. İleriye dönük günlük
+  // (prospective-log dalı) dış bir kaynaktır; henüz yoksa uygulama bunu zaten gösterir.
+  p.on("response", (r) => { if (r.status() >= 400 && !r.url().includes("/prospective-log/")) errs.push(`${r.status()} ${r.url()}`); });
+  p.on("console", (m) => { if (m.type() === "error" && !m.text().startsWith("Failed to load resource")) errs.push(m.text()); });
   await p.goto(URL);
   await p.waitForFunction(() => /^(Hazır|Başlatılamadı)/.test(document.getElementById("status").textContent), null, { timeout: 240000 });
   const st = await p.textContent("#status");
