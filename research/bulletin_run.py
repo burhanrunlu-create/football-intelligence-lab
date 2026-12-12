@@ -25,7 +25,7 @@ ROOT = os.path.dirname(HERE)
 sys.path[:0] = [ROOT, HERE]
 
 from futbol_lab import pipeline  # noqa: E402
-from futbol_lab.bulletin import (build_selections, coupons, league_matches, market_odds_from_fixtures,  # noqa: E402
+from futbol_lab.bulletin import (COUPON_CATEGORIES, build_selections, coupons, league_matches, market_odds_from_fixtures,  # noqa: E402
                                  score_picks, settle)
 from futbol_lab.forward_eval import pair_key  # noqa: E402
 from futbol_lab.schema import normalize  # noqa: E402
@@ -103,10 +103,42 @@ def evaluate(log_dir: str, results: pd.DataFrame, now: pd.Timestamp) -> dict:
         out["tekil"] = {name: binary_summary(done.loc[m, "olasılık"].to_numpy(float), done.loc[m, "y"].to_numpy()) for name, m in per.items()}
         out["tekil_tür"] = {t: binary_summary(g["olasılık"].to_numpy(float), g["y"].to_numpy()) for t, g in done.groupby("tür")}
         out["tekil_lig"] = {t: binary_summary(g["olasılık"].to_numpy(float), g["y"].to_numpy()) for t, g in done.groupby("lig")}
-        bins = [0.5, 0.6, 0.7, 0.8, 0.9, 1.0001]
+        main = done["ana_liste"].fillna(False).astype(bool) if "ana_liste" in done else done["piyasa_oranı"].fillna(0) >= 1.30
+        dm = done[main]
+        if len(dm):
+            pm = periods(dm["başlama"], now)
+            out["ana_liste"] = {name: binary_summary(dm.loc[m, "olasılık"].to_numpy(float), dm.loc[m, "y"].to_numpy()) for name, m in pm.items()}
+        ob = [1.30, 1.50, 1.80, 2.20, 3.00, 5.00, 1000]
+        wo = done[done["piyasa_oranı"].notna()]
+        out["oran_aralığı"] = []
+        for lo, hi in zip(ob[:-1], ob[1:]):
+            g = wo[(wo["piyasa_oranı"] >= lo) & (wo["piyasa_oranı"] < hi)]
+            out["oran_aralığı"].append({"aralık": f"{lo:.2f}–{hi:.2f}" if hi < 1000 else f"{lo:.2f}+", "n": int(len(g)),
+                                        "ort_olasılık": round(float(g["olasılık"].mean()), 3) if len(g) else None,
+                                        "piyasa_ort_olasılık": round(float(g["piyasa_olasılığı"].mean()), 3) if len(g) else None,
+                                        "gerçekleşme": round(float(g["y"].mean()), 3) if len(g) else None,
+                                        "parasız_birim_sonuç": round(float((g["y"] * g["piyasa_oranı"]).sum() - len(g)), 2) if len(g) else None})
+        # Başarısız tahminlerin kural tabanlı sınıflandırması (her hatanın açıklanabilir olduğu varsayılmaz: "doğal belirsizlik" ayrı sınıftır).
+        fail = done[done["y"] == 0].copy()
+        def cls(r):
+            if str(r.get("veri_yeterliliği")) in ("düşük", "orta"):
+                return "veri yetersizliği"
+            if pd.notna(r.get("piyasa_olasılığı")) and abs(r["olasılık"] - r["piyasa_olasılığı"]) > 0.07:
+                return "model–piyasa ayrışması (model yanlılığı adayı)"
+            if r["olasılık"] >= 0.75:
+                return "yüksek güvenle yanılma (olağandışı sonuç adayı)"
+            return "doğal belirsizlik (olasılık zaten sınırlıydı)"
+        if len(fail):
+            fail["sınıf"] = fail.apply(cls, axis=1)
+            out["hata_sınıfları"] = {k: int(v) for k, v in fail["sınıf"].value_counts().items()}
+            out["hata_sınıfları_not"] = ("Kural tabanlı ön sınıflandırma; nedensellik iddiası değildir. Belirli bir sınıf belirgin biçimde büyürse "
+                                         "Araştırma Merkezi'nde hipotez olarak ele alınır ve yalnızca bağımsız testte doğrulanırsa modele yansır.")
+        bins = [0.0, 0.3, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0001]
         out["kalibrasyon"] = []
         for lo, hi in zip(bins[:-1], bins[1:]):
             g = done[(done["olasılık"] >= lo) & (done["olasılık"] < hi)]
+            if not len(g):
+                continue
             out["kalibrasyon"].append({"dilim": f"%{int(lo * 100)}–{min(int(hi * 100), 100)}", "n": int(len(g)),
                                        "ort_olasılık": round(float(g["olasılık"].mean()), 3) if len(g) else None,
                                        "gerçekleşme": round(float(g["y"].mean()), 3) if len(g) else None})
@@ -132,7 +164,8 @@ def evaluate(log_dir: str, results: pd.DataFrame, now: pd.Timestamp) -> dict:
                          "tutan_ayak": int(sum(v == 1 for v in ys)), "ayak": len(ys)})
         R = pd.DataFrame(rows)
         dn = R[R["y"].notna()] if len(R) else R
-        out["kombinasyon"] = {f"min {h:g}": {**binary_summary(g["p"].to_numpy(float), g["y"].astype(int).to_numpy()),
+        cat_name = {c["hedef"]: c["ad"] for c in COUPON_CATEGORIES}
+        out["kombinasyon"] = {cat_name.get(h, f"{h:g}"): {**binary_summary(g["p"].to_numpy(float), g["y"].astype(int).to_numpy()),
                                              "ort_toplam_oran": round(float(g["oran"].mean()), 2) if len(g) else None,
                                              "parasız_simülasyon_birim_getiri": round(float((g["y"].astype(int) * g["oran"]).sum() - len(g)), 2) if len(g) else None}
                               for h, g in dn.groupby("hedef")} if len(dn) else {}
@@ -225,6 +258,44 @@ def live_eval(log_dir: str, now, fetched: dict | None = None) -> dict:
     return out
 
 
+def match_details(matches: list, sels: list) -> list:
+    """Ayrıntılı maç analizi: oranı olmayan istatistiksel tahminler YALNIZCA burada gösterilir."""
+    by = {}
+    for s_ in sels:
+        by.setdefault(s_["match_id"], []).append({k: s_[k] for k in ("seçenek", "tür", "olasılık", "piyasa_oranı", "belirsizlik_düzeyi", "ana_liste")})
+    out = []
+    for m in matches:
+        if "olasılıklar" not in m:
+            out.append({k: m.get(k) for k in ("match_id", "lig", "başlama", "başlama_utc", "ev", "deplasman", "veri_yeterliliği")} | {"durum": "yetersiz veri"})
+            continue
+        st = m["istatistikler"]
+        out.append({**{k: m.get(k) for k in ("match_id", "lig", "başlama", "başlama_utc", "ev", "deplasman", "veri_yeterliliği", "lig_sürümü", "lig_sürüm_durumu")},
+                    "durum": "tamam", "seçenekler": sorted(by.get(m["match_id"], []), key=lambda x: -x["olasılık"]),
+                    "skor": m.get("skor"), "temel": {k: st.get(k) for k in ("elo_ev", "elo_dep", "λ_ev", "λ_dep", "kalibre_toplam_λ", "son5_puan_ev", "son5_puan_dep",
+                                                                       "son10_attığı_ev", "son10_yediği_ev", "son10_attığı_dep", "son10_yediği_dep")}})
+    return out
+
+
+def uk_to_utc(t) -> str | None:
+    """Kaynak saatleri Birleşik Krallık yerel saatidir; yaz saatinde UTC+1."""
+    try:
+        return pd.Timestamp(t).tz_localize("Europe/London", ambiguous=True, nonexistent="shift_forward").tz_convert("UTC").isoformat()
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def todays_coupons(log_dir: str, now) -> dict:
+    """Bugün kaydedilmiş kuponlar (yeni biçim: tam kupon JSON'u). Kayıt değişmez; bülten bunları aynen gösterir."""
+    p = os.path.join(log_dir, "bulletin_coupons.csv")
+    if not os.path.exists(p):
+        return {}
+    C = pd.read_csv(p)
+    if "kupon" not in C.columns:
+        return {}
+    C = C[(C["tarih"] == now.strftime("%Y-%m-%d")) & C["kupon"].notna()]
+    return {json.loads(k)["kategori"]: json.loads(k) for k in C["kupon"]}
+
+
 def main():
     log_dir = os.environ.get("LOG_DIR", os.path.join(ROOT, "log"))
     cache = os.environ.get("CACHE_DIR", os.path.join(ROOT, "data", "raw"))
@@ -277,9 +348,17 @@ def main():
         except Exception as e:  # noqa: BLE001 — bir lig hatası diğerlerini durdurmaz
             leagues[name] = {"durum": "hata", "neden": str(e)[:200]}
             print("HATA", div, e, flush=True)
-    odds = market_odds_from_fixtures(fx, ids_by_key)
+    odds_time = pd.Timestamp(fx_mod).tz_convert("UTC").isoformat() if fx_mod else None
+    for m in matches:
+        m["başlama_utc"] = uk_to_utc(m["başlama"])
+    odds = market_odds_from_fixtures(fx, ids_by_key, odds_time)
     sels, hidden = build_selections(matches, validation, odds, stamp)
-    cps = coupons(sels)
+    prev_perf = {}
+    try:
+        prev_perf = json.load(open(os.path.join(log_dir, "bulletin", "performance.json"), encoding="utf-8")).get("kombinasyon", {})
+    except Exception:  # noqa: BLE001
+        pass
+    cps = coupons(sels, history=prev_perf, fixed=todays_coupons(log_dir, now))
     scores = score_picks(matches)
     data_sha = hashlib.sha256(fx_text.encode()).hexdigest()[:16]
     extra = None
@@ -292,15 +371,17 @@ def main():
         pass
     bulletin = {"üretildi": stamp, "kod": os.environ.get("GITHUB_SHA", "yerel")[:12], "veri_özeti": data_sha,
                 "kaynak": {"fikstür_ve_oranlar": "football-data.co.uk/fixtures.csv", "fikstür_dosyası_güncelleme": fx_mod,
+                           "oran_zamanı": odds_time,
                            "oran_notu": "Oranlar dosyanın güncellendiği andaki piyasa ortalamasıdır (canlı değildir); başlama saatine kadar değişebilir.",
                            "saat_notu": "Başlama saatleri kaynakta Birleşik Krallık saatiyle verilir."},
                 "ligler": leagues, "ek_ligler": extra, "maç_sayısı": len(matches),
-                "maçlar": [{**{k: m.get(k) for k in ("match_id", "lig", "başlama", "ev", "deplasman", "veri_yeterliliği", "lig_sürümü", "lig_sürüm_durumu")},
+                "maçlar": [{**{k: m.get(k) for k in ("match_id", "lig", "başlama", "başlama_utc", "ev", "deplasman", "veri_yeterliliği", "lig_sürümü", "lig_sürüm_durumu")},
                     "λ": [m["istatistikler"]["λ_ev"], m["istatistikler"]["λ_dep"]] if "istatistikler" in m else None,
                     "maç_öncesi_1x2": [round(m["olasılıklar"][k], 4) for k in ("MS 1", "MS X", "MS 2")] if "olasılıklar" in m else None} for m in matches],
                 "seçenekler": sels, "gösterilmeyen_türler": hidden, "kombinasyonlar": cps, "skor_tahminleri": scores,
                 "canlı": {"durum": "işçi", "adres": LIVE_URL,
-                          "açıklama": "Canlı veriler Cloudflare Workers üzerindeki işçiden (API-Football ücretsiz paketi) gelir; bkz. Canlı Analiz."}}
+                          "açıklama": "Canlı veriler Cloudflare Workers üzerindeki işçiden gelir; kaynak durumu Canlı Analiz ekranında yazar."},
+                "maç_analizleri": match_details(matches, sels)}
     bdir = os.path.join(log_dir, "bulletin")
     os.makedirs(bdir, exist_ok=True)
     js = json.dumps(bulletin, ensure_ascii=False, default=str)
@@ -316,26 +397,30 @@ def main():
     if sels:
         S = pd.DataFrame(sels)
         # yalnız başlamamış maçlar; değerlendirme %50 ve üzeri olasılıklı seçeneklerde yapılır (kalibrasyon dilimleri)
-        S = S[(pd.to_datetime(S["başlama"], utc=True) > nts) & (S["olasılık"] >= 0.5)]
+        S = S[(pd.to_datetime(S["başlama_utc"], utc=True) > nts) & ((S["olasılık"] >= 0.5) | S["ana_liste"])]
         S = S.assign(season=S["match_id"].map(season_of), home_team=S["ev"], away_team=S["deplasman"], kaydedildi=stamp, veri_özeti=data_sha,
                      kod=bulletin["kod"])[["kaydedildi", "match_id", "season", "lig", "başlama", "ev", "deplasman", "home_team", "away_team", "seçenek", "tür",
-                                           "olasılık", "piyasa_oranı", "piyasa_olasılığı", "belirsizlik", "veri_yeterliliği", "model", "lig_sürüm_durumu", "veri_özeti", "kod"]]
+                                           "olasılık", "piyasa_oranı", "piyasa_olasılığı", "oran_zamanı", "ana_liste", "belirsizlik", "veri_yeterliliği", "model", "lig_sürüm_durumu", "veri_özeti", "kod"]]
         print("yeni tekil", append_first(os.path.join(log_dir, "bulletin_selections.csv"), S, ["match_id", "seçenek"]))
     cp_rows = []
     for c_ in cps:
         if c_["durum"] != "üretildi":
             continue
         legs = [{**l_, "sezon": season_of.get(l_["match_id"])} for l_ in c_["ayaklar"]]
-        if min(pd.to_datetime(l_["başlama"], utc=True) for l_ in legs) <= nts:
+        if min(pd.to_datetime(l_.get("başlama_utc") or l_["başlama"], utc=True) for l_ in legs) <= nts:
             continue
-        cp_rows.append({"tarih": now.strftime("%Y-%m-%d"), "kaydedildi": stamp, "hedef_oran": c_["hedef_oran"], "toplam_oran": c_["toplam_oran"],
-                        "birleşik_olasılık": c_["birleşik_olasılık"], "ayaklar": json.dumps(legs, ensure_ascii=False)})
-    print("yeni kombinasyon", append_first(os.path.join(log_dir, "bulletin_coupons.csv"), pd.DataFrame(cp_rows), ["tarih", "hedef_oran"]))
+        if c_.get("sabit"):
+            continue
+        rec = {k: v for k, v in c_.items() if k not in ("geçmiş", "sabit")}
+        rec["kaydedildi"] = stamp
+        cp_rows.append({"tarih": now.strftime("%Y-%m-%d"), "kaydedildi": stamp, "kategori": c_["kategori"], "hedef_oran": c_["hedef_oran"], "toplam_oran": c_["toplam_oran"],
+                        "birleşik_olasılık": c_["birleşik_olasılık"], "ayaklar": json.dumps(legs, ensure_ascii=False), "kupon": json.dumps(rec, ensure_ascii=False, default=str)})
+    print("yeni kombinasyon", append_first(os.path.join(log_dir, "bulletin_coupons.csv"), pd.DataFrame(cp_rows), ["tarih", "kategori"]))
     if scores:
         Z = pd.DataFrame([{"kaydedildi": stamp, "match_id": s["match_id"], "season": season_of.get(s["match_id"]), "home_team": s["ev"], "away_team": s["deplasman"],
                            "ev": s["ev"], "deplasman": s["deplasman"], "başlama": s["başlama"], "model": s["model"],
                            "maç_sonu_ilk3": json.dumps(s["maç_sonu_ilk3"]), "ilk_yarı_ilk3": json.dumps(s["ilk_yarı_ilk3"])} for s in scores])
-        Z = Z[pd.to_datetime(Z["başlama"], utc=True) > nts]
+        Z = Z[pd.to_datetime(Z["başlama"].map(uk_to_utc), utc=True) > nts]
         print("yeni skor", append_first(os.path.join(log_dir, "bulletin_scores.csv"), Z, ["match_id"]))
     allres = pd.concat(results, ignore_index=True) if results else pd.DataFrame(columns=["season", "home_team", "away_team"])
     perf = evaluate(log_dir, allres, nts)

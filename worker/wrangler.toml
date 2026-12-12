@@ -11,3 +11,8 @@ id = "ab0f69dfba7348d1ac4e88773eecbb03"
 
 [triggers]
 crons = ["*/5 * * * *"]
+
+[vars]
+# Canlı veri kaynağı: "paused" (dış sorgu yok) | "api-football". Kaynağı açmak için değeri değiştirip yeniden yayınlayın.
+LIVE_SOURCE = "paused"
+LIVE_PAUSE_REASON = "API-Football hesabı askıya alındı; destek ekibinin yanıtı bekleniyor. Bu süre içinde hiçbir canlı veri sorgusu yapılmıyor."

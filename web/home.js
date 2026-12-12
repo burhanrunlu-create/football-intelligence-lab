@@ -1,28 +1,31 @@
-// Kullanıcı ekranları: hazır bülten, kuponlar, canlı durum, geçmiş performans, ayarlar.
+// Kullanıcı ekranları: hazır bülten, tekli analizler, kuponlar, skor tahminleri, canlı durum, geçmiş performans, ayarlar.
 // Veriler GitHub Actions ile otomatik üretilir (research/bulletin_run.py) ve `prospective-log` dalından okunur.
 // Bu ekranlar Python/Pyodide gerektirmez; açılışta yalnızca hazır JSON okunur.
 
-let BUL = null, PERF = null;
+let BUL = null, PERF = null, LIVE = null;
 const TR_DAY = { weekday: "short", day: "2-digit", month: "2-digit" };
+const OLD_ODDS_H = 24; // bundan eski oranlar "güncel değil" olarak işaretlenir
 
-function fmtTime(s) {
-  if (!s) return "–";
-  const d = new Date(s.replace(" ", "T") + (s.length <= 16 ? ":00" : ""));
-  return isNaN(d) ? s : d.toLocaleDateString("tr-TR", TR_DAY) + " " + s.slice(11, 16);
+// Başlama zamanı: bülten UTC değerini (başlama_utc) verir; kullanıcının saat diliminde gösterilir.
+function kickoff(s) { return new Date(s.başlama_utc || (s.başlama || "").replace(" ", "T") + "Z"); }
+function fmtKick(s) {
+  const d = kickoff(s);
+  return isNaN(d) ? esc(s.başlama || "–") : d.toLocaleDateString("tr-TR", TR_DAY) + " " + d.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
 }
 function fmtStamp(s) {
   if (!s) return "–";
   const d = new Date(s);
   return isNaN(d) ? s : d.toLocaleString("tr-TR", { dateStyle: "medium", timeStyle: "short" });
 }
-function ageText(s) {
-  const d = new Date(s);
-  if (isNaN(d)) return "";
-  const h = (Date.now() - d.getTime()) / 36e5;
-  return h < 1 ? `${Math.round(h * 60)} dk önce` : h < 48 ? `${h.toFixed(1)} saat önce` : `${(h / 24).toFixed(1)} gün önce`;
+function hoursAgo(s) { const d = new Date(s); return !s || isNaN(d) ? null : (Date.now() - d.getTime()) / 36e5; }
+function sinceText(s) {
+  const h = hoursAgo(s);
+  if (h == null) return "";
+  return h < 1 ? `${Math.max(1, Math.round(h * 60))} dk önce` : h < 48 ? `${h.toFixed(1)} saat önce` : `${(h / 24).toFixed(1)} gün önce`;
 }
-const levelClass = (x) => ({ düşük: "ok", yüksek: "ok", orta: "warn" }[x] || "bad");
-const uncClass = (x) => ({ düşük: "ok", orta: "warn", yüksek: "bad" }[x] || "");
+function minutesText(m) { return m < 1 ? "1 dakikadan az önce" : `${m} dakika önce`; }
+const notStarted = (s) => kickoff(s) > new Date();
+const relSpan = (r) => (r ? `<span class="rel-${esc(r.düzey)}">${esc(r.düzey)}</span>` : "–");
 
 async function loadBulletin() {
   if (BUL) return BUL;
@@ -40,121 +43,201 @@ async function loadPerf() {
   PERF = await r.json();
   return PERF;
 }
+function liveBase() { return new URLSearchParams(location.search).get("live") || "https://futbol-lab-canli.burhan-r-unlu.workers.dev/"; }
+async function loadLive(force = false) {
+  if (LIVE && !force) return LIVE;
+  const r = await fetch(liveBase() + "live", { cache: "no-store" });
+  LIVE = await r.json();
+  return LIVE;
+}
+
+function oddsText(s) {
+  if (!s.piyasa_oranı) return `<span class="muted">piyasa oranı yok</span>`;
+  const h = hoursAgo(s.oran_zamanı);
+  const age = h == null ? "" : h > OLD_ODDS_H ? ` <span class="warn">· ${sinceText(s.oran_zamanı)} alınmış, güncel değil</span>` : ` <span class="muted">· ${sinceText(s.oran_zamanı)}</span>`;
+  return `<b>${s.piyasa_oranı.toFixed(2)}</b>${age}`;
+}
 
 function selCard(s, open = false) {
-  const mk = s.piyasa_oranı ? `${s.piyasa_oranı.toFixed(2)} <span class="muted">(piyasa olasılığı ${pct(s.piyasa_olasılığı, 0)})</span>` :
-    (s.piyasa_olasılığı != null ? `<span class="muted">oran yok · 1X2 oranlarından piyasa olasılığı ${pct(s.piyasa_olasılığı, 0)}</span>` : `<span class="muted">kaynakta oran yok</span>`);
-  return `<div class="sel"><div class="h"><div><b>${esc(s.ev)} – ${esc(s.deplasman)}</b><br><span class="muted">${esc(s.lig)} · ${fmtTime(s.başlama)}</span></div>
-    <div style="text-align:right"><span class="tag">${esc(s.tür)}</span> <b>${esc(s.seçenek)}</b><div class="p">${pct(s.olasılık, 0)}</div></div></div>
-    <div class="muted">Piyasa oranı: ${mk} · Belirsizlik: <span class="${uncClass(s.belirsizlik_düzeyi)}">${esc(s.belirsizlik_düzeyi)} (±${(100 * s.belirsizlik).toFixed(0)} puan)</span>
-      · Veri: <span class="${levelClass(s.veri_yeterliliği)}">${esc(s.veri_yeterliliği)}</span> · Model: ${esc(s.model)}${/^(MS|ÇŞ)/.test(s.seçenek) && /sınanmadı/.test(s.lig_sürüm_durumu || "") ? ' · <span class="warn">ligde kilitli testle sınanmadı</span>' : ""}</div>
-    <details ${open ? "open" : ""}><summary>Gerekçeler ve riskler</summary>
+  const r = s.model_güvenilirliği;
+  return `<div class="sel"><div class="h"><div><b>${esc(s.ev)} – ${esc(s.deplasman)}</b><br><span class="muted">${esc(s.lig)} · ${fmtKick(s)}</span></div>
+    <div style="text-align:right"><span class="tag">${esc(s.tür)}</span> <b>${esc(s.seçenek)}</b></div></div>
+    <div class="kv"><div><div class="k">Piyasa oranı</div>${oddsText(s)}</div>
+      <div><div class="k">Model olasılığı</div><b>${pct(s.olasılık, 0)}</b> <span class="muted">(±${(100 * s.belirsizlik).toFixed(0)})</span></div>
+      <div><div class="k">Piyasaya göre</div>${s.piyasa_olasılığı != null ? pct(s.piyasa_olasılığı, 0) : "–"}</div>
+      <div><div class="k">Model güvenilirliği</div>${relSpan(r)}</div>
+      <div><div class="k">Veri</div>${esc(s.veri_yeterliliği)}</div></div>
+    <details ${open ? "open" : ""}><summary>Gerekçeler, istatistikler ve riskler</summary>
       <b style="font-size:13px">Destekleyen veriler</b><ul>${s.gerekçeler.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
-      <b style="font-size:13px">Gerçekleşmemesine yol açabilecekler</b><ul>${(s.riskler.length ? s.riskler : ["Bu maç için öne çıkan ek risk bulunmadı; doğal belirsizlik geçerli."]).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
-      <span class="muted">Güncellendi: ${fmtStamp(s.güncellendi)}</span></details></div>`;
+      <b style="font-size:13px">Gerçekleşmemesine yol açabilecekler</b><ul>${(s.riskler.length ? s.riskler : ["Bu maç için öne çıkan ek risk bulunmadı; doğal belirsizlik geçerli."]).map((x) => `<li>${esc(x)}</li>`).join("")}
+        <li>Hiçbir sonuç garanti değildir: model bu seçeneğin yaklaşık ${Math.round(100 * (1 - s.olasılık))}/100 durumda gerçekleşmeyeceğini öngörüyor.</li></ul>
+      ${r ? `<b style="font-size:13px">Model güvenilirliği neden ${esc(r.düzey)}?</b><ul>${r.açıklama.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+      <span class="muted">Model: ${esc(s.model)} · güncellendi ${fmtStamp(s.güncellendi)}</span></details></div>`;
 }
 
 function scoreCard(z) {
-  return `<div class="sel"><div class="h"><div><b>${esc(z.ev)} – ${esc(z.deplasman)}</b><br><span class="muted">${esc(z.lig)} · ${fmtTime(z.başlama)} · ${esc(z.model)}</span></div></div>
+  return `<div class="sel"><div class="h"><div><b>${esc(z.ev)} – ${esc(z.deplasman)}</b><br><span class="muted">${esc(z.lig)} · ${fmtKick(z)} · ${esc(z.model)}</span></div></div>
     <div style="margin-top:6px"><span class="muted">Maç sonu:</span> ${z.maç_sonu_ilk3.map((x) => `<span class="scorebox"><b>${esc(x.skor)}</b> ${pct(x.olasılık, 0)}</span>`).join("")}</div>
     <div><span class="muted">İlk yarı:</span> ${z.ilk_yarı_ilk3.map((x) => `<span class="scorebox"><b>${esc(x.skor)}</b> ${pct(x.olasılık, 0)}</span>`).join("")}</div>
     <ul>${z.gerekçeler.map((x) => `<li>${esc(x)}</li>`).join("")}<li>${esc(z.belirsizlik)}</li></ul></div>`;
 }
 
-function couponCard(c) {
-  if (c.durum !== "üretildi") return `<div class="sel"><b>En az ${c.hedef_oran} oran</b><p class="muted">Üretilmedi: ${esc(c.neden)}</p></div>`;
-  return `<div class="sel"><div class="h"><b>En az ${c.hedef_oran} oran</b><div style="text-align:right">Toplam oran <b>${c.toplam_oran.toFixed(2)}</b><div class="p">${pct(c.birleşik_olasılık, 1)}</div></div></div>
-    <div class="muted">Birleşik olasılık (model) ${pct(c.birleşik_olasılık, 1)} · belirsizlik aralığı ${pct(c.olasılık_aralığı[0], 1)}–${pct(c.olasılık_aralığı[1], 1)}${c.piyasaya_göre_birleşik_olasılık != null ? ` · piyasaya göre ${pct(c.piyasaya_göre_birleşik_olasılık, 1)}` : ""}</div>
+function histText(h) {
+  if (!h || !h.n) return `<span class="muted">Bu kategoride henüz sonuçlanmış kupon yok.</span>`;
+  return `Geçmiş: ${h.n} kupon, ${Math.round(h.isabet * h.n)} tuttu (%${Math.round(100 * h.isabet)}); ortalama birleşik olasılık %${Math.round(100 * h.ort_olasılık)} · parasız birim sonuç ${h.parasız_simülasyon_birim_getiri}`;
+}
+function couponCard(c, full = true) {
+  if (c.durum !== "üretildi") return `<div class="sel"><b>${esc(c.kategori || `${c.hedef_oran} oran`)}</b><p class="muted">Bugün üretilmedi: ${esc(c.neden)}</p><p class="muted">${histText(c.geçmiş)}</p></div>`;
+  const started = c.ayaklar.some((l) => !notStarted(l));
+  return `<div class="sel"><div class="h"><div><b>${esc(c.kategori || "")}</b><br><span class="muted">${c.ayaklar.length} maç${c.kaydedildi ? ` · kaydedildi ${fmtStamp(c.kaydedildi)}` : ""}${started ? ' · <span class="warn">bazı maçlar başladı</span>' : ""}</span></div>
+      <div style="text-align:right">Toplam oran <b>${c.toplam_oran.toFixed(2)}</b></div></div>
+    <div class="kv"><div><div class="k">Model birleşik olasılığı</div><b>${pct(c.birleşik_olasılık, 1)}</b></div>
+      <div><div class="k">Piyasaya göre</div>${pct(c.piyasaya_göre_birleşik_olasılık, 1)}</div>
+      <div><div class="k">Belirsizlik aralığı</div>${pct(c.olasılık_aralığı[0], 1)}–${pct(c.olasılık_aralığı[1], 1)}</div></div>
     <ol style="margin:8px 0 0 18px;padding:0">${c.ayaklar.map((l) => `<li style="margin:0 0 6px"><b>${esc(l.ev)} – ${esc(l.deplasman)}</b> · <b>${esc(l.seçenek)}</b>
-      <br><span class="muted">${esc(l.lig)} · ${fmtTime(l.başlama)} · model ${pct(l.olasılık, 0)} · oran ${l.piyasa_oranı.toFixed(2)}</span></li>`).join("")}</ol>
-    <p class="muted">Bağımlılıklar: ${c.bağımlılıklar.map(esc).join(" ")}</p></div>`;
+      <br><span class="muted">${esc(l.lig)} · ${fmtKick(l)} · model ${pct(l.olasılık, 0)} · piyasa ${pct(l.piyasa_olasılığı, 0)} · oran ${l.piyasa_oranı.toFixed(2)}</span></li>`).join("")}</ol>
+    ${full ? `<details><summary>Gerekçeler, belirsizlik ve bağımlılık</summary>
+      ${c.gerekçeler ? `<ul>${c.gerekçeler.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+      ${c.riskler ? `<b style="font-size:13px">Riskler</b><ul>${c.riskler.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+      <b style="font-size:13px">Bağımlılık</b><ul>${c.bağımlılıklar.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+      <p class="muted">Seçenekler model ile piyasanın uyumlu olduğu tercihlerden yapıldığı için model birleşik olasılığı piyasa değerinden biraz yüksek çıkma eğilimindedir; geçmişte piyasa modelden isabetliydi.</p></details>` : ""}
+    <p class="muted">${histText(c.geçmiş)}</p></div>`;
 }
 
 function headerText(b) {
   const lg = Object.entries(b.ligler);
   const ok = lg.filter(([, v]) => v.durum === "tamam").length;
-  return `<b>Son güncelleme:</b> ${fmtStamp(b.üretildi)} (${ageText(b.üretildi)}) · ${ok}/${lg.length} lig değerlendirildi · ${b.maç_sayısı} maç.<br>
-    <span class="muted">Fikstür ve oranlar: ${esc(b.kaynak.fikstür_ve_oranlar)} (dosya güncellemesi ${fmtStamp(b.kaynak.fikstür_dosyası_güncelleme)}). ${esc(b.kaynak.oran_notu)} ${esc(b.kaynak.saat_notu)}</span>`;
+  const ot = b.kaynak.oran_zamanı || b.kaynak.fikstür_dosyası_güncelleme;
+  const oh = hoursAgo(ot);
+  return `<b>Son güncelleme:</b> ${fmtStamp(b.üretildi)} (${sinceText(b.üretildi)}) · ${ok}/${lg.length} lig · ${b.maç_sayısı} maç.<br>
+    <span class="muted">Fikstür ve oranlar: ${esc(b.kaynak.fikstür_ve_oranlar)}. Oranlar ${fmtStamp(ot)} tarihli piyasa ortalamasıdır</span>${oh != null && oh > OLD_ODDS_H ? ` <span class="warn">(${sinceText(ot)}; güncel değil, başlama saatine kadar değişmiş olabilir)</span>` : ""}.`;
 }
 
+const mainList = (b) => b.seçenekler.filter((s) => s.ana_liste && notStarted(s));
+
 async function renderHome() {
+  document.querySelectorAll("#homeQuick button").forEach((x) => x.addEventListener("click", () => {
+    if (x.dataset.go === "skor") { $("skorCard").scrollIntoView({ behavior: "smooth" }); return; }
+    showView(x.dataset.go); history.replaceState(null, "", "#" + x.dataset.go);
+    if (x.dataset.sub) setBulletinTab(x.dataset.sub);
+  }));
   try {
     const b = await loadBulletin();
     $("homeHead").innerHTML = headerText(b);
-    const sels = b.seçenekler;
-    const best = Object.values(sels.reduce((a, s) => ((a[s.match_id] = a[s.match_id] && a[s.match_id].olasılık >= s.olasılık ? a[s.match_id] : s), a), {}))
-      .filter((s) => s.veri_yeterliliği !== "düşük").sort((a, c) => c.olasılık - a.olasılık).slice(0, 6);
-    $("homeStats").innerHTML = [["Değerlendirilen maç", b.maç_sayısı], ["Yayınlanan seçenek", sels.length], ["Olasılığı gösterilmeyen tür", b.gösterilmeyen_türler["doğrulanmayan_türler"].length],
-      ["Canlı veri", b.canlı.durum]].map(([k, v]) => `<div class="stat"><div class="k">${k}</div><div class="big">${esc(v)}</div></div>`).join("");
-    $("homeTop").innerHTML = `<p class="muted">Her maçın en olası doğrulanmış seçeneği (maç başına bir). Tümü için “Günün Bülteni”.</p>` + (best.length ? best.map((s) => selCard(s)).join("") : "<p>Bugün için yeterli verili maç yok.</p>");
-    $("homeScores").innerHTML = b.skor_tahminleri.length ? b.skor_tahminleri.map(scoreCard).join("") : "<p>Bugün skor tahmini koşullarını (yeterli veri, uyumlu modeller) sağlayan maç yok.</p>";
-    $("homeCoupons").innerHTML = b.kombinasyonlar.map(couponCard).join("");
-    $("topInfo").textContent = `İstatistiksel araştırma ve parasız simülasyon · son güncelleme ${ageText(b.üretildi)}. Kesin sonuç veya garanti sunulmaz.`;
+    // Maç başına bir, güvenilirliği düşük olmayan, oranlı tercihler; olasılığa göre ilk 5.
+    const best = Object.values(mainList(b).filter((s) => s.model_güvenilirliği && s.model_güvenilirliği.düzey !== "düşük" && s.veri_yeterliliği !== "düşük")
+      .reduce((a, s) => ((a[s.match_id] = a[s.match_id] && a[s.match_id].olasılık >= s.olasılık ? a[s.match_id] : s), a), {}))
+      .sort((a, c) => c.olasılık - a.olasılık).slice(0, 5);
+    $("homeTop").innerHTML = `<p class="muted">Yalnızca gerçek piyasa oranı (≥1,30) olan, başlamamış maçlardan; maç başına bir. Tamamı ve filtreler “Günün bülteni”nde.</p>` +
+      (best.length ? best.map((s) => selCard(s)).join("") : "<p>Şu an bu koşulları sağlayan başlamamış maç yok.</p>");
+    const sc = b.skor_tahminleri.filter(notStarted);
+    $("homeScores").innerHTML = sc.length ? sc.map(scoreCard).join("") : "<p>Şu an skor tahmini koşullarını (yeterli veri, uyumlu modeller) sağlayan başlamamış maç yok.</p>";
+    $("homeCoupons").innerHTML = b.kombinasyonlar.map((c) => couponCard(c, false)).join("");
+    $("topInfo").textContent = `İstatistiksel araştırma ve parasız simülasyon · son güncelleme ${sinceText(b.üretildi)}. Kesin sonuç veya garanti sunulmaz.`;
   } catch (e) { ["homeHead", "homeTop", "homeScores", "homeCoupons"].forEach((id) => ($(id).innerHTML = `<p class="warn">${esc(e.message)}</p>`)); }
+  loadLive().then((d) => { $("homeLive").innerHTML = liveHeadline(d) + ` <a href="#canli">Ayrıntı →</a>`; })
+    .catch(() => { $("homeLive").innerHTML = "<p class='muted'>Canlı veri sunucusuna ulaşılamadı.</p>"; });
+  loadPerf().then((p) => {
+    const rows = [["Bütün tekli tahminler", p.tekil && p.tekil.tüm_zamanlar], ["Oranlı tercih listesi", p.ana_liste && p.ana_liste.tüm_zamanlar]].filter(([, v]) => v && v.n);
+    $("homePerf").innerHTML = (rows.length ? rows.map(([k, v]) => `<div>${k}: ${v.n} sonuçlandı · gerçekleşme %${Math.round(100 * v.isabet)} (ortalama olasılık %${Math.round(100 * v.ort_olasılık)})</div>`).join("") : "<p class='muted'>Henüz sonuçlanmış tahmin yok.</p>") +
+      ` <a href="#performans">Tüm performans →</a>`;
+  }).catch(() => { $("homePerf").innerHTML = "<p class='muted'>Henüz performans kaydı yok.</p>"; });
+}
+window.addEventListener("hashchange", () => showView((location.hash || "#anasayfa").slice(1)));
+
+function fillSelect(id, vals) { const cur = $(id).value; $(id).innerHTML = `<option value="">Tümü</option>` + vals.map((v) => `<option>${esc(v)}</option>`).join(""); $(id).value = cur; }
+function setBulletinTab(t) {
+  document.querySelectorAll("#bSub button").forEach((x) => x.classList.toggle("on", x.dataset.b === t));
+  $("bListWrap").hidden = t !== "liste";
+  $("bAnalyses").hidden = t !== "analiz";
 }
 
-function fillSelect(id, vals) { $(id).innerHTML = `<option value="">Tümü</option>` + vals.map((v) => `<option>${esc(v)}</option>`).join(""); }
+function analysisCard(m) {
+  if (m.durum !== "tamam") return `<details class="sel"><summary><b>${esc(m.ev)} – ${esc(m.deplasman)}</b> <span class="muted">${esc(m.lig)} · ${fmtKick(m)} · yetersiz veri</span></summary><p class="muted">Bu maç için olasılık üretilmedi (takımların yeterli geçmiş maçı yok).</p></details>`;
+  const t = m.temel || {}, sk = m.skor || {};
+  const rows = m.seçenekler.map((s) => ({ sonuç: s.seçenek, tür: s.tür, "model olasılığı": pct(s.olasılık, 0), "piyasa oranı": s.piyasa_oranı ? s.piyasa_oranı.toFixed(2) : "yok", belirsizlik: s.belirsizlik_düzeyi }));
+  return `<details class="sel"><summary><b>${esc(m.ev)} – ${esc(m.deplasman)}</b> <span class="muted">${esc(m.lig)} · ${fmtKick(m)} · veri ${esc(m.veri_yeterliliği)}</span></summary>
+    <div class="kv"><div><div class="k">Güç puanı</div>${Math.round(t.elo_ev)} – ${Math.round(t.elo_dep)}</div><div><div class="k">Gol beklentisi</div>${t.λ_ev} – ${t.λ_dep}</div>
+      <div><div class="k">Son 5 maç puanı</div>${t.son5_puan_ev} – ${t.son5_puan_dep}</div><div><div class="k">Son 10 attığı/yediği</div>${t.son10_attığı_ev}/${t.son10_yediği_ev} – ${t.son10_attığı_dep}/${t.son10_yediği_dep}</div></div>
+    ${sk.maç_sonu_ilk3 ? `<div class="muted">En olası skorlar: ${sk.maç_sonu_ilk3.map((x) => `${x.skor} (${pct(x.olasılık, 0)})`).join(", ")} · ilk yarı: ${(sk.ilk_yarı_ilk3 || []).map((x) => `${x.skor} (${pct(x.olasılık, 0)})`).join(", ")}</div>` : ""}
+    <p class="muted">Doğrulanmış bütün sonuç türlerinin istatistiksel olasılıkları. Oranı olmayanlar yalnızca burada gösterilir; tercih listesine alınmaz.</p>${table(rows)}</details>`;
+}
 
 async function renderBulletin() {
+  document.querySelectorAll("#bSub button").forEach((x) => x.addEventListener("click", () => setBulletinTab(x.dataset.b)));
   try {
     const b = await loadBulletin();
-    $("bInfo").innerHTML = headerText(b) + `<br><span class="muted">Yalnızca geliştirme verisinde doğrulanmış sonuç türleri gösterilir (log-loss tabandan anlamlı iyi ve kalibrasyon hatası ≤ %3). Varsayılan sıralama olasılığa göredir.</span>`;
-    const sels = b.seçenekler;
-    fillSelect("fLig", [...new Set(sels.map((s) => s.lig))].sort());
-    fillSelect("fTur", [...new Set(sels.map((s) => s.tür))].sort());
-    fillSelect("fGun", [...new Set(sels.map((s) => s.başlama.slice(0, 10)))].sort());
+    $("bInfo").innerHTML = headerText(b) + `<br><span class="muted">Tercih listesinde yalnızca gerçek piyasa oranı 1,30 ve üzeri olan, doğrulanmış ve başlamamış maçlara ait seçenekler yer alır. Piyasa oranı, model olasılığı ve model güvenilirliği ayrı gösterilir.</span>`;
+    const all = mainList(b);
+    fillSelect("fLig", [...new Set(all.map((s) => s.lig))].sort());
+    fillSelect("fTur", [...new Set(all.map((s) => s.seçenek))].sort());
+    const dayKey = (s) => kickoff(s).toLocaleDateString("tr-TR", TR_DAY);
+    fillSelect("fGun", [...new Set(all.slice().sort((a, c) => kickoff(a) - kickoff(c)).map(dayKey))]);
     const draw = () => {
+      const sels = mainList(b);
       const min = Number($("fMin").value) / 100;
       $("fMinV").textContent = "%" + $("fMin").value;
-      let r = sels.filter((s) => s.olasılık >= min && (!$("fLig").value || s.lig === $("fLig").value) && (!$("fTur").value || s.tür === $("fTur").value)
-        && (!$("fGun").value || s.başlama.startsWith($("fGun").value))
-        && (!$("fVeri").value || ($("fVeri").value === "yüksek" ? s.veri_yeterliliği === "yüksek" : s.veri_yeterliliği !== "düşük"))
-        && (!$("fBel").value || ($("fBel").value === "düşük" ? s.belirsizlik_düzeyi === "düşük" : s.belirsizlik_düzeyi !== "yüksek")));
-      r = $("fSira").value === "saat" ? r.sort((a, c) => a.başlama.localeCompare(c.başlama) || c.olasılık - a.olasılık) : r.sort((a, c) => c.olasılık - a.olasılık);
-      $("bList").innerHTML = `<p class="muted">${r.length} seçenek${r.length > 150 ? " (ilk 150 gösteriliyor; filtreleri daraltın)" : ""}.</p>` + r.slice(0, 150).map((s) => selCard(s)).join("");
+      const [olo, ohi] = $("fOran").value ? $("fOran").value.split("-").map(Number) : [0, 1e9];
+      const [hlo, hhi] = $("fSaat").value ? $("fSaat").value.split("-").map(Number) : [0, 24];
+      let r = sels.filter((s) => s.olasılık >= min && s.piyasa_oranı >= olo && s.piyasa_oranı < ohi && (!$("fLig").value || s.lig === $("fLig").value)
+        && (!$("fTur").value || s.seçenek === $("fTur").value) && (!$("fGun").value || dayKey(s) === $("fGun").value)
+        && (() => { const h = kickoff(s).getHours(); return h >= hlo && h < hhi; })()
+        && (!$("fGuv").value || ($("fGuv").value === "yüksek" ? s.model_güvenilirliği.düzey === "yüksek" : s.model_güvenilirliği.düzey !== "düşük")));
+      const k = $("fSira").value;
+      r = k === "saat" ? r.sort((a, c) => kickoff(a) - kickoff(c) || c.olasılık - a.olasılık) : k === "oran" ? r.sort((a, c) => c.piyasa_oranı - a.piyasa_oranı) : r.sort((a, c) => c.olasılık - a.olasılık);
+      $("bList").innerHTML = `<p class="muted">${r.length} tercih${r.length > 120 ? " (ilk 120 gösteriliyor; filtreleri daraltın)" : ""}.</p>` + r.slice(0, 120).map((s) => selCard(s)).join("");
     };
-    ["fMin", "fLig", "fTur", "fGun", "fVeri", "fBel", "fSira"].forEach((id) => $(id).addEventListener("input", draw));
+    ["fMin", "fOran", "fLig", "fTur", "fGun", "fSaat", "fGuv", "fSira"].forEach((id) => $(id).addEventListener("input", draw));
     draw();
+    const ma = (b.maç_analizleri || []).filter(notStarted).sort((a, c) => kickoff(a) - kickoff(c));
+    $("bAnalyses").innerHTML = `<p class="muted">${ma.length} başlamamış maç. Her maçta doğrulanmış bütün sonuç türleri, temel istatistikler ve skor dağılımı.</p>` + ma.map(analysisCard).join("");
     const nl = Object.entries(b.ligler).filter(([, v]) => v.durum !== "tamam").map(([k, v]) => `${k}: ${v.durum} (${v.neden || ""})`);
     const gh = b.gösterilmeyen_türler, lw = Object.entries(gh["ligde_kalibrasyonu_zayıf(ECE>0.05)"] || {});
-    $("bHidden").innerHTML = `<p>Geliştirme verisinde doğrulanmadığı için olasılığı gösterilmeyen türler: ${gh["doğrulanmayan_türler"].map(esc).join(", ") || "yok"}.</p>` +
+    const noOdds = b.seçenekler.filter((s) => !s.ana_liste).length;
+    $("bHidden").innerHTML = `<p>Oranı olmayan veya oranı 1,30'un altında olan ${noOdds} istatistiksel tahmin tercih listesinde gösterilmez; bunlar “Maç analizleri” sekmesindedir (çifte şans, 0,5/1,5 üst gibi yüksek olasılıklı ama düşük oranlı sonuçlar dahil).</p>` +
+      `<p>Geliştirme verisinde doğrulanmadığı için hiç olasılığı gösterilmeyen türler: ${gh["doğrulanmayan_türler"].map(esc).join(", ") || "yok"}.</p>` +
       (lw.length ? `<p>Belirli liglerde kalibrasyonu zayıf olduğu için o liglerde gösterilmeyenler: ${lw.map(([k, v]) => `${esc(k)} (${v.map(esc).join(", ")})`).join(" · ")}</p>` : "") +
       (nl.length ? `<p>Değerlendirilemeyen ligler: ${nl.map(esc).join(" · ")}</p>` : "") +
       (b.ek_ligler ? `<p>Ek ligler (${esc(b.ek_ligler.ülkeler.join(", "))}; ${b.ek_ligler.maç} maç): ${esc(b.ek_ligler.durum)} — ${esc(b.ek_ligler.neden)}</p>` : "") +
-      `<p>Yetersiz veri nedeniyle olasılık üretilmeyen maçlar: ${b.maçlar.filter((m) => m.veri_yeterliliği === "yetersiz").map((m) => esc(m.ev + " – " + m.deplasman)).join(", ") || "yok"}.</p>`;
+      `<p>Başlamış maçlar listeden otomatik çıkarılır.</p>`;
   } catch (e) { $("bList").innerHTML = `<p class="warn">${esc(e.message)}</p>`; }
 }
 
 async function renderCoupons() {
   try {
     const b = await loadBulletin();
-    $("cList").innerHTML = `<p class="muted">Güncellendi: ${fmtStamp(b.üretildi)}. Birleşik olasılık, farklı maçların birbirinden bağımsız olduğu varsayımıyla çarpımdır; aralık her seçeneğin belirsizliğinden gelir.</p>` + b.kombinasyonlar.map(couponCard).join("");
+    $("cList").innerHTML = `<p class="muted">Güncellendi: ${fmtStamp(b.üretildi)}. Gün içindeki ilk kupon kaydedilir ve gün boyunca değişmez; sonuçları Geçmiş Performans'ta değerlendirilir.</p>` + b.kombinasyonlar.map((c) => couponCard(c)).join("");
   } catch (e) { $("cList").innerHTML = `<p class="warn">${esc(e.message)}</p>`; }
 }
 
-// Canlı veri: Cloudflare Workers üzerindeki işçi (API-Football ücretsiz paketi). ?live= ile test adresi verilebilir.
-function liveBase() { return new URLSearchParams(location.search).get("live") || "https://futbol-lab-canli.burhan-r-unlu.workers.dev/"; }
-const pair = (v, f = (x) => x) => (v ? `${v[0] == null ? "–" : f(v[0])} – ${v[1] == null ? "–" : f(v[1])}` : "–");
-function ageText(m) { return m < 1 ? "1 dakikadan az önce" : `${m} dakika önce`; }
+// ---- Canlı analiz (Cloudflare işçisi; kaynak duraklatılmışsa açıkça söylenir) ----
+const pair = (v) => (v ? `${v[0] ?? "–"} – ${v[1] ?? "–"}` : "–");
+const EV_TR = { gol: "gol", kart: "sarı kart", kırmızı: "kırmızı kart", değişiklik: "oyuncu değişikliği", diğer: "olay" };
+function liveHeadline(d) {
+  if (d.kaynak_durumu && d.kaynak_durumu !== "etkin") return `<p class="bad"><b>Canlı veri şu an kapalı.</b> ${esc(d.kaynak_nedeni || d.neden || "")}</p>`;
+  const n = (d.matches || []).length;
+  return n ? `<p>${n} maç izleniyor · son veri ${minutesText(Math.round((Date.parse(d.şimdi) - Date.parse(d.polled_at)) / 60000))} alındı.</p>` : `<p>${esc(d.durum === "tamam" ? "İzlenen liglerde şu an devam eden maç yok." : d.durum || "Devam eden maç yok.")}</p>`;
+}
 function liveCard(m) {
   const c = m.canlı;
   let h = `<div class="sel"><div class="h"><div><b>${esc(m.ev)} ${m.skor[0]} – ${m.skor[1]} ${esc(m.deplasman)}</b><br><span class="muted">${esc(m.ülke)} · ${esc(m.lig)}</span></div>
-    <div style="text-align:right"><span class="tag">${esc(m.durum === "HT" ? "devre arası" : m.dakika + ". dk")}</span></div></div>
-    <div class="muted">Skor ve olaylar ${ageText(m.veri_yaşı_dk)} alındı${m.veri_yaşı_dk > 20 ? ' · <span class="warn">güncel değil</span>' : ""}.</div>`;
+    <div style="text-align:right"><span class="tag">${esc(m.durum === "devre arası" ? "devre arası" : m.dakika + ". dk")}</span></div></div>
+    <div class="muted">Skor ve olaylar ${minutesText(m.veri_yaşı_dk)} alındı${m.veri_yaşı_dk > 20 ? ' · <span class="warn">güncel değil</span>' : ""}.</div>`;
   if (c) {
-    const p = c["ev/beraberlik/deplasman"];
-    h += `<div style="display:flex;gap:12px;margin:8px 0;flex-wrap:wrap"><div><span class="muted">Ev</span><div class="p">${pct(p[0], 0)}</div></div><div><span class="muted">Beraberlik</span><div class="p">${pct(p[1], 0)}</div></div>
-      <div><span class="muted">Deplasman</span><div class="p">${pct(p[2], 0)}</div></div><div><span class="muted">Kalan sürede gol</span><div class="p">${pct(c.kalan_sürede_gol, 0)}</div></div></div>
-      <div class="muted">Maç sonu en olası skorlar: ${c.en_olası_skorlar.map((x) => `${x.skor} (${pct(x.olasılık, 0)})`).join(", ")}</div>
-      ${m.maç_öncesi_1x2 ? `<div class="muted">Maç öncesi beklenti: ev ${pct(m.maç_öncesi_1x2[0], 0)} · X ${pct(m.maç_öncesi_1x2[1], 0)} · dep ${pct(m.maç_öncesi_1x2[2], 0)}</div>` : ""}
-      <details><summary>Gerekçeler</summary><ul>${c.gerekçe.map((x) => `<li>${esc(x)}</li>`).join("")}</ul><p class="muted">${esc(c.not)}</p></details>`;
+    const p = c["ev/beraberlik/deplasman"], pre = c.maç_öncesi, ng = c.sonraki_gol;
+    h += `<div class="kv"><div><div class="k">Ev</div><b>${pct(p[0], 0)}</b>${pre ? ` <span class="muted">(önce ${pct(pre[0], 0)})</span>` : ""}</div>
+      <div><div class="k">Beraberlik</div><b>${pct(p[1], 0)}</b>${pre ? ` <span class="muted">(önce ${pct(pre[1], 0)})</span>` : ""}</div>
+      <div><div class="k">Deplasman</div><b>${pct(p[2], 0)}</b>${pre ? ` <span class="muted">(önce ${pct(pre[2], 0)})</span>` : ""}</div>
+      <div><div class="k">Kalan sürede gol</div><b>${pct(c.kalan_sürede_gol, 0)}</b></div></div>
+      ${ng ? `<div class="muted">Sonraki gol: ${esc(m.ev)} ${pct(ng[0], 0)} · gol olmaz ${pct(ng[1], 0)} · ${esc(m.deplasman)} ${pct(ng[2], 0)}</div>` : ""}
+      <div class="muted">Maç sonu skor dağılımı: ${(c.skor_dağılımı || c.en_olası_skorlar).slice(0, 5).map((x) => `${x.skor} (${pct(x.olasılık, 0)})`).join(", ")}</div>
+      <details><summary>Olasılıklar neden değişti?</summary><ul>${c.gerekçe.map((x) => `<li>${esc(x)}</li>`).join("")}</ul><p class="muted">${esc(c.not)}</p></details>`;
   }
   const st = m.istatistik;
-  if (st) h += `<details><summary>Maç istatistikleri (${ageText(st.yaş_dk)} alındı)</summary>${table(Object.entries(st).filter(([k]) => !["alındı", "yaş_dk"].includes(k)).map(([k, v]) => ({ ölçüt: k, ev: v[0] ?? "–", deplasman: v[1] ?? "–" })))}</details>`;
+  if (st) h += `<details><summary>Maç istatistikleri (${minutesText(st.yaş_dk)} alındı)</summary>${table(Object.entries(st).filter(([k]) => !["alındı", "yaş_dk"].includes(k)).map(([k, v]) => ({ ölçüt: k, ev: v[0] ?? "–", deplasman: v[1] ?? "–" })))}</details>`;
   h += `<div class="muted">Kart: sarı ${pair(m.sarı)}, kırmızı ${pair(m.kırmızı)} · Oyuncu değişikliği ${pair(m.değişiklik)}</div>`;
-  const ev = (m.olaylar || []).filter((e) => e.tür !== "subst" || true);
-  if (ev.length) h += `<details><summary>Olaylar (${ev.length})</summary><ul>${ev.map((e) => `<li>${esc(e.dk)}' ${esc(e.takım)} · ${esc(e.tür === "subst" ? "değişiklik" : e.tür === "Card" ? "kart" : e.tür === "Goal" ? "gol" : e.tür)} ${esc(e.ayrıntı)} ${esc(e.oyuncu)}</li>`).join("")}</ul></details>`;
-  if (m.eksik_oyuncular && m.eksik_oyuncular.length) h += `<details><summary>Sakat / cezalı oyuncular (${m.eksik_oyuncular.length})</summary><ul>${m.eksik_oyuncular.map((x) => `<li>${esc(x.takım)}: ${esc(x.oyuncu)} — ${esc(x.neden)}</li>`).join("")}</ul><p class="muted">Bilgi amaçlıdır; olasılığa katılmaz (yaklaşan maçlar için kadro verisiyle doğrulanmış bir model henüz yok).</p></details>`;
+  if ((m.olaylar || []).length) h += `<details><summary>Olaylar (${m.olaylar.length})</summary><ul>${m.olaylar.map((e) => `<li>${esc(e.dk)}' ${esc(e.takım)} · ${esc(EV_TR[e.tür] || e.tür)} ${esc(e.ayrıntı)} ${esc(e.oyuncu)}</li>`).join("")}</ul></details>`;
+  if (m.eksik_oyuncular && m.eksik_oyuncular.length) h += `<details><summary>Sakat / cezalı oyuncular (${m.eksik_oyuncular.length})</summary><ul>${m.eksik_oyuncular.map((x) => `<li>${esc(x.takım)}: ${esc(x.oyuncu)} — ${esc(x.neden)}</li>`).join("")}</ul><p class="muted">Bilgi amaçlıdır; olasılığa katılmaz.</p></details>`;
   if (m.eksikler.length) h += `<div class="warn" style="font-size:13px;margin-top:6px">${m.eksikler.map(esc).join("<br>")}</div>`;
   return h + "</div>";
 }
@@ -162,63 +245,71 @@ function liveCard(m) {
 async function renderLive() {
   let h = "";
   try {
-    const r = await fetch(liveBase() + "live", { cache: "no-store" });
-    const d = await r.json();
-    const ago = d.güncellendi ? Math.round((Date.parse(d.şimdi) - Date.parse(d.güncellendi)) / 60000) : null;
-    h += `<p class="muted">Kaynak: ${esc(d.kaynak || "API-Football")}. Veriler ${d.aralık_dk ? `yaklaşık her ${d.aralık_dk} dakikada` : "maç saatlerinde"} otomatik alınır (ücretsiz paket: günde 100 sorgu; bugün kalan ${d.bütçe ? d.bütçe.kalan : "?"}).
-      Bu yüzden ekran anlık değildir; her maçta verinin kaç dakika önce alındığı yazar.${ago != null ? ` Son yoklama: ${ageText(ago)}.` : ""}</p>`;
-    if (d.anahtar !== "tanımlı") h += `<p class="bad"><b>Canlı veri henüz bağlı değil:</b> API anahtarı işçiye eklenmemiş.</p>`;
-    const ms = d.matches || [];
-    if (!ms.length) h += `<p>${esc(d.durum === "tamam" ? "İzlenen liglerde şu an devam eden maç yok." : d.durum || "İzlenen liglerde şu an devam eden maç yok.")}</p>`;
-    else h += ms.slice().sort((a, b) => (b.bülten_eşleşmesi ? 1 : 0) - (a.bülten_eşleşmesi ? 1 : 0) || b.dakika - a.dakika).map(liveCard).join("");
+    const d = await loadLive(true);
+    h += liveHeadline(d);
+    if (d.kaynak_durumu === "etkin") {
+      h += `<p class="muted">Kaynak: ${esc(d.kaynak)}. Veriler ${d.aralık_dk ? `yaklaşık her ${d.aralık_dk} dakikada` : "maç saatlerinde"} otomatik alınır${d.bütçe ? ` (günlük sorgu sınırı ${d.bütçe.günlük}; bugün kalan ${d.bütçe.kalan})` : ""}. Ekran anlık değildir; her maçta verinin kaç dakika önce alındığı yazar.</p>`;
+      h += (d.matches || []).slice().sort((a, c) => (c.bülten_eşleşmesi ? 1 : 0) - (a.bülten_eşleşmesi ? 1 : 0) || c.dakika - a.dakika).map(liveCard).join("");
+    } else {
+      h += `<p>Bu süre içinde canlı olasılık üretilmiyor. Tarihsel maç tekrarları gerçek canlı maç gibi gösterilmez; canlı modelin tarihsel testleri Ayarlar → Araştırma Merkezi'ndedir.</p>`;
+    }
   } catch (e) { h += `<p class="warn">Canlı veri sunucusuna ulaşılamadı (${esc(e.message)}). Bülten ve diğer bölümler etkilenmez.</p>`; }
-  h += `<details><summary>Canlı model nasıl çalışıyor?</summary><ul>
+  h += `<details><summary>Canlı analiz nasıl çalışır?</summary><ul>
     <li>Olasılıklar: maç öncesi gol beklentisi + skor + kırmızı kart + kalan süre. Bu model StatsBomb olay verisiyle dakika dakika yeniden oynatmada sade modelden iyi çıktı.</li>
     <li>Şut, gerçek xG, topa sahip olma ve son 5/10/15 dakika ivmesi gösterilir ama olasılığa katılmaz: yeniden oynatma testinde iyileştirme ayırt edilemedi.</li>
-    <li>İzlenen ligler bültendeki 21 lig. Bültende eşleşmeyen maçta lig ortalaması kullanılır ve bu kartta yazar.</li>
-    <li>Canlı tahminler 15/30/45/60/75/85. dakikalarda kaydedilir ve maç bitince Geçmiş Performans'ta ayrı değerlendirilir.</li></ul></details>`;
+    <li>Gösterilenler: maç sonucu ve maç öncesine göre değişimi, kalan sürede gol, sonraki gol, maç sonu skor dağılımı, değişimin gerekçesi, veri yaşı.</li>
+    <li>Canlı tahminler 15/30/45/60/75/85. dakikalarda kaydedilir ve maç bitince Geçmiş Performans'ta ayrı değerlendirilir.</li>
+    <li>Veri kaynağı değiştirilebilir bir modüldür; kaynak kapalıyken hiçbir dış sorgu yapılmaz.</li></ul></details>`;
   $("liveStatus").innerHTML = h;
 }
 
+// ---- Geçmiş performans ----
 function summaryRows(o) {
   return Object.entries(o || {}).map(([k, v]) => ({ dönem: k.replaceAll("_", " "), n: v.n, "gerçekleşme": v.n ? pct(v.isabet) : "–", "ort. olasılık": v.n ? pct(v.ort_olasılık) : "–", Brier: v.brier ?? "–", "log-loss": v.log_loss ?? "–" }));
 }
+const H3 = (t) => `<h3 style='font-size:15px'>${t}</h3>`;
 
 async function renderPerformance() {
   try {
     const p = await loadPerf();
-    let h = `<p class="muted">Güncellendi: ${fmtStamp(p.güncellendi)}. ${esc(p.not)}</p>`;
-    h += "<h3 style='font-size:15px'>Tekil tahminler</h3>" + table(summaryRows(p.tekil)) + `<p class="muted">Bekleyen (sonucu henüz yayımlanmamış): ${p.bekleyen_tekil ?? 0}</p>`;
-    if (p.kalibrasyon) h += "<h3 style='font-size:15px'>Olasılık dilimlerine göre gerçekleşme</h3><p class='muted'>Model %70 dediğinde gerçekten yaklaşık %70 sıklıkta gerçekleşiyor mu?</p>" +
-      table(p.kalibrasyon.map((c) => ({ dilim: c.dilim, n: c.n, "ort. olasılık": c.n ? pct(c.ort_olasılık) : "–", gerçekleşme: c.n ? pct(c.gerçekleşme) : "–" })));
-    if (p.tekil_tür) h += "<h3 style='font-size:15px'>Sonuç türüne göre</h3>" + table(Object.entries(p.tekil_tür).map(([k, v]) => ({ tür: k, n: v.n, gerçekleşme: pct(v.isabet), "ort. olasılık": pct(v.ort_olasılık), Brier: v.brier })));
+    let h = `<p class="muted">Güncellendi: ${fmtStamp(p.güncellendi)}. ${esc(p.not)} Bekleyen (sonucu henüz yayımlanmamış) tekli tahmin: ${p.bekleyen_tekil ?? 0}.</p>`;
+    h += H3("Oranlı tercih listesi") + (p.ana_liste ? table(summaryRows(p.ana_liste)) : "<p class='muted'>Henüz sonuçlanmış oranlı tercih yok (yeni liste biçimi).</p>");
+    h += H3("Bütün tekli tahminler") + table(summaryRows(p.tekil));
+    if (p.kalibrasyon) h += H3("Model olasılığı aralığına göre") + "<p class='muted'>Model %70 dediğinde gerçekten yaklaşık %70 sıklıkta gerçekleşiyor mu?</p>" +
+      table(p.kalibrasyon.map((c) => ({ dilim: c.dilim, n: c.n, "ort. olasılık": pct(c.ort_olasılık), gerçekleşme: pct(c.gerçekleşme) })));
+    if (p.oran_aralığı) h += H3("Piyasa oranı aralığına göre") + table(p.oran_aralığı.filter((c) => c.n).map((c) => ({ "oran aralığı": c.aralık, n: c.n, "model ort.": pct(c.ort_olasılık), "piyasa ort.": pct(c.piyasa_ort_olasılık), gerçekleşme: pct(c.gerçekleşme), "parasız birim sonuç": c.parasız_birim_sonuç })));
+    if (p.tekil_tür) h += H3("Sonuç türüne göre") + table(Object.entries(p.tekil_tür).map(([k, v]) => ({ tür: k, n: v.n, gerçekleşme: pct(v.isabet), "ort. olasılık": pct(v.ort_olasılık), Brier: v.brier })));
     if (p.tekil_lig) h += "<details><summary>Lige göre</summary>" + table(Object.entries(p.tekil_lig).map(([k, v]) => ({ lig: k, n: v.n, gerçekleşme: pct(v.isabet), "ort. olasılık": pct(v.ort_olasılık), Brier: v.brier }))) + "</details>";
-    h += "<h3 style='font-size:15px'>Simülasyon kombinasyonları</h3>" + (p.kombinasyon && Object.keys(p.kombinasyon).length ?
-      table(Object.entries(p.kombinasyon).map(([k, v]) => ({ kategori: k, n: v.n, tutan: v.n ? pct(v.isabet) : "–", "ort. birleşik olasılık": v.n ? pct(v.ort_olasılık) : "–", "ort. oran": v.ort_toplam_oran, "parasız birim sonuç": v.parasız_simülasyon_birim_getiri }))) : "<p class='muted'>Sonuçlanmış kombinasyon yok.</p>");
-    h += "<h3 style='font-size:15px'>Skor tahminleri</h3>" + (p.skor && p.skor.n ? table([{ n: p.skor.n, "birinci skor isabeti": pct(p.skor.birinci_skor_isabeti), "birinci skor ort. olasılık": pct(p.skor.birinci_skor_ort_olasılık),
-      "ilk üç kapsama": pct(p.skor.ilk_üç_kapsama), "ilk üç ort. olasılık": pct(p.skor.ilk_üç_ort_olasılık), "İY ilk üç kapsama": pct(p.skor.ilk_yarı_ilk_üç_kapsama) }]) : "<p class='muted'>Sonuçlanmış skor tahmini yok.</p>");
+    h += H3("Simülasyon kuponları (3 civarı · 5 civarı · 15 ve üzeri)") + (p.kombinasyon && Object.keys(p.kombinasyon).length ?
+      table(Object.entries(p.kombinasyon).map(([k, v]) => ({ kategori: k, n: v.n, tutan: v.n ? pct(v.isabet) : "–", "ort. birleşik olasılık": v.n ? pct(v.ort_olasılık) : "–", "ort. oran": v.ort_toplam_oran, "parasız birim sonuç": v.parasız_simülasyon_birim_getiri }))) : "<p class='muted'>Sonuçlanmış kupon yok.</p>");
+    h += H3("Skor tahminleri") + (p.skor && p.skor.n ? table([{ n: p.skor.n, "birinci skor isabeti": pct(p.skor.birinci_skor_isabeti), "birinci skor ort. olasılık": pct(p.skor.birinci_skor_ort_olasılık),
+      "ilk üç kapsama": pct(p.skor.ilk_üç_kapsama), "ilk üç ort. olasılık": pct(p.skor.ilk_üç_ort_olasılık), "İY birinci isabet": pct(p.skor.ilk_yarı_birinci_isabet), "İY ilk üç kapsama": pct(p.skor.ilk_yarı_ilk_üç_kapsama) }]) : "<p class='muted'>Sonuçlanmış skor tahmini yok.</p>");
     const cl = p.canlı || {};
-    h += "<h3 style='font-size:15px'>Canlı tahminler</h3>" + (cl.durum === "tamam" ?
+    h += H3("Canlı tahminler") + (cl.durum === "tamam" ?
       table([["tümü", cl.tüm], ...Object.entries(cl.kontrol_dakikası || {})].map(([k, v]) => ({ kontrol: k, n: v.n, "1X2 isabet": pct(v.isabet), RPS: v.RPS, Brier: v.Brier, "log-loss": v.log_loss, "skor ilk üç kapsama": pct(v.skor_ilk3_kapsama) }))) +
       `<p class="muted">${esc(cl.not)} Bekleyen: ${cl.bekleyen ?? 0}.</p>` : `<p class="muted">${esc(cl.not || "Canlı kayıt yok.")}</p>`);
-    if (p.son_sonuçlananlar && p.son_sonuçlananlar.length) h += "<details><summary>Son sonuçlanan tekil tahminler</summary>" +
-      table(p.son_sonuçlananlar.slice().reverse().map((r) => ({ saat: fmtTime(r.başlama), maç: `${r.ev} – ${r.deplasman}`, seçenek: r.seçenek, olasılık: pct(r.olasılık, 0), sonuç: r.y ? "tuttu" : "tutmadı" }))) + "</details>";
+    if (p.hata_sınıfları) h += H3("Başarısız tahminlerin sınıflandırması") + table(Object.entries(p.hata_sınıfları).map(([k, v]) => ({ sınıf: k, adet: v }))) + `<p class="muted">${esc(p.hata_sınıfları_not)}</p>`;
+    if (p.son_sonuçlananlar && p.son_sonuçlananlar.length) h += "<details><summary>Son sonuçlanan tekli tahminler (başarısızlar dahil)</summary>" +
+      table(p.son_sonuçlananlar.slice().reverse().map((r) => ({ saat: fmtKick(r), maç: `${r.ev} – ${r.deplasman}`, seçenek: r.seçenek, olasılık: pct(r.olasılık, 0), sonuç: r.y ? "tuttu" : "tutmadı" }))) + "</details>";
     $("pOut").innerHTML = h;
   } catch (e) { $("pOut").innerHTML = `<p class="warn">${esc(e.message)}</p>`; }
 }
 
 async function renderSettings() {
-  let h = `<p>Bu sitede veri yükleme, maç seçme veya elle hesaplama gerekmez. Bülten, kombinasyonlar ve performans GitHub Actions'ta otomatik üretilir ve kaydedilir.</p>`;
+  let h = `<p>Bu sitede veri yükleme, maç seçme veya elle hesaplama gerekmez. Bülten, kuponlar ve performans GitHub Actions'ta otomatik üretilir ve kaydedilir.</p>`;
   try {
     const b = await loadBulletin();
-    h += table([{ ayar: "Son bülten", değer: `${fmtStamp(b.üretildi)} (${ageText(b.üretildi)})` }, { ayar: "Kod sürümü", değer: b.kod },
-      { ayar: "Fikstür ve oran kaynağı", değer: `${b.kaynak.fikstür_ve_oranlar} · dosya güncellemesi ${fmtStamp(b.kaynak.fikstür_dosyası_güncelleme)}` },
-      { ayar: "Canlı veri", değer: b.canlı.durum }, { ayar: "Değerlendirilen ligler", değer: Object.keys(b.ligler).length }]);
+    let live = "bilinmiyor";
+    try { const d = await loadLive(); live = d.kaynak_durumu === "etkin" ? `etkin (${d.kaynak})` : `${d.kaynak_durumu}: ${d.kaynak_nedeni || ""}`; } catch { /* ulaşılamadı */ }
+    h += table([{ ayar: "Son bülten", değer: `${fmtStamp(b.üretildi)} (${sinceText(b.üretildi)})` }, { ayar: "Kod sürümü", değer: b.kod },
+      { ayar: "Fikstür ve oran kaynağı", değer: `${b.kaynak.fikstür_ve_oranlar} · oranlar ${fmtStamp(b.kaynak.oran_zamanı || b.kaynak.fikstür_dosyası_güncelleme)}` },
+      { ayar: "Canlı veri", değer: live }, { ayar: "Değerlendirilen ligler", değer: Object.keys(b.ligler).length }]);
   } catch (e) { h += `<p class="warn">${esc(e.message)}</p>`; }
   $("setOut").innerHTML = h;
   $("rcLinks").innerHTML = [...document.querySelectorAll("#rcNav button")].map((b) => `<button data-go="${b.dataset.view}">${esc(b.textContent)}</button>`).join("");
   $("rcLinks").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { showView(b.dataset.go); history.replaceState(null, "", "#" + b.dataset.go); }));
 }
 
-// Canlı ekran açıkken 2 dakikada bir sessizce yenilenir (işçinin kendi yoklama aralığı 15–60 dk'dır).
+// Canlı ekran açıkken 2 dakikada bir sessizce yenilenir; bültende başlamış maçlar her dakika listeden düşer.
 setInterval(() => { const el = $("liveStatus"); if (el && el.offsetParent !== null) renderLive(); }, 120000);
+setInterval(() => { const el = $("bList"); if (el && el.offsetParent !== null) $("fMin").dispatchEvent(new Event("input")); }, 60000);

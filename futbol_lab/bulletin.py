@@ -275,6 +275,31 @@ def model_label(sel: str, m: dict) -> str:
     return "son 10 maç ortalaması + negatif binom"
 
 
+MIN_ODDS = 1.30  # ana listede bundan düşük oranlı seçenek gösterilmez (yüksek isabet görüntüsünü yapay biçimde şişirir)
+
+
+def reliability(sel: str, m: dict, v: dict, lig_ece, ul: str) -> dict:
+    """Model güvenilirliği: olasılıktan AYRI bir bilgi. Doğrulama türü, ligdeki kalibrasyon ve belirsizlikten."""
+    notes, score = [], 0
+    if sel in RESULT_TYPES:
+        st = str(m.get("lig_sürüm_durumu", ""))
+        if "sınanmadı" in st:
+            notes.append("Bu ligde maç sonucu modeli kilitli sette sınanmadı (yalnızca geçmiş sezon doğrulaması)."); score -= 1
+        else:
+            notes.append("Maç sonucu modeli bu ligde ön kayıtlı kilitli sette doğrulandı."); score += 1
+    else:
+        notes.append("Tür ön kayıtlı onay testinde (2025/26, 15 lig) doğrulandı." if sel in GOAL_TYPES else "Tür geçmiş sezonlarda (2022/23–2024/25) doğrulandı.")
+    if lig_ece is not None:
+        notes.append(f"Bu ligdeki kalibrasyon sapması (ECE) {lig_ece:.3f}."); score += 1 if lig_ece <= 0.03 else 0
+    if ul == "yüksek":
+        score -= 1; notes.append("Modeller arası ayrılık / kalibrasyon belirsizliği yüksek.")
+    elif ul == "düşük":
+        score += 1
+    if m["veri_yeterliliği"] == "düşük":
+        score -= 1; notes.append("Takımların bu sezon az maçı var.")
+    return {"düzey": "yüksek" if score >= 2 else "orta" if score >= 0 else "düşük", "açıklama": notes}
+
+
 def build_selections(matches: list, validation: dict, odds: dict, now_iso: str) -> tuple[list, list]:
     """Yayınlanan seçenekler (yalnızca doğrulanmış türler) ve doğrulanmadığı için olasılığı gösterilmeyen türler."""
     types = validation.get("türler", {})
@@ -296,7 +321,11 @@ def build_selections(matches: list, validation: dict, odds: dict, now_iso: str) 
             mp = o.get("_p", {}).get(sel)
             why, risk = reasons_for(sel, m, p, mp)
             u, ul = uncertainty(sel, m, v)
-            rows.append({"match_id": m["match_id"], "lig": m["lig"], "başlama": m["başlama"], "ev": m["ev"], "deplasman": m["deplasman"],
+            rel = reliability(sel, m, v, lig_ece, ul)
+            main = bool(mo) and mo >= MIN_ODDS
+            rows.append({"match_id": m["match_id"], "lig": m["lig"], "başlama": m["başlama"], "başlama_utc": m.get("başlama_utc"), "ev": m["ev"], "deplasman": m["deplasman"],
+                         "ana_liste": main, "ana_liste_dışı_nedeni": None if main else ("piyasa oranı yok" if not mo else f"oran {mo:.2f} < {MIN_ODDS:.2f} (çok düşük)"),
+                         "model_güvenilirliği": rel, "oran_zamanı": o.get("_zaman") if mo else None,
                          "seçenek": sel, "tür": category(sel), "olasılık": round(p, 4), "piyasa_oranı": mo, "piyasa_olasılığı": None if mp is None else round(mp, 4),
                          "oran_kaynağı": o.get("_kaynak") if mo else None, "gerekçeler": why, "riskler": risk,
                          "belirsizlik": round(u, 3), "belirsizlik_düzeyi": ul, "veri_yeterliliği": m["veri_yeterliliği"],
@@ -307,53 +336,105 @@ def build_selections(matches: list, validation: dict, odds: dict, now_iso: str) 
                   "ligde_kalibrasyonu_zayıf(ECE>0.05)": {k: sorted(v) for k, v in sorted(hidden_league.items())}}
 
 
-def coupons(selections: list, targets=(3.0, 5.0, 15.0), pool: int = 60, max_legs: int = 6, max_gap: float = 0.07) -> list:
-    """Parasız simülasyon kombinasyonları: yalnızca GERÇEK piyasa oranı olan ve doğrulanmış seçenekler, maç başına
-    en fazla bir seçenek. Toplam oran ≥ hedef koşuluyla birleşik olasılığı en yüksek kombinasyon (ışın araması).
-    Birleşik olasılık farklı maçların bağımsızlığı varsayımıyla çarpımdır."""
-    # Model ile piyasanın belirgin ayrıştığı seçenekler dışlanır: geçmişte piyasa modelden isabetliydi, ayrışma çoğunlukla model hatasıdır.
-    cand = [s for s in selections if s.get("piyasa_oranı") and s["veri_yeterliliği"] != "düşük" and s["belirsizlik_düzeyi"] != "yüksek"
-            and s.get("piyasa_olasılığı") is not None and abs(s["olasılık"] - s["piyasa_olasılığı"]) <= max_gap]
+COUPON_CATEGORIES = (  # yaklaşık hedefler: katı sınır değil, kabul aralığı
+    {"ad": "3 oran civarı", "hedef": 3.0, "aralık": (2.6, 3.8)},
+    {"ad": "5 oran civarı", "hedef": 5.0, "aralık": (4.2, 6.5)},
+    {"ad": "15 oran ve üzeri", "hedef": 15.0, "aralık": (12.5, 30.0)},
+)
+# Aynı gün oynanan maçların sonuçları arasındaki ölçülen bağımlılık (research/coupon_dependence.py, 42.547 maç, geliştirme verisi).
+DEPENDENCE = {"aynı_lig": {"MS": (-0.0045, 0.0061), "gol": (-0.0092, 0.0009)}, "farklı_lig": {"MS": (-0.0027, 0.0007), "gol": (-0.0001, 0.003)}}
+
+
+def joint_with_dependence(legs: list, rho_pick) -> float:
+    """İkili düzeltme: P ≈ Πp · Π_{i<j}(1 + ρ_ij·√((1−p_i)(1−p_j)/(p_i p_j))). ρ=0 bağımsızlıktır."""
+    ps = [l["olasılık"] for l in legs]
+    out = float(np.prod(ps))
+    for i in range(len(legs)):
+        for j in range(i + 1, len(legs)):
+            rho = rho_pick(legs[i], legs[j])
+            out *= max(0.0, 1 + rho * np.sqrt((1 - ps[i]) * (1 - ps[j]) / (ps[i] * ps[j])))
+    return out
+
+
+def _dep_range(a: dict, b: dict, which: int) -> float:
+    same = "aynı_lig" if a["lig"] == b["lig"] and str(a["başlama"])[:10] == str(b["başlama"])[:10] else "farklı_lig"
+    kind = "MS" if a["seçenek"].startswith("MS") and b["seçenek"].startswith("MS") else "gol"
+    return DEPENDENCE[same][kind][which]
+
+
+def coupons(selections: list, categories=COUPON_CATEGORIES, pool: int = 80, max_legs: int = 6, max_gap: float = 0.07,
+            min_odds: float = MIN_ODDS, max_per_league: int = 2, min_legs: int = 2, history: dict | None = None, fixed: dict | None = None) -> list:
+    """Parasız simülasyon kombinasyonları.
+    * Yalnızca GERÇEK piyasa oranı olan, oranı ≥ min_odds, doğrulanmış, verisi yeterli, belirsizliği yüksek olmayan ve
+      model–piyasa farkı ≤ max_gap olan seçenekler.
+    * Bir karşılaşma TÜM kuponlarda en fazla bir kez kullanılır (aynı maçın başka sonuç türü de tekrar sayılır).
+    * En az iki ayak; hedef aralıktaki kombinasyonlar arasından model birleşik olasılığı en yüksek olan seçilir. Her ek ayak olasılığı
+      düşürdüğünden ve oranı 1,30'dan düşük ayak kabul edilmediğinden, yalnızca oranı doldurmak için eklenen gereksiz ayak seçilmez
+      (bir ayak çıkarıldığında hâlâ aralıkta kalan kombinasyon daha olasıdır ve onun yerine o seçilir).
+    * Kombinasyon kurulamazsa üretilmez; kategori sayısını doldurmak için zorlanmaz."""
+    cand = [s for s in selections if s.get("piyasa_oranı") and s["piyasa_oranı"] >= min_odds and s["veri_yeterliliği"] != "düşük"
+            and (s.get("model_güvenilirliği") or {}).get("düzey") != "düşük"
+            and s["belirsizlik_düzeyi"] != "yüksek" and s.get("piyasa_olasılığı") is not None and abs(s["olasılık"] - s["piyasa_olasılığı"]) <= max_gap]
     cand = sorted(cand, key=lambda s: -s["olasılık"])[:pool]
+    fixed = fixed or {}
+    # Bugün daha önce kaydedilmiş kuponlar değişmez: aynen gösterilir ve maçları diğer kategorilerde kullanılmaz.
+    used_matches: set = {l["match_id"] for c in fixed.values() for l in c["ayaklar"]}
     out = []
-    for t in targets:
-        beams = [((), 1.0, 1.0)]
-        best = None
-        for _ in range(max_legs):
+    for cat in categories:
+        if cat["ad"] in fixed:
+            out.append({**fixed[cat["ad"]], "geçmiş": (history or {}).get(cat["ad"]), "sabit": True})
+            continue
+        lo_t, hi_t = cat["aralık"]
+        avail = [c for c in cand if c["match_id"] not in used_matches]
+        beams, best = [((), 1.0, 1.0)], None
+        for n_legs in range(1, max_legs + 1):
             nxt = []
             for legs, po, pp in beams:
-                used = {cand[i]["match_id"] for i in legs}
+                used = {avail[i]["match_id"] for i in legs}
+                lg = [avail[i]["lig"] for i in legs]
                 start = legs[-1] + 1 if legs else 0
-                for i in range(start, len(cand)):
-                    if cand[i]["match_id"] in used:
+                for i in range(start, len(avail)):
+                    c = avail[i]
+                    if c["match_id"] in used or lg.count(c["lig"]) >= max_per_league:
                         continue
-                    nl = legs + (i,)
-                    no, np_ = po * cand[i]["piyasa_oranı"], pp * cand[i]["olasılık"]
-                    if no >= t:
-                        if best is None or np_ > best[2]:
-                            best = (nl, no, np_)
-                    else:
+                    nl, no, np_ = legs + (i,), po * c["piyasa_oranı"], pp * c["olasılık"]
+                    if n_legs >= min_legs and lo_t <= no <= hi_t and (best is None or np_ > best[2]):
+                        best = (nl, no, np_)
+                    if no < hi_t:
                         nxt.append((nl, no, np_))
-            beams = sorted(nxt, key=lambda b: -(b[2] * b[1] ** 0.5))[:300]
+            beams = sorted(nxt, key=lambda b: -(b[2] * b[1] ** 0.5))[:400]
             if not beams:
                 break
+        hist = (history or {}).get(cat["ad"])
         if best is None:
-            out.append({"hedef_oran": t, "durum": "üretilemedi", "neden": "Gerçek piyasa oranı olan, doğrulanmış, yeterli veriye sahip ve model ile piyasanın ayrışmadığı (≤7 puan) seçeneklerle hedefe ulaşılamadı."})
+            out.append({"kategori": cat["ad"], "hedef_oran": cat["hedef"], "durum": "üretilemedi", "geçmiş": hist,
+                        "neden": f"Uygun seçeneklerle (gerçek oran ≥ {min_odds:.2f}, doğrulanmış tür, yeterli veri, model–piyasa farkı ≤ {int(max_gap * 100)} puan, "
+                                 f"başka kuponda kullanılmamış maç) {lo_t:g}–{hi_t:g} oran aralığına ulaşılamadı."})
             continue
-        legs = [cand[i] for i in best[0]]
-        unc = [s["belirsizlik"] for s in legs]
-        lo = float(np.prod([max(s["olasılık"] - u, 0.0) for s, u in zip(legs, unc)]))
-        hi = float(np.prod([min(s["olasılık"] + u, 1.0) for s, u in zip(legs, unc)]))
-        same_day_league = {}
-        for s in legs:
-            same_day_league.setdefault((s["lig"], s["başlama"][:10]), []).append(f"{s['ev']} – {s['deplasman']}")
-        dep = [f"{lg} ({d}): {', '.join(v)} aynı gün aynı ligde; sonuçlar ortak etkenlere (hava, hakem eğilimi, lig gol düzeyi) bağlı olabilir."
-               for (lg, d), v in same_day_league.items() if len(v) > 1]
-        imp = float(np.prod([s["piyasa_olasılığı"] for s in legs if s.get("piyasa_olasılığı")])) if all(s.get("piyasa_olasılığı") for s in legs) else None
-        out.append({"hedef_oran": t, "durum": "üretildi", "toplam_oran": round(best[1], 2), "birleşik_olasılık": round(best[2], 4),
-                    "olasılık_aralığı": [round(lo, 4), round(hi, 4)], "piyasaya_göre_birleşik_olasılık": None if imp is None else round(imp, 4),
-                    "bağımlılıklar": dep or ["Seçenekler farklı maçlardan; aynı gün aynı ligde maç yok. Bağımsızlık varsayıldı (ölçülmedi)."],
-                    "ayaklar": [{k: s[k] for k in ("match_id", "lig", "başlama", "ev", "deplasman", "seçenek", "olasılık", "piyasa_oranı", "belirsizlik")} for s in legs]})
+        legs = [avail[i] for i in best[0]]
+        used_matches |= {l["match_id"] for l in legs}
+        unc = [l["belirsizlik"] for l in legs]
+        p_dep_lo = joint_with_dependence(legs, lambda a, b: _dep_range(a, b, 0))
+        p_dep_hi = joint_with_dependence(legs, lambda a, b: _dep_range(a, b, 1))
+        lo = float(np.prod([max(l["olasılık"] - u, 0.0) for l, u in zip(legs, unc)]))
+        hi = float(np.prod([min(l["olasılık"] + u, 1.0) for l, u in zip(legs, unc)]))
+        imp = float(np.prod([l["piyasa_olasılığı"] for l in legs]))
+        same = {}
+        for l in legs:
+            same.setdefault((l["lig"], str(l["başlama"])[:10]), []).append(f"{l['ev']} – {l['deplasman']}")
+        dep = ["Her ayak farklı bir karşılaşmadan; aynı maçın iki sonucu birlikte kullanılmadı.",
+               f"Aynı gün oynanan maçlar arasındaki sonuç bağımlılığı geçmiş veride ölçüldü (42.547 maç): korelasyon |ρ| < 0,01. "
+               f"Bu belirsizlik birleşik olasılığa %{100 * min(p_dep_lo, p_dep_hi):.2f}–%{100 * max(p_dep_lo, p_dep_hi):.2f} aralığı olarak yansıyor."]
+        dep += [f"{lg} ({d}): {', '.join(v)} aynı gün aynı ligde." for (lg, d), v in same.items() if len(v) > 1]
+        why = [f"{len(legs)} ayak, toplam oran {best[1]:.2f}: {lo_t:g}–{hi_t:g} aralığındaki kombinasyonlar içinde model olasılığı en yüksek olan.",
+               f"Model birleşik olasılığı %{100 * best[2]:.1f}; piyasa oranlarından çıkan (marjı arındırılmış) %{100 * imp:.1f}."]
+        risk = [f"{l['ev']} – {l['deplasman']} ({l['seçenek']}): " + (l["riskler"][0] if l.get("riskler") else "belirgin ek risk saptanmadı; yine de olasılık %" + f"{100 * l['olasılık']:.0f}")
+                for l in legs]
+        out.append({"kategori": cat["ad"], "hedef_oran": cat["hedef"], "durum": "üretildi", "toplam_oran": round(best[1], 2), "birleşik_olasılık": round(best[2], 4),
+                    "bağımlılık_düzeltmeli_olasılık": round((p_dep_lo + p_dep_hi) / 2, 4),
+                    "olasılık_aralığı": [round(lo, 4), round(hi, 4)], "piyasaya_göre_birleşik_olasılık": round(imp, 4),
+                    "bağımlılıklar": dep, "gerekçeler": why, "riskler": risk, "geçmiş": hist,
+                    "ayaklar": [{k: l.get(k) for k in ("match_id", "lig", "başlama", "başlama_utc", "ev", "deplasman", "seçenek", "olasılık", "piyasa_oranı", "piyasa_olasılığı", "belirsizlik", "oran_zamanı")} for l in legs]})
     return out
 
 
@@ -413,7 +494,7 @@ def pick_best_per_match(selections: list) -> list:
     return list({s["match_id"]: s for s in sorted(selections, key=lambda s: s["olasılık"])}.values())
 
 
-def market_odds_from_fixtures(fx: pd.DataFrame, ids_by_key: dict) -> dict:
+def market_odds_from_fixtures(fx: pd.DataFrame, ids_by_key: dict, odds_time: str | None = None) -> dict:
     """fixtures.csv'deki piyasa ORTALAMASI oranları (AvgH/AvgD/AvgA, Avg>2.5/Avg<2.5). Olasılıklar marj arındırılmış."""
     out = {}
     for _, r in fx.iterrows():
@@ -421,7 +502,7 @@ def market_odds_from_fixtures(fx: pd.DataFrame, ids_by_key: dict) -> dict:
         mid = ids_by_key.get(key)
         if mid is None:
             continue
-        o = {"_kaynak": "football-data.co.uk fixtures.csv, piyasa ortalaması (Avg)", "_p": {}}
+        o = {"_kaynak": "football-data.co.uk fixtures.csv, piyasa ortalaması (Avg)", "_p": {}, "_zaman": odds_time}
         h, d, a = (pd.to_numeric(r.get(c), errors="coerce") for c in ("AvgH", "AvgD", "AvgA"))
         if all(np.isfinite([h, d, a])) and min(h, d, a) > 1:
             inv = np.array([1 / h, 1 / d, 1 / a])

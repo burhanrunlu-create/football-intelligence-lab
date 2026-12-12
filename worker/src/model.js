@@ -44,5 +44,9 @@ export function predict(params, lamH, lamA, t, score = [0, 0], red = [0, 0]) {
   }
   scores.sort((a, b) => b.olasılık - a.olasılık);
   const noGoal = (ph[0] * pa[0]) / tot;
-  return { p: res, skor_ilk3: scores.slice(0, 3), kalan_sürede_gol: 1 - noGoal, kalan_gol_beklentisi: [lamH * rem * mh, lamA * rem * ma] };
+  const eh = lamH * rem * mh, ea = lamA * rem * ma;
+  // Sonraki gol: iki bağımsız Poisson süreçte ilk golün ev sahibinden gelme payı eh/(eh+ea); hiç gol olmama olasılığı ayrı.
+  const anyGoal = 1 - noGoal, share = eh + ea > 0 ? eh / (eh + ea) : 0.5;
+  return { p: res, skor_ilk3: scores.slice(0, 3), skor_dağılımı: scores.slice(0, 10), kalan_sürede_gol: anyGoal, kalan_gol_beklentisi: [eh, ea],
+    sonraki_gol: [anyGoal * share, noGoal, anyGoal * (1 - share)] };
 }

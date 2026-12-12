@@ -25,16 +25,41 @@ def test_unvalidated_types_are_hidden():
 
 
 def test_coupon_requires_real_odds_and_meets_minimum():
-    ms = [_m(f"M{i}", 0.55 + 0.02 * i) for i in range(6)]
+    ms = [_m(f"M{i}", 0.55 + 0.02 * i) for i in range(8)]
     odds = {m["match_id"]: {"MS 1": round(1 / m["olasılıklar"]["MS 1"] * 0.95, 2), "_p": {"MS 1": m["olasılıklar"]["MS 1"]}, "_kaynak": "test"} for m in ms}
     sels, _ = build_selections(ms, VAL, odds, "t")
-    cs = coupons(sels, targets=(3.0, 1000.0))
+    cats = ({"ad": "3", "hedef": 3.0, "aralık": (2.6, 3.8)}, {"ad": "imkansız", "hedef": 1000.0, "aralık": (900.0, 2000.0)})
+    cs = coupons(sels, categories=cats, max_per_league=10)
     ok = cs[0]
-    assert ok["durum"] == "üretildi" and ok["toplam_oran"] >= 3.0
+    assert ok["durum"] == "üretildi" and 2.6 <= ok["toplam_oran"] <= 3.8
     assert len({l["match_id"] for l in ok["ayaklar"]}) == len(ok["ayaklar"])
     assert abs(ok["birleşik_olasılık"] - np.prod([l["olasılık"] for l in ok["ayaklar"]])) < 1e-3
     assert cs[1]["durum"] == "üretilemedi"  # hedef için oran uydurulmaz
     assert all(s["piyasa_oranı"] is None for s in sels if s["seçenek"] != "MS 1")
+    # ana liste yalnızca gerçek oranı olan seçenekler
+    assert all(s["ana_liste"] == (s["piyasa_oranı"] is not None and s["piyasa_oranı"] >= 1.30) for s in sels)
+
+
+def test_coupons_disjoint_minimal_and_no_tiny_odds():
+    ms = [_m(f"M{i}", 0.45 + 0.03 * (i % 8)) for i in range(16)]
+    odds = {m["match_id"]: {"MS 1": round(1 / m["olasılıklar"]["MS 1"] * 0.95, 2), "_p": {"MS 1": m["olasılıklar"]["MS 1"]}, "_kaynak": "test"} for m in ms}
+    odds["M0"]["MS 1"] = 1.05  # çok düşük oran: kullanılmamalı
+    sels, _ = build_selections(ms, VAL, odds, "t")
+    cs = coupons(sels, max_per_league=10)
+    made = [c for c in cs if c["durum"] == "üretildi"]
+    assert made
+    ids = [l["match_id"] for c in made for l in c["ayaklar"]]
+    assert len(ids) == len(set(ids)), "aynı maç iki kuponda"
+    assert all(l["piyasa_oranı"] >= 1.30 for c in made for l in c["ayaklar"])
+    for c in made:  # en az ayak: bir ayak çıkarılınca alt sınırın altına düşmeli
+        lo = {"3 oran civarı": 2.6, "5 oran civarı": 4.2, "15 oran ve üzeri": 12.5}[c["kategori"]]
+        assert all(c["toplam_oran"] / l["piyasa_oranı"] < lo for l in c["ayaklar"]) or len(c["ayaklar"]) == 1
+        assert "bağımlılık_düzeltmeli_olasılık" in c and c["bağımlılıklar"]
+    # sabit (bugün kaydedilmiş) kupon aynen korunur ve maçları tekrar kullanılmaz
+    cs2 = coupons(sels, max_per_league=10, fixed={made[0]["kategori"]: made[0]})
+    assert cs2[[c["kategori"] for c in cs2].index(made[0]["kategori"])]["toplam_oran"] == made[0]["toplam_oran"]
+    ids2 = [l["match_id"] for c in cs2 if c["durum"] == "üretildi" for l in c["ayaklar"]]
+    assert len(ids2) == len(set(ids2))
 
 
 def test_settle():

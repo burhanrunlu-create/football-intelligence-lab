@@ -27,8 +27,18 @@ const fail = (m) => { console.error("BAŞARISIZ:", m); process.exit(1); };
   await p.waitForFunction(() => document.querySelectorAll("#bList .sel").length > 0, null, { timeout: 15000 }).catch(() => {});
   const nAll = await p.locator("#bList .sel").count();
   if (!nAll) fail("Bülten listesi boş");
+  // Tercih listesi: yalnızca gerçek oranı ≥ 1,30 olan seçenekler
+  const odds = await p.$$eval("#bList .sel .kv > div:first-child b", (els) => els.map((e) => Number(e.textContent)));
+  if (!odds.length || odds.some((o) => !(o >= 1.3))) fail("Tercih listesinde oranı olmayan veya 1,30 altı seçenek var: " + odds.slice(0, 10));
+  await p.selectOption("#fOran", "1.6-2.2");
+  const odds2 = await p.$$eval("#bList .sel .kv > div:first-child b", (els) => els.map((e) => Number(e.textContent)));
+  if (odds2.some((o) => o < 1.6 || o >= 2.2)) fail("Oran filtresi çalışmıyor");
+  await p.selectOption("#fOran", "");
   await p.fill("#fMin", "90"); await p.dispatchEvent("#fMin", "input");
   if ((await p.locator("#bList .sel").count()) > nAll) fail("Olasılık filtresi çalışmıyor");
+  await p.click("#bSub button[data-b=analiz]");
+  if (!(await p.locator("#bAnalyses details.sel").count())) fail("Maç analizleri boş");
+  await p.click("#bSub button[data-b=liste]");
   for (const [v, el] of [["kupon", "#cList"], ["canli", "#liveStatus"], ["performans", "#pOut"], ["ayarlar", "#setOut"]]) {
     await p.click(`#tabs button[data-view=${v}]`);
     await p.waitForFunction((sel) => document.querySelector(sel).textContent.length > 40 && !/Yükleniyor/.test(document.querySelector(sel).textContent), el, { timeout: 15000 }).catch(() => {});
@@ -44,6 +54,28 @@ const fail = (m) => { console.error("BAŞARISIZ:", m); process.exit(1); };
   if (!/dakika önce alındı/.test(lt)) fail("Canlı veri gecikmesi gösterilmiyor");
   if (!/gerçek xG/.test(lt)) fail("Canlı istatistikler gösterilmiyor");
 
+  // Kuponlar: üç kategori, her maç en fazla bir kuponda
+  await p.click("#tabs button[data-view=kupon]");
+  const legs = await p.$$eval("#cList .sel ol li b:first-child", (els) => els.map((e) => e.textContent));
+  if (new Set(legs).size !== legs.length) fail("Aynı maç birden fazla kuponda");
+  // Canlı kaynak duraklatılmışsa açıkça söylenmeli ve canlı olasılık gösterilmemeli
+  await p.goto(URL + "?log=test-log/&live=test-log/livepaused/#canli");
+  await p.waitForFunction(() => /kapalı/.test(document.getElementById("liveStatus").textContent), null, { timeout: 15000 }).catch(() => {});
+  if (!/Canlı veri şu an kapalı/.test(await p.textContent("#liveStatus"))) fail("Duraklatılmış canlı kaynak açıkça belirtilmiyor");
+  // Mobil görünüm: yatay taşma olmamalı
+  await p.setViewportSize({ width: 390, height: 844 });
+  for (const v of ["anasayfa", "bulten", "kupon", "performans"]) {
+    await p.goto(URL + `?log=test-log/&live=test-log/livepaused/#${v}`);
+    await p.waitForTimeout(1500);
+    const over = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    if (over > 2) fail(`Mobilde yatay taşma (${v}): ${over}px`);
+  }
+  await p.setViewportSize({ width: 1280, height: 900 });
+
+  if (process.env.SKIP_PYODIDE) {  // yalnızca yerel hızlı deneme; CI her zaman tam testi çalıştırır
+    if (errs.length) fail("Sayfa hataları: " + errs.join(" | "));
+    console.log("TAMAM (Pyodide bölümü atlandı)"); await b.close(); return;
+  }
   // 2) Araştırma Merkezi: Python (Pyodide) yalnızca burada yüklenir
   await p.click("#tabs button[data-view=ayarlar]");
   await p.click("#rcNav button[data-view=analiz]");
