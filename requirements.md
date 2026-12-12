@@ -135,3 +135,15 @@ U01 oynanmış maçın skoru yok · U02 oran eksik · U03 oran kayıt zamanı bi
 - Sonuç bilinirlik zamanı çıkarımdır (başlama + 2s15dk); erteleme/uzatma gibi durumlar için kayıtlı zaman tercih edilmeli.
 - Model basittir (lojistik regresyon). Poisson/Dixon-Coles, lig ayrımı, dinlenme ve motivasyon özellikleri sıradaki işlerdir.
 - Kilitli set defteri tarayıcıda `localStorage`'da tutulur; tarayıcı verisi silinirse koruma kaybolur. Ekip kullanımında defter depoya (`lockbox_registry.json`) işlenmelidir.
+
+## 9. Aşama 4 — hazır bülten deneyimi (2026-12-12)
+
+- R4.1 Kullanıcı veri yüklemez, maç seçmez, model seçmez; site açılınca hazır sonuç görür.
+- R4.2 Günün bülteni: erişilebilir kaynaktaki (football-data.co.uk) bütün ligler; yalnızca doğrulanmış sonuç türlerinin olasılıkları; doğrulanmamış türde olasılık üretilmez.
+- R4.3 Her seçenek: karşılaşma, saat, tür, olasılık, gerçek piyasa oranı (yoksa "yok"), veriden üretilmiş gerekçe ve riskler, belirsizlik, veri yeterliliği, güncelleme zamanı.
+- R4.4 Simülasyon kombinasyonları (en az 3 / 5 / 15 toplam oran), parasız; gerçek oran yoksa veya hedefe ulaşılamazsa üretilmez; birleşik olasılık, aralık, bağımlılık notu.
+- R4.5 Canlı analiz: otomatik kaynak gerekir; yoksa açıkça "kaynak yok" denir, kullanıcıdan veri istenmez.
+- R4.6 Filtreler: olasılık, lig, saat, tür, veri yeterliliği, belirsizlik, durum; varsayılan sıralama olasılık.
+- R4.7 Geçmiş performans: tüm tahminler zaman damgasıyla ve değiştirilmeden; gün/hafta/ay/tüm; tekil, canlı, kombinasyon ayrı; %50–100 dilim kalibrasyonu.
+- R4.8 Skor tahminleri: günde en fazla 5 maç; Poisson/Dixon–Coles karşılaştırması; en olası üç skor (maç sonu ve ilk yarı); birinci skor isabeti, ilk üç kapsama ve kalibrasyon ayrı ölçülür.
+- R4.9 Menü: Ana Sayfa, Günün Bülteni, Simülasyon Kuponları, Canlı Analiz, Geçmiş Performans, Ayarlar (Araştırma Merkezi).

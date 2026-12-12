@@ -168,3 +168,15 @@ Model teşhisi Bundesliga'da beraberlik kaçırmanın 1,39 kat yoğunlaştığı
 geliştirmede (2021/22 sonrası) genel olarak +0,00014 [−0,00005; +0,00032], Bundesliga'da −0,00015 [−0,00068; +0,00038] RPS verdi
 (`results/league_base_study.json`). **Desteklenmedi**; yoğunlaşma büyük olasılıkla çok sayıda kırılımın birlikte taranmasından kaynaklanıyor.
 Otomatik hata sınıflandırmanın ürettiği adaylar bu yüzden yalnızca sınanacak hipotez olarak ele alınıyor.
+
+## 12. Aşama 3–4 sonuçları (geliştirme verisi; hiçbiri mühürlü veri kullanmaz)
+
+| Çalışma | Sonuç |
+|---|---|
+| Dönem geçerliliği (`era_study.json`) | Güncel açık veride (630 maç, çoğu turnuva) gol/xG ≈ 2015/16 (1.08 vs 1.07); maç başı değişiklik 5.8 → 8.2, 90+ gol payı %4.9 → %7.9, kırmızı kartlı maç %23 → %13. 2015 ile eğitilen canlı model güncel maçlarda sade modelden iyi (30. dk −0.0033, 75. dk −0.0023, 85. dk −0.0036), güncel veriyle eğitilenle neredeyse aynı. Lig maçlarında (football-data 2017–2026) gol düzeyi 2.75 → 2.86 arası; yapısal kırılma yok. |
+| Oyuncu zekâsı (`player_study.json`) | İlk 11'in önceki maçlardaki gerçek xG+xA'sına göre takım ortalamasından sapması: 2015/16'da hem xG tahmini hem 1X2 RPS'i iyileştirdi (−0.00078 [−0.00139, −0.00016]); güncel sette (150 test maçı) yön aynı, aralık geniş. Savunma katkısı vekili (sahadayken rakip xG) katkı vermedi. Yaklaşan maçlar için kadro verisi kaynağı yok → üretime alınamaz. |
+| Takım karakteri (`team_character.json`) | Takıma özgü skor durumu/evre/sayısal durum/rakip gücü biçimleri, sezonun ilk yarısından öğrenilince ikinci yarıda gol ve xG tahminini kötüleştirdi (BH q<0.05). Yarım sezon, takıma özgü biçimi ayırt etmeye yetmiyor. |
+| Canlı yeniden oynatma (`live_replay.json`) | Son 5/10/15 dk xG farkı, pres payı, şut kalitesi, değişiklik farkı eklenince ayırt edilemedi (2015 2. yarı ve güncel set). Maç öncesi beklentiye göre gerçekleşen xG sapmasının katsayısı pozitif (0.15/xG) ama toplam katkı ölçülemeyecek kadar küçük. |
+| Maç içi benzer durum (`inplay_similarity.json`) | Aynı skor ve kart durumundaki en yakın 200 tarihsel durum canlı modelden kötü (+0.0032); açıklama amaçlı. |
+| Hata araştırması (`error_research.json`) | En kötü %20 tahminin %44'ü doğal belirsizlik (gerçekleşen sonuca ≥%20 verilmişti), %21 olağan dışı olay, %14 açıklanamadı. Model–piyasa ayrışması başarısızlıkta 4.1 kat sık; başarısızlıkların %83'ünde piyasa da yanıldı. 30+ özellikte BH sonrası sistematik yanılgı yok. |
+| Seçenek türleri (`selection_validation.json`, 21 lig) | Maç sonucu, çifte şans, ilk yarı sonucu, takım golleri doğrulandı. Toplam gol alt/üst, KG, yarı gol, korner, kart lig sıklığından iyi değil → bültende olasılık yok. Skor: Poisson, Dixon–Coles'tan iyi (log-loss farkı +0.0012); birinci skor isabeti %12.5, ilk üç kapsama %33. |
