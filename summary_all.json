@@ -1,80 +1,167 @@
 {
  "T1": {
-  "günlükteki_tahmin": 0,
+  "günlükteki_tahmin": 5,
   "sonuçlanan": 0,
+  "hükmen_nedeniyle_puanlanmayan": 0,
   "lig": "Süper Lig",
   "son_çalıştırma": {
-   "run_at": "2026-12-11T06:56:00+00:00",
-   "data_sha256": "cfb33acb06404e96",
+   "run_at": "2026-12-12T08:45:42+00:00",
+   "data_sha256": "ee635908867f1a7d",
    "status": "tamam",
-   "new_predictions": 0,
+   "new_predictions": 5,
    "reasons": ""
   },
-  "yürürlükteki_sürüm": "v1"
+  "yürürlükteki_sürüm": "v1",
+  "sürüm_durumu": "kilitli sette sınandı"
  },
  "E0": {
-  "günlükteki_tahmin": 0,
+  "günlükteki_tahmin": 6,
   "sonuçlanan": 0,
+  "hükmen_nedeniyle_puanlanmayan": 0,
   "lig": "Premier League",
   "son_çalıştırma": {
-   "run_at": "2026-12-11T06:56:00+00:00",
-   "data_sha256": "d07dc5e8dda4e547",
+   "run_at": "2026-12-12T08:45:42+00:00",
+   "data_sha256": "b5fc3f768ec2b286",
    "status": "tamam",
-   "new_predictions": 0,
+   "new_predictions": 6,
    "reasons": ""
   },
-  "yürürlükteki_sürüm": "v6"
+  "yürürlükteki_sürüm": "v6",
+  "sürüm_durumu": "kilitli sette sınandı"
  },
  "SP1": {
-  "günlükteki_tahmin": 0,
+  "günlükteki_tahmin": 5,
   "sonuçlanan": 0,
+  "hükmen_nedeniyle_puanlanmayan": 0,
   "lig": "La Liga",
   "son_çalıştırma": {
-   "run_at": "2026-12-11T06:56:00+00:00",
-   "data_sha256": "077a0f9d680fb1c1",
+   "run_at": "2026-12-12T08:45:42+00:00",
+   "data_sha256": "204f8093448d3ebe",
    "status": "tamam",
-   "new_predictions": 0,
+   "new_predictions": 5,
    "reasons": ""
   },
-  "yürürlükteki_sürüm": "v6"
+  "yürürlükteki_sürüm": "v6",
+  "sürüm_durumu": "kilitli sette sınandı"
  },
  "I1": {
-  "günlükteki_tahmin": 0,
+  "günlükteki_tahmin": 6,
   "sonuçlanan": 0,
+  "hükmen_nedeniyle_puanlanmayan": 0,
   "lig": "Serie A",
   "son_çalıştırma": {
-   "run_at": "2026-12-11T06:56:00+00:00",
-   "data_sha256": "6daafd22cbe308fe",
+   "run_at": "2026-12-12T08:45:42+00:00",
+   "data_sha256": "70c0ec6eb60d3c61",
    "status": "tamam",
-   "new_predictions": 0,
+   "new_predictions": 6,
    "reasons": ""
   },
-  "yürürlükteki_sürüm": "v6"
+  "yürürlükteki_sürüm": "v6",
+  "sürüm_durumu": "kilitli sette sınandı"
  },
  "D1": {
-  "günlükteki_tahmin": 0,
+  "günlükteki_tahmin": 3,
   "sonuçlanan": 0,
+  "hükmen_nedeniyle_puanlanmayan": 0,
   "lig": "Bundesliga",
   "son_çalıştırma": {
-   "run_at": "2026-12-11T06:56:00+00:00",
-   "data_sha256": "a9cec194dceba660",
+   "run_at": "2026-12-12T08:45:42+00:00",
+   "data_sha256": "e185fd4bf6e6005f",
    "status": "tamam",
-   "new_predictions": 0,
+   "new_predictions": 3,
    "reasons": ""
   },
-  "yürürlükteki_sürüm": "v6"
+  "yürürlükteki_sürüm": "v6",
+  "sürüm_durumu": "kilitli sette sınandı"
  },
  "F1": {
-  "günlükteki_tahmin": 0,
+  "günlükteki_tahmin": 3,
   "sonuçlanan": 0,
+  "hükmen_nedeniyle_puanlanmayan": 0,
   "lig": "Ligue 1",
   "son_çalıştırma": {
-   "run_at": "2026-12-11T06:56:00+00:00",
-   "data_sha256": "6adec902cef54335",
+   "run_at": "2026-12-12T08:45:42+00:00",
+   "data_sha256": "c504c993c9835420",
    "status": "tamam",
-   "new_predictions": 0,
+   "new_predictions": 3,
    "reasons": ""
   },
-  "yürürlükteki_sürüm": "v6"
+  "yürürlükteki_sürüm": "v6",
+  "sürüm_durumu": "kilitli sette sınandı"
+ },
+ "E1": {
+  "günlükteki_tahmin": 1,
+  "sonuçlanan": 0,
+  "hükmen_nedeniyle_puanlanmayan": 0,
+  "lig": "Championship",
+  "son_çalıştırma": {
+   "run_at": "2026-12-12T08:45:42+00:00",
+   "data_sha256": "f35bab87f378ffda",
+   "status": "tamam",
+   "new_predictions": 1,
+   "reasons": ""
+  },
+  "yürürlükteki_sürüm": "v1",
+  "sürüm_durumu": "sınanmadı (varsayılan sürüm)"
+ },
+ "SP2": {
+  "günlükteki_tahmin": 6,
+  "sonuçlanan": 0,
+  "hükmen_nedeniyle_puanlanmayan": 0,
+  "lig": "La Liga 2",
+  "son_çalıştırma": {
+   "run_at": "2026-12-12T08:45:42+00:00",
+   "data_sha256": "611bf9ede23717e2",
+   "status": "tamam",
+   "new_predictions": 6,
+   "reasons": ""
+  },
+  "yürürlükteki_sürüm": "v1",
+  "sürüm_durumu": "sınanmadı (varsayılan sürüm)"
+ },
+ "I2": {
+  "günlükteki_tahmin": 5,
+  "sonuçlanan": 0,
+  "hükmen_nedeniyle_puanlanmayan": 0,
+  "lig": "Serie B",
+  "son_çalıştırma": {
+   "run_at": "2026-12-12T08:45:42+00:00",
+   "data_sha256": "365ea6b380772a5f",
+   "status": "tamam",
+   "new_predictions": 5,
+   "reasons": ""
+  },
+  "yürürlükteki_sürüm": "v1",
+  "sürüm_durumu": "sınanmadı (varsayılan sürüm)"
+ },
+ "D2": {
+  "günlükteki_tahmin": 3,
+  "sonuçlanan": 0,
+  "hükmen_nedeniyle_puanlanmayan": 0,
+  "lig": "2. Bundesliga",
+  "son_çalıştırma": {
+   "run_at": "2026-12-12T08:45:42+00:00",
+   "data_sha256": "72085fdb810d3034",
+   "status": "tamam",
+   "new_predictions": 3,
+   "reasons": ""
+  },
+  "yürürlükteki_sürüm": "v1",
+  "sürüm_durumu": "sınanmadı (varsayılan sürüm)"
+ },
+ "F2": {
+  "günlükteki_tahmin": 1,
+  "sonuçlanan": 0,
+  "hükmen_nedeniyle_puanlanmayan": 0,
+  "lig": "Ligue 2",
+  "son_çalıştırma": {
+   "run_at": "2026-12-12T08:45:42+00:00",
+   "data_sha256": "43c5067483c141a0",
+   "status": "tamam",
+   "new_predictions": 1,
+   "reasons": ""
+  },
+  "yürürlükteki_sürüm": "v1",
+  "sürüm_durumu": "sınanmadı (varsayılan sürüm)"
  }
 }

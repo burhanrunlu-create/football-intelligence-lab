@@ -1,0 +1,2 @@
+match_id,season,kickoff,home_team,away_team,p_home,p_draw,p_away,model,predicted_at,odds_home,odds_draw,odds_away,odds_known_by,data_sha256,code_commit
+E1-20262027-20261213-Lincoln-Norwich,2026/2027,2026-12-13 14:00:00+00:00,Lincoln,Norwich,0.31,0.276,0.414,v1,2026-12-12T08:45:42+00:00,3.35,3.63,2.01,2026-12-12T08:45:42+00:00,f35bab87f378ffda,0f8c922e6681

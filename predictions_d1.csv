@@ -1,1 +1,4 @@
 match_id,season,kickoff,home_team,away_team,p_home,p_draw,p_away,model,predicted_at,odds_home,odds_draw,odds_away,odds_known_by,data_sha256,code_commit
+D1-20262027-20261213-Mainz-Freiburg,2026/2027,2026-12-13 14:30:00+00:00,Mainz,Freiburg,0.403,0.256,0.341,v6,2026-12-12T08:45:42+00:00,2.35,3.48,2.81,2026-12-12T08:45:42+00:00,e185fd4bf6e6005f,0f8c922e6681
+D1-20262027-20261213-Hoffenheim-Bayern_Munich,2026/2027,2026-12-13 16:30:00+00:00,Hoffenheim,Bayern Munich,0.127,0.176,0.697,v6,2026-12-12T08:45:42+00:00,3.84,4.27,1.74,2026-12-12T08:45:42+00:00,e185fd4bf6e6005f,0f8c922e6681
+D1-20262027-20261213-Werder_Bremen-Leverkusen,2026/2027,2026-12-13 18:30:00+00:00,Werder Bremen,Leverkusen,0.248,0.236,0.517,v6,2026-12-12T08:45:42+00:00,3.6,4.17,1.82,2026-12-12T08:45:42+00:00,e185fd4bf6e6005f,0f8c922e6681

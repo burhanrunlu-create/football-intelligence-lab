@@ -1,13 +1,15 @@
 {
- "günlükteki_tahmin": 0,
+ "günlükteki_tahmin": 3,
  "sonuçlanan": 0,
+ "hükmen_nedeniyle_puanlanmayan": 0,
  "lig": "Bundesliga",
  "son_çalıştırma": {
-  "run_at": "2026-12-11T06:56:00+00:00",
-  "data_sha256": "a9cec194dceba660",
+  "run_at": "2026-12-12T08:45:42+00:00",
+  "data_sha256": "e185fd4bf6e6005f",
   "status": "tamam",
-  "new_predictions": 0,
+  "new_predictions": 3,
   "reasons": ""
  },
- "yürürlükteki_sürüm": "v6"
+ "yürürlükteki_sürüm": "v6",
+ "sürüm_durumu": "kilitli sette sınandı"
 }

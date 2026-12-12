@@ -1,0 +1,15 @@
+{
+ "günlükteki_tahmin": 5,
+ "sonuçlanan": 0,
+ "hükmen_nedeniyle_puanlanmayan": 0,
+ "lig": "Serie B",
+ "son_çalıştırma": {
+  "run_at": "2026-12-12T08:45:42+00:00",
+  "data_sha256": "365ea6b380772a5f",
+  "status": "tamam",
+  "new_predictions": 5,
+  "reasons": ""
+ },
+ "yürürlükteki_sürüm": "v1",
+ "sürüm_durumu": "sınanmadı (varsayılan sürüm)"
+}

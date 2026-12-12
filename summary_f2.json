@@ -1,0 +1,15 @@
+{
+ "günlükteki_tahmin": 1,
+ "sonuçlanan": 0,
+ "hükmen_nedeniyle_puanlanmayan": 0,
+ "lig": "Ligue 2",
+ "son_çalıştırma": {
+  "run_at": "2026-12-12T08:45:42+00:00",
+  "data_sha256": "43c5067483c141a0",
+  "status": "tamam",
+  "new_predictions": 1,
+  "reasons": ""
+ },
+ "yürürlükteki_sürüm": "v1",
+ "sürüm_durumu": "sınanmadı (varsayılan sürüm)"
+}
