@@ -14,9 +14,6 @@ permissions:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    env:
-      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -24,10 +21,11 @@ jobs:
           node-version: "22"
       - name: Test
         run: node --test worker/test/*.test.js
-      - name: Yayınla
-        if: env.CLOUDFLARE_API_TOKEN != ''
+      - name: Yayınla (gizli değişken yoksa atlanır)
         working-directory: worker
-        run: npm ci && npx wrangler deploy
-      - name: Gizli değişken yok
-        if: env.CLOUDFLARE_API_TOKEN == ''
-        run: echo "CLOUDFLARE_API_TOKEN tanımlı değil; işçi yayını atlandı (elle yayın: cd worker && npx wrangler deploy)."
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "CLOUDFLARE_API_TOKEN tanımlı değil; işçi yayını atlandı."; exit 0; fi
+          npm ci && npx wrangler deploy
