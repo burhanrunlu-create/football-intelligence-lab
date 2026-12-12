@@ -72,7 +72,9 @@ Güncel sonuçlar ve yorum: [research/FINDINGS.md](research/FINDINGS.md). Kilitl
 |---|---|---|
 | `ci-pages.yml` | Her push | Testleri çalıştırır; `main` üzerinde siteyi yayınlar |
 | `promote.yml` | Geliştirme dalında testler geçince | Test edilen commit dalın sonuysa ve `main` onun atasıysa `main`'i **yalnızca ileri sararak** günceller, ardından yayını başlatır. Geçmiş yeniden yazılmaz; ileri sarma mümkün değilse durur ve hata verir |
-| `forward.yml` | Her gün 05:17 ve 17:17 UTC | Altı ligde yaklaşan maçlar için tahminleri gerçek zaman damgasıyla `prospective-log` dalına ekler; sonuçlananları puanlar |
+| `forward.yml` | Her 3 saatte | Yaklaşan maçlar için tahminleri gerçek zaman damgasıyla `prospective-log` dalına ekler, günün bültenini üretir, sonuçlananları (canlı kayıtlar dahil) puanlar |
+| `worker-deploy.yml` | `main`'de `worker/` değişince | Canlı veri işçisini Cloudflare'e yayınlar (depoda `CLOUDFLARE_API_TOKEN` gizli değişkeni yoksa atlar) |
+| Cloudflare işçisi `futbol-lab-canli` | Her 5 dakikada | API-Football ücretsiz paketinden (günde 100 sorgu) maç saatlerinde canlı skor, olay, istatistik ve sakatlık verisini alır; canlı olasılıkları hesaplar. Anahtar yalnızca Cloudflare'de gizli değişken `APISPORTS_KEY` olarak durur |
 
 ## Uygulamada ne var
 

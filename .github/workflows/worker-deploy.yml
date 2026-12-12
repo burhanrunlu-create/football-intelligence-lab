@@ -1,0 +1,33 @@
+name: Canlı veri işçisini yayınla (Cloudflare)
+
+# main'e worker/ değişikliği geldiğinde işçiyi yeniden yayınlar.
+# İsteğe bağlı: depo ayarlarında CLOUDFLARE_API_TOKEN ve CLOUDFLARE_ACCOUNT_ID gizli değişkenleri yoksa adım atlanır.
+on:
+  push:
+    branches: [main]
+    paths: ["worker/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Test
+        run: node --test worker/test/*.test.js
+      - name: Yayınla
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        working-directory: worker
+        run: npm ci && npx wrangler deploy
+      - name: Gizli değişken yok
+        if: env.CLOUDFLARE_API_TOKEN == ''
+        run: echo "CLOUDFLARE_API_TOKEN tanımlı değil; işçi yayını atlandı (elle yayın: cd worker && npx wrangler deploy)."
