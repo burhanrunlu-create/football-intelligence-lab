@@ -43,30 +43,37 @@ def extract(match: dict, league: str) -> dict:
     mid = match["match_id"]
     ev = _get(f"events/{mid}.json")
     home, away = match["home_team"]["home_team_name"], match["away_team"]["away_team_name"]
-    shots, cards, subs, goals = [], [], [], []
+    shots, cards, subs, goals, keyp, press = [], [], [], [], [], {}
     style = {home: {}, away: {}}
-    xi = {}
+    xi, players = {}, []
     for e in ev:
         t = e["type"]["name"]
         team = e.get("team", {}).get("name")
         if e.get("period", 1) > 4:
             continue
+        pid = e.get("player", {}).get("id")
         if t == "Starting XI":
             xi[team] = sorted(p["player"]["id"] for p in e["tactics"]["lineup"])
+            players += [(mid, team, p["player"]["id"], p["player"]["name"], p["position"]["name"]) for p in e["tactics"]["lineup"]]
         elif t == "Shot":
             s = e["shot"]
             goal = s["outcome"]["name"] == "Goal"
-            shots.append((mid, team, e["period"], _minute(e), s.get("statsbomb_xg", 0.0), int(goal), s["type"]["name"]))
+            shots.append((mid, team, e["period"], _minute(e), s.get("statsbomb_xg", 0.0), int(goal), s["type"]["name"], pid, e["id"]))
             if goal:
                 goals.append((mid, team, e["period"], _minute(e), "şut"))
         elif t == "Own Goal For":
             goals.append((mid, team, e["period"], _minute(e), "kendi kalesine"))
         elif t in ("Foul Committed", "Bad Behaviour"):
             card = (e.get("foul_committed") or e.get("bad_behaviour") or {}).get("card", {}).get("name")
-            if card in ("Red Card", "Second Yellow"):
-                cards.append((mid, team, e["period"], _minute(e), card))
+            if card:
+                cards.append((mid, team, e["period"], _minute(e), card, pid))
         elif t == "Substitution":
-            subs.append((mid, team, e["period"], _minute(e)))
+            subs.append((mid, team, e["period"], _minute(e), pid, e["substitution"]["replacement"]["id"]))
+        elif t == "Pass" and e["pass"].get("assisted_shot_id"):
+            keyp.append((mid, team, pid, e["pass"]["assisted_shot_id"]))
+        if t == "Pressure" and team:
+            k = (team, int(_minute(e)))
+            press[k] = press.get(k, 0) + 1
         if team in style:
             st = style[team]
             if t == "Pass":
@@ -74,7 +81,6 @@ def extract(match: dict, league: str) -> dict:
                 ln = e["pass"].get("length", 0)
                 st["pas_uzunluk"] = st.get("pas_uzunluk", 0) + ln
                 st["uzun_pas"] = st.get("uzun_pas", 0) + (ln >= 32)
-                st["ileri_pas"] = st.get("ileri_pas", 0) + (e["pass"].get("angle", 0) and abs(e["pass"]["angle"]) < 0.785)
             elif t == "Pressure":
                 st["pres"] = st.get("pres", 0) + 1
                 x = e.get("location", [0])[0]
@@ -86,41 +92,60 @@ def extract(match: dict, league: str) -> dict:
     end = max((_minute(e) for e in ev if e.get("period") == 2), default=90.0)
     return {
         "match": (mid, league, match["match_date"], match.get("kick_off"), home, away,
-                  match["home_score"], match["away_score"], match.get("match_week"), end),
-        "shots": shots, "goals": goals, "cards": cards, "subs": subs,
+                  match["home_score"], match["away_score"], match.get("match_week"), end,
+                  match.get("season", {}).get("season_name"), match.get("competition_stage", {}).get("name")),
+        "shots": shots, "goals": goals, "cards": cards, "subs": subs, "keypass": keyp,
+        "press": [(mid, tm, mn, c) for (tm, mn), c in press.items()],
+        "players": players,
         "xi": [(mid, tm, json.dumps(v)) for tm, v in xi.items()],
         "style": [(mid, tm, json.dumps(v)) for tm, v in style.items()],
     }
 
 
-def main(workers: int = 8):
-    os.makedirs(OUT, exist_ok=True)
+TABLES = {
+    "match": ["match_id", "league", "date", "kick_off", "home", "away", "home_score", "away_score", "week", "end_minute", "season", "stage"],
+    "shots": ["match_id", "team", "period", "minute", "xg", "goal", "shot_type", "player", "shot_id"],
+    "goals": ["match_id", "team", "period", "minute", "kind"],
+    "cards": ["match_id", "team", "period", "minute", "card", "player"],
+    "subs": ["match_id", "team", "period", "minute", "player_off", "player_on"],
+    "keypass": ["match_id", "team", "player", "shot_id"],
+    "press": ["match_id", "team", "minute", "count"],
+    "players": ["match_id", "team", "player", "name", "position"],
+    "xi": ["match_id", "team", "players"],
+    "style": ["match_id", "team", "stats"],
+}
+
+
+def jobs_for(set_name: str) -> list:
+    if set_name == "2015":
+        return [(cid, SEASON_ID, name) for cid, name in COMPS.items()]
+    out = []
+    for c in _get("competitions.json"):
+        start = int(str(c["season_name"])[:4])
+        if c["competition_gender"] == "male" and start >= 2018 and not c.get("competition_youth"):
+            out.append((c["competition_id"], c["season_id"], f'{c["competition_name"]} {c["season_name"]}'))
+    return out
+
+
+def main(set_name: str = "2015", workers: int = 10):
+    out_dir = OUT if set_name == "2015" else OUT + "_" + set_name
+    os.makedirs(out_dir, exist_ok=True)
     jobs = []
-    for cid, league in COMPS.items():
-        for m in _get(f"matches/{cid}/{SEASON_ID}.json"):
+    for cid, sid, league in jobs_for(set_name):
+        for m in _get(f"matches/{cid}/{sid}.json"):
             jobs.append((m, league))
     print(f"{len(jobs)} maç", flush=True)
-    acc = {k: [] for k in ["match", "shots", "goals", "cards", "subs", "xi", "style"]}
-    done = 0
+    acc = {k: [] for k in TABLES}
     with cf.ThreadPoolExecutor(workers) as ex:
-        for res in ex.map(lambda j: extract(*j), jobs):
+        for n, res in enumerate(ex.map(lambda j: extract(*j), jobs), 1):
             acc["match"].append(res["match"])
-            for k in ["shots", "goals", "cards", "subs", "xi", "style"]:
-                acc[k].extend(res[k])
-            done += 1
-            if done % 100 == 0:
-                print(done, flush=True)
-    cols = {
-        "match": ["match_id", "league", "date", "kick_off", "home", "away", "home_score", "away_score", "week", "end_minute"],
-        "shots": ["match_id", "team", "period", "minute", "xg", "goal", "shot_type"],
-        "goals": ["match_id", "team", "period", "minute", "kind"],
-        "cards": ["match_id", "team", "period", "minute", "card"],
-        "subs": ["match_id", "team", "period", "minute"],
-        "xi": ["match_id", "team", "players"],
-        "style": ["match_id", "team", "stats"],
-    }
+            for k in TABLES:
+                if k != "match":
+                    acc[k].extend(res[k])
+            if n % 200 == 0:
+                print(n, flush=True)
     for k, rows in acc.items():
-        pd.DataFrame(rows, columns=cols[k]).to_csv(os.path.join(OUT, f"{k}.csv.gz"), index=False)
+        pd.DataFrame(rows, columns=TABLES[k]).to_csv(os.path.join(out_dir, f"{k}.csv.gz"), index=False)
     print("tamam", flush=True)
 
 
@@ -128,8 +153,9 @@ def main(workers: int = 8):
 NAME_FIX = {"Marseille": "Olympique de Marseille", "Caen": "Stade Malherbe Caen"}
 
 
-def load() -> dict:
-    out = {k: pd.read_csv(os.path.join(OUT, f"{k}.csv.gz")) for k in ["match", "shots", "goals", "cards", "subs", "xi", "style"]}
+def load(set_name: str = "2015") -> dict:
+    d = OUT if set_name == "2015" else OUT + "_" + set_name
+    out = {k: pd.read_csv(os.path.join(d, f"{k}.csv.gz")) for k in TABLES if os.path.exists(os.path.join(d, f"{k}.csv.gz"))}
     for k, df in out.items():
         for c in ("team", "home", "away"):
             if c in df.columns:
@@ -138,4 +164,4 @@ def load() -> dict:
 
 
 if __name__ == "__main__":
-    main(int(sys.argv[1]) if len(sys.argv) > 1 else 8)
+    main(sys.argv[1] if len(sys.argv) > 1 else "2015")

@@ -1,0 +1,107 @@
+{
+ "not": "Senaryo motoru: maçın önemi (şampiyonluk/Avrupa/düşme olasılığına etkisi) tahmine katkı sağlar mı?\nGELİŞTİRME verisi (mühürlü dışlanır). Her hafta başında, o ana kadarki puanlar ve Elo ile sezonun kalanı\n400 kez simüle edilir; o haftanın maçları için önem değişkenleri hesaplanır. Sonra dynamics_study ile aynı\nileriye doğru protokolle v1s'ye eklenerek sınanır.",
+ "maç": 14906,
+ "sonuçlar": {
+  "v1s+önem_farkı": {
+   "tümü": {
+    "fark": 0.00036,
+    "aralık": [
+     0.00015,
+     0.00057
+    ]
+   },
+   "sezon_sonu": {
+    "fark": 0.00068,
+    "aralık": [
+     4e-05,
+     0.0013
+    ]
+   },
+   "önemi_yüksek_maçlar(üst %20)": {
+    "fark": 0.00059,
+    "aralık": [
+     0.00016,
+     0.001
+    ]
+   }
+  },
+  "v1s+önem_ayrıntılı": {
+   "tümü": {
+    "fark": 0.00051,
+    "aralık": [
+     0.00024,
+     0.00077
+    ]
+   },
+   "sezon_sonu": {
+    "fark": 0.00108,
+    "aralık": [
+     0.0004,
+     0.0017
+    ]
+   },
+   "önemi_yüksek_maçlar(üst %20)": {
+    "fark": 0.00082,
+    "aralık": [
+     0.00029,
+     0.00134
+    ]
+   }
+  },
+  "v1s+eski_motivasyon_bayrakları": {
+   "tümü": {
+    "fark": 0.00015,
+    "aralık": [
+     8e-05,
+     0.00022
+    ]
+   },
+   "sezon_sonu": {
+    "fark": 0.00028,
+    "aralık": [
+     7e-05,
+     0.00051
+    ]
+   },
+   "önemi_yüksek_maçlar(üst %20)": {
+    "fark": 7e-05,
+    "aralık": [
+     -0.00014,
+     0.00027
+    ]
+   }
+  }
+ },
+ "önem_farkı_dilimleri": [
+  {
+   "dilim": 0,
+   "ortalama_önem_farkı": -0.18,
+   "ev_gerçek−beklenen_puan": -0.1,
+   "maç": 2982
+  },
+  {
+   "dilim": 1,
+   "ortalama_önem_farkı": -0.044,
+   "ev_gerçek−beklenen_puan": -0.088,
+   "maç": 2981
+  },
+  {
+   "dilim": 2,
+   "ortalama_önem_farkı": 0.0,
+   "ev_gerçek−beklenen_puan": 0.104,
+   "maç": 2981
+  },
+  {
+   "dilim": 3,
+   "ortalama_önem_farkı": 0.045,
+   "ev_gerçek−beklenen_puan": -0.013,
+   "maç": 2981
+  },
+  {
+   "dilim": 4,
+   "ortalama_önem_farkı": 0.184,
+   "ev_gerçek−beklenen_puan": -0.017,
+   "maç": 2981
+  }
+ ]
+}

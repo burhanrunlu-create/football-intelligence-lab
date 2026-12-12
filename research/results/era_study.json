@@ -1,0 +1,218 @@
+{
+ "not": "Veri güncelliği: StatsBomb 2015/16 (beş lig) ile ilişkiler güncel açık verilerde (2018+) geçerli mi?\n\nGüncel set temsilî DEĞİLDİR: çoğu turnuva (Dünya Kupası, Euro, Copa, AFCON) ve tek takım odaklı lig maçları\n(Barcelona, Leverkusen, PSG). Bu yüzden farklar \"dönem\" kadar \"maç türü\" farkını da içerir. Lig maçları için\ndönem karşılaştırması ayrıca football-data devre skorlarıyla 2017/18–2024/25 arasında yapılır.",
+ "2015/16_beş_lig": {
+  "maç": 1551,
+  "maç_başı_gol": 2.639,
+  "gol/xG": 1.067,
+  "ilk_yarı_gol_payı": 0.442,
+  "gol_zamanlaması": {
+   "0-15": 0.129,
+   "15-30": 0.145,
+   "30-45": 0.151,
+   "45-60": 0.182,
+   "60-75": 0.165,
+   "75-90": 0.179,
+   "90+": 0.049
+  },
+  "kırmızı_kartlı_maç_payı": 0.231,
+  "maç_başı_değişiklik": 5.75,
+  "ortalama_bitiş_dakikası": 93.8,
+  "beraberlik_oranı": 0.263,
+  "ev_galibiyeti": 0.446
+ },
+ "güncel_açık_veri": {
+  "maç": 630,
+  "maç_başı_gol": 2.856,
+  "gol/xG": 1.081,
+  "ilk_yarı_gol_payı": 0.439,
+  "gol_zamanlaması": {
+   "0-15": 0.121,
+   "15-30": 0.134,
+   "30-45": 0.152,
+   "45-60": 0.2,
+   "60-75": 0.162,
+   "75-90": 0.152,
+   "90+": 0.079
+  },
+  "kırmızı_kartlı_maç_payı": 0.13,
+  "maç_başı_değişiklik": 8.2,
+  "ortalama_bitiş_dakikası": 95.2,
+  "beraberlik_oranı": 0.248,
+  "ev_galibiyeti": 0.417
+ },
+ "güncel_lig_maçı_sayısı": 316,
+ "güncel_turnuva_maçı_sayısı": 314,
+ "canlı_model_aktarımı": {
+  "test_maçı(güncel, ikinci yarı)": 314,
+  "eğitim_güncel_ilk_yarı": 316,
+  "dakika": {
+   "15": {
+    "2015_modeli": 0.1913,
+    "güncel_ile_eğitilen": 0.1904,
+    "sade": 0.1918,
+    "2015_modeli_eksi_sade": {
+     "fark": -0.0005,
+     "aralık": [
+      -0.0014,
+      0.0003
+     ]
+    }
+   },
+   "30": {
+    "2015_modeli": 0.1727,
+    "güncel_ile_eğitilen": 0.1726,
+    "sade": 0.176,
+    "2015_modeli_eksi_sade": {
+     "fark": -0.0033,
+     "aralık": [
+      -0.0067,
+      -0.0002
+     ]
+    }
+   },
+   "45": {
+    "2015_modeli": 0.1545,
+    "güncel_ile_eğitilen": 0.1547,
+    "sade": 0.1559,
+    "2015_modeli_eksi_sade": {
+     "fark": -0.0014,
+     "aralık": [
+      -0.0042,
+      0.0013
+     ]
+    }
+   },
+   "60": {
+    "2015_modeli": 0.1193,
+    "güncel_ile_eğitilen": 0.1194,
+    "sade": 0.1202,
+    "2015_modeli_eksi_sade": {
+     "fark": -0.0008,
+     "aralık": [
+      -0.0034,
+      0.0017
+     ]
+    }
+   },
+   "75": {
+    "2015_modeli": 0.1055,
+    "güncel_ile_eğitilen": 0.1052,
+    "sade": 0.1077,
+    "2015_modeli_eksi_sade": {
+     "fark": -0.0023,
+     "aralık": [
+      -0.0044,
+      -0.0002
+     ]
+    }
+   },
+   "85": {
+    "2015_modeli": 0.0825,
+    "güncel_ile_eğitilen": 0.0812,
+    "sade": 0.0861,
+    "2015_modeli_eksi_sade": {
+     "fark": -0.0036,
+     "aralık": [
+      -0.0056,
+      -0.0017
+     ]
+    }
+   }
+  },
+  "çarpanlar_2015": {
+   "durum_çarpanı": {
+    "-2": 1.035,
+    "-1": 0.993,
+    "0": 1.0,
+    "1": 1.058,
+    "2": 1.124
+   },
+   "sayısal_üstünlük_çarpanı": {
+    "-1": 0.599,
+    "0": 1.0,
+    "1": 1.679
+   },
+   "yoğunluk": null
+  },
+  "çarpanlar_güncel": {
+   "durum_çarpanı": {
+    "-2": 0.924,
+    "-1": 1.156,
+    "0": 1.0,
+    "1": 1.012,
+    "2": 1.201
+   },
+   "sayısal_üstünlük_çarpanı": {
+    "-1": 0.842,
+    "0": 1.0,
+    "1": 1.519
+   },
+   "yoğunluk": null
+  }
+ },
+ "lig_dönemleri(football-data)": {
+  "2017/2018": {
+   "maç_başı_gol": 2.754,
+   "ilk_yarı_gol_payı": 0.438,
+   "ev_galibiyeti": 0.461,
+   "beraberlik": 0.242,
+   "kırmızı_kart_maç_payı": 0.172
+  },
+  "2018/2019": {
+   "maç_başı_gol": 2.752,
+   "ilk_yarı_gol_payı": 0.422,
+   "ev_galibiyeti": 0.448,
+   "beraberlik": 0.263,
+   "kırmızı_kart_maç_payı": 0.177
+  },
+  "2019/2020": {
+   "maç_başı_gol": 2.805,
+   "ilk_yarı_gol_payı": 0.436,
+   "ev_galibiyeti": 0.441,
+   "beraberlik": 0.247,
+   "kırmızı_kart_maç_payı": 0.191
+  },
+  "2020/2021": {
+   "maç_başı_gol": 2.792,
+   "ilk_yarı_gol_payı": 0.448,
+   "ev_galibiyeti": 0.402,
+   "beraberlik": 0.259,
+   "kırmızı_kart_maç_payı": 0.168
+  },
+  "2021/2022": {
+   "maç_başı_gol": 2.82,
+   "ilk_yarı_gol_payı": 0.453,
+   "ev_galibiyeti": 0.436,
+   "beraberlik": 0.255,
+   "kırmızı_kart_maç_payı": 0.174
+  },
+  "2022/2023": {
+   "maç_başı_gol": 2.826,
+   "ilk_yarı_gol_payı": 0.458,
+   "ev_galibiyeti": 0.457,
+   "beraberlik": 0.241,
+   "kırmızı_kart_maç_payı": 0.182
+  },
+  "2023/2024": {
+   "maç_başı_gol": 2.875,
+   "ilk_yarı_gol_payı": 0.441,
+   "ev_galibiyeti": 0.434,
+   "beraberlik": 0.264,
+   "kırmızı_kart_maç_payı": 0.166
+  },
+  "2024/2025": {
+   "maç_başı_gol": 2.86,
+   "ilk_yarı_gol_payı": 0.449,
+   "ev_galibiyeti": 0.431,
+   "beraberlik": 0.246,
+   "kırmızı_kart_maç_payı": 0.17
+  },
+  "2025/2026": {
+   "maç_başı_gol": 2.763,
+   "ilk_yarı_gol_payı": 0.433,
+   "ev_galibiyeti": 0.438,
+   "beraberlik": 0.26,
+   "kırmızı_kart_maç_payı": 0.173
+  }
+ }
+}
