@@ -65,7 +65,8 @@ function couponCard(c) {
   if (c.durum !== "üretildi") return `<div class="sel"><b>En az ${c.hedef_oran} oran</b><p class="muted">Üretilmedi: ${esc(c.neden)}</p></div>`;
   return `<div class="sel"><div class="h"><b>En az ${c.hedef_oran} oran</b><div style="text-align:right">Toplam oran <b>${c.toplam_oran.toFixed(2)}</b><div class="p">${pct(c.birleşik_olasılık, 1)}</div></div></div>
     <div class="muted">Birleşik olasılık (model) ${pct(c.birleşik_olasılık, 1)} · belirsizlik aralığı ${pct(c.olasılık_aralığı[0], 1)}–${pct(c.olasılık_aralığı[1], 1)}${c.piyasaya_göre_birleşik_olasılık != null ? ` · piyasaya göre ${pct(c.piyasaya_göre_birleşik_olasılık, 1)}` : ""}</div>
-    ${table(c.ayaklar.map((l) => ({ maç: `${l.ev} – ${l.deplasman}`, lig: l.lig, saat: fmtTime(l.başlama), seçenek: l.seçenek, olasılık: pct(l.olasılık, 0), oran: l.piyasa_oranı.toFixed(2) })))}
+    <ol style="margin:8px 0 0 18px;padding:0">${c.ayaklar.map((l) => `<li style="margin:0 0 6px"><b>${esc(l.ev)} – ${esc(l.deplasman)}</b> · <b>${esc(l.seçenek)}</b>
+      <br><span class="muted">${esc(l.lig)} · ${fmtTime(l.başlama)} · model ${pct(l.olasılık, 0)} · oran ${l.piyasa_oranı.toFixed(2)}</span></li>`).join("")}</ol>
     <p class="muted">Bağımlılıklar: ${c.bağımlılıklar.map(esc).join(" ")}</p></div>`;
 }
 
