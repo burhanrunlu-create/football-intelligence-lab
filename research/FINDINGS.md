@@ -162,3 +162,9 @@ Stil farkları güç farkının açıklayamadığı xG farkının yalnızca %3,7
 - Lig bazında: Ligue 1 −0,0013, Premier League −0,0008, Bundesliga −0,0007, La Liga −0,0006, Serie A 0,0000.
 - Piyasaya fark 0,0045'ten 0,0038'e indi; hâlâ anlamlı ve pratikte önemli.
 - Mühürlü kalan: F (5 lig 2026/27, 657 maç), C (Süper Lig 2026/27, 126 maç).
+
+## 11. Otomatik üretilen aday hipotezin sınanması: lige özgü taban dağılım
+Model teşhisi Bundesliga'da beraberlik kaçırmanın 1,39 kat yoğunlaştığını işaretledi. Lig sabit terimleri eklenmiş v1s,
+geliştirmede (2021/22 sonrası) genel olarak +0,00014 [−0,00005; +0,00032], Bundesliga'da −0,00015 [−0,00068; +0,00038] RPS verdi
+(`results/league_base_study.json`). **Desteklenmedi**; yoğunlaşma büyük olasılıkla çok sayıda kırılımın birlikte taranmasından kaynaklanıyor.
+Otomatik hata sınıflandırmanın ürettiği adaylar bu yüzden yalnızca sınanacak hipotez olarak ele alınıyor.

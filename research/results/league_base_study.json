@@ -1,0 +1,62 @@
+{
+ "genel": {
+  "fark": 0.00014,
+  "aralık": [
+   -5e-05,
+   0.00032
+  ]
+ },
+ "lig": {
+  "Bundesliga": {
+   "fark": -0.00015,
+   "aralık": [
+    -0.00068,
+    0.00038
+   ]
+  },
+  "La Liga": {
+   "fark": -0.00021,
+   "aralık": [
+    -0.0006,
+    0.00018
+   ]
+  },
+  "Ligue 1": {
+   "fark": -8e-05,
+   "aralık": [
+    -0.00057,
+    0.00043
+   ]
+  },
+  "Premier League": {
+   "fark": 0.00031,
+   "aralık": [
+    -0.00025,
+    0.00087
+   ]
+  },
+  "Serie A": {
+   "fark": 0.00051,
+   "aralık": [
+    0.00013,
+    0.0009
+   ]
+  },
+  "Süper Lig": {
+   "fark": 0.00037,
+   "aralık": [
+    -7e-05,
+    0.00081
+   ]
+  }
+ },
+ "beraberlik_oranı_lig": {
+  "Bundesliga": 0.249,
+  "La Liga": 0.262,
+  "Ligue 1": 0.246,
+  "Premier League": 0.239,
+  "Serie A": 0.272,
+  "Süper Lig": 0.252
+ },
+ "not": "Aday hipotez (model teşhisinden): Bundesliga'da beraberlik kaçırma yoğunlaşması → lige özgü\ntaban sonuç dağılımı (lig sabit terimleri) v1s'yi iyileştirir mi? GELİŞTİRME verisi, ileriye doğru."
+}

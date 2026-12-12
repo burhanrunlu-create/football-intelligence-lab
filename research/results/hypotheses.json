@@ -232,6 +232,14 @@
   "durum": "destekleniyor (farklar çoğunlukla < 0,001)"
  },
  {
+  "no": "H-DRAW-LIG",
+  "alan": "Ligler arası farklar",
+  "hipotez": "Lige özgü taban sonuç dağılımı (özellikle Bundesliga beraberlikleri) v1s'yi iyileştirir (model teşhisinin otomatik ürettiği aday).",
+  "veri": "football-data, 6 lig",
+  "sonuç": "genel +0.00014 [-5e-05, 0.00032]; Bundesliga -0.00015 [-0.00068, 0.00038]",
+  "durum": "geliştirmede desteklenmedi (yoğunlaşma büyük olasılıkla çoklu karşılaştırma etkisi)"
+ },
+ {
   "no": "H-EURO",
   "alan": "Avrupa kupaları, ligler arası güç",
   "hipotez": "Avrupa maçlarından ligler arası güç farkı ölçülebilir.",

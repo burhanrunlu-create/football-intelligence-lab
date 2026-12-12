@@ -91,6 +91,6 @@ Sınıflar: ✅ tamamlandı · 🟡 kısmen · ⬜ geliştirilmedi · ⏳ veri n
 ## 7. Sıradaki adımlar (sırayla)
 
 1. Süper Lig için v8: kilitli set C (126 maç) güçsüz; ileriye dönük günlükte yeterli maç birikince ön kayıtlı ara değerlendirme.
-2. Bundesliga beraberlik yoğunlaşması (aday hipotez): geliştirmede beraberlik terimi denemesi.
+2. ~~Bundesliga beraberlik yoğunlaşması~~ → geliştirmede sınandı, desteklenmedi (FINDINGS §11).
 3. Canlı modelin güncel liglere taşınması: güncel olay verisi gerektirir (⏳).
 4. Kilitli set F (5 lig 2026/27): yalnızca geliştirmede tutarlı kazanç gösteren bir sonraki aday için.

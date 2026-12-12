@@ -143,6 +143,11 @@ def hypotheses():
             ", ".join(f"{m}: {v['ece']}" for m, v in diag.get("modeller", {}).items()), "destekleniyor")
         add("H-GEN", "Ligler arası genellenebilirlik", "Bir ligde kurulan model başka liglerde neredeyse aynı başarıyı verir.", "football-data, 6 lig",
             "bkz. model karşılaştırma ekranı (çapraz lig RPS tablosu)", "destekleniyor (farklar çoğunlukla < 0,001)")
+    lb = j("league_base_study.json")
+    if lb:
+        add("H-DRAW-LIG", "Ligler arası farklar", "Lige özgü taban sonuç dağılımı (özellikle Bundesliga beraberlikleri) v1s'yi iyileştirir (model teşhisinin otomatik ürettiği aday).",
+            "football-data, 6 lig", f"genel {lb['genel']['fark']:+.5f} {lb['genel']['aralık']}; Bundesliga {lb['lig']['Bundesliga']['fark']:+.5f} {lb['lig']['Bundesliga']['aralık']}",
+            "geliştirmede desteklenmedi (yoğunlaşma büyük olasılıkla çoklu karşılaştırma etkisi)")
     add("H-EURO", "Avrupa kupaları, ligler arası güç", "Avrupa maçlarından ligler arası güç farkı ölçülebilir.", "—", "Kupa maçı verisi erişilebilir kaynakta yok", "veri nedeniyle beklemede")
     for name, hid, hyp in [("lockbox_t1_A.json", "H9", "v3 (Elo ayarları + yükselen takım önseli) v1'den iyidir."),
                            ("lockbox_t1_B.json", "H11", "Zaman ağırlıklı Poisson (v4) v1'den iyidir."),
