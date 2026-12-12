@@ -1,0 +1,2 @@
+match_id,league,model_status,season,kickoff,home_team,away_team,p_home,p_draw,p_away,model,predicted_at,odds_home,odds_draw,odds_away,odds_known_by,data_sha256,code_commit
+E1-20262027-20261213-Lincoln-Norwich,Championship,"gölge (aday, yayınlanmaz)",2026/2027,2026-12-13 14:00:00+00:00,Lincoln,Norwich,0.272,0.253,0.475,v8,2026-12-12T17:11:02+00:00,3.35,3.63,2.01,2026-12-12T17:11:02+00:00,f35bab87f378ffda,0f37bcbbbf34

@@ -2,14 +2,22 @@
  "günlükteki_tahmin": 3,
  "sonuçlanan": 0,
  "hükmen_nedeniyle_puanlanmayan": 0,
+ "not": "Betimleyici izleme. Biçimsel karşılaştırma yalnızca ön kayıtlı ara noktada yapılır; ara sonuçlara bakarak sürüm değiştirilmez.",
+ "kaçırılan_maçlar": {
+  "başlangıçtan_sonra_oynanan": 0,
+  "kaçırılan": 0,
+  "kapsama": null,
+  "örnekler": []
+ },
+ "günlük_başlangıcı": "2026-12-11T06:56:00+00:00",
  "lig": "Ligue 1",
  "son_çalıştırma": {
-  "run_at": "2026-12-12T08:45:42+00:00",
+  "run_at": "2026-12-12T17:11:02+00:00",
   "data_sha256": "c504c993c9835420",
   "status": "tamam",
-  "new_predictions": 3,
+  "new_predictions": 0,
   "reasons": ""
  },
- "yürürlükteki_sürüm": "v6",
+ "yürürlükteki_sürüm": "v8",
  "sürüm_durumu": "kilitli sette sınandı"
 }

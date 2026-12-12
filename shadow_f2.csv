@@ -1,0 +1,2 @@
+match_id,league,model_status,season,kickoff,home_team,away_team,p_home,p_draw,p_away,model,predicted_at,odds_home,odds_draw,odds_away,odds_known_by,data_sha256,code_commit
+F2-20262027-20261214-Sochaux-Montpellier,Ligue 2,"gölge (aday, yayınlanmaz)",2026/2027,2026-12-14 19:45:00+00:00,Sochaux,Montpellier,0.249,0.301,0.451,v8,2026-12-12T17:11:02+00:00,3.48,3.27,1.97,2026-12-12T17:11:02+00:00,43c5067483c141a0,0f37bcbbbf34
