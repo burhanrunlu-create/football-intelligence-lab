@@ -132,17 +132,51 @@ async function renderCoupons() {
   } catch (e) { $("cList").innerHTML = `<p class="warn">${esc(e.message)}</p>`; }
 }
 
+// Canlı veri: Cloudflare Workers üzerindeki işçi (API-Football ücretsiz paketi). ?live= ile test adresi verilebilir.
+function liveBase() { return new URLSearchParams(location.search).get("live") || "https://futbol-lab-canli.burhan-r-unlu.workers.dev/"; }
+const pair = (v, f = (x) => x) => (v ? `${v[0] == null ? "–" : f(v[0])} – ${v[1] == null ? "–" : f(v[1])}` : "–");
+function ageText(m) { return m < 1 ? "1 dakikadan az önce" : `${m} dakika önce`; }
+function liveCard(m) {
+  const c = m.canlı;
+  let h = `<div class="sel"><div class="h"><div><b>${esc(m.ev)} ${m.skor[0]} – ${m.skor[1]} ${esc(m.deplasman)}</b><br><span class="muted">${esc(m.ülke)} · ${esc(m.lig)}</span></div>
+    <div style="text-align:right"><span class="tag">${esc(m.durum === "HT" ? "devre arası" : m.dakika + ". dk")}</span></div></div>
+    <div class="muted">Skor ve olaylar ${ageText(m.veri_yaşı_dk)} alındı${m.veri_yaşı_dk > 20 ? ' · <span class="warn">güncel değil</span>' : ""}.</div>`;
+  if (c) {
+    const p = c["ev/beraberlik/deplasman"];
+    h += `<div style="display:flex;gap:12px;margin:8px 0;flex-wrap:wrap"><div><span class="muted">Ev</span><div class="p">${pct(p[0], 0)}</div></div><div><span class="muted">Beraberlik</span><div class="p">${pct(p[1], 0)}</div></div>
+      <div><span class="muted">Deplasman</span><div class="p">${pct(p[2], 0)}</div></div><div><span class="muted">Kalan sürede gol</span><div class="p">${pct(c.kalan_sürede_gol, 0)}</div></div></div>
+      <div class="muted">Maç sonu en olası skorlar: ${c.en_olası_skorlar.map((x) => `${x.skor} (${pct(x.olasılık, 0)})`).join(", ")}</div>
+      ${m.maç_öncesi_1x2 ? `<div class="muted">Maç öncesi beklenti: ev ${pct(m.maç_öncesi_1x2[0], 0)} · X ${pct(m.maç_öncesi_1x2[1], 0)} · dep ${pct(m.maç_öncesi_1x2[2], 0)}</div>` : ""}
+      <details><summary>Gerekçeler</summary><ul>${c.gerekçe.map((x) => `<li>${esc(x)}</li>`).join("")}</ul><p class="muted">${esc(c.not)}</p></details>`;
+  }
+  const st = m.istatistik;
+  if (st) h += `<details><summary>Maç istatistikleri (${ageText(st.yaş_dk)} alındı)</summary>${table(Object.entries(st).filter(([k]) => !["alındı", "yaş_dk"].includes(k)).map(([k, v]) => ({ ölçüt: k, ev: v[0] ?? "–", deplasman: v[1] ?? "–" })))}</details>`;
+  h += `<div class="muted">Kart: sarı ${pair(m.sarı)}, kırmızı ${pair(m.kırmızı)} · Oyuncu değişikliği ${pair(m.değişiklik)}</div>`;
+  const ev = (m.olaylar || []).filter((e) => e.tür !== "subst" || true);
+  if (ev.length) h += `<details><summary>Olaylar (${ev.length})</summary><ul>${ev.map((e) => `<li>${esc(e.dk)}' ${esc(e.takım)} · ${esc(e.tür === "subst" ? "değişiklik" : e.tür === "Card" ? "kart" : e.tür === "Goal" ? "gol" : e.tür)} ${esc(e.ayrıntı)} ${esc(e.oyuncu)}</li>`).join("")}</ul></details>`;
+  if (m.eksik_oyuncular && m.eksik_oyuncular.length) h += `<details><summary>Sakat / cezalı oyuncular (${m.eksik_oyuncular.length})</summary><ul>${m.eksik_oyuncular.map((x) => `<li>${esc(x.takım)}: ${esc(x.oyuncu)} — ${esc(x.neden)}</li>`).join("")}</ul><p class="muted">Bilgi amaçlıdır; olasılığa katılmaz (yaklaşan maçlar için kadro verisiyle doğrulanmış bir model henüz yok).</p></details>`;
+  if (m.eksikler.length) h += `<div class="warn" style="font-size:13px;margin-top:6px">${m.eksikler.map(esc).join("<br>")}</div>`;
+  return h + "</div>";
+}
+
 async function renderLive() {
   let h = "";
   try {
-    const b = await loadBulletin();
-    h += `<p class="bad"><b>Durum: ${esc(b.canlı.durum)}.</b> ${esc(b.canlı.açıklama)}</p>`;
-  } catch (e) { h += `<p class="warn">${esc(e.message)}</p>`; }
-  h += `<p>Canlı motorun bugünkü durumu:</p><ul>
-    <li>Model hazır ve sınandı: maç öncesi beklenti + skor + kırmızı kart + kalan süre (StatsBomb olay verisiyle dakika dakika yeniden oynatmada sade modelden iyi).</li>
-    <li>Son 5/10/15 dakika ivmesi, pres ve şut kalitesi eklenince yeniden oynatma testinde fark ayırt edilemedi; bu yüzden canlı modele eklenmedi.</li>
-    <li>Eksik olan: izinli ve ücretsiz bir canlı veri akışı. Kullanıcıdan canlı veri istenmez; kaynak bağlanana kadar canlı olasılık gösterilmez.</li></ul>
-    <p class="muted">Yeniden oynatma sonuçları: Ayarlar → Araştırma Merkezi → Araştırma çalışmaları. Elle deneme hesaplayıcısı: Araştırma Merkezi → Maç analizi.</p>`;
+    const r = await fetch(liveBase() + "live", { cache: "no-store" });
+    const d = await r.json();
+    const ago = d.güncellendi ? Math.round((Date.parse(d.şimdi) - Date.parse(d.güncellendi)) / 60000) : null;
+    h += `<p class="muted">Kaynak: ${esc(d.kaynak || "API-Football")}. Veriler ${d.aralık_dk ? `yaklaşık her ${d.aralık_dk} dakikada` : "maç saatlerinde"} otomatik alınır (ücretsiz paket: günde 100 sorgu; bugün kalan ${d.bütçe ? d.bütçe.kalan : "?"}).
+      Bu yüzden ekran anlık değildir; her maçta verinin kaç dakika önce alındığı yazar.${ago != null ? ` Son yoklama: ${ageText(ago)}.` : ""}</p>`;
+    if (d.anahtar !== "tanımlı") h += `<p class="bad"><b>Canlı veri henüz bağlı değil:</b> API anahtarı işçiye eklenmemiş.</p>`;
+    const ms = d.matches || [];
+    if (!ms.length) h += `<p>${esc(d.durum === "tamam" ? "İzlenen liglerde şu an devam eden maç yok." : d.durum || "İzlenen liglerde şu an devam eden maç yok.")}</p>`;
+    else h += ms.slice().sort((a, b) => (b.bülten_eşleşmesi ? 1 : 0) - (a.bülten_eşleşmesi ? 1 : 0) || b.dakika - a.dakika).map(liveCard).join("");
+  } catch (e) { h += `<p class="warn">Canlı veri sunucusuna ulaşılamadı (${esc(e.message)}). Bülten ve diğer bölümler etkilenmez.</p>`; }
+  h += `<details><summary>Canlı model nasıl çalışıyor?</summary><ul>
+    <li>Olasılıklar: maç öncesi gol beklentisi + skor + kırmızı kart + kalan süre. Bu model StatsBomb olay verisiyle dakika dakika yeniden oynatmada sade modelden iyi çıktı.</li>
+    <li>Şut, gerçek xG, topa sahip olma ve son 5/10/15 dakika ivmesi gösterilir ama olasılığa katılmaz: yeniden oynatma testinde iyileştirme ayırt edilemedi.</li>
+    <li>İzlenen ligler bültendeki 21 lig. Bültende eşleşmeyen maçta lig ortalaması kullanılır ve bu kartta yazar.</li>
+    <li>Canlı tahminler 15/30/45/60/75/85. dakikalarda kaydedilir ve maç bitince Geçmiş Performans'ta ayrı değerlendirilir.</li></ul></details>`;
   $("liveStatus").innerHTML = h;
 }
 
@@ -163,7 +197,10 @@ async function renderPerformance() {
       table(Object.entries(p.kombinasyon).map(([k, v]) => ({ kategori: k, n: v.n, tutan: v.n ? pct(v.isabet) : "–", "ort. birleşik olasılık": v.n ? pct(v.ort_olasılık) : "–", "ort. oran": v.ort_toplam_oran, "parasız birim sonuç": v.parasız_simülasyon_birim_getiri }))) : "<p class='muted'>Sonuçlanmış kombinasyon yok.</p>");
     h += "<h3 style='font-size:15px'>Skor tahminleri</h3>" + (p.skor && p.skor.n ? table([{ n: p.skor.n, "birinci skor isabeti": pct(p.skor.birinci_skor_isabeti), "birinci skor ort. olasılık": pct(p.skor.birinci_skor_ort_olasılık),
       "ilk üç kapsama": pct(p.skor.ilk_üç_kapsama), "ilk üç ort. olasılık": pct(p.skor.ilk_üç_ort_olasılık), "İY ilk üç kapsama": pct(p.skor.ilk_yarı_ilk_üç_kapsama) }]) : "<p class='muted'>Sonuçlanmış skor tahmini yok.</p>");
-    h += `<h3 style='font-size:15px'>Canlı tahminler</h3><p class="muted">${esc(p.canlı.not)}</p>`;
+    const cl = p.canlı || {};
+    h += "<h3 style='font-size:15px'>Canlı tahminler</h3>" + (cl.durum === "tamam" ?
+      table([["tümü", cl.tüm], ...Object.entries(cl.kontrol_dakikası || {})].map(([k, v]) => ({ kontrol: k, n: v.n, "1X2 isabet": pct(v.isabet), RPS: v.RPS, Brier: v.Brier, "log-loss": v.log_loss, "skor ilk üç kapsama": pct(v.skor_ilk3_kapsama) }))) +
+      `<p class="muted">${esc(cl.not)} Bekleyen: ${cl.bekleyen ?? 0}.</p>` : `<p class="muted">${esc(cl.not || "Canlı kayıt yok.")}</p>`);
     if (p.son_sonuçlananlar && p.son_sonuçlananlar.length) h += "<details><summary>Son sonuçlanan tekil tahminler</summary>" +
       table(p.son_sonuçlananlar.slice().reverse().map((r) => ({ saat: fmtTime(r.başlama), maç: `${r.ev} – ${r.deplasman}`, seçenek: r.seçenek, olasılık: pct(r.olasılık, 0), sonuç: r.y ? "tuttu" : "tutmadı" }))) + "</details>";
     $("pOut").innerHTML = h;
@@ -182,3 +219,6 @@ async function renderSettings() {
   $("rcLinks").innerHTML = [...document.querySelectorAll("#rcNav button")].map((b) => `<button data-go="${b.dataset.view}">${esc(b.textContent)}</button>`).join("");
   $("rcLinks").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { showView(b.dataset.go); history.replaceState(null, "", "#" + b.dataset.go); }));
 }
+
+// Canlı ekran açıkken 2 dakikada bir sessizce yenilenir (işçinin kendi yoklama aralığı 15–60 dk'dır).
+setInterval(() => { const el = $("liveStatus"); if (el && el.offsetParent !== null) renderLive(); }, 120000);

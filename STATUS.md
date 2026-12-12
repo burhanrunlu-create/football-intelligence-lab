@@ -64,7 +64,7 @@ Sınıflar: ✅ tamamlandı · 🟡 kısmen · ⬜ geliştirilmedi · ⏳ veri n
 | Ana Sayfa (en olası sonuçlar, skor tahminleri, kuponlar) | ✅ | Bülten GitHub Actions'ta her 3 saatte üretilir (`research/bulletin_run.py`) |
 | Günün Bülteni + filtreler (olasılık, lig, gün, tür, veri, belirsizlik, sıralama) | ✅ | 21 lig; yalnızca doğrulanmış türler |
 | Simülasyon Kuponları (min 3 / 5 / 15) | ✅ | Yalnızca gerçek piyasa oranı olan seçenekler; ulaşılamazsa üretilmez |
-| Canlı Analiz | ⏳ | İzinli ücretsiz canlı kaynak yok; canlı olasılık üretilmiyor (açıkça belirtiliyor) |
+| Canlı Analiz | 🟡 | Cloudflare Workers işçisi (`worker/`) yayında, 5 dk'da bir çalışır; API-Football ücretsiz paket (günde 100 sorgu, 8 sorgu yedek; canlı yoklama 15/30/60 dk aralıkla, bütçeye göre). Skor, dakika, olaylar (gol/kart/değişiklik), istatistik (gerçek xG, şut, topa sahip olma, korner; sırayla en fazla 2 maç), sakatlık/ceza listesi, canlı 1X2 + skor ilk 3 + kalan sürede gol. **Anahtar (APISPORTS_KEY) kullanıcı tarafından Cloudflare'e eklenene kadar veri gelmez.** Gerçek zamanlı değildir; veri yaşı her kartta yazar. |
 | Geçmiş Performans (gün/hafta/ay/tüm; tür, lig, %50–100 dilim kalibrasyonu; kupon; skor) | 🟡 | Altyapı çalışıyor; sonuçlar maçlar oynandıkça birikir |
 | Ayarlar → Araştırma Merkezi (eski 9 ekran) | ✅ | Pyodide yalnızca burada yüklenir |
 | Mobil uyum | ✅ | Telefon görünümünde denetlendi |
@@ -88,7 +88,7 @@ Kural: log-loss lig sıklığından anlamlı iyi **ve** ECE ≤ 0.03; ligde ECE 
 | Fikstür + 1X2 ve 2,5 oranları (piyasa ortalaması) | football-data.co.uk `fixtures.csv` | ✅ ücretsiz, kimlik gerekmez; haftada ~2 kez güncellenir (oranlar canlı değil) |
 | Sonuçlar, devre skoru, şut, korner, kart | football-data.co.uk sezon dosyaları | ✅ |
 | Ek ligler (Avusturya, Japonya, Norveç, Polonya, ...) | `new_league_fixtures.csv` | ⬜ değerlendirilmiyor: geçmişte devre/şut/korner verisi yok, modeller doğrulanmadı |
-| Canlı dakika/skor/şut/xG/kart | — | ⏳ izinli ücretsiz kaynak yok. Seçenek: ücretsiz kayıtla API anahtarı veren bir servis (ör. API-Football ücretsiz katman, football-data.org ücretsiz katman; ikisinde de gerçek xG yok). **Yeni yetkilendirme (anahtar) ve ağ izni gerektirir → kullanıcı kararı.** |
+| Canlı dakika/skor/şut/xG/kart | API-Football v3 (ücretsiz) | 🟡 erişim doğrulandı (12.12.2026): `fixtures?live` (skor, dakika, olaylar), `fixtures/statistics` (gerçek xG dahil), `fixtures/lineups`, `injuries`. Sınır: günde 100 sorgu → gerçek zamanlı değil (15–60 dk). İşçi anahtar bekliyor. |
 | Çifte şans, KG, korner, kart oranları | — | Kaynakta yok; uydurulmuyor |
 
 **Altyapı değerlendirmesi:** Bülten için GitHub Actions (her 3 saatte) + GitHub Pages yeterli ve ücretsiz. Canlı analiz için yetersiz:
@@ -128,7 +128,7 @@ anahtarı gizli tutarak dakikalık güncelleme yapabilir; bu da yeni hesap/yetki
 | Q1 | Güncel açık olay verisi (StatsBomb ≥2018 sezon/turnuvaları) + dönemler arası geçerlilik | ✅ (630 güncel maç; 2015 canlı modeli güncelde sade modelden iyi 30/75/85. dk) | `research/statsbomb.py --set güncel`, `results/era_study.json` |
 | Q2 | Oyuncu zekâsı (oyuncu xG/xA katkısı, ilk 11 kalitesi, yokluk, süreklilik, rotasyon, değişiklikler) | 🟡 (ilk 11 kalitesi 2015'te RPS −0.0008 DAHA İYİ; güncelde belirsiz. Yaklaşan maçlar için kadro verisi yok → üretimde ⏳) | `results/player_study.json` |
 | Q3 | Takım karakteri (skor durumu, ilk/son dakikalar, eksik oyuncu, güçlü/zayıf rakip) ve tahmine bağımsız katkısı | ✅ sınandı: takıma özgü biçim yarım sezonluk veriyle tahmini KÖTÜLEŞTİRDİ (BH q<0.05) | `results/team_character.json` |
-| Q4 | Canlı motor: son 5/10/15 dk xG, şut kalitesi, baskı, kart, değişiklik, kalan süre, takım karakteri; dakika dakika yeniden oynatma | 🟡 yeniden oynatma ✅ (ivme/pres/şut kalitesi ayırt edilemedi); canlı veri akışı ⏳ | `futbol_lab/inplay.py`, `results/live_replay.json` |
+| Q4 | Canlı motor: son 5/10/15 dk xG, şut kalitesi, baskı, kart, değişiklik, kalan süre, takım karakteri; dakika dakika yeniden oynatma | 🟡 yeniden oynatma ✅ (ivme/pres/şut kalitesi ayırt edilemedi); canlı akış işçisi kuruldu, anahtar bekleniyor; canlı tahminler 15/30/45/60/75/85. dk'da kaydedilip Geçmiş Performans'ta RPS/Brier/log-loss ile değerlendirilir | `futbol_lab/inplay.py`, `results/live_replay.json` |
 | Q5 | Motivasyon/senaryo motoru (sezon simülasyonu ile şampiyonluk/Avrupa/düşme olasılığına maç etkisi) | ✅ sınandı: desteklenmedi (+0.00036) | `futbol_lab/scenario.py`, `results/scenario_study.json` |
 | Q6 | Benzer maç motoru: maç içi durumlar, örneklem büyüklüğü ve belirsizlik | ✅ (tahminde canlı modelden zayıf; açıklama amaçlı) | `futbol_lab/similarity.py` |
 | Q7 | Tutarlı sonuç olasılıkları: ilk/ikinci yarı, toplam gol, KG, skor, sonraki gol, gol zamanı, kart | ✅ (tutarlılık testli; yayın kararı §4.1) | `futbol_lab/markets.py`, `results/markets_study.json` |
@@ -147,5 +147,5 @@ Kural: canlı sistem gerçek zamanlı veri akışı olmadan "tamamlandı" sayıl
 | B3 | Yeni menü ve ekranlar | ✅ |
 | B4 | Toplam gol/KG için λ toplam düzeyi kalibrasyonu | ✅ v5g: 6 tür onaylandı, KG/4,5/İY 0,5/2Y 0,5 onaylanmadı |
 | B5 | Korner/kart modelleri (hakem etkisi, dağılım) | ⬜ |
-| B6 | Canlı veri kaynağı | ⏳ kullanıcı kararı (anahtar + ağ izni) |
+| B6 | Canlı veri kaynağı | 🟡 işçi kuruldu; kullanıcı APISPORTS_KEY gizli değişkenini Cloudflare'e eklemeli. Cloudflare API belirteci 19.12.2026'da sona erer (yalnızca işçiyi yeniden yayınlamak için gerekir). |
 | B7 | Ek ligler (new_league) için yalnızca 1X2 doğrulaması | ⬜ |

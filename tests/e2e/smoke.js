@@ -35,10 +35,14 @@ const fail = (m) => { console.error("BAŞARISIZ:", m); process.exit(1); };
     const t = await p.textContent(el);
     if (t.length < 40) fail(`${v} ekranı boş`);
   }
-  if (!/kaynak yok/.test(await p.textContent("#liveStatus").catch(() => ""))) {
-    await p.click("#tabs button[data-view=canli]");
-    if (!/kaynak yok/.test(await p.textContent("#liveStatus"))) fail("Canlı veri durumu açıkça belirtilmiyor");
-  }
+  // Canlı ekran: test işçi yanıtı (tests/e2e/log_fixture/livefx/live) ile olasılık, veri yaşı ve istatistik gösterilmeli
+  await p.goto(URL + "?log=test-log/&live=test-log/livefx/");
+  await p.click("#tabs button[data-view=canli]");
+  await p.waitForFunction(() => document.querySelectorAll("#liveStatus .sel").length > 0, null, { timeout: 15000 }).catch(() => {});
+  const lt = await p.textContent("#liveStatus");
+  if (!/63\. dk/.test(lt) || !/Kalan sürede gol/.test(lt)) fail("Canlı maç kartı/olasılıklar gösterilmiyor: " + lt.slice(0, 200));
+  if (!/dakika önce alındı/.test(lt)) fail("Canlı veri gecikmesi gösterilmiyor");
+  if (!/gerçek xG/.test(lt)) fail("Canlı istatistikler gösterilmiyor");
 
   // 2) Araştırma Merkezi: Python (Pyodide) yalnızca burada yüklenir
   await p.click("#tabs button[data-view=ayarlar]");

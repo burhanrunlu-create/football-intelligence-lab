@@ -164,7 +164,64 @@ def evaluate(log_dir: str, results: pd.DataFrame, now: pd.Timestamp) -> dict:
                                 "ilk_yarı_birinci_isabet": round(float(R["iy_ilk1"].dropna().mean()), 3) if R["iy_ilk1"].notna().any() else None,
                                 "ilk_yarı_ilk_üç_kapsama": round(float(R["iy_ilk3"].dropna().mean()), 3) if R["iy_ilk3"].notna().any() else None,
                                 "kayıtlar": R.tail(30).to_dict("records")})
-    out["canlı"] = {"durum": "kaynak yok", "not": "Canlı tahmin üretilmediği için değerlendirilecek canlı kayıt yok."}
+    out["canlı"] = live_eval(log_dir, now)
+    return out
+
+
+LIVE_URL = os.environ.get("LIVE_URL", "https://futbol-lab-canli.burhan-r-unlu.workers.dev/")
+
+
+def live_eval(log_dir: str, now, fetched: dict | None = None) -> dict:
+    """Canlı işçinin kontrol dakikası kayıtlarını kalıcı günlüğe ekler (ilk kayıt korunur, silinmez) ve sonuçlananları puanlar."""
+    lp, rp = os.path.join(log_dir, "live_predictions.csv"), os.path.join(log_dir, "live_results.json")
+    if fetched is None:
+        try:
+            with urllib.request.urlopen(LIVE_URL + "log?days=30", timeout=60) as r:
+                fetched = json.loads(r.read().decode())
+        except Exception as e:  # işçiye ulaşılamazsa mevcut kayıtlar yine değerlendirilir
+            fetched, err = {}, str(e)
+        else:
+            err = None
+    else:
+        err = None
+    results = json.load(open(rp)) if os.path.exists(rp) else {}
+    rows = []
+    for d, v in fetched.items():
+        results.update({str(k): x for k, x in (v.get("sonuçlar") or {}).items()})
+        for key, x in (v.get("kayıtlar") or {}).items():
+            rows.append({"anahtar": key, "gün": d, "id": str(x["id"]), "kontrol": x["kontrol"], "dakika": x["dakika"], "lig": x["lig"], "ev": x["ev"], "deplasman": x["deplasman"],
+                         "skor": f"{x['skor'][0]}-{x['skor'][1]}", "kırmızı": f"{x['kırmızı'][0]}-{x['kırmızı'][1]}", "p_ev": x["p"][0], "p_x": x["p"][1], "p_dep": x["p"][2],
+                         "skor_ilk3": json.dumps([t["skor"] for t in x["skor_ilk3"]]), "bültenle_eşleşti": int(bool(x["eşleşti"])), "kaydedildi": x["kaydedildi"]})
+    if rows:
+        append_first(lp, pd.DataFrame(rows), ["anahtar"])
+    with open(rp, "w") as f:
+        json.dump(results, f)
+    out = {"kaynak": "Cloudflare işçisi + API-Football ücretsiz paket", "işçiye_erişim_hatası": err}
+    if not os.path.exists(lp):
+        out.update({"durum": "kayıt yok", "not": "Henüz kaydedilmiş canlı tahmin yok (canlı veri anahtarı tanımlandıktan sonra maç saatlerinde birikir)."})
+        return out
+    L = pd.read_csv(lp, dtype={"id": str})
+    L["sonuç"] = L["id"].map(lambda i: results.get(i))
+    done = L[L["sonuç"].notna()].copy()
+    out["bekleyen"] = int(L["sonuç"].isna().sum())
+    if not len(done):
+        out.update({"durum": "sonuçlanan yok", "not": f"{len(L)} canlı tahmin kaydedildi; sonuçları henüz alınmadı."})
+        return out
+    gh = done["sonuç"].map(lambda x: x[0]); ga = done["sonuç"].map(lambda x: x[1])
+    y = np.where(gh > ga, 0, np.where(gh == ga, 1, 2))
+    P = done[["p_ev", "p_x", "p_dep"]].to_numpy(float)
+    Y = np.eye(3)[y]
+    cP, cY = P.cumsum(1)[:, :2], Y.cumsum(1)[:, :2]
+    done["rps"] = ((cP - cY) ** 2).sum(1) / 2
+    done["brier"] = ((P - Y) ** 2).sum(1)
+    done["ll"] = -np.log(np.clip(P[np.arange(len(y)), y], 1e-12, 1))
+    done["isabet"] = (P.argmax(1) == y).astype(int)
+    done["skor_ilk3_kapsama"] = [int(f"{a}-{b}" in json.loads(s)) for a, b, s in zip(gh, ga, done["skor_ilk3"])]
+    agg = lambda g: {"n": int(len(g)), "isabet": round(float(g["isabet"].mean()), 3), "RPS": round(float(g["rps"].mean()), 4),
+                     "Brier": round(float(g["brier"].mean()), 4), "log_loss": round(float(g["ll"].mean()), 4), "skor_ilk3_kapsama": round(float(g["skor_ilk3_kapsama"].mean()), 3)}
+    out.update({"durum": "tamam", "tüm": agg(done), "kontrol_dakikası": {f"{int(k)}. dk": agg(g) for k, g in done.groupby("kontrol")},
+                "bültenle_eşleşen": agg(done[done["bültenle_eşleşti"] == 1]) if (done["bültenle_eşleşti"] == 1).any() else None,
+                "not": "Canlı tahminler 1X2 olasılıklarıyla RPS/Brier/log-loss üzerinden değerlendirilir; her maç birden çok kontrol dakikasında yer alır (bağımsız değildir)."})
     return out
 
 
@@ -238,11 +295,12 @@ def main():
                            "oran_notu": "Oranlar dosyanın güncellendiği andaki piyasa ortalamasıdır (canlı değildir); başlama saatine kadar değişebilir.",
                            "saat_notu": "Başlama saatleri kaynakta Birleşik Krallık saatiyle verilir."},
                 "ligler": leagues, "ek_ligler": extra, "maç_sayısı": len(matches),
-                "maçlar": [{k: m.get(k) for k in ("match_id", "lig", "başlama", "ev", "deplasman", "veri_yeterliliği", "lig_sürümü", "lig_sürüm_durumu")} for m in matches],
+                "maçlar": [{**{k: m.get(k) for k in ("match_id", "lig", "başlama", "ev", "deplasman", "veri_yeterliliği", "lig_sürümü", "lig_sürüm_durumu")},
+                    "λ": [m["istatistikler"]["λ_ev"], m["istatistikler"]["λ_dep"]] if "istatistikler" in m else None,
+                    "maç_öncesi_1x2": [round(m["olasılıklar"][k], 4) for k in ("MS 1", "MS X", "MS 2")] if "olasılıklar" in m else None} for m in matches],
                 "seçenekler": sels, "gösterilmeyen_türler": hidden, "kombinasyonlar": cps, "skor_tahminleri": scores,
-                "canlı": {"durum": "kaynak yok",
-                          "açıklama": "İzinli ve ücretsiz bir canlı maç veri kaynağı (dakika, skor, şut, xG, kart) bu sisteme bağlı değil. "
-                                      "Canlı olasılıklar bu nedenle üretilmiyor; canlı model yalnızca tarihsel olay verisiyle yeniden oynatma testinde çalışıyor."}}
+                "canlı": {"durum": "işçi", "adres": LIVE_URL,
+                          "açıklama": "Canlı veriler Cloudflare Workers üzerindeki işçiden (API-Football ücretsiz paketi) gelir; bkz. Canlı Analiz."}}
     bdir = os.path.join(log_dir, "bulletin")
     os.makedirs(bdir, exist_ok=True)
     js = json.dumps(bulletin, ensure_ascii=False, default=str)

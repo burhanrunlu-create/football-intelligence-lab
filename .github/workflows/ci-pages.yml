@@ -24,6 +24,11 @@ jobs:
           python-version: "3.12"
       - run: pip install numpy pandas pytest
       - run: pytest -q
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Canlı veri işçisi testleri (Python ile parite dahil)
+        run: node --test worker/test/*.test.js
 
   browser:
     # Gerçek tarayıcıda duman testi: geçmezse yayın ve main'e aktarım yapılmaz.

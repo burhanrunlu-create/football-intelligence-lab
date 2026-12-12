@@ -1,0 +1,13 @@
+# Futbol Analiz Laboratuvarı — canlı veri işçisi (Cloudflare Workers ücretsiz paketi)
+# API anahtarı burada DEĞİL: Cloudflare panelinde gizli değişken APISPORTS_KEY olarak tanımlanır.
+name = "futbol-lab-canli"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+[[kv_namespaces]]
+binding = "KV"
+id = "ab0f69dfba7348d1ac4e88773eecbb03"
+
+[triggers]
+crons = ["*/5 * * * *"]
