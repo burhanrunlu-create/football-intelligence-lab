@@ -49,3 +49,13 @@ def state_at(rec: dict, t: float):
     sc = (sum(1 for m, s in rec["goals"] if m <= t and s == "h"), sum(1 for m, s in rec["goals"] if m <= t and s == "a"))
     rd = (sum(1 for m, s in rec["reds"] if m <= t and s == "h"), sum(1 for m, s in rec["reds"] if m <= t and s == "a"))
     return sc, rd
+
+
+def p1x2(lh: float, la: float, n: int = 11) -> np.ndarray:
+    k = np.arange(n)
+    from math import lgamma
+    lf = np.array([lgamma(i + 1) for i in k])
+    ph, pa = np.exp(k * np.log(lh) - lh - lf), np.exp(k * np.log(la) - la - lf)
+    M = np.outer(ph, pa)
+    M /= M.sum()
+    return np.array([np.tril(M, -1).sum(), np.trace(M), np.triu(M, 1).sum()])

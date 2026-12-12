@@ -1,0 +1,160 @@
+{
+ "not": "Takım karakteri: takımlar öne geçince, geriye düşünce, berabereyken, ilk/son dakikalarda, eksik/fazla\noyuncuyla ve güçlü/zayıf rakibe karşı GENEL davranıştan farklı mı üretiyor?\n\nVeri: StatsBomb 2015/16 beş lig (takım başına ~38 maç; güncel sette takım başına maç sayısı yetersiz).\nYöntem: her takım-maç zaman bölümlere ayrılır (skor durumu, kırmızı kart, 15. ve 75. dakika sınırları).\nBeklenen gol hızı = maç öncesi λ (yalnızca geçmiş xG'den) × genel çarpanlar. Takıma özgü çarpan büzülerek\n(k=8 beklenen gol önseli) sezonun ilk yarısında öğrenilir, ikinci yarısında gol ve gerçek xG üretimini tahminde sınanır.\nTakımın genel düzeyi çıkarılır (yalnızca biçim sınanır). Her boyut ayrı sınanır; çoklu test için Benjamini–Hochberg uygulanır.",
+ "bölüm": 18328,
+ "test_maçı": 749,
+ "genel_çarpanlar_g": {
+  "durum": {
+   "berabere": 1.036,
+   "geride": 1.079,
+   "önde": 1.095
+  },
+  "evre": {
+   "ilk15": 0.771,
+   "orta": 1.021,
+   "son15+": 1.103
+  },
+  "oyuncu": {
+   "eksik": 0.57,
+   "eşit": 0.985,
+   "fazla": 1.71
+  },
+  "rakip": {
+   "güçlü": 0.994,
+   "zayıf": 1.008
+  }
+ },
+ "genel_çarpanlar_x": {
+  "durum": {
+   "berabere": 0.807,
+   "geride": 0.885,
+   "önde": 1.499
+  },
+  "evre": {
+   "ilk15": 0.935,
+   "orta": 1.003,
+   "son15+": 1.031
+  },
+  "oyuncu": {
+   "eksik": 0.612,
+   "eşit": 0.991,
+   "fazla": 1.482
+  },
+  "rakip": {
+   "güçlü": 1.043,
+   "zayıf": 0.941
+  }
+ },
+ "boyutlar": {
+  "durum|gol": {
+   "fark(maç başı kayıp, yeni−genel)": 0.02159,
+   "aralık": [
+    0.00537,
+    0.03935
+   ],
+   "p": 0.009,
+   "takım_çarpanı_yayılımı(sd)": 0.15,
+   "BH_q": 0.024,
+   "sonuç": "takıma özgü karakter tahmini kötüleştiriyor"
+  },
+  "evre|gol": {
+   "fark(maç başı kayıp, yeni−genel)": 0.02083,
+   "aralık": [
+    0.00624,
+    0.03576
+   ],
+   "p": 0.003,
+   "takım_çarpanı_yayılımı(sd)": 0.155,
+   "BH_q": 0.012,
+   "sonuç": "takıma özgü karakter tahmini kötüleştiriyor"
+  },
+  "oyuncu|gol": {
+   "fark(maç başı kayıp, yeni−genel)": 0.00433,
+   "aralık": [
+    -0.00164,
+    0.01013
+   ],
+   "p": 0.155,
+   "takım_çarpanı_yayılımı(sd)": 0.152,
+   "BH_q": 0.155,
+   "sonuç": "ayırt edilemedi"
+  },
+  "rakip|gol": {
+   "fark(maç başı kayıp, yeni−genel)": 0.02429,
+   "aralık": [
+    0.01122,
+    0.03759
+   ],
+   "p": 0.0,
+   "takım_çarpanı_yayılımı(sd)": 0.127,
+   "BH_q": 0.0,
+   "sonuç": "takıma özgü karakter tahmini kötüleştiriyor"
+  },
+  "durum|xG": {
+   "fark(maç başı kayıp, yeni−genel)": 0.00524,
+   "aralık": [
+    0.00028,
+    0.00996
+   ],
+   "p": 0.037,
+   "takım_çarpanı_yayılımı(sd)": 0.074,
+   "BH_q": 0.0493,
+   "sonuç": "takıma özgü karakter tahmini kötüleştiriyor"
+  },
+  "evre|xG": {
+   "fark(maç başı kayıp, yeni−genel)": 0.00572,
+   "aralık": [
+    0.00042,
+    0.0109
+   ],
+   "p": 0.032,
+   "takım_çarpanı_yayılımı(sd)": 0.089,
+   "BH_q": 0.0493,
+   "sonuç": "takıma özgü karakter tahmini kötüleştiriyor"
+  },
+  "oyuncu|xG": {
+   "fark(maç başı kayıp, yeni−genel)": 0.00266,
+   "aralık": [
+    0.0003,
+    0.00501
+   ],
+   "p": 0.026,
+   "takım_çarpanı_yayılımı(sd)": 0.081,
+   "BH_q": 0.0493,
+   "sonuç": "takıma özgü karakter tahmini kötüleştiriyor"
+  },
+  "rakip|xG": {
+   "fark(maç başı kayıp, yeni−genel)": 0.00338,
+   "aralık": [
+    -0.00051,
+    0.00731
+   ],
+   "p": 0.08,
+   "takım_çarpanı_yayılımı(sd)": 0.068,
+   "BH_q": 0.0914,
+   "sonuç": "ayırt edilemedi"
+  }
+ },
+ "örnek_takım_karakterleri(xG, tanımlayıcı)": {
+  "öndeyken_en_çok_üreten": {
+   "Sporting Gijón": 1.23,
+   "Lorient": 1.16,
+   "VfB Stuttgart": 1.13,
+   "Sunderland": 1.13,
+   "Granada": 1.11
+  },
+  "öndeyken_en_çok_geri_çekilen": {
+   "Stade de Reims": 0.85,
+   "Juventus": 0.9,
+   "West Ham United": 0.9,
+   "West Bromwich Albion": 0.9,
+   "Levante UD": 0.91
+  },
+  "gerideyken_en_çok_üreten": {
+   "Juventus": 1.26,
+   "Carpi": 1.22,
+   "Angers": 1.17,
+   "Chelsea": 1.17,
+   "Fiorentina": 1.14
+  }
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "not": "Oyuncu zekâsı (StatsBomb 2015/16 beş lig + güncel set ayrı ayrı).\n\nSoru: Takımın ortalama gücüne ek olarak, o maçta sahaya çıkan ilk 11'in kalitesi\n(oyuncuların önceki maçlardaki gerçek xG/xA ve sahadayken takımın xG farkı)\nmaçın xG'sini ve sonucunu daha iyi açıklıyor mu?\n\nTüm oyuncu ölçüleri yalnızca hedef maçtan ÖNCEKİ maçlardan hesaplanır.\nKatsayılar ilk yarı (tarih) maçlarda öğrenilir, ikinci yarıda sınanır.\nSavunma katkısı doğrudan ölçülemiyor: \"sahadayken rakip xG / 90\" bir vekildir ve takım arkadaşlarıyla karışıktır.",
+ "sonuçlar": [
+  {
+   "set": "2015",
+   "maç(≥3 geçmiş maç)": 1397,
+   "eğitim": 705,
+   "test": 692,
+   "katsayılar": {
+    "sabit": -0.08,
+    "ilk11_hücum_sapması": 0.1386,
+    "rakip_ilk11_savunma_sapması": 0.0132
+   },
+   "xG_tahmin_hatası(kare log)": {
+    "fark(yeni-eski)": -0.00247,
+    "aralık": [
+     -0.00425,
+     -0.00075
+    ]
+   },
+   "1X2_RPS": {
+    "fark": -0.00078,
+    "aralık": [
+     -0.00139,
+     -0.00016
+    ],
+    "karar": "DAHA İYİ"
+   },
+   "kadro_sürekliliği_eğimi(log xG / tam değişim)": {
+    "eğim": 0.1079,
+    "aralık": [
+     -0.029,
+     0.2491
+    ]
+   },
+   "sapma_dağılımı": {
+    "hücum_sd": 0.2166,
+    "savunma_sd": 0.144
+   }
+  },
+  {
+   "set": "güncel",
+   "maç(≥3 geçmiş maç)": 302,
+   "eğitim": 152,
+   "test": 150,
+   "katsayılar": {
+    "sabit": -0.2004,
+    "ilk11_hücum_sapması": 0.5951,
+    "rakip_ilk11_savunma_sapması": 0.1745
+   },
+   "xG_tahmin_hatası(kare log)": {
+    "fark(yeni-eski)": -0.01001,
+    "aralık": [
+     -0.05277,
+     0.02753
+    ]
+   },
+   "1X2_RPS": {
+    "fark": -0.00565,
+    "aralık": [
+     -0.01314,
+     0.00187
+    ],
+    "karar": "KÖTÜLEŞME YOK (pay içinde)"
+   },
+   "kadro_sürekliliği_eğimi(log xG / tam değişim)": {
+    "eğim": 0.5174,
+    "aralık": [
+     0.137,
+     0.9215
+    ]
+   },
+   "sapma_dağılımı": {
+    "hücum_sd": 0.3116,
+    "savunma_sd": 0.1585
+   }
+  }
+ ]
+}

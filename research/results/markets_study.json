@@ -1,0 +1,168 @@
+{
+ "not": "Sonuç olasılıkları (1X2 dışı hedefler) — GELİŞTİRME verisi, 6 lig, test sezonları 2021/22 sonrası.\nGol hedefleri v5'in maç öncesi λ'larından tek ortak modelle (futbol_lab.markets) türetilir; ilk yarı gol payı\nyalnızca eğitim sezonlarından. Kartlar ayrı hedef: takımların son 10 maçtaki sarı kart ortalaması.\nHer hedef, eğitim sezonlarındaki lig sıklıklarından oluşan taban modelle log-loss üzerinden karşılaştırılır.",
+ "maç": 10626,
+ "ilk_yarı_gol_payı(eğitim)": {
+  "Bundesliga": 0.429,
+  "La Liga": 0.43,
+  "Ligue 1": 0.443,
+  "Premier League": 0.449,
+  "Serie A": 0.432,
+  "Süper Lig": 0.432
+ },
+ "hedefler": {
+  "ilk_yarı_1X2": {
+   "model_logloss": 1.04,
+   "taban_logloss": 1.0826,
+   "fark": -0.0426,
+   "aralık": [
+    -0.047,
+    -0.0382
+   ]
+  },
+  "ikinci_yarı_1X2": {
+   "model_logloss": 1.0503,
+   "taban_logloss": 1.0928,
+   "fark": -0.0425,
+   "aralık": [
+    -0.0478,
+    -0.0371
+   ]
+  },
+  "üst_2.5": {
+   "model_logloss": 0.6816,
+   "taban_logloss": 0.6885,
+   "fark": -0.0069,
+   "aralık": [
+    -0.0104,
+    -0.0031
+   ],
+   "kalibrasyon": [
+    {
+     "tahmin": 0.373,
+     "gerçekleşme": 0.435,
+     "n": 2126
+    },
+    {
+     "tahmin": 0.469,
+     "gerçekleşme": 0.476,
+     "n": 2125
+    },
+    {
+     "tahmin": 0.527,
+     "gerçekleşme": 0.544,
+     "n": 2125
+    },
+    {
+     "tahmin": 0.582,
+     "gerçekleşme": 0.576,
+     "n": 2125
+    },
+    {
+     "tahmin": 0.673,
+     "gerçekleşme": 0.635,
+     "n": 2125
+    }
+   ]
+  },
+  "karşılıklı_gol": {
+   "model_logloss": 0.6885,
+   "taban_logloss": 0.6882,
+   "fark": 0.0003,
+   "aralık": [
+    -0.0023,
+    0.003
+   ],
+   "kalibrasyon": [
+    {
+     "tahmin": 0.407,
+     "gerçekleşme": 0.483,
+     "n": 2126
+    },
+    {
+     "tahmin": 0.48,
+     "gerçekleşme": 0.527,
+     "n": 2125
+    },
+    {
+     "tahmin": 0.523,
+     "gerçekleşme": 0.545,
+     "n": 2125
+    },
+    {
+     "tahmin": 0.564,
+     "gerçekleşme": 0.585,
+     "n": 2125
+    },
+    {
+     "tahmin": 0.625,
+     "gerçekleşme": 0.601,
+     "n": 2125
+    }
+   ]
+  },
+  "skor(6+ birleşik)": {
+   "model_logloss": 2.9271,
+   "taban_logloss": 3.0332,
+   "fark": -0.1061,
+   "aralık": [
+    -0.1148,
+    -0.0973
+   ]
+  },
+  "ilk_yarı/maç_sonu": {
+   "model_logloss": 1.8848,
+   "taban_logloss": 1.9704,
+   "fark": -0.0855,
+   "aralık": [
+    -0.0923,
+    -0.0791
+   ]
+  },
+  "toplam_gol": {
+   "model_logloss": 1.8879,
+   "taban_logloss": 1.8962,
+   "fark": -0.0083,
+   "aralık": [
+    -0.0125,
+    -0.0038
+   ]
+  },
+  "kart_üst_4.5": {
+   "kalibrasyon": [
+    {
+     "tahmin": 0.193,
+     "gerçekleşme": 0.298,
+     "n": 2217
+    },
+    {
+     "tahmin": 0.31,
+     "gerçekleşme": 0.371,
+     "n": 2035
+    },
+    {
+     "tahmin": 0.395,
+     "gerçekleşme": 0.417,
+     "n": 2121
+    },
+    {
+     "tahmin": 0.492,
+     "gerçekleşme": 0.449,
+     "n": 2313
+    },
+    {
+     "tahmin": 0.635,
+     "gerçekleşme": 0.511,
+     "n": 1838
+    }
+   ],
+   "model_logloss": 0.6812,
+   "taban_logloss(lig ort., iyimser)": 0.6663,
+   "fark": 0.015,
+   "aralık": [
+    0.0101,
+    0.0198
+   ],
+   "maç": 10524
+  }
+ }
+}
