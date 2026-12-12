@@ -30,6 +30,13 @@
   #status { color:var(--muted); font-size:13px; }
   details summary { cursor:pointer; color:var(--muted); }
   .scroll { overflow-x:auto; }
+  nav.tabs { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 18px; position:sticky; top:0; background:var(--bg); padding:8px 0; z-index:5; border-bottom:1px solid var(--line); }
+  nav.tabs button { border-radius:99px; padding:5px 12px; font-size:13.5px; }
+  nav.tabs button.on { background:var(--ink); color:var(--bg); border-color:var(--ink); }
+  .view[hidden] { display:none; }
+  .bar { display:inline-block; height:10px; background:var(--ink); opacity:.75; border-radius:2px; vertical-align:middle; }
+  .md table { margin:8px 0 16px; } .md h1 { font-size:19px; } .md h2 { font-size:16px; margin-top:20px; }
+  .tag { font-size:12px; padding:1px 7px; border-radius:99px; border:1px solid var(--line); color:var(--muted); white-space:nowrap; }
 </style>
 </head>
 <body>
@@ -37,6 +44,18 @@
   <h1>Futbol Analiz Laboratuvarı</h1>
   <p class="sub">Veri kalitesi denetimi, maç öncesi bilgi zamanlaması, tahmin ve model sürümü karşılaştırması. Tüm hesaplama bu tarayıcıda yapılır; veriniz hiçbir sunucuya gönderilmez.</p>
 
+  <nav class="tabs" id="tabs">
+    <button data-view="analiz" class="on">Veri ve tahmin</button>
+    <button data-view="mac">Maç analizi</button>
+    <button data-view="modeller">Model karşılaştırma</button>
+    <button data-view="kor">Kör test geçmişi</button>
+    <button data-view="kalite">Veri kalitesi</button>
+    <button data-view="kapsam">Veri kapsamı</button>
+    <button data-view="hipotez">Araştırma hipotezleri</button>
+    <button data-view="durum">Gelişim durumu</button>
+  </nav>
+
+  <div class="view" id="view-analiz">
   <section class="card">
     <h2>1. Veri</h2>
     <div class="row">
@@ -68,19 +87,59 @@
   <section class="card" id="expCard" hidden></section>
   <section class="card" id="anomCard" hidden></section>
 
-  <section class="card" id="fwdCard">
-    <h2>İleriye dönük tahmin günlüğü</h2>
-    <p class="sub">Günde iki kez otomatik çalışır (Süper Lig ve beş büyük lig). Tahminler maçtan önce gerçek zaman damgasıyla kaydedilir ve sonradan değiştirilmez. Puanlar betimleyicidir; sürüm kararı yalnızca ön kayıtlı ara noktada verilir.</p>
-    <div id="fwdBody" class="sub">Yükleniyor…</div>
-  </section>
+  </div>
 
-  <section class="card">
-    <details><summary>Kilitli test seti defteri (bu tarayıcıda saklanır)</summary>
-      <p class="sub">Bir kilitli set bir kez açıldıktan sonra başka bir model sürümü için kullanılamaz. Defteri silmek bu güvenceyi ortadan kaldırır; yalnızca yeni bir proje başlatırken yapın.</p>
-      <pre id="registry" style="white-space:pre-wrap;font-size:12px"></pre>
-      <button id="clearReg">Defteri sil</button>
-    </details>
-  </section>
+  <div class="view" id="view-mac" hidden>
+    <section class="card">
+      <h2>Maç analizi</h2>
+      <p class="sub">"Veri ve tahmin" ekranında yüklenen veriden oynanmamış bir maç seçin. Sürüm olasılıkları, modeller arası görüş ayrılığı, maç öncesi özellikler (yalnız geçmiş maçlardan) ve en benzer geçmiş maçlar gösterilir.</p>
+      <div class="row"><label>Maç <select id="matchSel" style="min-width:320px"><option value="">Önce veri yükleyin</option></select></label>
+        <button class="primary" id="runMatch" disabled>Analiz et</button></div>
+      <div id="matchOut"></div>
+    </section>
+    <section class="card">
+      <h2>Canlı model hesaplayıcı</h2>
+      <p class="sub">Maç öncesi gol beklentileri (λ) analiz edilen maçtan gelir. Gol zamanlaması, skor durumu ve kırmızı kart etkileri StatsBomb 2015/16 verisinin eğitim yarısından öğrenildi; yeniden oynatma testinde sade modelden iyi çıktı (45–75. dakikalar). Gerçek para içeren hiçbir işlem yapılmaz; araştırma amaçlıdır.</p>
+      <div class="row">
+        <label>λ ev <input id="lvLh" type="number" step="0.05" value="1.45" style="width:80px"></label>
+        <label>λ dep. <input id="lvLa" type="number" step="0.05" value="1.15" style="width:80px"></label>
+        <label>Dakika <input id="lvMin" type="number" value="60" min="0" max="95" style="width:70px"></label>
+        <label>Skor ev <input id="lvGh" type="number" value="0" min="0" style="width:60px"></label>
+        <label>Skor dep. <input id="lvGa" type="number" value="0" min="0" style="width:60px"></label>
+        <label>Kırmızı ev <input id="lvRh" type="number" value="0" min="0" max="3" style="width:60px"></label>
+        <label>Kırmızı dep. <input id="lvRa" type="number" value="0" min="0" max="3" style="width:60px"></label>
+        <button id="runLive" disabled>Hesapla</button>
+      </div>
+      <div id="liveOut"></div>
+    </section>
+  </div>
+
+  <div class="view" id="view-modeller" hidden><section class="card"><h2>Model karşılaştırma (geliştirme verisi)</h2><div id="modelOut" class="sub">Yükleniyor…</div></section></div>
+
+  <div class="view" id="view-kor" hidden>
+    <section class="card"><h2>Kilitli setler</h2><div id="lockOut" class="sub">Yükleniyor…</div></section>
+    <section class="card" id="fwdCard">
+      <h2>İleriye dönük tahmin günlüğü</h2>
+      <p class="sub">Günde iki kez otomatik çalışır (Süper Lig, beş büyük lig, beş ikinci lig). Tahminler maçtan önce gerçek zaman damgasıyla kaydedilir ve sonradan değiştirilmez. Puanlar betimleyicidir; sürüm kararı yalnızca ön kayıtlı ara noktada verilir.</p>
+      <div id="fwdBody" class="sub">Yükleniyor…</div>
+    </section>
+  </div>
+
+  <div class="view" id="view-kalite" hidden><section class="card"><h2>Veri kalitesi</h2><div id="qualOut" class="sub">Yükleniyor…</div></section></div>
+  <div class="view" id="view-kapsam" hidden><section class="card"><h2>Veri kapsamı</h2><div id="covOut" class="sub">Yükleniyor…</div></section></div>
+  <div class="view" id="view-hipotez" hidden><section class="card"><h2>Araştırma hipotezleri</h2>
+    <p class="sub">Aşağıdakiler kabul edilmiş futbol kuralları değil, verilerle sınanan hipotezlerdir. "Geliştirmede" sonuçlar keşif niteliğindedir; yalnızca ön kayıtlı kilitli set sonuçları sürüm kararını değiştirir.</p>
+    <div id="hypOut" class="sub">Yükleniyor…</div></section></div>
+  <div class="view" id="view-durum" hidden>
+    <section class="card"><div id="statusOut" class="md sub">Yükleniyor…</div></section>
+    <section class="card">
+      <details><summary>Kilitli test seti defteri (bu tarayıcıda saklanır)</summary>
+        <p class="sub">Bir kilitli set bir kez açıldıktan sonra başka bir model sürümü için kullanılamaz. Defteri silmek bu güvenceyi ortadan kaldırır; yalnızca yeni bir proje başlatırken yapın.</p>
+        <pre id="registry" style="white-space:pre-wrap;font-size:12px"></pre>
+        <button id="clearReg">Defteri sil</button>
+      </details>
+    </section>
+  </div>
 </main>
 <script src="app.js"></script>
 </body>

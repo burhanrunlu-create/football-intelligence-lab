@@ -108,4 +108,5 @@ class LiveModel:
 
     def to_dict(self) -> dict:
         return {"durum_çarpanı": {str(k): round(v, 3) for k, v in self.state_mult.items()},
-                "sayısal_üstünlük_çarpanı": {str(k): round(v, 3) for k, v in self.red_mult.items()}}
+                "sayısal_üstünlük_çarpanı": {str(k): round(v, 3) for k, v in self.red_mult.items()},
+                "yoğunluk": [round(float(v), 5) for v in self.intensity]}

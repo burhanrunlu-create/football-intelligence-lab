@@ -7,3 +7,6 @@ cp web/* _site/
 cp research/lockbox_registry.json _site/
 cp futbol_lab/*.py _site/futbol_lab/
 cp futbol_lab/sources/*.py _site/futbol_lab/sources/
+mkdir -p _site/results
+cp research/results/*.json _site/results/
+cp STATUS.md _site/

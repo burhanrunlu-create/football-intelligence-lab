@@ -1,0 +1,274 @@
+[
+ {
+  "no": "H-F3",
+  "alan": "Form",
+  "hipotez": "Son 3 maçın puan ve averajı, güç farkına ek bilgi taşır.",
+  "veri": "football-data, 6 lig",
+  "sonuç": "v1'e eklenince RPS farkı -0.00019 [%90: -0.00040; +0.00001]",
+  "durum": "geliştirmede etkisiz/belirsiz"
+ },
+ {
+  "no": "H-R3",
+  "alan": "Rakibe göre düzeltilmiş performans",
+  "hipotez": "Son 3 maçta rakip gücüne göre düzeltilmiş averaj ek bilgi taşır.",
+  "veri": "football-data, 6 lig",
+  "sonuç": "v1'e eklenince RPS farkı -0.00001 [%90: -0.00019; +0.00016]",
+  "durum": "geliştirmede etkisiz/belirsiz"
+ },
+ {
+  "no": "H-F5",
+  "alan": "Form",
+  "hipotez": "Son 5 maçın puan ve averajı, güç farkına ek bilgi taşır.",
+  "veri": "football-data, 6 lig",
+  "sonuç": "v1'e eklenince RPS farkı -0.00009 [%90: -0.00037; +0.00017]",
+  "durum": "geliştirmede etkisiz/belirsiz"
+ },
+ {
+  "no": "H-R5",
+  "alan": "Rakibe göre düzeltilmiş performans",
+  "hipotez": "Son 5 maçta rakip gücüne göre düzeltilmiş averaj ek bilgi taşır.",
+  "veri": "football-data, 6 lig",
+  "sonuç": "v1'e eklenince RPS farkı +0.00007 [%90: -0.00018; +0.00033]",
+  "durum": "geliştirmede etkisiz/belirsiz"
+ },
+ {
+  "no": "H-F10",
+  "alan": "Form",
+  "hipotez": "Son 10 maçın puan ve averajı, güç farkına ek bilgi taşır.",
+  "veri": "football-data, 6 lig",
+  "sonuç": "v1'e eklenince RPS farkı -0.00006 [%90: -0.00035; +0.00023]",
+  "durum": "geliştirmede etkisiz/belirsiz"
+ },
+ {
+  "no": "H-R10",
+  "alan": "Rakibe göre düzeltilmiş performans",
+  "hipotez": "Son 10 maçta rakip gücüne göre düzeltilmiş averaj ek bilgi taşır.",
+  "veri": "football-data, 6 lig",
+  "sonuç": "v1'e eklenince RPS farkı +0.00018 [%90: -0.00010; +0.00045]",
+  "durum": "geliştirmede etkisiz/belirsiz"
+ },
+ {
+  "no": "H-F20",
+  "alan": "Form",
+  "hipotez": "Son 20 maçın puan ve averajı, güç farkına ek bilgi taşır.",
+  "veri": "football-data, 6 lig",
+  "sonuç": "v1'e eklenince RPS farkı +0.00004 [%90: -0.00021; +0.00030]",
+  "durum": "geliştirmede etkisiz/belirsiz"
+ },
+ {
+  "no": "H-R20",
+  "alan": "Rakibe göre düzeltilmiş performans",
+  "hipotez": "Son 20 maçta rakip gücüne göre düzeltilmiş averaj ek bilgi taşır.",
+  "veri": "football-data, 6 lig",
+  "sonuç": "v1'e eklenince RPS farkı +0.00028 [%90: +0.00004; +0.00052]",
+  "durum": "geliştirmede tahmini kötüleştiriyor"
+ },
+ {
+  "no": "H-V",
+  "alan": "İç saha / deplasman",
+  "hipotez": "Takımın yalnız iç saha (ev sahibi için) ve deplasman (konuk için) formu ek bilgi taşır.",
+  "veri": "football-data",
+  "sonuç": "v1'e eklenince RPS farkı -0.00024 [%90: -0.00048; -0.00002]",
+  "durum": "geliştirmede destekleniyor"
+ },
+ {
+  "no": "H-SOT",
+  "alan": "xG / isabetli şut",
+  "hipotez": "Son 10 maçın isabetli şut payı, sonuçlardan daha kalıcı bir güç ölçüsüdür.",
+  "veri": "football-data (vekil)",
+  "sonuç": "v1'e eklenince RPS farkı -0.00086 [%90: -0.00129; -0.00044]",
+  "durum": "geliştirmede destekleniyor"
+ },
+ {
+  "no": "H-LUCK",
+  "alan": "xG / skor farkı",
+  "hipotez": "Gol − beklenen gol (bitiricilik şansı) ortalamaya döner.",
+  "veri": "football-data",
+  "sonuç": "v1'e eklenince RPS farkı -0.00028 [%90: -0.00039; -0.00016]",
+  "durum": "geliştirmede destekleniyor"
+ },
+ {
+  "no": "H-XG",
+  "alan": "Gerçek xG",
+  "hipotez": "Sezonun ilk yarısındaki xG farkı, ikinci yarı averajını averajın kendisinden daha iyi öngörür; bitiricilik (G−xG) kalıcı değildir.",
+  "veri": "StatsBomb 2015/16",
+  "sonuç": "korelasyon: xG farkı→averaj 0.325, averaj→averaj 0.218, G−xG kalıcılığı 0.058 (98 takım)",
+  "durum": "tek sezonda destekleniyor"
+ },
+ {
+  "no": "H-HALF",
+  "alan": "İlk/ikinci yarı",
+  "hipotez": "Takımların ikinci yarı eğilimi (2. yarı averajı − 1. yarı) kalıcıdır ve tahmine katkı sağlar.",
+  "veri": "football-data devre skorları",
+  "sonuç": "v1'e eklenince RPS farkı +0.00003 [%90: -0.00002; +0.00007]",
+  "durum": "geliştirmede etkisiz/belirsiz"
+ },
+ {
+  "no": "H6",
+  "alan": "Dinlenme ve yorgunluk",
+  "hipotez": "Dinlenme günü farkı sonucu etkiler.",
+  "veri": "football-data (yalnız lig maçları)",
+  "sonuç": "v1'e eklenince RPS farkı +0.00022 [%90: +0.00010; +0.00036]",
+  "durum": "geliştirmede tahmini kötüleştiriyor"
+ },
+ {
+  "no": "H-LOAD",
+  "alan": "Fikstür yoğunluğu",
+  "hipotez": "Son 14 günde oynanan maç sayısı farkı sonucu etkiler.",
+  "veri": "football-data (kupa maçları eksik)",
+  "sonuç": "v1'e eklenince RPS farkı +0.00001 [%90: -0.00004; +0.00005]",
+  "durum": "geliştirmede etkisiz/belirsiz"
+ },
+ {
+  "no": "H-PHASE",
+  "alan": "Sezon evresi",
+  "hipotez": "Sezon başı ve sonunda sonuç dağılımı güç farkından farklı davranır.",
+  "veri": "football-data",
+  "sonuç": "v1'e eklenince RPS farkı +0.00001 [%90: -0.00007; +0.00009]",
+  "durum": "geliştirmede etkisiz/belirsiz"
+ },
+ {
+  "no": "H8-MOT",
+  "alan": "Puan durumu",
+  "hipotez": "Hedefsiz takım / düşme ya da şampiyonluk mücadelesi sonucu etkiler.",
+  "veri": "football-data",
+  "sonuç": "v1'e eklenince RPS farkı +0.00004 [%90: -0.00003; +0.00011]",
+  "durum": "geliştirmede etkisiz/belirsiz"
+ },
+ {
+  "no": "H-RANK",
+  "alan": "Puan durumu",
+  "hipotez": "Puan tablosundaki sıra farkı güç farkına ek bilgi taşır.",
+  "veri": "football-data",
+  "sonuç": "v1'e eklenince RPS farkı +0.00017 [%90: +0.00006; +0.00029]",
+  "durum": "geliştirmede tahmini kötüleştiriyor"
+ },
+ {
+  "no": "H-TIME",
+  "alan": "15 dakikalık gol zamanlaması",
+  "hipotez": "Gollerin dakikalara dağılımı düzgün değildir ve ligden lige farklıdır.",
+  "veri": "StatsBomb 2015/16",
+  "sonuç": "0–15: 0.129, 75–90: 0.179, 90+: 0.049; ilk yarı payı 0.442; lig farkı ki-kare 53.9 (sd 28)",
+  "durum": "destekleniyor (gol yoğunluğu maç ilerledikçe artıyor)"
+ },
+ {
+  "no": "H-STATE",
+  "alan": "Öne geçme / geriye düşme",
+  "hipotez": "Geriye düşen takım üretimini artırır, öne geçen takım düşürür.",
+  "veri": "StatsBomb 2015/16",
+  "sonuç": "2+ geride: xG/90 1.201 (kendi ort. ×1.041); 1 geride: xG/90 1.207 (kendi ort. ×1.027); eşit: xG/90 1.099 (kendi ort. ×0.897); 1 önde: xG/90 1.25 (kendi ort. ×0.971); 2+ önde: xG/90 1.505 (kendi ort. ×1.063)",
+  "durum": "kısmen: geride kalan kendi ortalamasının biraz üstünde, ama 1 önde olan da gol/xG'de yüksek (kontra ve rakip açılması)"
+ },
+ {
+  "no": "H-RED",
+  "alan": "Kırmızı kart",
+  "hipotez": "Sayıca eksik kalan takımın üretimi düşer, rakibinki artar.",
+  "veri": "StatsBomb 2015/16",
+  "sonuç": "eksik: ×0.59, rakip eksik: ×1.635 (358 maç)",
+  "durum": "destekleniyor"
+ },
+ {
+  "no": "H-LIVE",
+  "alan": "Canlı model",
+  "hipotez": "Zaman profili, skor durumu ve kırmızı kart düzeltmeleri canlı tahmini iyileştirir.",
+  "veri": "StatsBomb 2015/16 yeniden oynatma",
+  "sonuç": "15. dk: -0.0000 [-0.0005; +0.0006]; 30. dk: -0.0009 [-0.0022; +0.0003]; 45. dk: -0.0021 [-0.0036; -0.0006]; 60. dk: -0.0031 [-0.0049; -0.0015]; 75. dk: -0.0022 [-0.0038; -0.0008]; 85. dk: -0.0010 [-0.0022; +0.0001]",
+  "durum": "destekleniyor (45–75. dakikalar)"
+ },
+ {
+  "no": "H-ROT",
+  "alan": "Rotasyon",
+  "hipotez": "İlk 11'de çok değişiklik yapan takım performans kaybeder.",
+  "veri": "StatsBomb 2015/16 ilk 11",
+  "sonuç": "değişiklik başına xG farkı eğimi -0.0195; 0–1 değişiklik 0.073, 4+ -0.03",
+  "durum": "zayıf destek (karıştırıcılar kontrol edilmedi)"
+ },
+ {
+  "no": "H-INJ",
+  "alan": "Oyuncu, sakatlık, ceza",
+  "hipotez": "Eksik oyuncular sonucu etkiler.",
+  "veri": "—",
+  "sonuç": "Erişilebilir kaynakta sakatlık/ceza verisi yok",
+  "durum": "veri nedeniyle beklemede"
+ },
+ {
+  "no": "H-STYLE",
+  "alan": "Oyun karakteristiği / taktik eşleşme",
+  "hipotez": "Stil farkları ve stil etkileşimleri, güç farkının açıklayamadığı xG farkını açıklar.",
+  "veri": "StatsBomb 2015/16",
+  "sonuç": "R² (çapraz doğrulama) 0.0367; sıfırı dışlayan: fark:pas, fark:uzun_pas_payı, fark:ileri_pres_payı; etkileşimler anlamsız",
+  "durum": "zayıf: ileri pres payı farkı küçük katkı; taktik etkileşim desteklenmedi"
+ },
+ {
+  "no": "H-KNN",
+  "alan": "Benzer maç motoru",
+  "hipotez": "Benzer tarihsel maçların sonuç dağılımı, model kadar iyi tahmin verir.",
+  "veri": "football-data",
+  "sonuç": "kNN − v6: 0.00076 [7e-05, 0.00148]",
+  "durum": "desteklenmedi (açıklama aracı olarak kullanılıyor)"
+ },
+ {
+  "no": "H-DIS",
+  "alan": "Görüş ayrılığı",
+  "hipotez": "v1 ile v5 ayrıştıkça hata artar.",
+  "veri": "football-data",
+  "sonuç": "en düşük ayrılık diliminde v6 RPS 0.2002, en yüksekte 0.2031; yüksek ayrılıkta v5 belirgin kötü (0.2088)",
+  "durum": "kısmen destekleniyor"
+ },
+ {
+  "no": "H-CAL",
+  "alan": "Kalibrasyon",
+  "hipotez": "Modeller iyi kalibre edilmiştir (ECE < 0,02).",
+  "veri": "football-data",
+  "sonuç": "v1: 0.0133, v1s: 0.0136, knn: 0.0153, v5: 0.0178, v6: 0.0151, v8_aday: 0.0145",
+  "durum": "destekleniyor"
+ },
+ {
+  "no": "H-GEN",
+  "alan": "Ligler arası genellenebilirlik",
+  "hipotez": "Bir ligde kurulan model başka liglerde neredeyse aynı başarıyı verir.",
+  "veri": "football-data, 6 lig",
+  "sonuç": "bkz. model karşılaştırma ekranı (çapraz lig RPS tablosu)",
+  "durum": "destekleniyor (farklar çoğunlukla < 0,001)"
+ },
+ {
+  "no": "H-EURO",
+  "alan": "Avrupa kupaları, ligler arası güç",
+  "hipotez": "Avrupa maçlarından ligler arası güç farkı ölçülebilir.",
+  "veri": "—",
+  "sonuç": "Kupa maçı verisi erişilebilir kaynakta yok",
+  "durum": "veri nedeniyle beklemede"
+ },
+ {
+  "no": "H9",
+  "alan": "Model (kilitli set)",
+  "hipotez": "v3 (Elo ayarları + yükselen takım önseli) v1'den iyidir.",
+  "veri": "T1 kilitli set A: v3 vs v1 (ön kayıt 9e97513)",
+  "sonuç": "v3 − v1: RPS +0.00182 [%90: +0.00040; +0.00325], 722 maç",
+  "durum": "KÖTÜLEŞME"
+ },
+ {
+  "no": "H11",
+  "alan": "Model (kilitli set)",
+  "hipotez": "Zaman ağırlıklı Poisson (v4) v1'den iyidir.",
+  "veri": "T1 kilitli set B: v4 vs v1 (ön kayıt 9c92535)",
+  "sonuç": "v4 − v1: RPS +0.00209 [%90: -0.00200; +0.00617], 306 maç",
+  "durum": "BELİRSİZ"
+ },
+ {
+  "no": "H12",
+  "alan": "Model (kilitli set)",
+  "hipotez": "v6 = ½(v1 + v5), v1'den iyidir.",
+  "veri": "5 lig kilitli set D: v6 vs v1 (ön kayıt 42ca820)",
+  "sonuç": "v6 − v1: RPS -0.00069 [%90: -0.00122; -0.00014], 3504 maç",
+  "durum": "DAHA İYİ"
+ },
+ {
+  "no": "H13",
+  "alan": "Model (kilitli set)",
+  "hipotez": "v8 = ½(v1s + v5), yürürlükteki v6'dan iyidir.",
+  "veri": "5 lig kilitli set E: v8 vs v6 (ön kayıt 1297464)",
+  "sonuç": "v8 − v6: RPS -0.00065 [%90: -0.00122; -0.00007], 1752 maç",
+  "durum": "DAHA İYİ"
+ }
+]

@@ -63,3 +63,114 @@ def run_experiments(csv_text: str, registry_json: str = "{}", margin: float = 0.
     out["anomali_deneyi"] = pipeline.anomaly_experiment(df)
     out["defter"] = reg.entries
     return json.dumps(_clean(out), ensure_ascii=False)
+
+
+DYN_LABELS = {
+    "elo_diff": "Güç farkı (Elo, ev avantajı dahil)",
+    "sot_share": "Son 10 maç isabetli şut payı",
+    "finish_luck": "Son 10 maç bitiricilik şansı (gol − beklenen)",
+    "pts_5": "Son 5 maç puan ortalaması",
+    "gd_5": "Son 5 maç averaj ortalaması",
+    "pts_20": "Son 20 maç puan ortalaması",
+    "adj_10": "Son 10 maç rakibe göre düzeltilmiş averaj",
+    "venue_pts": "Son 5 iç saha / deplasman maçı puan ortalaması",
+    "half2_bias": "İkinci yarı eğilimi (son 10 maç)",
+    "rest": "Dinlenme (gün, 14 ile sınırlı)",
+    "load14": "Son 14 günde maç",
+    "rank": "Sıralama (1 = lider, oran)",
+    "relegation_fight": "Düşme mücadelesi",
+    "title_race": "Şampiyonluk yarışı",
+    "aimless": "Hedefsiz (sezon sonu)",
+}
+
+
+def upcoming_matches(csv_text: str) -> str:
+    df = pd.read_csv(io.StringIO(csv_text))
+    up = df[df["home_goals"].isna() | df["away_goals"].isna()].sort_values("kickoff")
+    return json.dumps([{"match_id": r.match_id, "label": f"{str(r.kickoff)[:16]} · {r.league} · {r.home_team} – {r.away_team}"}
+                       for r in up.itertuples()][:300], ensure_ascii=False)
+
+
+def analyze_match(csv_text: str, match_id: str, live_json: str = "{}") -> str:
+    """Tek maç analizi: sürüm olasılıkları, görüş ayrılığı, dinamik özellikler, benzer geçmiş maçlar, canlı model girdisi.
+    Kritik veri hatası varsa (Z4) analiz yapılmaz."""
+    import numpy as np
+
+    from .features import is_played
+    from .schema import normalize
+    from .similarity import outcome_distribution, similar
+    from .versions import VERSIONS, incumbent_for, incumbent_status
+
+    df = normalize(pd.read_csv(io.StringIO(csv_text)))
+    if match_id not in set(df["match_id"]):
+        return json.dumps({"hata": "Maç bulunamadı"}, ensure_ascii=False)
+    tgt = df[df["match_id"] == match_id].iloc[0]
+    c = pipeline.check(df)
+    if not c["gate"].allowed:
+        return json.dumps(_clean({"engellendi": c["gate"].to_dict()}), ensure_ascii=False)
+    league_df = df[df["league"] == tgt["league"]]
+    hist_ids = league_df.loc[is_played(league_df) & (league_df["kickoff"] < tgt["kickoff"].floor("D")), "match_id"].tolist()
+    out = {"maç": {"lig": tgt["league"], "sezon": tgt["season"], "başlama": str(tgt["kickoff"])[:16],
+                   "ev": tgt["home_team"], "deplasman": tgt["away_team"]},
+           "yürürlükteki_sürüm": incumbent_for(tgt["league"]), "sürüm_durumu": incumbent_status(tgt["league"]), "sürümler": {}}
+    feats_v1s = None
+    for name in ["v1", "v5", "v6", "v8"]:
+        v = VERSIONS[name]
+        try:
+            f = v.featurize(league_df, [match_id])
+            if name == "v8":
+                feats_v1s = f
+            v.fit(f, hist_ids)
+            p = v.predict(f, [match_id])[0]
+            out["sürümler"][name] = {"ev": round(float(p[0]), 3), "beraberlik": round(float(p[1]), 3), "deplasman": round(float(p[2]), 3),
+                                    "tanım": getattr(v, "description", "")}
+            if name == "v5":
+                out["lambda"] = {"ev": round(float(f.loc[match_id, "lambda_home"]), 3), "deplasman": round(float(f.loc[match_id, "lambda_away"]), 3)}
+        except Exception as e:  # noqa: BLE001
+            out["sürümler"][name] = {"hata": str(e)}
+    s = out["sürümler"]
+    if "ev" in s.get("v1", {}) and "ev" in s.get("v5", {}):
+        a = np.array([s["v1"][k] for k in ("ev", "beraberlik", "deplasman")])
+        b = np.array([s["v5"][k] for k in ("ev", "beraberlik", "deplasman")])
+        out["görüş_ayrılığı"] = round(float(0.5 * np.abs(a - b).sum()), 3)
+    if feats_v1s is not None:
+        row = feats_v1s.loc[match_id]
+        dyn = []
+        for k, lab in DYN_LABELS.items():
+            if k == "elo_diff":
+                dyn.append({"özellik": lab, "ev": round(float(row["elo_home"]), 0), "deplasman": round(float(row["elo_away"]), 0), "fark": round(float(row["elo_diff"]), 1)})
+            elif f"{k}_home" in row.index:
+                h, a_ = row[f"{k}_home"], row[f"{k}_away"]
+                dyn.append({"özellik": lab, "ev": None if pd.isna(h) else round(float(h), 3), "deplasman": None if pd.isna(a_) else round(float(a_), 3),
+                            "fark": None if pd.isna(h) or pd.isna(a_) else round(float(h - a_), 3)})
+        out["özellikler"] = dyn
+        out["özellik_notu"] = "Tüm değerler yalnızca bu maçtan önce sonucu bilinen maçlardan hesaplandı. Her biri sınanması gereken bir hipotezin girdisidir."
+        hist = feats_v1s.loc[feats_v1s.index.isin(hist_ids)].reset_index()
+        t = feats_v1s.loc[match_id].copy()
+        t["kickoff"] = tgt["kickoff"]
+        sim = similar(hist, t, k=100)
+        dist = outcome_distribution(sim)
+        out["benzer_maçlar"] = {"dağılım(100 maç)": {"ev": round(float(dist[0]), 3), "beraberlik": round(float(dist[1]), 3), "deplasman": round(float(dist[2]), 3)},
+                                "en_yakın": [{"tarih": str(r.kickoff)[:10], "maç": f"{r.home_team} – {r.away_team}",
+                                              "skor": f"{int(r.home_goals)}-{int(r.away_goals)}", "güç_farkı": round(float(r.elo_diff), 0),
+                                              "uzaklık": round(float(r.distance), 2)} for r in sim.head(12).itertuples()],
+                                "not": "Benzer maçlar tahmin olarak v6'dan zayıf çıktı (model teşhisi); burada açıklama amaçlı gösterilir."}
+    return json.dumps(_clean(out), ensure_ascii=False)
+
+
+def live_probabilities(lam_h: float, lam_a: float, minute: float, gh: int, ga: int, rh: int, ra: int, mult_json: str = "{}") -> str:
+    """Canlı model (StatsBomb 2015/16 eğitim yarısından öğrenilen çarpanlarla)."""
+    from .inplay import LiveModel
+
+    m = LiveModel()
+    mult = json.loads(mult_json or "{}")
+    if mult.get("durum_çarpanı"):
+        m.state_mult = {int(k): v for k, v in mult["durum_çarpanı"].items()}
+        m.red_mult = {int(k): v for k, v in mult["sayısal_üstünlük_çarpanı"].items()}
+    if mult.get("yoğunluk"):
+        import numpy as np
+        m.intensity = np.array(mult["yoğunluk"], dtype=float)
+    else:
+        m.uniform_time = True
+    p = m.predict(lam_h, lam_a, minute, (gh, ga), (rh, ra))
+    return json.dumps({"ev": round(float(p[0]), 3), "beraberlik": round(float(p[1]), 3), "deplasman": round(float(p[2]), 3)})

@@ -36,7 +36,26 @@ const fail = (m) => { console.error("BAŞARISIZ:", m); process.exit(1); };
   await p.click("#runCheck");
   await p.waitForFunction(() => /Tamamlandı|Hata/.test(document.getElementById("status").textContent) && !document.getElementById("runCheck").disabled, null, { timeout: 120000 });
   const pred = await p.textContent("#predCard");
-  if (!/v6/.test(pred) || !/v1/.test(pred)) fail("Lig bazında sürüm seçimi görünmüyor: " + pred.slice(0, 300));
+  if (!/v8/.test(pred) || !/v1/.test(pred)) fail("Lig bazında sürüm seçimi görünmüyor: " + pred.slice(0, 300));
+
+  // Maç analizi ekranı
+  await p.click("#tabs button[data-view=mac]");
+  if (!(await p.locator("#matchSel option").count())) fail("Maç listesi boş");
+  await p.click("#runMatch");
+  await p.waitForFunction(() => /Maç öncesi özellikler|Hata|engellendi/.test(document.getElementById("matchOut").textContent), null, { timeout: 180000 });
+  const mo = await p.textContent("#matchOut");
+  if (!/Maç öncesi özellikler/.test(mo) || !/v8/.test(mo)) fail("Maç analizi üretilmedi: " + mo.slice(0, 300));
+  await p.click("#runLive");
+  await p.waitForFunction(() => /Nihai sonuç|Hata/.test(document.getElementById("liveOut").textContent), null, { timeout: 30000 });
+  if (!/Nihai sonuç/.test(await p.textContent("#liveOut"))) fail("Canlı hesaplayıcı çalışmadı");
+
+  // Bilgi ekranları
+  for (const [view, el, minRows] of [["modeller", "#modelOut", 5], ["kor", "#lockOut", 4], ["kapsam", "#covOut", 20], ["hipotez", "#hypOut", 20], ["durum", "#statusOut", 5]]) {
+    await p.click(`#tabs button[data-view=${view}]`);
+    await p.waitForFunction((sel) => document.querySelectorAll(sel + " tbody tr").length > 0, el, { timeout: 30000 }).catch(() => {});
+    const n = await p.locator(el + " tbody tr").count();
+    if (n < minRows) fail(`${view} ekranı boş (${n} satır)`);
+  }
   if (errs.length) fail("Konsol hataları: " + errs.join(" | "));
   console.log("Tarayıcı duman testi geçti.");
   await b.close();

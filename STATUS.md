@@ -1,6 +1,6 @@
 # Proje durumu
 
-Son güncelleme: 2026-12-12 · Dal: `claude/zealous-cori-5okand` → testler + tarayıcı testi geçince `main` → GitHub Pages.
+Son güncelleme: 2026-12-12 (kilitli set E sonrası) · Dal: `claude/zealous-cori-5okand` → testler + tarayıcı testi geçince `main` → GitHub Pages.
 Bu dosya her aşama sonunda güncellenir; oturum kesilirse iş buradan sürdürülür.
 
 Sınıflar: ✅ tamamlandı · 🟡 kısmen · ⬜ geliştirilmedi · ⏳ veri nedeniyle beklemede
@@ -20,47 +20,54 @@ Sınıflar: ✅ tamamlandı · 🟡 kısmen · ⬜ geliştirilmedi · ⏳ veri n
 | Z9 | İleriye dönük günlükte ilk tahmin değişmez | ✅ | `forward_t1.py` |
 | Z10 | Mühürlü veri normalizasyon, özellik seçimi ve eşik belirlemeye sızmaz | ✅ | `research/devdata.py` (mühürlü sezonun tamamı + sonrası dışlanır), `test_development_excludes_sealed_seasons` |
 
-## 2. Araştırma alanları (hepsi sınanacak hipotezdir, kabul edilmiş kural değil)
+## 2. Araştırma alanları (hepsi sınanan hipotezdir, kabul edilmiş kural değil)
 
 | Alan | Durum | Veri | Sonuç / not |
 |---|---|---|---|
-| Rakip gücüne göre düzeltilmiş performans | 🟡 | football-data | `dynamics.adj_*`: Elo beklentisine göre düzeltilmiş averaj. Geliştirmede v1'e katkısı yok (pencere uzadıkça kötüleşiyor; güç farkıyla aynı bilgiyi taşıyor) |
-| Son 3/5/10/20 maç ve koşullar | 🟡 | football-data | `dynamics_study.json`: hiçbir pencere v1'e anlamlı katkı vermiyor (en iyisi 3 maç, −0,0002, aralık 0'ı içeriyor); koşul kırılımları dosyada |
-| İç saha / deplasman performansı | 🟡 | football-data | Mekâna özel form: −0,00024 [−0,00048; −0,00002] (küçük) |
-| Gerçek xG, xGA ve skor farkı | 🟡 | StatsBomb 2015/16 (gerçek xG); football-data'da isabetli şut (xG değil, vekil) | İsabetli şut payı: −0,00086 [−0,00129; −0,00044], bitiricilik şansı: −0,00028. Gerçek xG analizi sırada |
-| Hücum ve savunmanın ayrı modellenmesi | ✅ | football-data | v4/v5 Poisson (ayrı hücum/savunma); v6 = ½(v1+v5) beş ligde yürürlükte |
-| Oyuncu, kadro, sakatlık, ceza, rotasyon | ⏳ | Sakatlık/ceza verisi erişilebilir kaynakta yok. StatsBomb 2015/16 ilk 11'leri var → rotasyon analizi sırada | |
-| Dinlenme, fikstür yoğunluğu, yorgunluk | 🟡 | football-data (yalnız lig maçları; kupa ve Avrupa maçları yok) | Dinlenme farkı tahmini kötüleştirdi (+0,00022); yoğunluk etkisiz. Kupa maçları olmadan yorgunluk eksik ölçülüyor |
-| Oyun karakteristikleri, taktik eşleşme | ⬜ | StatsBomb 2015/16 olay verisi (pas, pres) | Sırada |
-| Puan durumu, şampiyonluk, Avrupa, küme düşme | 🟡 | football-data | Motivasyon bayrakları (hedefsiz, düşme hattı, şampiyonluk yarışı): etkisiz (+0,00004). Avrupa kupası katılımı verisi yok |
-| Sezon başı / sonu davranışı | 🟡 | football-data | Sezon evresi etkisiz; koşul kırılımları `dynamics_study.json` |
-| İlk yarı / ikinci yarı farkı | 🟡 | football-data devre skorları, StatsBomb | İkinci yarı eğilimi tahmine katkısız (+0,00003) |
-| 15 dakikalık gol zamanlaması | ⬜ | StatsBomb 2015/16 | Sırada |
-| Öne geçme / geriye düşme reaksiyonları | ⬜ | StatsBomb 2015/16 | Sırada |
-| Kırmızı kart, oyuncu değişikliği, skor durumu | ⬜ | StatsBomb 2015/16 | Sırada |
-| Canlı model yeniden oynatma testi | ⬜ | StatsBomb 2015/16 | Sırada |
-| Historical Similarity Engine | ⬜ | football-data | Sırada |
-| Ligler arası farklar, genellenebilirlik | 🟡 | football-data | Lig bazında kırılım `dynamics_study.json`; çapraz lig eğitim testi sırada |
-| Avrupa kupaları, ligler arası güç | ⏳ | Erişilebilir kaynakta kupa maçı sonuçları yok (football-data yalnız lig; StatsBomb kupa verisi çoğunlukla finaller) | |
-| Belirsizlik, görüş ayrılığı, kalibrasyon | ⬜ | football-data | Sırada |
-| Otomatik hata sınıflandırma, hipotez üretimi | ⬜ | | Sırada |
+| Rakip gücüne göre düzeltilmiş performans | ✅ | football-data | Sınandı: v1'e katkısı yok, 20 maçta kötüleştiriyor (Elo zaten rakibe göre düzeltiyor) |
+| Son 3/5/10/20 maç ve koşullar | ✅ | football-data | Hiçbir pencere anlamlı katkı vermiyor; koşul kırılımları (sezon başı/sonu, dengeli/favorili, lig) `dynamics_study.json` |
+| İç saha / deplasman performansı | ✅ | football-data | Mekâna özel form küçük katkı (−0,00024); modele alınmadı |
+| Gerçek xG, xGA ve skor farkı | ✅ / 🟡 | StatsBomb 2015/16 (gerçek xG); güncel ligler için isabetli şut vekili | xG farkı geleceği averajdan iyi öngörüyor, bitiricilik kalıcı değil. Vekil (isabetli şut payı + bitiricilik şansı) **v8 ile yürürlükte**. Güncel gerçek xG verisi yok |
+| Hücum ve savunmanın ayrı modellenmesi | ✅ | football-data | v5 Poisson (ayrı hücum/savunma), v8'in bileşeni |
+| Oyuncu, kadro, sakatlık, ceza, rotasyon | 🟡 / ⏳ | StatsBomb ilk 11'leri | Rotasyon: zayıf olumsuz etki (−0,02 xG/değişiklik, karıştırıcılı). Sakatlık/ceza: erişilebilir kaynakta yok |
+| Dinlenme, fikstür yoğunluğu, yorgunluk | 🟡 / ⏳ | football-data (yalnız lig) | Dinlenme farkı kötüleştiriyor, yoğunluk etkisiz. Kupa/Avrupa maçları olmadan yorgunluk eksik ölçülüyor |
+| Oyun karakteristikleri, taktik eşleşme | ✅ | StatsBomb 2015/16 | Stil artık xG'nin %3,7'sini açıklıyor; ileri pres payı tek anlamlı terim; taktik etkileşim desteklenmedi |
+| Puan durumu, şampiyonluk, Avrupa, küme düşme | ✅ / ⏳ | football-data | Motivasyon bayrakları ve sıra farkı katkısız/kötüleştirici. Avrupa kupası katılımı verisi yok |
+| Sezon başı / sonu davranışı | ✅ | football-data | Sezon evresi tek başına etkisiz |
+| İlk yarı / ikinci yarı farkı | ✅ | football-data, StatsBomb | İkinci yarı eğilimi kalıcı değil; gollerin %56'sı ikinci yarıda |
+| 15 dakikalık gol zamanlaması | ✅ | StatsBomb 2015/16 | Yoğunluk maç ilerledikçe artıyor; canlı modelde kullanılıyor |
+| Öne geçme / geriye düşme reaksiyonları | ✅ | StatsBomb 2015/16 | Geride kalan hafif artış (×1,03); "öne geçen geri çekilir" net desteklenmedi |
+| Kırmızı kart, oyuncu değişikliği, skor durumu | ✅ | StatsBomb 2015/16 | Eksik ×0,59, rakip ×1,64; değişiklik zamanlaması skora bağlı |
+| Canlı model yeniden oynatma testi | ✅ | StatsBomb 2015/16 | Tam model 45–75. dk'da sade modelden anlamlı iyi; arayüzde hesaplayıcı |
+| Historical Similarity Engine | ✅ | football-data | `similarity.py`; tahmin olarak v6'dan kötü → açıklama aracı (maç analizi ekranı) |
+| Ligler arası farklar, genellenebilirlik | ✅ | football-data | Çapraz lig eğitimi farkı çoğunlukla < 0,001 RPS |
+| Avrupa kupaları, ligler arası güç | ⏳ | Erişilebilir kaynakta kupa maçı sonuçları yok | |
+| Belirsizlik, görüş ayrılığı, kalibrasyon | ✅ | football-data | ECE ≈ 0,015; yüksek ayrılıkta v5 kötü, ortalama koruyor; maç analizinde gösteriliyor |
+| Otomatik hata sınıflandırma, hipotez üretimi | ✅ | football-data | `model_diagnostics.py` (geliştirme) ve `forward_eval.py` (kör test); z ≥ 3 yoğunlaşmalar aday hipotez olarak listeleniyor |
 
 ## 3. İleriye dönük tahmin günlüğü
 
 | Gereksinim | Durum |
 |---|---|
-| Gerçek zaman damgası (`predicted_at`), veri özeti (`data_sha256`), kod sürümü (`code_commit`), model | ✅ |
-| Sonuçlananların otomatik değerlendirilmesi | 🟡 RPS ve piyasa karşılaştırması var; Brier, log-loss, kalibrasyon sırada |
-| Lig / takım / model / maç karakteristiği kırılımı | ⬜ |
-| Fikstür eksikliği nedeniyle kaçırılan maçlar | ⬜ |
-| Doğrulanmamış lig ve modellerin işaretlenmesi | ✅ (`sürüm_durumu`) — satır bazında işaret sırada |
+| Gerçek zaman damgası, veri özeti, kod sürümü, model, sürüm durumu (satır bazında) | ✅ |
+| Sonuçlananların otomatik değerlendirilmesi (RPS, Brier, log-loss, 1X2, kalibrasyon) | ✅ (`forward_eval.py`, `evaluation_all.json`) |
+| Lig / takım / model / sürüm durumu / favori gücü kırılımı, başarısızlık türleri | ✅ |
+| Fikstür eksikliği nedeniyle kaçırılan maçlar | ✅ (`kaçırılan_maçlar`) |
+| Doğrulanmamış lig ve modellerin işaretlenmesi | ✅ |
+| Biçimsel ara değerlendirme (ön kayıtlı) | ⏳ yeterli maç birikmesi bekleniyor |
 
 ## 4. Arayüz
 
 | Ekran | Durum |
 |---|---|
-| Veri yükleme, doğrulama, tahmin, deney | ✅ |
-| Veri kapsamı, maç analizi, model karşılaştırma, kör test geçmişi, veri kalitesi, hipotezler, gelişim durumu (ayrı ekranlar) | ⬜ |
+| Veri ve tahmin | ✅ |
+| Maç analizi + canlı model hesaplayıcı | ✅ |
+| Model karşılaştırma | ✅ |
+| Kör test geçmişi (kilitli setler + günlük) | ✅ |
+| Veri kalitesi | ✅ |
+| Veri kapsamı | ✅ |
+| Araştırma hipotezleri | ✅ |
+| Gelişim durumu (bu dosya) | ✅ |
 
 ## 5. Kilitli setler
 
@@ -70,15 +77,20 @@ Sınıflar: ✅ tamamlandı · 🟡 kısmen · ⬜ geliştirilmedi · ⏳ veri n
 | B | Süper Lig 2025/26 | Açıldı (v4 belirsiz) |
 | C | Süper Lig 2026/27 (126 maç) | Mühürlü |
 | D | 5 lig 2023/24–2024/25 | Açıldı (v6 kabul) |
-| E | 5 lig 2025/26 | Mühürlü |
+| E | 5 lig 2025/26 | Açıldı (v8 DAHA İYİ → yürürlükte) |
 | F | 5 lig 2026/27 (657 maç) | Mühürlü |
 
-## 6. Sıradaki adımlar (sırayla)
+## 6. Yürürlükteki sürümler
 
-1. StatsBomb: gol zamanlaması, skor durumu reaksiyonları, kırmızı kart, rotasyon, xG–skor farkı, oyun stili.
-2. Canlı model ve yeniden oynatma testi.
-3. Kalibrasyon, görüş ayrılığı, otomatik hata sınıflandırma.
-4. Benzer maç motoru.
-5. Günlük değerlendirmesinin genişletilmesi.
-6. Arayüz ekranları.
-7. İsabetli şut payı adayı için ön kayıt (kilitli set E) değerlendirmesi.
+| Lig | Sürüm | Dayanak |
+|---|---|---|
+| Süper Lig | v1 | Kilitli set A, B |
+| Premier League, La Liga, Serie A, Bundesliga, Ligue 1 | v8 | Kilitli set E |
+| İkinci ligler (E1, SP2, I2, D2, F2) | v1 (sınanmadı) | Varsayılan |
+
+## 7. Sıradaki adımlar (sırayla)
+
+1. Süper Lig için v8: kilitli set C (126 maç) güçsüz; ileriye dönük günlükte yeterli maç birikince ön kayıtlı ara değerlendirme.
+2. Bundesliga beraberlik yoğunlaşması (aday hipotez): geliştirmede beraberlik terimi denemesi.
+3. Canlı modelin güncel liglere taşınması: güncel olay verisi gerektirir (⏳).
+4. Kilitli set F (5 lig 2026/27): yalnızca geliştirmede tutarlı kazanç gösteren bir sonraki aday için.

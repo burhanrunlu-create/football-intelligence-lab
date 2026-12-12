@@ -38,6 +38,8 @@ async function boot() {
   setStatus("Hazır.");
   busy(false);
   showRegistry();
+  $("runLive").disabled = false;
+  fillMatches();
 }
 
 function setData(text, name) {
@@ -45,6 +47,7 @@ function setData(text, name) {
   const lines = text.trim().split(/\r?\n/).length - 1;
   $("dataInfo").textContent = `${name}: ${lines} satır yüklendi.`;
   busy(false);
+  fillMatches();
 }
 
 $("file").addEventListener("change", async (e) => {
@@ -196,7 +199,9 @@ async function loadForward() {
       return { "lig": s["lig"] || div, "sürüm": s["yürürlükteki_sürüm"] || "", "sürüm durumu": s["sürüm_durumu"] || "", "son çalıştırma": (last.run_at || "").slice(0, 16).replace("T", " "),
         "durum": s["hata"] ? "hata: " + s["hata"] : (last.status || "") + (last.reasons ? " · " + last.reasons : ""),
         "kayıtlı tahmin": s["günlükteki_tahmin"] ?? "", "sonuçlanan": s["sonuçlanan"] ?? "",
-        "model RPS": s["model_rps_aynı_maçlar"] ?? s["model_rps"] ?? "", "piyasa RPS (aynı maçlar)": s["piyasa_rps_aynı_maçlar"] ?? "" };
+        "RPS": s["rps"] ?? s["model_rps"] ?? "", "Brier": s["brier"] ?? "", "log-loss": s["log_loss"] ?? "", "1X2 isabet": s["isabet_1x2"] ?? "",
+        "piyasa RPS (aynı maçlar)": s["piyasa_rps_aynı_maçlar"] ?? "",
+        "kaçırılan (fikstürde yoktu)": s["kaçırılan_maçlar"] ? `${s["kaçırılan_maçlar"]["kaçırılan"]} / ${s["kaçırılan_maçlar"]["başlangıçtan_sonra_oynanan"]}` : "" };
     });
     const preds = [];
     await Promise.all(Object.keys(all).map(async (div) => {
@@ -204,10 +209,183 @@ async function loadForward() {
       if (r.ok) parseCsv(await r.text()).forEach((p) => preds.push({ ...p, lig: all[div]["lig"] || div }));
     }));
     preds.sort((a, b) => (a.kickoff < b.kickoff ? 1 : -1));
-    $("fwdBody").innerHTML = table(rows) + (preds.length ? `<p class="sub" style="margin-top:12px">Son 30 kayıt</p>` + table(preds.slice(0, 30),
-        ["lig", "kickoff", "home_team", "away_team", "p_home", "p_draw", "p_away", "model", "predicted_at"]) : "<p class='sub'>Henüz yaklaşan maç kaydedilmedi; kaynak fikstürü genellikle cuma ve salı öğleden sonra yayınlar.</p>");
+    let evalHtml = "";
+    try {
+      const er = await fetch(base + "evaluation_all.json", { cache: "no-store" });
+      if (er.ok) {
+        const ev = await er.json();
+        evalHtml = `<h3 style="font-size:15px">Tüm ligler birlikte</h3><p class="sub">Sonuçlanan: ${ev["sonuçlanan"] ?? 0} / ${ev["günlükteki_tahmin"] ?? 0} tahmin.`
+          + (ev.rps != null ? ` RPS ${ev.rps} · Brier ${ev.brier} · log-loss ${ev.log_loss} · 1X2 isabet ${pct(ev.isabet_1x2)}` : " Henüz puanlanacak sonuç yok.") + "</p>";
+        if (ev["kalibrasyon"]) evalHtml += "<p class='sub'>Kalibrasyon (tahmin edilen olasılık ↔ gerçekleşme sıklığı)</p>" + table(ev["kalibrasyon"]);
+        for (const [k, v] of Object.entries(ev["kırılımlar"] || {})) {
+          evalHtml += `<p class="sub">Kırılım: ${esc(k)}</p>` + table(Object.entries(v).map(([g, m]) => ({ grup: g, ...m })));
+        }
+        if (ev["başarısızlık_türleri"]) evalHtml += "<p class='sub'>Başarısızlık türleri: " + Object.entries(ev["başarısızlık_türleri"]).map(([k, v]) => `${esc(k)}: ${v}`).join(" · ") + "</p>";
+      }
+    } catch (_) {}
+    $("fwdBody").innerHTML = table(rows) + evalHtml + (preds.length ? `<p class="sub" style="margin-top:12px">Son 30 kayıt</p>` + table(preds.slice(0, 30),
+        ["lig", "kickoff", "home_team", "away_team", "p_home", "p_draw", "p_away", "model", "model_status", "predicted_at", "data_sha256", "code_commit"]) : "<p class='sub'>Henüz yaklaşan maç kaydedilmedi; kaynak fikstürü genellikle cuma ve salı öğleden sonra yayınlar.</p>");
   } catch (e) { $("fwdBody").textContent = "Günlük okunamadı: " + e.message; }
 }
 
-loadForward();
+// ---- Ekranlar ----
+const loaded = {};
+async function getJSON(path) {
+  const r = await fetch(path, { cache: "no-store" });
+  if (!r.ok) throw new Error(path + " bulunamadı");
+  return r.json();
+}
+function ciText(x) { return x ? `${x["fark"] >= 0 ? "+" : ""}${x["fark"]} [${x["aralık"][0]}; ${x["aralık"][1]}]` : "–"; }
+function ciClass(x) { return !x ? "" : x["aralık"][1] < 0 ? "ok" : x["aralık"][0] > 0 ? "bad" : "warn"; }
+
+function showView(v) {
+  document.querySelectorAll(".view").forEach((el) => (el.hidden = el.id !== "view-" + v));
+  document.querySelectorAll("#tabs button").forEach((b) => b.classList.toggle("on", b.dataset.view === v));
+  if (loaded[v]) return;
+  loaded[v] = true;
+  const r = { kor: renderLockboxes, modeller: renderModels, kapsam: renderCoverage, hipotez: renderHypotheses, kalite: renderQuality, durum: renderStatus }[v];
+  if (r) r().catch((e) => { loaded[v] = false; console.warn(e); });
+  if (v === "kor") loadForward();
+}
+document.querySelectorAll("#tabs button").forEach((b) => b.addEventListener("click", () => { showView(b.dataset.view); history.replaceState(null, "", "#" + b.dataset.view); }));
+
+async function renderModels() {
+  const d = await getJSON("results/model_diagnostics.json");
+  const m = Object.entries(d["modeller"]).map(([k, v]) => ({ model: k, RPS: v.rps, Brier: v.brier, "log-loss": v.log_loss, "1X2 isabet": pct(v.isabet_1x2), ECE: v.ece }));
+  let h = `<p class="sub">${d["maç"]} maç, test sezonları ${d["test_sezonları"].join(", ")} (her sezon yalnızca önceki sezonlarla kurulan modellerle). Mühürlü veri dışlandı.</p>` + table(m);
+  h += `<p class="sub">Piyasa referansı (oran kayıt zamanı bilinmiyor; girdi değil): RPS ${d["piyasa_referansı"]["rps"]}, aynı maçlarda v6 ${d["piyasa_referansı"]["v6_aynı_maçlar"]}.</p>`;
+  h += "<h3 style='font-size:15px'>Farklar (negatif = daha iyi, %90 aralık)</h3>" + table(Object.entries(d["karşılaştırmalar"]).filter(([, v]) => v["fark"] !== undefined)
+    .map(([k, v]) => ({ karşılaştırma: k.replaceAll("_", " "), fark: ciText(v) })));
+  h += "<h3 style='font-size:15px'>v8 adayı − v6, sezon ve lig bazında</h3>" + table([...Object.entries(d["karşılaştırmalar"]["v8_aday_eksi_v6_sezon"]), ...Object.entries(d["karşılaştırmalar"]["v8_aday_eksi_v6_lig"])].map(([k, v]) => ({ kırılım: k, fark: ciText(v) })));
+  h += "<h3 style='font-size:15px'>Modeller arası görüş ayrılığı (v1 ↔ v5)</h3>" + table(d["görüş_ayrılığı"]);
+  h += "<h3 style='font-size:15px'>Belirsizlik (v6 entropisi)</h3>" + table(d["belirsizlik"]);
+  const cal = d["modeller"]["v8_aday"]["kalibrasyon"];
+  h += "<h3 style='font-size:15px'>Kalibrasyon (v8 adayı): [tahmin, gerçekleşme, maç]</h3>" + table(Object.entries(cal).map(([k, rows]) => ({ sonuç: k, dilimler: rows.map((r) => `${r[0]}→${r[1]}`).join("  ") })));
+  const g = d["ligler_arası"][Object.keys(d["ligler_arası"])[0]];
+  h += "<h3 style='font-size:15px'>Ligler arası genellenebilirlik (satır: eğitim ligi, sütun: test ligi, RPS)</h3>" + table(Object.entries(g).map(([src, row]) => ({ "eğitim ↓ / test →": src, ...row })));
+  h += "<h3 style='font-size:15px'>Otomatik hata sınıflandırma</h3><p class='sub'>Oranlar: " + Object.entries(d["hata_sınıflandırma"]["oranlar"]).map(([k, v]) => `${esc(k)} ${pct(v)}`).join(" · ") + "</p>"
+    + table(d["hata_sınıflandırma"]["yoğunlaşmalar"].slice(0, 20));
+  $("modelOut").innerHTML = h;
+}
+
+async function renderLockboxes() {
+  const reg = await getJSON("lockbox_registry.json");
+  const files = { "A": "lockbox_t1_A.json", "B": "lockbox_t1_B.json", "D": "lockbox_multi_D.json", "E": "lockbox_multi_E.json" };
+  const res = {};
+  for (const [k, f] of Object.entries(files)) { try { res[k] = await getJSON("results/" + f); } catch (_) {} }
+  const rows = Object.entries(reg).map(([id, e]) => {
+    const key = (e.purpose.match(/kilitli set ([A-F])/) || [])[1];
+    const r = res[key];
+    return { set: key || id, amaç: e.purpose, durum: e.status || "açıldı", maç: e.match_ids.length, açılış: (e.opened_at || "").slice(0, 16),
+      karar: r ? `${r.yeni} − ${r.eski}: ${r.rps.diff >= 0 ? "+" : ""}${r.rps.diff} [${r.rps.ci_low}; ${r.rps.ci_high}] → ${r.rps.verdict}` : (e.status === "mühürlü" ? "henüz açılmadı" : "") };
+  });
+  $("lockOut").innerHTML = "<p class='sub'>Her set yalnızca bir karşılaştırma için, önceden yazılıp GitHub'a gönderilmiş bir ön kayıttan sonra bir kez açılır.</p>" + table(rows);
+}
+
+async function renderCoverage() {
+  const c = await getJSON("results/coverage.json");
+  const rows = c["football_data"].map((r) => ({ lig: r.lig, sezon: r.sezon, oynanan: r.oynanan, hükmen: r.hükmen, "oran": pct(r.oran_kapsamı, 0),
+    "isabetli şut": pct(r.isabetli_şut_kapsamı, 0), "devre skoru": pct(r.devre_skoru_kapsamı, 0), rol: r.rol }));
+  $("covOut").innerHTML = `<p class="sub">football-data.co.uk (lig maçları). Rol: geliştirme = araştırmada kullanılabilir; mühürlü = hiçbir araştırma adımına giremez.</p>` + table(rows)
+    + `<h3 style="font-size:15px">StatsBomb açık verisi</h3><p class="sub">${esc(c.statsbomb.kapsam)} · ${c.statsbomb.maç} maç · ${esc(c.statsbomb.içerik)} · ${esc(c.statsbomb.rol)}</p>`
+    + `<h3 style="font-size:15px">Eksik veri</h3><ul>${c["eksik_veri"].map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
+}
+
+async function renderHypotheses() {
+  const h = await getJSON("results/hypotheses.json");
+  $("hypOut").innerHTML = table(h, ["no", "alan", "hipotez", "veri", "sonuç", "durum"]);
+}
+
+async function renderQuality() {
+  let h = "";
+  try {
+    const a = await getJSON("results/anomaly_t1.json");
+    const ind = { "seçilen eşik": a["seçilen_eşik"], "yanlış alarm bütçesi": a["yanlış_alarm_bütçesi"], "bağımsız yarı": a["bağımsız_değerlendirme_yarısı"], "not": a["not"] };
+    h += "<h3 style='font-size:15px'>Anomali dedektörü (Süper Lig geliştirme sezonları, bağımsız yarı)</h3><pre style='white-space:pre-wrap;font-size:12px'>" + esc(JSON.stringify(ind, null, 1)).slice(0, 2500) + "</pre>";
+  } catch (_) {}
+  h += "<p class='sub'>Kendi verinizin doğrulama raporu (kritik hatalar, uyarılar, analiz edilebilirlik puanı) \"Veri ve tahmin\" ekranında üretilir. Kritik hata, puandan bağımsız olarak tahmini durdurur.</p>";
+  const base = logBase();
+  if (base) {
+    try {
+      const all = await (await fetch(base + "summary_all.json", { cache: "no-store" })).json();
+      h += "<h3 style='font-size:15px'>Günlük çalıştırmalarının veri durumu</h3>" + table(Object.entries(all).map(([div, s]) => ({ lig: s.lig || div,
+        durum: s.hata ? "hata" : (s["son_çalıştırma"] || {}).status, gerekçe: s.hata || (s["son_çalıştırma"] || {}).reasons || "", "veri özeti": (s["son_çalıştırma"] || {}).data_sha256 || "" })));
+    } catch (_) {}
+  }
+  $("qualOut").innerHTML = h;
+}
+
+function md(text) {
+  const lines = text.split("\n"); let out = "", i = 0;
+  const inline = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`(.+?)`/g, "<code>$1</code>");
+  while (i < lines.length) {
+    const l = lines[i];
+    if (l.startsWith("|")) {
+      const rows = [];
+      while (i < lines.length && lines[i].startsWith("|")) { rows.push(lines[i]); i++; }
+      const cells = (r) => r.split("|").slice(1, -1).map((c) => c.trim());
+      out += "<div class='scroll'><table><thead><tr>" + cells(rows[0]).map((c) => `<th>${inline(c)}</th>`).join("") + "</tr></thead><tbody>"
+        + rows.slice(2).map((r) => "<tr>" + cells(r).map((c) => `<td>${inline(c)}</td>`).join("") + "</tr>").join("") + "</tbody></table></div>";
+      continue;
+    }
+    if (l.startsWith("# ")) out += `<h1>${inline(l.slice(2))}</h1>`;
+    else if (l.startsWith("## ")) out += `<h2>${inline(l.slice(3))}</h2>`;
+    else if (l.startsWith("### ")) out += `<h3>${inline(l.slice(4))}</h3>`;
+    else if (/^(\d+\.|-) /.test(l)) out += `<div>• ${inline(l.replace(/^(\d+\.|-) /, ""))}</div>`;
+    else if (l.trim()) out += `<p>${inline(l)}</p>`;
+    i++;
+  }
+  return out;
+}
+async function renderStatus() {
+  const r = await fetch("STATUS.md", { cache: "no-store" });
+  $("statusOut").innerHTML = r.ok ? md(await r.text()) : "STATUS.md bulunamadı.";
+  showRegistry();
+}
+
+// ---- Maç analizi ----
+let liveMult = null, lastLambda = null;
+function fillMatches() {
+  if (!py || !csvText) return;
+  try {
+    py.globals.set("_csv", csvText);
+    const ups = JSON.parse(py.runPython("web_api.upcoming_matches(_csv)"));
+    $("matchSel").innerHTML = ups.length ? ups.map((u) => `<option value="${esc(u.match_id)}">${esc(u.label)}</option>`).join("") : "<option value=''>Oynanmamış maç yok</option>";
+    $("runMatch").disabled = !ups.length;
+  } catch (e) { console.warn(e); }
+}
+function probRow(name, p) { return p.hata ? { sürüm: name, hata: p.hata } : { sürüm: name, ev: pct(p.ev), beraberlik: pct(p.beraberlik), deplasman: pct(p.deplasman), tanım: p.tanım }; }
+$("runMatch").addEventListener("click", async () => {
+  const id = $("matchSel").value; if (!id) return;
+  $("runMatch").disabled = true; $("matchOut").innerHTML = "<p class='sub'>Hesaplanıyor… (büyük veride 10–30 sn)</p>";
+  await new Promise((r) => setTimeout(r, 30));
+  try {
+    py.globals.set("_csv", csvText); py.globals.set("_mid", id);
+    const o = JSON.parse(py.runPython("web_api.analyze_match(_csv, _mid)"));
+    if (o.engellendi) { $("matchOut").innerHTML = "<p class='bad'>Kritik veri hatası nedeniyle analiz yapılmadı: " + esc(o.engellendi.reasons.join(" | ")) + "</p>"; return; }
+    if (o.hata) { $("matchOut").innerHTML = "<p class='bad'>" + esc(o.hata) + "</p>"; return; }
+    let h = `<p><b>${esc(o.maç.ev)} – ${esc(o.maç.deplasman)}</b> · ${esc(o.maç.lig)} · ${esc(o.maç.başlama)}<br><span class="sub">Bu ligde yürürlükteki sürüm: <b>${esc(o.yürürlükteki_sürüm)}</b> (${esc(o.sürüm_durumu)})</span></p>`;
+    h += table(Object.entries(o.sürümler).map(([k, v]) => probRow(k, v)));
+    if (o.görüş_ayrılığı != null) h += `<p class="sub">Görüş ayrılığı (v1 ↔ v5, toplam değişim uzaklığı): <b>${o.görüş_ayrılığı}</b>. Geliştirme verisinde ayrılığın en yüksek olduğu %20'lik dilimde hata belirgin biçimde daha yüksekti.</p>`;
+    if (o.özellikler) h += "<h3 style='font-size:15px'>Maç öncesi özellikler</h3><p class='sub'>" + esc(o.özellik_notu) + "</p>" + table(o.özellikler);
+    if (o.benzer_maçlar) {
+      const d = o.benzer_maçlar["dağılım(100 maç)"];
+      h += `<h3 style="font-size:15px">Benzer geçmiş maçlar</h3><p class="sub">En benzer 100 maçta: ev ${pct(d.ev)} · beraberlik ${pct(d.beraberlik)} · deplasman ${pct(d.deplasman)}. ${esc(o.benzer_maçlar.not)}</p>` + table(o.benzer_maçlar.en_yakın);
+    }
+    $("matchOut").innerHTML = h;
+    if (o.lambda) { lastLambda = o.lambda; $("lvLh").value = o.lambda.ev; $("lvLa").value = o.lambda.deplasman; }
+  } catch (e) { $("matchOut").innerHTML = "<p class='bad'>Hata: " + esc(e.message) + "</p>"; }
+  finally { $("runMatch").disabled = false; }
+});
+$("runLive").addEventListener("click", async () => {
+  try {
+    if (!liveMult) { const s = await getJSON("results/inplay_study.json"); liveMult = s["canlı_model"]["çarpanlar"]; }
+    py.globals.set("_mult", JSON.stringify(liveMult));
+    const v = (id) => Number($(id).value);
+    const p = JSON.parse(py.runPython(`web_api.live_probabilities(${v("lvLh")}, ${v("lvLa")}, ${v("lvMin")}, ${v("lvGh")}, ${v("lvGa")}, ${v("lvRh")}, ${v("lvRa")}, _mult)`));
+    $("liveOut").innerHTML = `<p>Nihai sonuç olasılığı — ev: <b>${pct(p.ev)}</b> · beraberlik: <b>${pct(p.beraberlik)}</b> · deplasman: <b>${pct(p.deplasman)}</b></p>`;
+  } catch (e) { $("liveOut").innerHTML = "<p class='bad'>Hata: " + esc(e.message) + "</p>"; }
+});
+
+showView((location.hash || "#analiz").slice(1) in { analiz: 1, mac: 1, modeller: 1, kor: 1, kalite: 1, kapsam: 1, hipotez: 1, durum: 1 } ? (location.hash || "#analiz").slice(1) : "analiz");
 boot().catch((e) => setStatus("Başlatılamadı: " + e.message));

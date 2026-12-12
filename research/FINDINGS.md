@@ -109,3 +109,56 @@ Poisson bileşeninde takım güçleri sabit tutulup ev avantajı daha kısa yar�
 - **Karar: v7 kilitli set E'ye götürülmedi.** Kilitli set tek kullanımlık. Beklenen etkisi ölçülemeyecek kadar küçük bir aday için harcanması, ileride daha umut verici bir aday için gereken sınamayı imkânsız kılar.
 - **Ders (D1):** Ev avantajı sezonlar arasında belirgin biçimde değişse de bu değişim, takım güçlerinin zaman ağırlıklı tahmini ve v1 ile ortalama tarafından zaten büyük ölçüde soğuruluyor. Kalan fark tahmin isabetine yansımıyor.
 - `home_xi` seçeneği kodda kalıyor; varsayılan kapalı, yürürlükteki sürümlerin çıktısı değişmiyor.
+
+## 6. Dinamik hipotezler (geliştirme, 6 lig, test sezonları 2019/20 sonrası)
+
+Kaynak: `results/dynamics_study.json`. Mühürlü sezonlar `devdata.development` ile tüm adımlardan dışlandı.
+Her grup "v1 + grup" olarak v1 ile aynı maçlarda karşılaştırıldı (negatif = daha iyi).
+
+| Grup | RPS farkı | %90 aralık | Yorum |
+|---|---|---|---|
+| Son 3 / 5 / 10 / 20 maç formu | −0,00019 / −0,00009 / −0,00006 / +0,00004 | hepsi 0'ı içeriyor | Güç farkının üzerine ek bilgi yok; kısa pencere biraz daha iyi |
+| Rakibe göre düzeltilmiş form (20 maç) | +0,00028 | [+0,00004; +0,00052] | Kötüleştiriyor: Elo ile aynı bilgi, gürültü ekliyor |
+| Mekâna özel form | −0,00024 | [−0,00048; −0,00002] | Küçük katkı |
+| **İsabetli şut payı (son 10)** | **−0,00086** | **[−0,00129; −0,00044]** | En güçlü sinyal |
+| Bitiricilik şansı | −0,00028 | [−0,00039; −0,00016] | Ortalamaya dönüşü yakalıyor |
+| İkinci yarı eğilimi, yoğunluk, sezon evresi, motivasyon | ≈ 0 | 0'ı içeriyor | Etkisiz |
+| Dinlenme farkı | +0,00022 | [+0,00010; +0,00036] | Kötüleştiriyor (kupa maçları verisi yok; yorgunluk eksik ölçülüyor) |
+| Sıralama farkı | +0,00017 | [+0,00006; +0,00029] | Kötüleştiriyor |
+
+## 7. Maç içi dinamikler (StatsBomb 2015/16, 1551 maç; `results/inplay_study.json`)
+
+- Gol zamanlaması: 0–15. dk %12,9 → 75–90. dk %17,9, uzatmalar %6,6; golün %44'ü ilk yarıda. Ligler arası dağılım farkı sınırda (χ² 53,9; sd 28).
+- Skor durumu: geride kalan takım kendi ortalamasının ≈1,03–1,04 katı xG üretiyor; öne geçen takım da gol/xG'de yüksek (rakibin açılması). "Öne geçen geri çekilir" hipotezi bu veride net desteklenmedi.
+- Kırmızı kart: sayıca eksik takım ×0,59, rakibi ×1,64 xG üretiyor (358 maç).
+- İlk oyuncu değişikliği: gerideyken 56., eşitken 58., öndeyken 64. dakika (medyan).
+- Gerçek xG: ilk yarı xG farkı → ikinci yarı averajı korelasyonu 0,33; averaj → averaj 0,22; bitiricilik (G−xG) kalıcılığı 0,06.
+- Rotasyon: ilk 11'de değişiklik başına xG farkı −0,02 (zayıf; rakip ve kupa yoğunluğuyla karışık).
+- **Canlı model yeniden oynatma** (eğitim: sezonun ilk yarısı, test: ikinci yarı, 772 maç): tam model (zaman profili + skor durumu + kırmızı kart) sade modelden 45. dk'da −0,0021 [−0,0036; −0,0007], 60. dk'da −0,0031 [−0,0049; −0,0015], 75. dk'da −0,0022 RPS daha iyi. Kalibrasyon: en olası sonuca verilen ortalama güven ile gerçekleşme farkı ≤ 0,02.
+
+## 8. Oyun stili ve taktik eşleşme (`results/style_study.json`)
+Stil farkları güç farkının açıklayamadığı xG farkının yalnızca %3,7'sini açıklıyor (çapraz doğrulama). İleri pres payı farkı sıfırı dışlıyor;
+önceden belirlenen taktik etkileşimler (ileri pres × kısa pas, uzun pas × ileri pres) desteklenmedi.
+
+## 9. Model teşhisi (`results/model_diagnostics.json`, 6 lig, 2021/22–2025/26 geliştirme)
+- Kalibrasyon iyi: ECE v1 0,013, v6 0,015, v8 adayı 0,015; piyasa 0,021.
+- Görüş ayrılığı: v1–v5 ayrılığının en yüksek %20'lik diliminde v5 belirgin biçimde kötü (RPS 0,209 vs v1 0,203); ortalama bu riski büyük ölçüde gideriyor.
+- Belirsizlik: en düşük entropi diliminde RPS 0,143 / isabet %72; en yüksekte 0,226 / %41.
+- Otomatik hata sınıflandırma: "favori kaybetti" hatalarının en güçlü açıklayıcısı maç SONRASI bilgi (isabetli şut üstünlüğü sonuca ters: 3,75 kat). Maç öncesi bilinen tek güçlü yoğunlaşma: Bundesliga'da beraberlik kaçırma 1,39 kat (aday hipotez).
+- Ligler arası: bir ligde kurulan model diğer liglerde neredeyse aynı RPS'i veriyor (farklar çoğunlukla < 0,001) → modelin yapısı genellenebilir; farklar ligin öngörülebilirliğinden geliyor.
+- Benzer maç motoru (kNN) v6'dan kötü (+0,00076) → yalnız açıklama aracı.
+
+## 10. Kilitli set E (2025/26, 1752 maç): v8 vs v6
+Ön kayıt: `preregistration_multi_E.md` (commit `1297464`). Sonuç: `results/lockbox_multi_E.json`.
+
+| | RPS | log-loss |
+|---|---|---|
+| v6 | 0,20220 | 0,99285 |
+| v8 = ½(v1s + v5) | 0,20155 | 0,99069 |
+| Fark (%90 aralık) | −0,00065 [−0,00122; −0,00007] | −0,00216 [−0,00383; −0,00046] |
+| Karar | **DAHA İYİ** | **DAHA İYİ** |
+
+- **v8 beş ligde yürürlüğe alındı.** Geliştirmedeki tahmin (−0,00066) kilitli sette neredeyse aynen tekrarlandı.
+- Lig bazında: Ligue 1 −0,0013, Premier League −0,0008, Bundesliga −0,0007, La Liga −0,0006, Serie A 0,0000.
+- Piyasaya fark 0,0045'ten 0,0038'e indi; hâlâ anlamlı ve pratikte önemli.
+- Mühürlü kalan: F (5 lig 2026/27, 657 maç), C (Süper Lig 2026/27, 126 maç).

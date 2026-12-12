@@ -1,6 +1,6 @@
 # Futbol Analiz Laboratuvarı — Gereksinimler
 
-Sürüm: 0.2 · Tarih: 2026-12-11 · Durum: Süper Lig gerçek verisiyle ilk ön kayıtlı değerlendirme yapıldı (bkz. research/FINDINGS.md)
+Sürüm: 0.3 · Tarih: 2026-12-12 · Durum: Süper Lig gerçek verisiyle ilk ön kayıtlı değerlendirme yapıldı (bkz. research/FINDINGS.md)
 
 ## 1. Amaç
 
@@ -35,6 +35,7 @@ kötü olup olmadığını ve verinin tahmine uygun olup olmadığını güvenil
 | Z6 | Özellikler yalnızca maçtan önce sonucu bilinir hale gelmiş maçlardan üretilir. Sonucun ne zaman bilindiği kayıtlı değilse kullanılan "başlama + 2s15dk" varsayımı **çıkarım** olarak etiketlenir, `known_at` alanına yazılmaz. | `features.build_features` | `test_features_use_only_prior_results` |
 | Z7 | Kurulum ve kullanım tarayıcıdan yapılabilir; yerel bilgisayara kurulum gerekmez. | `web/` (Pyodide), GitHub Pages, Codespaces | Playwright ile uçtan uca denendi (sentetik ve gerçek Süper Lig dosyaları) |
 | Z9 | İleriye dönük günlükte bir maç için yalnızca ilk tahmin geçerlidir; kayıt sonradan değiştirilmez, ara puanlara bakılarak sürüm değiştirilmez. | `research/forward_t1.py`, `prospective-log` dalı | `tests/test_forward.py` |
+| Z10 | Mühürlü veri normalizasyon, özellik seçimi, anomali eşiği ve model kurma adımlarına sızmaz: mühürlü setin bulunduğu sezonun tamamı ve sonrası araştırmadan dışlanır. | `research/devdata.py` | `test_development_excludes_sealed_seasons` |
 | Z8 | Kilitli set yalnızca önceden yazılıp commit'lenmiş bir ön kayıttan sonra açılır; sonraki sürümler için ayrılan setler mühürlenir. | `research/preregistration_*.md`, `LockboxRegistry.reserve` | `test_reserved_lockbox_only_opens_with_its_reservation` |
 
 ### 3.1 Kritik hatalar (tahmini durdurur)
@@ -101,6 +102,8 @@ U01 oynanmış maçın skoru yok · U02 oran eksik · U03 oran kayıt zamanı bi
 | H9 | Yükselen takımı düşenlerin ortalama gücüyle başlatmak ve Elo ayarlarını değiştirmek (v3) tahmini iyileştirir. | Ön kayıtlı kilitli set A (2023/24+2024/25), v3 vs v1 | **Reddedildi:** v3 kötüleşme (RPS +0,0018, %90 aralık [0,0004; 0,0033]). Doğrulamadaki iyileşme aşırı ayar kaynaklıydı |
 | H11 | Zaman ağırlıklı, gol sayısına dayalı Poisson modeli (v4), Elo tabanlı v1'den iyidir. | Ön kayıtlı kilitli set B (2025/26), v4 vs v1 | **BELİRSİZ:** RPS +0,0021, %90 aralık [−0,0020; +0,0062]. v1 yürürlükte; tek sezonluk set yetersiz güçte |
 | H12 | Güç farkı (v1) ile gol sayısına dayalı modelin (v5) eşit ağırlıklı ortalaması (v6) v1'den iyidir. | Ön kayıtlı beş lig kilitli set D (3504 maç) | **Desteklendi:** RPS −0,00069 [−0,00122; −0,00014]; log-loss da daha iyi. v6 beş ligde yürürlükte |
+| H13 | v8 = ½(v1s + v5), v1s = güç farkı + isabetli şut payı + bitiricilik şansı, v6'dan iyidir. | Ön kayıtlı beş lig kilitli set E (1752 maç) | **Desteklendi:** RPS −0,00065 [−0,00122; −0,00007]. v8 beş ligde yürürlükte |
+| H14+ | Form pencereleri, rakibe göre düzeltilmiş form, mekân formu, dinlenme, yoğunluk, sezon evresi, puan durumu, ilk/ikinci yarı, gol zamanlaması, skor durumu reaksiyonu, kırmızı kart, rotasyon, oyun stili, taktik eşleşme, canlı model, benzer maç motoru, görüş ayrılığı, kalibrasyon, ligler arası genellenebilirlik | Geliştirme verisi / StatsBomb 2015/16 | Tam liste ve güncel durumlar: `research/results/hypotheses.json` (arayüzde "Araştırma hipotezleri" ekranı) |
 | H10 | Basit güç farkı modeli piyasa olasılıklarına yakın doğrulukta olabilir. | Kilitli sette piyasa referansı | Desteklenmedi: v1 kapanış öncesi piyasadan ≈0,006 RPS geride |
 
 ## 6. İşlevsel gereksinimler
@@ -116,6 +119,8 @@ U01 oynanmış maçın skoru yok · U02 oran eksik · U03 oran kayıt zamanı bi
 - F10 İleriye dönük tahmin günlüğü: günlük otomatik çalışır, tahmin anını (`predicted_at`) gerçek kayıt zamanı olarak saklar; fikstür oranları için `odds_known_by` bir üst sınırdır. Kritik veri hatasında tahmin yazılmaz, çalıştırma "engellendi" olarak kaydedilir. Kapsam: Süper Lig, beş büyük lig ve beş ikinci lig (E1, SP2, I2, D2, F2). İkinci liglerde hiçbir sürüm sınanmadığı için varsayılan v1 kullanılır ve özette "sınanmadı" diye işaretlenir.
 - F12 Yürürlükteki sürüm lig bazında belirlenir: yalnızca o ligi kapsayan ön kayıtlı bir kilitli set sonucu sürümü değiştirebilir.
 - F11 Testleri geçen geliştirme commit'leri `main`'e yalnızca ileri sarma ile otomatik aktarılır; site otomatik güncellenir.
+- F13 Ekranlar: veri ve tahmin, maç analizi (sürüm olasılıkları, görüş ayrılığı, maç öncesi özellikler, benzer maçlar, canlı model hesaplayıcı), model karşılaştırma, kör test geçmişi, veri kalitesi, veri kapsamı, araştırma hipotezleri, gelişim durumu.
+- F14 Kör test günlüğü değerlendirmesi: RPS, Brier, log-loss, 1X2 isabeti, kalibrasyon; lig / takım / model / sürüm durumu / favori gücü kırılımları; fikstür kaynağında görünmediği için kaçırılan maçlar; her satırda veri özeti, kod sürümü, model ve sürüm durumu.
 - F9 Mühürlü kilitli setler: gelecekteki ön kayıtlı değerlendirmeler için ayrılır; depodaki defter tarayıcıda da uygulanır.
 
 ## 7. İşlevsel olmayan gereksinimler

@@ -75,7 +75,7 @@ Güncel sonuçlar ve yorum: [research/FINDINGS.md](research/FINDINGS.md). Kilitl
 | Veri denetimi | 11 kritik hata (K01–K11) ve 6 uyarı (U01–U06; U06 = hükmen sonuç) |
 | Tahmin kapısı | Kritik hata varsa analiz edilebilirlik puanı ne olursa olsun tahmin üretilmez |
 | Zaman denetimi | Oranların kayıt zamanı (`odds_known_at`) yoksa uydurulmaz; o oranlar modele girmez |
-| Tahmin | Lig bazında yürürlükteki sürümle ev/beraberlik/deplasman olasılıkları (Süper Lig: v1 güç farkı; beş büyük lig: v6 = güç farkı ve gol modeli ortalaması) |
+| Tahmin | Lig bazında yürürlükteki sürümle ev/beraberlik/deplasman olasılıkları (Süper Lig: v1 güç farkı; beş büyük lig: v8 = güç farkı + isabetli şut payı + bitiricilik şansı ile gol modelinin ortalaması; ikinci ligler: sınanmamış varsayılan v1) |
 | Sürüm karşılaştırması | Her sürüm yeni bir kilitli test setiyle; tolerans paylı "kötü olmama" testi |
 | Anomali tespiti | Yakalama oranı, yanlış alarm oranı ve kesinlik birlikte; eşik ayrı veride seçilir |
 
@@ -86,6 +86,8 @@ Zorunlu: `match_id, league, season, kickoff, home_team, away_team`
 
 ## Doğrulama durumu
 
-- 35 otomatik Python testi ve bir gerçek tarayıcı testi geçiyor (her kural için en az bir test).
+- 46 otomatik Python testi ve bir gerçek tarayıcı testi (8 ekranın hepsi, maç analizi ve canlı hesaplayıcı dahil) geçiyor.
 - Tarayıcı uygulaması Chromium + Pyodide 0.27.2 (pandas 2.2.3) ile sentetik ve gerçek Süper Lig dosyalarıyla uçtan uca denendi.
-- Üç ön kayıtlı kilitli set değerlendirmesi yapıldı: Süper Lig'de v3 reddedildi, v4 belirsiz (v1 yürürlükte); beş büyük ligde v6 daha iyi çıktı ve yürürlüğe alındı.
+- Dört ön kayıtlı kilitli set değerlendirmesi yapıldı: Süper Lig'de v3 reddedildi, v4 belirsiz (v1 yürürlükte); beş büyük ligde önce v6 (set D), ardından v8 (set E) daha iyi çıktı ve yürürlüğe alındı.
+- Güncel durum ve sıradaki işler: `STATUS.md`. Araştırma bulguları: `research/FINDINGS.md`. Hipotezler: arayüzdeki "Araştırma hipotezleri" ekranı.
+- Ek veri: StatsBomb açık verisi (2015/16, beş lig; ticari olmayan araştırma için atıfla serbest) maç içi analizler için `research/statsbomb.py` ile indirilir, ham hali depoya konmaz.
