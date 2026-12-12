@@ -1,0 +1,295 @@
+{
+ "kaynak": "StatsBomb açık verisi (2015/16, beş büyük lig)",
+ "maç": 1551,
+ "not": "Maç içi dinamikler ve canlı model yeniden oynatma testi — StatsBomb açık verisi, 2015/16 beş lig.\n\nTüm sonuçlar betimleyici/keşif niteliğindedir (tek sezon). Canlı model çarpanları yalnızca\nEĞİTİM yarısında (sezonun ilk yarısı, tarih sırasıyla) tahmin edilir; yeniden oynatma testi\nsezonun ikinci yarısındaki maçlarda yapılır.",
+ "gol_zamanlaması": {
+  "tüm": {
+   "0-15": 0.129,
+   "15-30": 0.145,
+   "30-45": 0.151,
+   "45+": 0.017,
+   "45-60": 0.165,
+   "60-75": 0.165,
+   "75-90": 0.179,
+   "90+": 0.049
+  },
+  "lig": {
+   "Bundesliga": {
+    "0-15": 0.104,
+    "15-30": 0.156,
+    "30-45": 0.177,
+    "45+": 0.0,
+    "45-60": 0.177,
+    "60-75": 0.25,
+    "75-90": 0.125,
+    "90+": 0.01
+   },
+   "La Liga": {
+    "0-15": 0.145,
+    "15-30": 0.156,
+    "30-45": 0.143,
+    "45+": 0.011,
+    "45-60": 0.163,
+    "60-75": 0.149,
+    "75-90": 0.191,
+    "90+": 0.043
+   },
+   "Ligue 1": {
+    "0-15": 0.124,
+    "15-30": 0.133,
+    "30-45": 0.153,
+    "45+": 0.012,
+    "45-60": 0.174,
+    "60-75": 0.168,
+    "75-90": 0.188,
+    "90+": 0.05
+   },
+   "Premier League": {
+    "0-15": 0.116,
+    "15-30": 0.147,
+    "30-45": 0.146,
+    "45+": 0.036,
+    "45-60": 0.16,
+    "60-75": 0.173,
+    "75-90": 0.175,
+    "90+": 0.047
+   },
+   "Serie A": {
+    "0-15": 0.133,
+    "15-30": 0.142,
+    "30-45": 0.16,
+    "45+": 0.011,
+    "45-60": 0.162,
+    "60-75": 0.165,
+    "75-90": 0.166,
+    "90+": 0.059
+   }
+  },
+  "ilk_yarı_payı": 0.442,
+  "gol_sayısı": 4093,
+  "lig_farkı_ki_kare": {
+   "değer": 53.9,
+   "serbestlik": 28
+  }
+ },
+ "skor_durumu": {
+  "2+ geride": {
+   "dakika_payı": 0.084,
+   "xG_90": 1.201,
+   "gol_90": 1.155,
+   "kendi_ortalamasına_oran": 1.041
+  },
+  "1 geride": {
+   "dakika_payı": 0.175,
+   "xG_90": 1.207,
+   "gol_90": 1.13,
+   "kendi_ortalamasına_oran": 1.027
+  },
+  "eşit": {
+   "dakika_payı": 0.483,
+   "xG_90": 1.099,
+   "gol_90": 1.118,
+   "kendi_ortalamasına_oran": 0.897
+  },
+  "1 önde": {
+   "dakika_payı": 0.175,
+   "xG_90": 1.25,
+   "gol_90": 1.399,
+   "kendi_ortalamasına_oran": 0.971
+  },
+  "2+ önde": {
+   "dakika_payı": 0.084,
+   "xG_90": 1.505,
+   "gol_90": 1.738,
+   "kendi_ortalamasına_oran": 1.063
+  }
+ },
+ "kırmızı_kart": {
+  "eksik (sayıca az)": {
+   "dakika": 10565,
+   "xG_90": 0.699,
+   "kendi_ortalamasına_oran": 0.59
+  },
+  "eşit sayı": {
+   "dakika": 269881,
+   "xG_90": 1.171,
+   "kendi_ortalamasına_oran": 0.946
+  },
+  "rakip eksik (sayıca fazla)": {
+   "dakika": 10565,
+   "xG_90": 2.081,
+   "kendi_ortalamasına_oran": 1.635
+  },
+  "maç_sayısı": 358
+ },
+ "ilk_değişiklik_dakikası": {
+  "geride": 56.2,
+  "eşit": 57.9,
+  "önde": 64.2
+ },
+ "xg_skor": {
+  "ilk_yarı_averajı→ikinci_yarı_averajı_korelasyon": 0.218,
+  "ilk_yarı_xG_farkı→ikinci_yarı_averajı_korelasyon": 0.325,
+  "bitiricilik(G−xG)_kalıcılığı_korelasyon": 0.058,
+  "takım": 98,
+  "toplam_gol_xg_oranı": 1.067
+ },
+ "rotasyon": {
+  "0-1": {
+   "maç": 759,
+   "xG_farkı_sezon_ortalamasına_göre": 0.073,
+   "std_hata": 0.038
+  },
+  "2-3": {
+   "maç": 1328,
+   "xG_farkı_sezon_ortalamasına_göre": -0.02,
+   "std_hata": 0.029
+  },
+  "4+": {
+   "maç": 917,
+   "xG_farkı_sezon_ortalamasına_göre": -0.03,
+   "std_hata": 0.035
+  },
+  "eğim_değişiklik_başına": -0.0195,
+  "not": "Rotasyon rakip gücü ve fikstür yoğunluğuyla karışır (ör. kupa haftası); nedensel yorum yapılamaz."
+ },
+ "canlı_model": {
+  "eğitim_maçı": 779,
+  "test_maçı": 772,
+  "çarpanlar": {
+   "durum_çarpanı": {
+    "-2": 0.981,
+    "-1": 0.986,
+    "0": 1.0,
+    "1": 1.071,
+    "2": 1.046
+   },
+   "sayısal_üstünlük_çarpanı": {
+    "-1": 0.603,
+    "0": 1.0,
+    "1": 1.669
+   }
+  },
+  "yeniden_oynatma": {
+   "0": {
+    "rps_sade": 0.2002,
+    "rps_zaman_profili": 0.2002,
+    "rps_tam": 0.2002,
+    "logloss_tam": 0.9913,
+    "tam_eksi_sade": {
+     "fark": 0.0,
+     "aralık": [
+      0.0,
+      0.0
+     ]
+    },
+    "kalibrasyon_en_olası_sonuç": {
+     "ortalama_güven": 0.486,
+     "gerçekleşme": 0.518
+    }
+   },
+   "15": {
+    "rps_sade": 0.1879,
+    "rps_zaman_profili": 0.1876,
+    "rps_tam": 0.1879,
+    "logloss_tam": 0.948,
+    "tam_eksi_sade": {
+     "fark": -2e-05,
+     "aralık": [
+      -0.00053,
+      0.00057
+     ]
+    },
+    "kalibrasyon_en_olası_sonuç": {
+     "ortalama_güven": 0.546,
+     "gerçekleşme": 0.536
+    }
+   },
+   "30": {
+    "rps_sade": 0.1791,
+    "rps_zaman_profili": 0.1783,
+    "rps_tam": 0.1782,
+    "logloss_tam": 0.9179,
+    "tam_eksi_sade": {
+     "fark": -0.00088,
+     "aralık": [
+      -0.00216,
+      0.00029
+     ]
+    },
+    "kalibrasyon_en_olası_sonuç": {
+     "ortalama_güven": 0.587,
+     "gerçekleşme": 0.57
+    }
+   },
+   "45": {
+    "rps_sade": 0.1502,
+    "rps_zaman_profili": 0.1494,
+    "rps_tam": 0.1481,
+    "logloss_tam": 0.802,
+    "tam_eksi_sade": {
+     "fark": -0.00213,
+     "aralık": [
+      -0.00361,
+      -0.00065
+     ]
+    },
+    "kalibrasyon_en_olası_sonuç": {
+     "ortalama_güven": 0.641,
+     "gerçekleşme": 0.628
+    }
+   },
+   "60": {
+    "rps_sade": 0.1223,
+    "rps_zaman_profili": 0.1211,
+    "rps_tam": 0.1192,
+    "logloss_tam": 0.683,
+    "tam_eksi_sade": {
+     "fark": -0.00312,
+     "aralık": [
+      -0.00489,
+      -0.00147
+     ]
+    },
+    "kalibrasyon_en_olası_sonuç": {
+     "ortalama_güven": 0.727,
+     "gerçekleşme": 0.706
+    }
+   },
+   "75": {
+    "rps_sade": 0.0857,
+    "rps_zaman_profili": 0.0843,
+    "rps_tam": 0.0835,
+    "logloss_tam": 0.5208,
+    "tam_eksi_sade": {
+     "fark": -0.00223,
+     "aralık": [
+      -0.00376,
+      -0.0008
+     ]
+    },
+    "kalibrasyon_en_olası_sonuç": {
+     "ortalama_güven": 0.819,
+     "gerçekleşme": 0.799
+    }
+   },
+   "85": {
+    "rps_sade": 0.0427,
+    "rps_zaman_profili": 0.042,
+    "rps_tam": 0.0418,
+    "logloss_tam": 0.3029,
+    "tam_eksi_sade": {
+     "fark": -0.00098,
+     "aralık": [
+      -0.00215,
+      0.00011
+     ]
+    },
+    "kalibrasyon_en_olası_sonuç": {
+     "ortalama_güven": 0.901,
+     "gerçekleşme": 0.911
+    }
+   }
+  }
+ }
+}

@@ -18,6 +18,7 @@ import urllib.request
 import pandas as pd
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
 OUT = os.path.join(ROOT, "data", "raw", "statsbomb")
 BASE = "https://raw.githubusercontent.com/statsbomb/open-data/master/data/"
 COMPS = {2: "Premier League", 11: "La Liga", 12: "Serie A", 9: "Bundesliga", 7: "Ligue 1"}
@@ -123,8 +124,17 @@ def main(workers: int = 8):
     print("tamam", flush=True)
 
 
+# Olay dosyalarında bazı takımlar maç listesindekinden farklı adla geçer.
+NAME_FIX = {"Marseille": "Olympique de Marseille", "Caen": "Stade Malherbe Caen"}
+
+
 def load() -> dict:
-    return {k: pd.read_csv(os.path.join(OUT, f"{k}.csv.gz")) for k in ["match", "shots", "goals", "cards", "subs", "xi", "style"]}
+    out = {k: pd.read_csv(os.path.join(OUT, f"{k}.csv.gz")) for k in ["match", "shots", "goals", "cards", "subs", "xi", "style"]}
+    for k, df in out.items():
+        for c in ("team", "home", "away"):
+            if c in df.columns:
+                df[c] = df[c].replace(NAME_FIX)
+    return out
 
 
 if __name__ == "__main__":
