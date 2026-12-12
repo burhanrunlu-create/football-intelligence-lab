@@ -19,4 +19,4 @@ LIVE_PAUSE_REASON = "API-Football hesabı askıya alındı; destek ekibinin yan�
 # Kesinleşmiş sonuç kaynakları (virgüllü): "thesportsdb" (resmî API, herkese açık ücretsiz anahtar), "openligadb" (açık API),
 # "football-data.org" (ücretsiz kayıt; FOOTBALL_DATA_ORG_KEY gizli değişkeni gerekir — tanımlanana kadar sorgu yapılmaz).
 # Yalnızca kullanım koşulları doğrulanmış kaynaklar eklenir. Boş: sonuç toplama yapılmaz.
-RESULT_SOURCES = "thesportsdb,openligadb"
+RESULT_SOURCES = "openligadb,thesportsdb,football-data.org"
