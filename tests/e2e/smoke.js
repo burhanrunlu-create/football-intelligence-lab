@@ -44,13 +44,15 @@ const fail = (m) => { console.error("BAŞARISIZ:", m); process.exit(1); };
   await p.click("#runMatch");
   await p.waitForFunction(() => /Maç öncesi özellikler|Hata|engellendi/.test(document.getElementById("matchOut").textContent), null, { timeout: 180000 });
   const mo = await p.textContent("#matchOut");
+  if (!/1X2 dışı sonuç dağılımları/.test(mo)) fail("1X2 dışı dağılımlar gösterilmedi");
   if (!/Maç öncesi özellikler/.test(mo) || !/v8/.test(mo)) fail("Maç analizi üretilmedi: " + mo.slice(0, 300));
   await p.click("#runLive");
-  await p.waitForFunction(() => /Nihai sonuç|Hata/.test(document.getElementById("liveOut").textContent), null, { timeout: 30000 });
-  if (!/Nihai sonuç/.test(await p.textContent("#liveOut"))) fail("Canlı hesaplayıcı çalışmadı");
+  await p.waitForFunction(() => /Kaynak:|Hata/.test(document.getElementById("liveOut").textContent), null, { timeout: 60000 });
+  const lo = await p.textContent("#liveOut");
+  if (!/nihai sonuç/i.test(lo) || !/Benzer tarihsel durumlar/.test(lo)) fail("Canlı hesaplayıcı / benzer durumlar çalışmadı: " + lo.slice(0, 200));
 
   // Bilgi ekranları
-  for (const [view, el, minRows] of [["modeller", "#modelOut", 5], ["kor", "#lockOut", 4], ["kapsam", "#covOut", 20], ["hipotez", "#hypOut", 20], ["durum", "#statusOut", 5]]) {
+  for (const [view, el, minRows] of [["modeller", "#modelOut", 5], ["kor", "#lockOut", 4], ["kapsam", "#covOut", 20], ["hipotez", "#hypOut", 20], ["arastirma", "#resOut", 30], ["durum", "#statusOut", 5]]) {
     await p.click(`#tabs button[data-view=${view}]`);
     await p.waitForFunction((sel) => document.querySelectorAll(sel + " tbody tr").length > 0, el, { timeout: 30000 }).catch(() => {});
     const n = await p.locator(el + " tbody tr").count();

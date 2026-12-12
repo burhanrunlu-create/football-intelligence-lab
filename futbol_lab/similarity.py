@@ -69,3 +69,33 @@ def knn_predict(history: pd.DataFrame, targets: pd.DataFrame, k: int = 150) -> n
         c = onehot[:n][nn].sum(1) + 10 * np.array([0.45, 0.27, 0.28])
         out[sel] = c / c.sum(1, keepdims=True)
     return out
+
+
+# --- Maç içi durum benzerliği (canlı analiz) -----------------------------------------------
+# Banka satırı: [dakika, ev gol farkı, ev eksik farkı (ev kırmızı − dep kırmızı), gerçek xG farkı (şu ana kadar),
+#                maç öncesi güç farkı log(λ_ev/λ_dep), nihai sonuç (0 ev,1 X,2 dep), kalan ev golü, kalan dep golü]
+STATE_FEATURES = ["dakika", "gol_farkı", "eksik_farkı", "xg_farkı", "güç_farkı"]
+STATE_SCALE = np.array([10.0, 1.0, 1.0, 0.6, 0.35])
+
+
+def similar_states(bank: np.ndarray, target, k: int = 200, exact_score: bool = True) -> dict:
+    """target: [dakika, gol_farkı, eksik_farkı, xg_farkı, güç_farkı]. Gol farkı ve eksik oyuncu farkı
+    aynı olan durumlar arasından en yakın k tanesi; sonuç dağılımı, örneklem ve %90 aralıklar."""
+    bank = np.asarray(bank, float)
+    t = np.asarray(target, float)
+    pool = bank
+    if exact_score:
+        m = (bank[:, 1] == np.clip(t[1], -3, 3)) & (bank[:, 2] == np.clip(t[2], -1, 1))
+        pool = bank[m]
+    if len(pool) == 0:
+        return {"n": 0, "dağılım": None, "not": "Bu skor ve kart durumunda tarihsel örnek yok."}
+    d = np.sqrt((((pool[:, :5] - t) / STATE_SCALE) ** 2).sum(1))
+    idx = np.argsort(d)[: min(k, len(pool))]
+    sel = pool[idx]
+    n = len(sel)
+    c = np.array([(sel[:, 5] == i).sum() for i in range(3)], float)
+    p = c / n
+    se = np.sqrt(p * (1 - p) / n)
+    return {"n": int(n), "dağılım": p.round(3).tolist(), "aralık_%90": [[round(max(0, a - 1.645 * s), 3), round(min(1, a + 1.645 * s), 3)] for a, s in zip(p, se)],
+            "ort_uzaklık": round(float(d[idx].mean()), 3), "kalan_gol_ev_dep": [round(float(sel[:, 6].mean()), 2), round(float(sel[:, 7].mean()), 2)],
+            "uyarı": "Örneklem küçük; dağılım güvenilmez." if n < 50 else None}

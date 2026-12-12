@@ -243,7 +243,7 @@ function showView(v) {
   document.querySelectorAll("#tabs button").forEach((b) => b.classList.toggle("on", b.dataset.view === v));
   if (loaded[v]) return;
   loaded[v] = true;
-  const r = { kor: renderLockboxes, modeller: renderModels, kapsam: renderCoverage, hipotez: renderHypotheses, kalite: renderQuality, durum: renderStatus }[v];
+  const r = { arastirma: renderResearch, kor: renderLockboxes, modeller: renderModels, kapsam: renderCoverage, hipotez: renderHypotheses, kalite: renderQuality, durum: renderStatus }[v];
   if (r) r().catch((e) => { loaded[v] = false; console.warn(e); });
   if (v === "kor") loadForward();
 }
@@ -372,6 +372,15 @@ $("runMatch").addEventListener("click", async () => {
       const d = o.benzer_maçlar["dağılım(100 maç)"];
       h += `<h3 style="font-size:15px">Benzer geçmiş maçlar</h3><p class="sub">En benzer 100 maçta: ev ${pct(d.ev)} · beraberlik ${pct(d.beraberlik)} · deplasman ${pct(d.deplasman)}. ${esc(o.benzer_maçlar.not)}</p>` + table(o.benzer_maçlar.en_yakın);
     }
+    if (o.sonuç_dağılımları) {
+      const m = o.sonuç_dağılımları, t3 = (a) => `ev ${pct(a[0])} · X ${pct(a[1])} · dep ${pct(a[2])}`;
+      h += `<h3 style="font-size:15px">1X2 dışı sonuç dağılımları</h3><p class="sub">${esc(m.kaynak)}. Tüm değerler tek bir skor dağılımından türetildi; tutarlılık hatası ${m["tutarlılık_hatası_maks"].toExponential(1)}. ${esc(m.not)}</p>`;
+      h += table([{ hedef: "İlk yarı", olasılık: t3(m["ilk_yarı_1X2"]) }, { hedef: "İkinci yarı", olasılık: t3(m["ikinci_yarı_1X2"]) },
+        { hedef: "İlk golü atan", olasılık: `ev ${pct(m["ilk_golü_atan(ev/dep/yok)"][0])} · dep ${pct(m["ilk_golü_atan(ev/dep/yok)"][1])} · gol yok ${pct(m["ilk_golü_atan(ev/dep/yok)"][2])}` },
+        { hedef: "Karşılıklı gol", olasılık: pct(m["karşılıklı_gol"]) },
+        ...Object.entries(m["toplam_gol_üst"]).map(([k, v]) => ({ hedef: `Toplam gol > ${k}`, olasılık: pct(v) }))]);
+      h += table(m["en_olası_skorlar"].map((r) => ({ skor: r.skor, olasılık: pct(r.olasılık) })));
+    }
     $("matchOut").innerHTML = h;
     if (o.lambda) { lastLambda = o.lambda; $("lvLh").value = o.lambda.ev; $("lvLa").value = o.lambda.deplasman; }
   } catch (e) { $("matchOut").innerHTML = "<p class='bad'>Hata: " + esc(e.message) + "</p>"; }
@@ -383,9 +392,54 @@ $("runLive").addEventListener("click", async () => {
     py.globals.set("_mult", JSON.stringify(liveMult));
     const v = (id) => Number($(id).value);
     const p = JSON.parse(py.runPython(`web_api.live_probabilities(${v("lvLh")}, ${v("lvLa")}, ${v("lvMin")}, ${v("lvGh")}, ${v("lvGa")}, ${v("lvRh")}, ${v("lvRa")}, _mult)`));
-    $("liveOut").innerHTML = `<p>Nihai sonuç olasılığı — ev: <b>${pct(p.ev)}</b> · beraberlik: <b>${pct(p.beraberlik)}</b> · deplasman: <b>${pct(p.deplasman)}</b></p>`;
+    let h = `<p>Canlı model — nihai sonuç olasılığı: ev <b>${pct(p.ev)}</b> · beraberlik <b>${pct(p.beraberlik)}</b> · deplasman <b>${pct(p.deplasman)}</b></p>`;
+    if (!liveBank) liveBank = JSON.stringify(await getJSON("results/inplay_bank.json"));
+    py.globals.set("_bank", liveBank);
+    const s = JSON.parse(py.runPython(`web_api.live_similar(_bank, ${v("lvMin")}, ${v("lvGh")}, ${v("lvGa")}, ${v("lvRh")}, ${v("lvRa")}, ${v("lvXh")}, ${v("lvXa")}, ${v("lvLh")}, ${v("lvLa")})`));
+    if (s.dağılım) {
+      const a = s["aralık_%90"];
+      h += `<p><b>Benzer tarihsel durumlar</b> (${s.n} durum, aynı skor farkı ve kart durumu): ev ${pct(s.dağılım[0])} [${pct(a[0][0], 0)}–${pct(a[0][1], 0)}] · beraberlik ${pct(s.dağılım[1])} [${pct(a[1][0], 0)}–${pct(a[1][1], 0)}] · deplasman ${pct(s.dağılım[2])} [${pct(a[2][0], 0)}–${pct(a[2][1], 0)}]; kalan gol ort. ev ${s["kalan_gol_ev_dep"][0]}, dep ${s["kalan_gol_ev_dep"][1]}.</p>`;
+    }
+    h += `<p class="sub">${esc(s.uyarı || "")} ${esc(s.not)} Kaynak: ${esc(s.kaynak || "")}.</p>`;
+    $("liveOut").innerHTML = h;
   } catch (e) { $("liveOut").innerHTML = "<p class='bad'>Hata: " + esc(e.message) + "</p>"; }
 });
 
-showView((location.hash || "#analiz").slice(1) in { analiz: 1, mac: 1, modeller: 1, kor: 1, kalite: 1, kapsam: 1, hipotez: 1, durum: 1 } ? (location.hash || "#analiz").slice(1) : "analiz");
+showView((location.hash || "#analiz").slice(1) in { analiz: 1, mac: 1, arastirma: 1, modeller: 1, kor: 1, kalite: 1, kapsam: 1, hipotez: 1, durum: 1 } ? (location.hash || "#analiz").slice(1) : "analiz");
 boot().catch((e) => setStatus("Başlatılamadı: " + e.message));
+
+let liveBank = null;
+function flat(o, pre = "", out = []) {
+  if (o == null || typeof o !== "object" || Array.isArray(o)) { out.push({ ölçü: pre, değer: Array.isArray(o) ? JSON.stringify(o) : o }); return out; }
+  if ("fark" in o && "aralık" in o) { out.push({ ölçü: pre, değer: ciText(o) + (o.karar ? " · " + o.karar : "") + (o.sonuç ? " · " + o.sonuç : "") }); return out; }
+  for (const [k, v] of Object.entries(o)) flat(v, pre ? pre + " › " + k : k, out);
+  return out;
+}
+const STUDIES = [
+  ["era_study", "Veri güncelliği: 2015/16 ilişkileri günümüzde geçerli mi?", ["2015/16_beş_lig", "güncel_açık_veri", "canlı_model_aktarımı.dakika", "lig_dönemleri(football-data)"]],
+  ["player_study", "Oyuncu zekâsı: ilk 11 kalitesi, süreklilik", ["sonuçlar"]],
+  ["team_character", "Takım karakteri (yalnızca biçim, Benjamini–Hochberg)", ["boyutlar", "örnek_takım_karakterleri(xG, tanımlayıcı)"]],
+  ["live_replay", "Canlı motor: dakika dakika yeniden oynatma", ["pencereler"]],
+  ["inplay_similarity", "Maç içi benzer durum motoru", ["2015_ikinci_yarı", "güncel(dönem_dışı)"]],
+  ["markets_study", "1X2 dışı hedefler", null],
+  ["scenario_study", "Motivasyon / senaryo motoru", null],
+  ["error_research", "Otomatik hata araştırması", null],
+];
+function pick(d, path) { return path.split(".").reduce((a, k) => (a == null ? a : a[k]), d); }
+async function renderResearch() {
+  let h = "";
+  for (const [f, title, keys] of STUDIES) {
+    let d; try { d = await getJSON(`results/${f}.json`); } catch { h += `<h3 style="font-size:15px">${esc(title)}</h3><p class="sub">Sonuç dosyası henüz yok.</p>`; continue; }
+    h += `<details><summary><b>${esc(title)}</b></summary>`;
+    if (d.not) h += `<p class="sub" style="white-space:pre-line">${esc(d.not)}</p>`;
+    const sel = keys ? Object.fromEntries(keys.map((k) => [k, pick(d, k)])) : Object.fromEntries(Object.entries(d).filter(([k]) => k !== "not"));
+    h += table(flat(sel).slice(0, 400));
+    if (f === "live_replay" && d["örnek_yeniden_oynatmalar"]) {
+      for (const ex of d["örnek_yeniden_oynatmalar"]) {
+        h += `<p><b>${esc(ex.maç)}</b> (${esc(ex.lig)}) — sonuç: ${esc(ex.sonuç)}</p>` + table(ex.seyir.map((r) => ({ dk: r.dk, skor: r.skor, "temel ev/X/dep": r.temel.map((x) => pct(x, 0)).join(" / "), "genişletilmiş ev/X/dep": r.genişletilmiş.map((x) => pct(x, 0)).join(" / ") })));
+      }
+    }
+    h += "</details>";
+  }
+  $("resOut").innerHTML = h;
+}

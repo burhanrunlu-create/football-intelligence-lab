@@ -1,0 +1,400 @@
+{
+ "not": "Otomatik hata araştırması (GELİŞTİRME verisi, ileriye doğru test sezonları 2021/22+; mühürlü veri dışlı).\n\nModel: v8 adayı = ½(v1s + v5). \"Başarısız tahmin\" = maç RPS'i en kötü %20'de.\nHer başarısızlığa (birden çok olabilir) etiket verilir; birincil etiket öncelik sırasıyla seçilir:\n  1. veri_eksikliği   — takımlardan birinin bu sezon <5 geçmiş maçı veya şut verisi eksik\n  2. olağan_dışı_olay — kırmızı kart veya şut/isabetli şut üretimiyle çelişen skor (maç sonrası bilgi)\n  3. model_yanlılığı  — maç öncesi piyasa ile model belirgin ayrıştı (toplam değişim > 0.12) ve piyasa daha isabetliydi\n  4. takım_karakteri  — takımın önceki sezon kalıntısı (gerçekleşen − beklenen puan) 2 standart hatayı aştı\n  5. doğal_belirsizlik — yukarıdakiler yok ve gerçekleşen sonuca model ≥%20 olasılık vermişti\n  6. açıklanamadı     — hiçbir etiket yok ve gerçekleşen sonuç modele göre düşük olasılıklıydı\nHer etiketin başarısız ve başarılı tahminlerdeki sıklığı karşılaştırılır: etiket başarısızlıkta çok daha sık değilse\n\"açıklayıcı\" sayılmaz. Etiketler nedensellik kanıtı değildir.\nArdından maç öncesi her özellik için \"model bu özellikte sistematik yanılıyor mu?\" sınanır (kalıntı ile ilişki,\nbootstrap p, Benjamini–Hochberg q). Anlamlı çıkanlar YENİ HİPOTEZ olarak listelenir; doğrulama bağımsız veride gerekir.",
+ "maç": 10629,
+ "başarısız_tahmin": 2126,
+ "rps_eşiği": 0.2857,
+ "birincil_etiket_dağılımı(başarısızlar)": {
+  "doğal_belirsizlik": 0.436,
+  "olağan_dışı_olay": 0.213,
+  "açıklanamadı": 0.139,
+  "veri_eksikliği": 0.124,
+  "takım_karakteri": 0.049,
+  "model_yanlılığı": 0.038
+ },
+ "etiket_açıklayıcılığı": {
+  "veri_eksikliği": {
+   "başarısızlarda": 0.124,
+   "başarılılarda": 0.141,
+   "oran": 0.88
+  },
+  "olağan_dışı_olay": {
+   "başarısızlarda": 0.245,
+   "başarılılarda": 0.181,
+   "oran": 1.35
+  },
+  "model_yanlılığı": {
+   "başarısızlarda": 0.056,
+   "başarılılarda": 0.014,
+   "oran": 4.14
+  },
+  "takım_karakteri": {
+   "başarısızlarda": 0.076,
+   "başarılılarda": 0.082,
+   "oran": 0.92
+  }
+ },
+ "piyasa_karşılaştırması": {
+  "piyasa_oranı_olan": 10628,
+  "başarısızlarda_piyasa_da_yanıldı(piyasa RPS ≥ eşik)": 0.825
+ },
+ "lig_bazında_başarısızlık_oranı": {
+  "D1": 0.219,
+  "E0": 0.201,
+  "F1": 0.21,
+  "I1": 0.191,
+  "SP1": 0.186,
+  "T1": 0.198
+ },
+ "hipotez_üretimi": [
+  {
+   "özellik": "relegation_fight_diff",
+   "kalıntı_eğimi(puan / 1 sd)": 0.0229,
+   "p": 0.044,
+   "BH_q": 0.4542,
+   "durum": "sistematik yanılgı yok (ayırt edilemedi)"
+  },
+  {
+   "özellik": "form_gd_diff",
+   "kalıntı_eğimi(puan / 1 sd)": 0.0183,
+   "p": 0.1,
+   "BH_q": 0.4542,
+   "durum": "sistematik yanılgı yok (ayırt edilemedi)"
+  },
+  {
+   "özellik": "rest_diff",
+   "kalıntı_eğimi(puan / 1 sd)": -0.0192,
+   "p": 0.106,
+   "BH_q": 0.4542,
+   "durum": "sistematik yanılgı yok (ayırt edilemedi)"
+  },
+  {
+   "özellik": "gd_3_diff",
+   "kalıntı_eğimi(puan / 1 sd)": 0.0182,
+   "p": 0.112,
+   "BH_q": 0.4542,
+   "durum": "sistematik yanılgı yok (ayırt edilemedi)"
+  },
+  {
+   "özellik": "gd_5_diff",
+   "kalıntı_eğimi(puan / 1 sd)": 0.0188,
+   "p": 0.112,
+   "BH_q": 0.4542,
+   "durum": "sistematik yanılgı yok (ayırt edilemedi)"
+  },
+  {
+   "özellik": "adj_5_diff",
+   "kalıntı_eğimi(puan / 1 sd)": 0.0176,
+   "p": 0.124,
+   "BH_q": 0.4542,
+   "durum": "sistematik yanılgı yok (ayırt edilemedi)"
+  },
+  {
+   "özellik": "venue_gd_diff",
+   "kalıntı_eğimi(puan / 1 sd)": 0.0177,
+   "p": 0.142,
+   "BH_q": 0.4542,
+   "durum": "sistematik yanılgı yok (ayırt edilemedi)"
+  },
+  {
+   "özellik": "half2_bias_diff",
+   "kalıntı_eğimi(puan / 1 sd)": -0.0173,
+   "p": 0.156,
+   "BH_q": 0.4542,
+   "durum": "sistematik yanılgı yok (ayırt edilemedi)"
+  },
+  {
+   "özellik": "adj_3_diff",
+   "kalıntı_eğimi(puan / 1 sd)": 0.0152,
+   "p": 0.188,
+   "BH_q": 0.4542,
+   "durum": "sistematik yanılgı yok (ayırt edilemedi)"
+  },
+  {
+   "özellik": "gd_20_diff",
+   "kalıntı_eğimi(puan / 1 sd)": 0.0137,
+   "p": 0.218,
+   "BH_q": 0.4542,
+   "durum": "sistematik yanılgı yok (ayırt edilemedi)"
+  },
+  {
+   "özellik": "load14_diff",
+   "kalıntı_eğimi(puan / 1 sd)": 0.0138,
+   "p": 0.22,
+   "BH_q": 0.4542,
+   "durum": "sistematik yanılgı yok (ayırt edilemedi)"
+  },
+  {
+   "özellik": "aimless_diff",
+   "kalıntı_eğimi(puan / 1 sd)": -0.0143,
+   "p": 0.238,
+   "BH_q": 0.4542,
+   "durum": "sistematik yanılgı yok (ayırt edilemedi)"
+  },
+  {
+   "özellik": "venue_pts_diff",
+   "kalıntı_eğimi(puan / 1 sd)": 0.012,
+   "p": 0.246,
+   "BH_q": 0.4542,
+   "durum": "sistematik yanılgı yok (ayırt edilemedi)"
+  },
+  {
+   "özellik": "adj_20_diff",
+   "kalıntı_eğimi(puan / 1 sd)": 0.012,
+   "p": 0.282,
+   "BH_q": 0.4608,
+   "durum": "sistematik yanılgı yok (ayırt edilemedi)"
+  },
+  {
+   "özellik": "gd_10_diff",
+   "kalıntı_eğimi(puan / 1 sd)": 0.0114,
+   "p": 0.288,
+   "BH_q": 0.4608,
+   "durum": "sistematik yanılgı yok (ayırt edilemedi)"
+  },
+  {
+   "özellik": "adj_10_diff",
+   "kalıntı_eğimi(puan / 1 sd)": 0.0098,
+   "p": 0.348,
+   "BH_q": 0.5013,
+   "durum": "sistematik yanılgı yok (ayırt edilemedi)"
+  },
+  {
+   "özellik": "rank_diff",
+   "kalıntı_eğimi(puan / 1 sd)": -0.0088,
+   "p": 0.364,
+   "BH_q": 0.5013,
+   "durum": "sistematik yanılgı yok (ayırt edilemedi)"
+  },
+  {
+   "özellik": "pts_20_diff",
+   "kalıntı_eğimi(puan / 1 sd)": 0.0105,
+   "p": 0.376,
+   "BH_q": 0.5013,
+   "durum": "sistematik yanılgı yok (ayırt edilemedi)"
+  },
+  {
+   "özellik": "pts_3_diff",
+   "kalıntı_eğimi(puan / 1 sd)": 0.008,
+   "p": 0.458,
+   "BH_q": 0.5785,
+   "durum": "sistematik yanılgı yok (ayırt edilemedi)"
+  },
+  {
+   "özellik": "title_race_diff",
+   "kalıntı_eğimi(puan / 1 sd)": -0.0078,
+   "p": 0.484,
+   "BH_q": 0.5808,
+   "durum": "sistematik yanılgı yok (ayırt edilemedi)"
+  },
+  {
+   "özellik": "pts_5_diff",
+   "kalıntı_eğimi(puan / 1 sd)": 0.0061,
+   "p": 0.59,
+   "BH_q": 0.6532,
+   "durum": "sistematik yanılgı yok (ayırt edilemedi)"
+  },
+  {
+   "özellik": "form_pts_diff",
+   "kalıntı_eğimi(puan / 1 sd)": 0.0055,
+   "p": 0.614,
+   "BH_q": 0.6532,
+   "durum": "sistematik yanılgı yok (ayırt edilemedi)"
+  },
+  {
+   "özellik": "season_frac",
+   "kalıntı_eğimi(puan / 1 sd)": -0.0056,
+   "p": 0.626,
+   "BH_q": 0.6532,
+   "durum": "sistematik yanılgı yok (ayırt edilemedi)"
+  },
+  {
+   "özellik": "pts_10_diff",
+   "kalıntı_eğimi(puan / 1 sd)": 0.0046,
+   "p": 0.678,
+   "BH_q": 0.678,
+   "durum": "sistematik yanılgı yok (ayırt edilemedi)"
+  }
+ ],
+ "en_büyük_hatalar": [
+  {
+   "maç": "Bayern Munich – Augsburg",
+   "lig": "<bound method Series.truediv of league                              Bundesliga\nseason                               2025/2026\nkickoff              2026-01-24 14:30:00+00:00\nkickoff_precision       saat, dilim bilinmiyor\nhome_team                        Bayern Munich\n                               ...            \nseason_frac                           0.529412\nearly_season                               0.0\nlate_season                                0.0\ny                                            2\ndiv                                         D1\nName: D1-20252026-20260124-Bayern_Munich-Augsburg, Length: 129, dtype: object>",
+   "sezon": "2025/2026",
+   "skor": "1-2",
+   "model(ev/X/dep)": [
+    0.86,
+    0.1,
+    0.04
+   ],
+   "etiket": "açıklanamadı"
+  },
+  {
+   "maç": "Bayern Munich – Bochum",
+   "lig": "<bound method Series.truediv of league                              Bundesliga\nseason                               2024/2025\nkickoff              2025-03-08 14:30:00+00:00\nkickoff_precision       saat, dilim bilinmiyor\nhome_team                        Bayern Munich\n                               ...            \nseason_frac                           0.705882\nearly_season                               0.0\nlate_season                                0.0\ny                                            2\ndiv                                         D1\nName: D1-20242025-20250308-Bayern_Munich-Bochum, Length: 129, dtype: object>",
+   "sezon": "2024/2025",
+   "skor": "2-3",
+   "model(ev/X/dep)": [
+    0.86,
+    0.1,
+    0.04
+   ],
+   "etiket": "olağan_dışı_olay"
+  },
+  {
+   "maç": "Bayern Munich – Werder Bremen",
+   "lig": "<bound method Series.truediv of league                              Bundesliga\nseason                               2023/2024\nkickoff              2024-01-21 14:30:00+00:00\nkickoff_precision       saat, dilim bilinmiyor\nhome_team                        Bayern Munich\n                               ...            \nseason_frac                           0.470588\nearly_season                               0.0\nlate_season                                0.0\ny                                            2\ndiv                                         D1\nName: D1-20232024-20240121-Bayern_Munich-Werder_Bremen, Length: 129, dtype: object>",
+   "sezon": "2023/2024",
+   "skor": "0-1",
+   "model(ev/X/dep)": [
+    0.85,
+    0.11,
+    0.04
+   ],
+   "etiket": "açıklanamadı"
+  },
+  {
+   "maç": "Man City – Brentford",
+   "lig": "<bound method Series.truediv of league                          Premier League\nseason                               2022/2023\nkickoff              2022-11-12 12:30:00+00:00\nkickoff_precision       saat, dilim bilinmiyor\nhome_team                             Man City\n                               ...            \nseason_frac                           0.342105\nearly_season                               0.0\nlate_season                                0.0\ny                                            2\ndiv                                         E0\nName: E0-20222023-20221112-Man_City-Brentford, Length: 129, dtype: object>",
+   "sezon": "2022/2023",
+   "skor": "1-2",
+   "model(ev/X/dep)": [
+    0.84,
+    0.11,
+    0.04
+   ],
+   "etiket": "açıklanamadı"
+  },
+  {
+   "maç": "Man City – Crystal Palace",
+   "lig": "<bound method Series.truediv of league                          Premier League\nseason                               2021/2022\nkickoff              2021-10-30 15:00:00+00:00\nkickoff_precision       saat, dilim bilinmiyor\nhome_team                             Man City\n                               ...            \nseason_frac                           0.236842\nearly_season                               0.0\nlate_season                                0.0\ny                                            2\ndiv                                         E0\nName: E0-20212022-20211030-Man_City-Crystal_Palace, Length: 129, dtype: object>",
+   "sezon": "2021/2022",
+   "skor": "0-2",
+   "model(ev/X/dep)": [
+    0.83,
+    0.12,
+    0.04
+   ],
+   "etiket": "olağan_dışı_olay"
+  },
+  {
+   "maç": "Barcelona – Leganes",
+   "lig": "<bound method Series.truediv of league                                 La Liga\nseason                               2024/2025\nkickoff              2024-12-15 20:00:00+00:00\nkickoff_precision       saat, dilim bilinmiyor\nhome_team                            Barcelona\n                               ...            \nseason_frac                           0.421053\nearly_season                               0.0\nlate_season                                0.0\ny                                            2\ndiv                                        SP1\nName: SP1-20242025-20241215-Barcelona-Leganes, Length: 129, dtype: object>",
+   "sezon": "2024/2025",
+   "skor": "0-1",
+   "model(ev/X/dep)": [
+    0.82,
+    0.13,
+    0.05
+   ],
+   "etiket": "açıklanamadı"
+  },
+  {
+   "maç": "Bayern Munich – M'gladbach",
+   "lig": "<bound method Series.truediv of league                              Bundesliga\nseason                               2021/2022\nkickoff              2022-01-07 19:30:00+00:00\nkickoff_precision       saat, dilim bilinmiyor\nhome_team                        Bayern Munich\n                               ...            \nseason_frac                                0.5\nearly_season                               0.0\nlate_season                                0.0\ny                                            2\ndiv                                         D1\nName: D1-20212022-20220107-Bayern_Munich-M'gladbach, Length: 129, dtype: object>",
+   "sezon": "2021/2022",
+   "skor": "1-2",
+   "model(ev/X/dep)": [
+    0.81,
+    0.13,
+    0.06
+   ],
+   "etiket": "olağan_dışı_olay"
+  },
+  {
+   "maç": "Barcelona – Las Palmas",
+   "lig": "<bound method Series.truediv of league                                 La Liga\nseason                               2024/2025\nkickoff              2024-11-30 13:00:00+00:00\nkickoff_precision       saat, dilim bilinmiyor\nhome_team                            Barcelona\n                               ...            \nseason_frac                           0.368421\nearly_season                               0.0\nlate_season                                0.0\ny                                            2\ndiv                                        SP1\nName: SP1-20242025-20241130-Barcelona-Las_Palmas, Length: 129, dtype: object>",
+   "sezon": "2024/2025",
+   "skor": "1-2",
+   "model(ev/X/dep)": [
+    0.8,
+    0.14,
+    0.06
+   ],
+   "etiket": "olağan_dışı_olay"
+  },
+  {
+   "maç": "Barcelona – Cadiz",
+   "lig": "<bound method Series.truediv of league                                 La Liga\nseason                               2021/2022\nkickoff              2022-04-18 20:00:00+00:00\nkickoff_precision       saat, dilim bilinmiyor\nhome_team                            Barcelona\n                               ...            \nseason_frac                           0.789474\nearly_season                               0.0\nlate_season                                0.0\ny                                            2\ndiv                                        SP1\nName: SP1-20212022-20220418-Barcelona-Cadiz, Length: 129, dtype: object>",
+   "sezon": "2021/2022",
+   "skor": "0-1",
+   "model(ev/X/dep)": [
+    0.79,
+    0.14,
+    0.06
+   ],
+   "etiket": "açıklanamadı"
+  },
+  {
+   "maç": "Liverpool – Leeds",
+   "lig": "<bound method Series.truediv of league                          Premier League\nseason                               2022/2023\nkickoff              2022-10-29 19:45:00+00:00\nkickoff_precision       saat, dilim bilinmiyor\nhome_team                            Liverpool\n                               ...            \nseason_frac                           0.289474\nearly_season                               0.0\nlate_season                                0.0\ny                                            2\ndiv                                         E0\nName: E0-20222023-20221029-Liverpool-Leeds, Length: 129, dtype: object>",
+   "sezon": "2022/2023",
+   "skor": "1-2",
+   "model(ev/X/dep)": [
+    0.79,
+    0.14,
+    0.06
+   ],
+   "etiket": "olağan_dışı_olay"
+  },
+  {
+   "maç": "Arsenal – West Ham",
+   "lig": "<bound method Series.truediv of league                          Premier League\nseason                               2024/2025\nkickoff              2025-02-22 15:00:00+00:00\nkickoff_precision       saat, dilim bilinmiyor\nhome_team                              Arsenal\n                               ...            \nseason_frac                           0.657895\nearly_season                               0.0\nlate_season                                0.0\ny                                            2\ndiv                                         E0\nName: E0-20242025-20250222-Arsenal-West_Ham, Length: 129, dtype: object>",
+   "sezon": "2024/2025",
+   "skor": "0-1",
+   "model(ev/X/dep)": [
+    0.79,
+    0.14,
+    0.07
+   ],
+   "etiket": "olağan_dışı_olay"
+  },
+  {
+   "maç": "Nott'm Forest – Liverpool",
+   "lig": "<bound method Series.truediv of league                          Premier League\nseason                               2022/2023\nkickoff              2022-10-22 12:30:00+00:00\nkickoff_precision       saat, dilim bilinmiyor\nhome_team                        Nott'm Forest\n                               ...            \nseason_frac                           0.263158\nearly_season                               0.0\nlate_season                                0.0\ny                                            0\ndiv                                         E0\nName: E0-20222023-20221022-Nott'm_Forest-Liverpool, Length: 129, dtype: object>",
+   "sezon": "2022/2023",
+   "skor": "1-0",
+   "model(ev/X/dep)": [
+    0.06,
+    0.15,
+    0.79
+   ],
+   "etiket": "takım_karakteri"
+  },
+  {
+   "maç": "Ath Madrid – Levante",
+   "lig": "<bound method Series.truediv of league                                 La Liga\nseason                               2021/2022\nkickoff              2022-02-16 18:00:00+00:00\nkickoff_precision       saat, dilim bilinmiyor\nhome_team                           Ath Madrid\n                               ...            \nseason_frac                           0.605263\nearly_season                               0.0\nlate_season                                0.0\ny                                            2\ndiv                                        SP1\nName: SP1-20212022-20220216-Ath_Madrid-Levante, Length: 129, dtype: object>",
+   "sezon": "2021/2022",
+   "skor": "0-1",
+   "model(ev/X/dep)": [
+    0.79,
+    0.15,
+    0.07
+   ],
+   "etiket": "açıklanamadı"
+  },
+  {
+   "maç": "Napoli – Empoli",
+   "lig": "<bound method Series.truediv of league                                 Serie A\nseason                               2023/2024\nkickoff              2023-11-12 11:30:00+00:00\nkickoff_precision       saat, dilim bilinmiyor\nhome_team                               Napoli\n                               ...            \nseason_frac                           0.289474\nearly_season                               0.0\nlate_season                                0.0\ny                                            2\ndiv                                         I1\nName: I1-20232024-20231112-Napoli-Empoli, Length: 129, dtype: object>",
+   "sezon": "2023/2024",
+   "skor": "0-1",
+   "model(ev/X/dep)": [
+    0.78,
+    0.15,
+    0.07
+   ],
+   "etiket": "olağan_dışı_olay"
+  },
+  {
+   "maç": "Leverkusen – Werder Bremen",
+   "lig": "<bound method Series.truediv of league                              Bundesliga\nseason                               2024/2025\nkickoff              2025-03-08 14:30:00+00:00\nkickoff_precision       saat, dilim bilinmiyor\nhome_team                           Leverkusen\n                               ...            \nseason_frac                           0.705882\nearly_season                               0.0\nlate_season                                0.0\ny                                            2\ndiv                                         D1\nName: D1-20242025-20250308-Leverkusen-Werder_Bremen, Length: 129, dtype: object>",
+   "sezon": "2024/2025",
+   "skor": "0-2",
+   "model(ev/X/dep)": [
+    0.78,
+    0.14,
+    0.07
+   ],
+   "etiket": "takım_karakteri"
+  }
+ ]
+}

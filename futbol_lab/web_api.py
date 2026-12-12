@@ -4,6 +4,7 @@ from __future__ import annotations
 import io
 import json
 
+import numpy as np
 import pandas as pd
 
 from . import pipeline, synthetic
@@ -128,6 +129,8 @@ def analyze_match(csv_text: str, match_id: str, live_json: str = "{}") -> str:
                 out["lambda"] = {"ev": round(float(f.loc[match_id, "lambda_home"]), 3), "deplasman": round(float(f.loc[match_id, "lambda_away"]), 3)}
         except Exception as e:  # noqa: BLE001
             out["sürümler"][name] = {"hata": str(e)}
+    if "lambda" in out:
+        out["sonuç_dağılımları"] = market_summary(out["lambda"]["ev"], out["lambda"]["deplasman"])
     s = out["sürümler"]
     if "ev" in s.get("v1", {}) and "ev" in s.get("v5", {}):
         a = np.array([s["v1"][k] for k in ("ev", "beraberlik", "deplasman")])
@@ -174,3 +177,34 @@ def live_probabilities(lam_h: float, lam_a: float, minute: float, gh: int, ga: i
         m.uniform_time = True
     p = m.predict(lam_h, lam_a, minute, (gh, ga), (rh, ra))
     return json.dumps({"ev": round(float(p[0]), 3), "beraberlik": round(float(p[1]), 3), "deplasman": round(float(p[2]), 3)})
+
+
+def market_summary(lam_h: float, lam_a: float) -> dict:
+    """1X2 dışı hedefler: tek bir ortak skor dağılımından türetildiği için birbirleriyle tutarlıdır (v5 λ'ları)."""
+    from .markets import joint, next_goal, consistency_errors
+
+    j = joint(lam_h, lam_a)
+    r3 = lambda v: [round(float(x), 3) for x in v]  # noqa: E731
+    sk = j["skor"]
+    top = sorted(((float(sk[i, k]), f"{i}-{k}") for i in range(6) for k in range(6)), reverse=True)[:8]
+    err = consistency_errors(j)
+    return {"kaynak": "v5 Poisson λ (ev {:.2f}, dep {:.2f}); ilk yarı gol payı 0.44".format(lam_h, lam_a),
+            "ilk_yarı_1X2": r3(j["ilk_yarı"]), "ikinci_yarı_1X2": r3(j["ikinci_yarı"]), "maç_sonu_1X2(v5)": r3(j["maç_sonu"]),
+            "toplam_gol_üst": {k: round(v, 3) for k, v in j["üst"].items()}, "karşılıklı_gol": round(j["karşılıklı_gol"], 3),
+            "en_olası_skorlar": [{"skor": s_, "olasılık": round(p_, 3)} for p_, s_ in top],
+            "ilk_golü_atan(ev/dep/yok)": r3(next_goal(lam_h, lam_a, 0.0)),
+            "tutarlılık_hatası_maks": float(max(abs(v) for v in err.values())),
+            "not": "Ayrı araştırma hedefleri: ilk/ikinci yarı ve skor dağılımı geliştirme verisinde sabit tabandan iyi; karşılıklı gol tabandan ayırt edilemedi; kart modeli lig ortalamasından kötü (gösterilmiyor)."}
+
+
+def live_similar(bank_json: str, minute: float, gh: int, ga: int, rh: int, ra: int, xg_h: float, xg_a: float, lam_h: float, lam_a: float) -> str:
+    """Canlı duruma benzeyen tarihsel durumlar (StatsBomb olay verisi)."""
+    from .similarity import similar_states
+
+    b = json.loads(bank_json)
+    bank = np.array(b["satırlar"], float)
+    t = [minute, int(np.clip(gh - ga, -3, 3)), int(np.clip(rh - ra, -1, 1)), xg_h - xg_a, float(np.log(max(lam_h, 0.05) / max(lam_a, 0.05)))]
+    r = similar_states(bank, t, k=200)
+    r["kaynak"] = b.get("kaynak")
+    r["not"] = (r.get("not") or "") + " Yeniden oynatma testinde benzer durumlar canlı modelden zayıf çıktı; açıklama amaçlıdır."
+    return json.dumps(_clean(r), ensure_ascii=False)

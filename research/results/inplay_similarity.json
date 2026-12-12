@@ -1,0 +1,58 @@
+{
+ "not": "Maç içi benzer durum motoru: tahmin değeri (LiveModel ile karşılaştırma) ve arayüz bankası.\nBanka 2015/16'nın ilk yarısıyla kurulur; 2015/16 ikinci yarısında ve güncel sette sınanır.\nArayüz bankası tüm StatsBomb verisinden oluşur (yalnızca açıklama amaçlı, tahmin değeri bu dosyadaki testte ölçülür).",
+ "banka_durumu": 11985,
+ "2015_ikinci_yarı": {
+  "benzer_durumlar_eksi_canlı_model": {
+   "fark": 0.00324,
+   "aralık": [
+    0.00164,
+    0.00471
+   ],
+   "karar": "KÖTÜLEŞME"
+  },
+  "karışım_eksi_canlı_model": {
+   "fark": 0.00118,
+   "aralık": [
+    0.00017,
+    0.0021
+   ],
+   "karar": "KÖTÜLEŞME"
+  },
+  "dakikaya_göre(benzer−canlı)": {
+   "15": 0.00545,
+   "30": 0.00167,
+   "45": 0.00243,
+   "60": 0.00186,
+   "75": 0.00297,
+   "85": 0.00505
+  },
+  "ort_örneklem": 190.6
+ },
+ "güncel(dönem_dışı)": {
+  "benzer_durumlar_eksi_canlı_model": {
+   "fark": -0.00109,
+   "aralık": [
+    -0.00334,
+    0.00119
+   ],
+   "karar": "KÖTÜLEŞME YOK (pay içinde)"
+  },
+  "karışım_eksi_canlı_model": {
+   "fark": -0.00145,
+   "aralık": [
+    -0.00291,
+    3e-05
+   ],
+   "karar": "KÖTÜLEŞME YOK (pay içinde)"
+  },
+  "dakikaya_göre(benzer−canlı)": {
+   "15": -0.00328,
+   "30": -0.00166,
+   "45": -0.00116,
+   "60": -0.00052,
+   "75": 0.00098,
+   "85": -0.00089
+  },
+  "ort_örneklem": 192.7
+ }
+}

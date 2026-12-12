@@ -21,3 +21,21 @@ def test_match_analysis_blocked_on_critical_error():
     up = df[df["home_goals"].isna()].iloc[0]["match_id"]
     o = json.loads(web_api.analyze_match(df.to_csv(index=False), up))
     assert "engellendi" in o
+
+
+def test_market_summary_consistent():
+    from futbol_lab.web_api import market_summary
+    m = market_summary(1.5, 1.1)
+    assert m["tutarlılık_hatası_maks"] < 1e-5
+    assert abs(sum(m["ilk_yarı_1X2"]) - 1) < 0.01
+    assert m["toplam_gol_üst"]["0.5"] >= m["toplam_gol_üst"]["2.5"]
+
+
+def test_live_similar_exact_state():
+    import json
+    import numpy as np
+    from futbol_lab.web_api import live_similar
+    rng = np.random.default_rng(0)
+    rows = [[int(t), int(g), 0, float(x), 0.0, int(y), 0, 0] for t, g, x, y in zip(rng.integers(5, 90, 500), rng.integers(-2, 3, 500), rng.normal(0, 1, 500), rng.integers(0, 3, 500))]
+    r = json.loads(live_similar(json.dumps({"satırlar": rows}), 60, 1, 0, 0, 0, 0.5, 0.2, 1.4, 1.1))
+    assert r["n"] > 0 and abs(sum(r["dağılım"]) - 1) < 0.01
