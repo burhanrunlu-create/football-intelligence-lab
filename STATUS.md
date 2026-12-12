@@ -177,19 +177,20 @@ Kural: canlı sistem gerçek zamanlı veri akışı olmadan "tamamlandı" sayıl
 | Bileşen | Durum | Not |
 |---|---|---|
 | 12 Aralık kesiti (22.54 TR = 19:54 UTC) | **tamamlandı** | `research/daily_tests/2026-12-12/snapshot.json`, SHA-256 `cf6ce126…`, commit 7cab3e6 (20:00 UTC). 103 maç: 4 maç önü kayıt, 99 sonradan üretilmiş kör tahmin (girdi: 12 Aralık öncesi sonuçlar + 11 Aralık 13:07 oranları). 14 maçta gerçek maç önü bülten kaydı, 6 maç önü kupon ayrıca saklandı. Geriye dönük kupon üretilmedi. |
-| Değerlendirme | **kısmen** | Sonuç bulunan maçlar değerlendirildi (ilk kesitte 7/103, yalnızca Almanya — OpenLigaDB). Diğerleri "sonuç bekleniyor"; kaynaklar geldikçe otomatik dolar. |
+| Değerlendirme | **kısmen** | 61/103 maç sonuçlandı (Wikipedia + OpenLigaDB; Almanya'da iki kaynak tutarlı). Bekleyen 42: 17 İskoçya (Wikipedia'da kullanılamaz), Wikipedia tablosu henüz güncellenmemiş ligler (Serie B, Belçika, Ligue 2) ve geç başlayan maçlar; otomatik dolacak. |
 | Otomasyon | **tamamlandı** | `forward.yml` her 3 saatte `day_test.py auto`: günün ilk çalıştırmasında o günün tahminleri sabitlenir (`prospective-log/daily_tests/`), bütün günler yeniden değerlendirilir → `bulletin/daily_tests.json` → Geçmiş Performans "Günlük kör testler". |
 | Bütünlük | **tamamlandı** | Her değerlendirmede SHA-256 denetlenir; tahmin ve sonuç verisi ayrı dosyalarda. |
 
 ### Sonuç kaynakları (işçi `/results`, `worker/src/results.js`)
 | Kaynak | Durum | Kapsam / sınır |
 |---|---|---|
+| Wikipedia (MediaWiki API, CC BY-SA) | **etkin** | 17 lig, maç sonu skoru. Doğrulama: 2.284/2.284 skor football-data.co.uk ile aynı. Tarih yok → yalnızca test günü maçı, başlamadan ≥2,5 saat sonra, daha önce oynanmamış eşleşme; İskoçya hariç. GitHub Actions'ta çalışır. Ayrıntı: `research/DATA_SOURCES.md`. |
 | OpenLigaDB | **etkin** | Açık, anahtarsız API; Bundesliga + 2. Bundesliga; dakikalar içinde. Lisans metni (openligadb.de/lizenz) bu ortamdan okunamadı. |
 | TheSportsDB (ücretsiz anahtar "123") | **etkin, kısıtlı** | Resmî API; geniş kapsam (Türkiye dahil, topluluk verisi). İlk denemede 429 (paylaşılan IP sınırı); saatlik yeniden denenir, kilitlenmez. |
 | football-data.org | **hazır, anahtar bekliyor** | Ücretsiz kayıt gerekir; 12 turnuva (TR/BE/SCO/GR yok), dakikada 10 istek. Anahtar Cloudflare gizli değişkeni `FOOTBALL_DATA_ORG_KEY` olarak eklenmeli. |
 | football-data.co.uk | **etkin (temel)** | Sezon dosyaları; 2–5 gün gecikme. |
 | Sportmonks ücretsiz | değerlendirildi | Yalnızca Danimarka + İskoçya Premiership; kayıt gerekir. |
-| Mackolik, Sahadan, SofaScore, Flashscore, FotMob, LiveScore, ESPN, lig siteleri | **kullanılmıyor** | Otomatik erişim yasak (FotMob, Flashscore, Bundesliga açıkça) ya da izin doğrulanamadı / resmî API yok. |
+| Mackolik, Sahadan, SofaScore, Flashscore, FotMob, LiveScore, ESPN, lig siteleri (ve bunlar için yazılmış açık kaynak kazıyıcılar) | **kullanılmıyor** | Otomatik erişim yasak (FotMob, Flashscore, Bundesliga açıkça) ya da izin doğrulanamadı / resmî API yok. |
 | The Odds API (oran) | değerlendirildi | Ücretsiz 500 kredi/ay (kayıt); güncel oran için aday, henüz bağlı değil. |
 | Wikipedia/Wikidata | değerlendirildi | CC BY-SA; teknik direktör/kadro için aday, henüz bağlı değil. |
 

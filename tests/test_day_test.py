@@ -33,6 +33,7 @@ def test_evaluate_uses_feed_flags_conflicts_and_keeps_snapshot(tmp_path, monkeyp
         {"div": div1, "başlama": m1["başlama_utc"], "ev": m1["ev"], "deplasman": m1["deplasman"], "ms": [0, 0], "iy": [0, 0],
          "kaynaklar": [{"kaynak": "a"}, {"kaynak": "b"}], "çelişki": True}]}}}
     monkeypatch.setattr(dt.br, "history_texts", lambda *a, **k: [])
+    monkeypatch.setattr(dt.wr, "all_results", lambda *a, **k: {})
     rep = dt.evaluate_day(str(d), feed)
     assert open(d / "snapshot.json", "rb").read() == before
     assert rep["bütünlük"].startswith("SHA-256 eşleşti")
@@ -42,3 +43,26 @@ def test_evaluate_uses_feed_flags_conflicts_and_keeps_snapshot(tmp_path, monkeyp
     assert done["sonuç"].startswith("2-1") and done["sonuç_kaynakları"][0]["kaynak"] == "test"
     assert rep["tüm_seçenekler_olasılık_puanı"]["n"] > 5 and 0 < rep["tahminler"]["n"] < rep["tüm_seçenekler_olasılık_puanı"]["n"]
     assert all(e["durum"].startswith(("sonuç bekleniyor", "sonuçlandı", "kaynaklar çelişkili")) for e in rep["maçlar"])
+
+
+def test_wikipedia_results_parser():
+    from futbol_lab.sources import wikipedia_results as wr
+    t = """{{#invoke:Sports results|main
+|update=12 December 2026
+|name_ARS=[[Arsenal F.C.|Arsenal]]
+|name_CHE=[[Chelsea F.C.|Chelsea]] |name_MCI=[[Manchester City F.C.|Manchester City]]
+|match_ARS_CHE=[[Arsenal F.C.–Chelsea F.C. rivalry|2–1]] |match_ARS_MCI=a
+|match_CHE_ARS= |match_CHE_MCI=0–0<ref>x</ref>
+|match_MCI_ARS=3–3 |match_MCI_CHE=[[Manchester City F.C.–Chelsea F.C. rivalry|a]]
+}}"""
+    res, upd = wr.parse_results(t)
+    assert upd == "12 December 2026"
+    got = {(r["ev"], r["deplasman"]): r["ms"] for r in res}
+    assert got == {("Arsenal", "Chelsea"): [2, 1], ("Chelsea", "Manchester City"): [0, 0], ("Manchester City", "Arsenal"): [3, 3]}
+
+
+def test_team_map_one_to_one_with_abbreviations():
+    m = rf.team_map(["Paris FC", "Paris SG", "Sheffield Weds", "Ath Madrid", "Ath Bilbao", "Kasimpasa"],
+                    ["Paris Saint-Germain", "Paris FC", "Sheffield Wednesday", "Atlético Madrid", "Athletic Bilbao", "Kasımpaşa"])
+    assert m == {"Paris Saint-Germain": "Paris SG", "Paris FC": "Paris FC", "Sheffield Wednesday": "Sheffield Weds",
+                 "Atlético Madrid": "Ath Madrid", "Athletic Bilbao": "Ath Bilbao", "Kasımpaşa": "Kasimpasa"}

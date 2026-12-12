@@ -35,6 +35,7 @@ from futbol_lab.bulletin import RESULT_TYPES, build_selections, league_matches, 
 from futbol_lab.schema import normalize  # noqa: E402
 from futbol_lab.sources import football_data as fd  # noqa: E402
 from futbol_lab import results_feed as rf  # noqa: E402
+from futbol_lab.sources import wikipedia_results as wr  # noqa: E402
 
 TESTS = os.path.join(HERE, "daily_tests")
 LOG_URL = "https://raw.githubusercontent.com/burhanrunlu-create/football-intelligence-lab/prospective-log/"
@@ -163,10 +164,14 @@ def results_for(snap: dict, feed: dict | None = None):
     day = snap["gün"]
     divs = sorted({m["match_id"].split("-")[0] for m in snap["maçlar"]})
     base, now = [], datetime.now(timezone.utc).isoformat(timespec="seconds")
+    teams, earlier = {}, set()
     for div in divs:
         try:
             hist = br.history_texts(div, datetime.now(timezone.utc), None)[-1:]
             df = normalize(fd.convert_auto(hist))
+            teams[div] = sorted(set(df["home_team"]) | set(df["away_team"]))
+            played = df[df["home_goals"].notna()]
+            earlier |= {(div, a, b) for a, b, k in zip(played["home_team"], played["away_team"], played["kickoff"].astype(str)) if k[:10] < day}
             df = df[df["home_goals"].notna() & (df["kickoff"].astype(str).str[:10] == day)]
             for r in df.itertuples():
                 base.append({"div": div, "ev": r.home_team, "deplasman": r.away_team, "ms": [int(r.home_goals), int(r.away_goals)], "alındı": now,
@@ -176,8 +181,35 @@ def results_for(snap: dict, feed: dict | None = None):
     if feed is None:
         feed = rf.fetch_worker(br.LIVE_URL)
     b, fm = rf.combine(day, base, feed)
-    info = {"football-data.co.uk": len(base), "işçi_/results": len(fm), "işçi_kaynak_durumu": ((feed.get("günler", {}).get(day) or {}).get("kaynak_durumu")), "işçi_hatası": feed.get("hata")}
+    fm = list(fm) + wiki_matches(snap, teams, earlier)
+    info = {"football-data.co.uk": len(base), "işçi_/results+Wikipedia": len(fm), "Wikipedia": sum(1 for m in fm if m["kaynaklar"][0]["kaynak"].startswith("Wikipedia")), "işçi_kaynak_durumu": ((feed.get("günler", {}).get(day) or {}).get("kaynak_durumu")), "işçi_hatası": feed.get("hata")}
     return (lambda div, ev, dep: rf.resolve(day, div, ev, dep, b, fm)), info
+
+
+def wiki_matches(snap: dict, teams: dict, earlier: set) -> list:
+    """Wikipedia sonuç tabloları (CC BY-SA). Tabloda tarih olmadığı için yalnızca test gününün maçı için ve şu koşullarda kullanılır:
+    maç en az 2,5 saat önce başlamış olmalı; aynı ev–deplasman eşleşmesinin daha önce oynanmış bir sonucu bulunmamalı (çift devreli
+    ligde tablo hücresi o maça aittir); takım adları lig düzeyinde birebir eşlenmeli. İlk yarı skoru yoktur."""
+    day, now = snap["gün"], pd.Timestamp.now(tz="UTC")
+    due = {(m["match_id"].split("-")[0], m["ev"], m["deplasman"]) for m in snap["maçlar"] if pd.Timestamp(m["başlama_utc"]) + pd.Timedelta(hours=2.5) <= now}
+    divs = sorted({d for d, _, _ in due if d in wr.LEAGUE_TITLES})
+    if not divs:
+        return []
+    try:
+        W = wr.all_results(int(snap["maçlar"][0].get("sezon", "2026/2027")[:4]), divs)
+    except Exception as e:  # noqa: BLE001
+        print("Wikipedia okunamadı:", e)
+        return []
+    out, t = [], datetime.now(timezone.utc).isoformat(timespec="seconds")
+    for div, r in W.items():
+        src = sorted({x for m in r["maçlar"] for x in (m["ev"], m["deplasman"])})
+        tm = rf.team_map(teams.get(div, []), src)
+        for m in r["maçlar"]:
+            key = (div, tm.get(m["ev"]), tm.get(m["deplasman"]))
+            if key in due and key not in earlier:
+                out.append({"div": div, "başlama": day, "ev": key[1], "deplasman": key[2], "ms": m["ms"], "iy": None, "çelişki": False,
+                            "kaynaklar": [{"kaynak": "Wikipedia (CC BY-SA)", "alındı": t, "sayfa": r.get("kaynak_sayfa"), "revizyon": r.get("revizyon")}]})
+    return out
 
 
 def as_row(rec: dict) -> dict:

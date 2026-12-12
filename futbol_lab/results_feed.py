@@ -13,13 +13,24 @@ import unicodedata
 import urllib.request
 
 ALIAS = {"man": "manchester", "utd": "united", "nott'm": "nottingham", "nottm": "nottingham", "spurs": "tottenham", "wolves": "wolverhampton",
-         "sp": "sporting", "ath": "athletic", "m'gladbach": "monchengladbach", "gladbach": "monchengladbach", "ein": "eintracht", "qpr": "queens park rangers"}
+         "sp": "sporting", "ath": "athletic", "m'gladbach": "monchengladbach", "gladbach": "monchengladbach", "ein": "eintracht", "qpr": "queens park rangers",
+         "sg": "saint germain", "psg": "paris saint germain", "st": "saint"}
 STOP = {"fc", "cf", "afc", "sc", "ac", "as", "ss", "us", "sv", "fk", "sk", "club", "de", "the", "cd", "ud", "rc", "rcd", "ca", "vfb", "vfl", "tsg", "1.", "calcio", "sad"}
 
 
+# football-data.co.uk kısaltmaları → tam ad (kaynaklar arası eşleştirme için; doğrulamada eşlenemeyenlerden derlendi).
+NAMES = {"sheffield weds": "sheffield wednesday", "bristol rvs": "bristol rovers", "st etienne": "saint etienne", "for sittard": "fortuna sittard",
+         "nijmegen": "nec nijmegen", "nec": "nec nijmegen", "oud-heverlee leuven": "oh leuven", "st truiden": "sint truiden", "st. gilloise": "union sg",
+         "union saint-gilloise": "union sg", "sp lisbon": "sporting cp", "levadeiakos": "levadiakos", "olympiakos": "olympiacos",
+         "ath madrid": "atletico madrid", "ath bilbao": "athletic bilbao", "athletic club": "athletic bilbao", "espanol": "espanyol", "la coruna": "deportivo coruna",
+         "deportivo a coruna": "deportivo coruna", "buyuksehyr": "basaksehir", "istanbul basaksehir": "basaksehir", "goztep": "goztepe"}
+
+
 def norm(name: str) -> list:
-    s = unicodedata.normalize("NFD", str(name or "").lower())
-    s = "".join(c for c in s if unicodedata.category(c) != "Mn")
+    s = str(name or "").lower().replace("ı", "i").replace("İ", "i")
+    s = unicodedata.normalize("NFD", s)
+    s = "".join(c for c in s if unicodedata.category(c) != "Mn").strip()
+    s = NAMES.get(s, s)
     toks = []
     for t in re.sub(r"[^a-z0-9' ]", " ", s).split():
         t = ALIAS.get(t, t)
@@ -64,18 +75,38 @@ def combine(day: str, primary: list, feed: dict) -> dict:
     return out, fmatches
 
 
+def team_map(ref: list, src: list, thr: float = 0.6) -> dict:
+    """Lig düzeyinde birebir takım adı eşlemesi (kaynak adı → referans adı). En yüksek benzerlikten başlayarak açgözlü
+    atama; her ad bir kez kullanılır. Eşi bulunamayan ad eşlenmez (yanlış eşleme yerine eksik kalır)."""
+    pairs = sorted(((sim(a, b), a, b) for a in set(src) for b in set(ref)), key=lambda x: -x[0])
+    out, used = {}, set()
+    for sc, a, b in pairs:
+        if sc < thr:
+            break
+        if a in out or b in used:
+            continue
+        out[a] = b
+        used.add(b)
+    return out
+
+
 def resolve(day: str, div: str, ev: str, dep: str, base: dict, fmatches: list) -> dict | None:
+    """Bir maçın sonucu: temel kaynak + her ek kaynaktan en fazla bir eşleşme. Kaynaklar farklı skor verirse çelişki."""
     rec = base.get((div, ev, dep))
-    # Lig kodu kaynakta eşlenemediyse (div yok) aynı günün bütün maçları aday olur; iki takımın birlikte eşleşmesi gerekir.
+    recs = [rec] if rec else []
     cands = [m for m in fmatches if m.get("div") in (div, None) and (m.get("başlama") or "")[:10] == day]
-    f = match_one(ev, dep, cands)
-    if f is None:
-        return rec
-    frec = {"ms": f["ms"], "iy": f.get("iy"), "kaynaklar": f["kaynaklar"], "çelişki": bool(f.get("çelişki"))}
-    if rec is None:
-        return frec
-    merged = dict(rec)
-    merged["kaynaklar"] = rec["kaynaklar"] + f["kaynaklar"]
-    if list(rec["ms"]) != list(f["ms"]) or (rec.get("iy") and f.get("iy") and list(rec["iy"]) != list(f["iy"])) or f.get("çelişki"):
-        merged["çelişki"] = True
-    return merged
+    groups = {}
+    for m in cands:
+        groups.setdefault("+".join(k.get("kaynak", "?") for k in m.get("kaynaklar", [])), []).append(m)
+    for g in groups.values():
+        f = match_one(ev, dep, g)
+        if f is not None:
+            recs.append({"ms": f["ms"], "iy": f.get("iy"), "kaynaklar": f["kaynaklar"], "çelişki": bool(f.get("çelişki"))})
+    if not recs:
+        return None
+    out = {"ms": recs[0]["ms"], "iy": next((r["iy"] for r in recs if r.get("iy")), None), "kaynaklar": [k for r in recs for k in r["kaynaklar"]],
+           "çelişki": any(r["çelişki"] for r in recs)}
+    for r in recs[1:]:
+        if list(r["ms"]) != list(out["ms"]) or (r.get("iy") and out.get("iy") and list(r["iy"]) != list(out["iy"])):
+            out["çelişki"] = True
+    return out

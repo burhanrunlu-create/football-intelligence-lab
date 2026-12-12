@@ -279,7 +279,7 @@ async function dailyTestsHtml() {
     const t = r.tahminler || {}, m = r.maç_sonucu_1x2 || {}, pq = r.piyasa_referansı || {}, sk = (r.skor || {}).maç_sonu || {}, si = (r.skor || {}).ilk_yarı || {};
     const ks = r.sonuç_kaynakları || {};
     h += `<details class="card"><summary><b>${esc(r.gün)}</b> · kesit ${fmtStamp(r.kesit_utc)} · sonuçlanan ${r.sonuçlanan_maç}/${r.maç} maç${t.n ? ` · isabet ${pct(t.isabet)} (${t.başarılı}/${t.n})` : ""}</summary>`;
-    h += `<p class="muted">${esc(r.bütünlük)}. Sonuç kaynakları: ${Object.entries(ks.işçi_kaynak_durumu || {}).map(([k, v]) => `${esc(k)}: ${esc(v)}`).join("; ") || "–"}; football-data.co.uk: ${ks["football-data.co.uk"] ?? 0} maç.
+    h += `<p class="muted">${esc(r.bütünlük)}. Sonuç kaynakları: ${Object.entries(ks.işçi_kaynak_durumu || {}).map(([k, v]) => `${esc(k)}: ${esc(v)}`).join("; ") || "–"}; Wikipedia: ${ks.Wikipedia ?? 0} maç (CC BY-SA 4.0, Wikipedia katkıcıları; yalnızca maç sonu skoru); football-data.co.uk: ${ks["football-data.co.uk"] ?? 0} maç.
       Bekleyen: ${r.bekleyen_maç ?? 0} maç (sonuç izinli kaynaklarda henüz yok).${(r.çelişkili_maçlar || []).length ? ` Kaynaklar çelişkili, değerlendirilmeyen: ${r.çelişkili_maçlar.map(esc).join(", ")}.` : ""}</p>`;
     if (t.n) {
       h += table([{ "tahmin": t.n, başarılı: t.başarılı, başarısız: t.başarısız, isabet: pct(t.isabet), "ort. olasılık": pct(t.ort_olasılık), Brier: t.Brier, "log-loss": t.log_loss }]);
