@@ -67,3 +67,17 @@ def test_untested_leagues_are_labelled():
     assert incumbent_status("Premier League") == "kilitli sette sınandı"
     assert incumbent_for("Championship") == "v1"
     assert incumbent_status("Championship").startswith("sınanmadı")
+
+
+def test_forward_evaluation_metrics_breakdowns_and_missed(tmp_path):
+    forward_t1.run(str(tmp_path), now=NOW, texts=[_season(), FIX])
+    # A-B oynandı (fikstürde vardı); E-F fikstürde hiç görünmeden oynandı -> kaçırılan
+    played = _season() + "T1,23/12/2026,17:00,A,B,0,1,A,1.9,3.4,4.0\nT1,24/12/2026,17:00,E,F,1,1,D,2.1,3.3,3.5\n"
+    s = forward_t1.run(str(tmp_path), now=datetime(2026, 12, 25, tzinfo=timezone.utc), texts=[played, FIX_HDR])
+    for k in ["rps", "brier", "log_loss", "isabet_1x2", "kalibrasyon", "kırılımlar", "başarısızlık_türleri"]:
+        assert k in s
+    assert "model_status" in s["kırılımlar"] and "favori_gücü" in s["kırılımlar"]
+    assert s["kaçırılan_maçlar"]["kaçırılan"] >= 1
+    assert any("E–F" in x for x in s["kaçırılan_maçlar"]["örnekler"])
+    log = pd.read_csv(tmp_path / "predictions_t1.csv")
+    assert set(["league", "model_status", "data_sha256", "code_commit", "predicted_at"]) <= set(log.columns)

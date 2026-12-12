@@ -1,0 +1,867 @@
+{
+ "not": "Oyun karakteristikleri ve taktik eşleşme hipotezi — StatsBomb 2015/16, beş lig.\n\nTakım stilleri sezonun İLK yarısındaki maçlardan çıkarılır (pas sayısı, ortalama pas uzunluğu,\nuzun pas payı, pres yoğunluğu, ileri pres payı, çalım). Sezonun İKİNCİ yarısında, güç farkından\nbeklenen xG farkının açıklayamadığı kısım (artık) stil farkları ve stil etkileşimleriyle\naçıklanabiliyor mu? Katsayılar maç bloklu bootstrap ile %90 aralıkla verilir. Keşif niteliğinde.",
+ "maç": 772,
+ "takım": 98,
+ "katsayılar(xG farkı artığı)": {
+  "sabit": {
+   "değer": 0.373,
+   "%90": [
+    0.313,
+    0.433
+   ],
+   "sıfırı_dışlıyor": true
+  },
+  "fark:pas": {
+   "değer": 0.21,
+   "%90": [
+    0.098,
+    0.326
+   ],
+   "sıfırı_dışlıyor": true
+  },
+  "fark:pas_uzunluk_ort": {
+   "değer": -0.201,
+   "%90": [
+    -0.42,
+    0.013
+   ],
+   "sıfırı_dışlıyor": false
+  },
+  "fark:uzun_pas_payı": {
+   "değer": 0.289,
+   "%90": [
+    0.009,
+    0.563
+   ],
+   "sıfırı_dışlıyor": true
+  },
+  "fark:pres": {
+   "değer": -0.018,
+   "%90": [
+    -0.114,
+    0.085
+   ],
+   "sıfırı_dışlıyor": false
+  },
+  "fark:ileri_pres_payı": {
+   "değer": 0.071,
+   "%90": [
+    0.016,
+    0.132
+   ],
+   "sıfırı_dışlıyor": true
+  },
+  "fark:çalım": {
+   "değer": 0.025,
+   "%90": [
+    -0.041,
+    0.092
+   ],
+   "sıfırı_dışlıyor": false
+  },
+  "etkileşim:ev_ileri_pres×dep_pas": {
+   "değer": 0.086,
+   "%90": [
+    -0.006,
+    0.178
+   ],
+   "sıfırı_dışlıyor": false
+  },
+  "etkileşim:ev_uzun_pas×dep_ileri_pres": {
+   "değer": -0.044,
+   "%90": [
+    -0.129,
+    0.049
+   ],
+   "sıfırı_dışlıyor": false
+  }
+ },
+ "R2_çapraz_doğrulama": 0.0367,
+ "R2_eğitim": 0.0519,
+ "stil_profilleri(ilk_yarı, standart)": {
+  "AC Milan": {
+   "pas": 0.12,
+   "pas_uzunluk_ort": -0.39,
+   "uzun_pas_payı": -0.42,
+   "pres": 0.18,
+   "ileri_pres_payı": 0.58,
+   "çalım": 0.16
+  },
+  "AFC Bournemouth": {
+   "pas": 0.63,
+   "pas_uzunluk_ort": -0.57,
+   "uzun_pas_payı": -0.67,
+   "pres": -0.59,
+   "ileri_pres_payı": 0.75,
+   "çalım": 0.49
+  },
+  "AS Monaco": {
+   "pas": 0.23,
+   "pas_uzunluk_ort": -0.1,
+   "uzun_pas_payı": -0.32,
+   "pres": 0.12,
+   "ileri_pres_payı": 0.68,
+   "çalım": -0.53
+  },
+  "AS Roma": {
+   "pas": 0.67,
+   "pas_uzunluk_ort": -0.25,
+   "uzun_pas_payı": -0.14,
+   "pres": -0.62,
+   "ileri_pres_payı": 1.19,
+   "çalım": -0.6
+  },
+  "Angers": {
+   "pas": -0.3,
+   "pas_uzunluk_ort": -0.03,
+   "uzun_pas_payı": -0.1,
+   "pres": 0.86,
+   "ileri_pres_payı": -0.36,
+   "çalım": -0.52
+  },
+  "Arsenal": {
+   "pas": 1.42,
+   "pas_uzunluk_ort": -1.14,
+   "uzun_pas_payı": -1.42,
+   "pres": -1.15,
+   "ileri_pres_payı": 0.45,
+   "çalım": 1.11
+  },
+  "Aston Villa": {
+   "pas": -0.04,
+   "pas_uzunluk_ort": -0.1,
+   "uzun_pas_payı": -0.12,
+   "pres": -0.63,
+   "ileri_pres_payı": -0.94,
+   "çalım": 1.44
+  },
+  "Atalanta": {
+   "pas": -0.19,
+   "pas_uzunluk_ort": -0.17,
+   "uzun_pas_payı": -0.03,
+   "pres": 0.89,
+   "ileri_pres_payı": -0.93,
+   "çalım": -0.88
+  },
+  "Athletic Club": {
+   "pas": -0.2,
+   "pas_uzunluk_ort": 0.54,
+   "uzun_pas_payı": 0.57,
+   "pres": 0.29,
+   "ileri_pres_payı": 0.56,
+   "çalım": -0.22
+  },
+  "Atlético Madrid": {
+   "pas": 0.67,
+   "pas_uzunluk_ort": -1.13,
+   "uzun_pas_payı": -1.06,
+   "pres": -0.34,
+   "ileri_pres_payı": 1.01,
+   "çalım": 0.97
+  },
+  "Augsburg": {
+   "pas": -1.4,
+   "pas_uzunluk_ort": 2.29,
+   "uzun_pas_payı": 2.39,
+   "pres": 2.74,
+   "ileri_pres_payı": -0.9,
+   "çalım": -1.13
+  },
+  "Barcelona": {
+   "pas": 2.15,
+   "pas_uzunluk_ort": -1.46,
+   "uzun_pas_payı": -1.75,
+   "pres": -1.44,
+   "ileri_pres_payı": 1.77,
+   "çalım": 3.3
+  },
+  "Bastia": {
+   "pas": -0.77,
+   "pas_uzunluk_ort": 0.94,
+   "uzun_pas_payı": 1.06,
+   "pres": 0.21,
+   "ileri_pres_payı": -1.0,
+   "çalım": -1.05
+  },
+  "Bayer Leverkusen": {
+   "pas": 0.27,
+   "pas_uzunluk_ort": -0.83,
+   "uzun_pas_payı": -0.81,
+   "pres": 0.33,
+   "ileri_pres_payı": 1.43,
+   "çalım": 0.64
+  },
+  "Bayern Munich": {
+   "pas": 1.35,
+   "pas_uzunluk_ort": -0.76,
+   "uzun_pas_payı": -0.94,
+   "pres": -2.37,
+   "ileri_pres_payı": -0.41,
+   "çalım": 1.1
+  },
+  "Bologna": {
+   "pas": -0.43,
+   "pas_uzunluk_ort": -0.05,
+   "uzun_pas_payı": 0.08,
+   "pres": 0.71,
+   "ileri_pres_payı": -0.26,
+   "çalım": -0.45
+  },
+  "Bordeaux": {
+   "pas": 0.26,
+   "pas_uzunluk_ort": -0.43,
+   "uzun_pas_payı": -0.42,
+   "pres": 0.53,
+   "ileri_pres_payı": 0.95,
+   "çalım": -0.17
+  },
+  "Borussia Dortmund": {
+   "pas": 1.15,
+   "pas_uzunluk_ort": -0.56,
+   "uzun_pas_payı": -0.76,
+   "pres": 2.0,
+   "ileri_pres_payı": 0.42,
+   "çalım": -0.01
+  },
+  "Borussia Mönchengladbach": {
+   "pas": 0.36,
+   "pas_uzunluk_ort": -0.96,
+   "uzun_pas_payı": -0.93,
+   "pres": 1.03,
+   "ileri_pres_payı": -0.29,
+   "çalım": 1.1
+  },
+  "Carpi": {
+   "pas": -1.08,
+   "pas_uzunluk_ort": 0.58,
+   "uzun_pas_payı": 0.79,
+   "pres": 1.21,
+   "ileri_pres_payı": -0.85,
+   "çalım": -0.78
+  },
+  "Celta Vigo": {
+   "pas": 0.98,
+   "pas_uzunluk_ort": -0.25,
+   "uzun_pas_payı": -0.72,
+   "pres": -0.41,
+   "ileri_pres_payı": -0.71,
+   "çalım": 1.11
+  },
+  "Chelsea": {
+   "pas": 0.86,
+   "pas_uzunluk_ort": -0.75,
+   "uzun_pas_payı": -0.92,
+   "pres": -0.59,
+   "ileri_pres_payı": -0.27,
+   "çalım": 0.62
+  },
+  "Chievo": {
+   "pas": -0.4,
+   "pas_uzunluk_ort": -0.03,
+   "uzun_pas_payı": 0.1,
+   "pres": 0.85,
+   "ileri_pres_payı": 0.14,
+   "çalım": -1.27
+  },
+  "Crystal Palace": {
+   "pas": -0.63,
+   "pas_uzunluk_ort": 1.0,
+   "uzun_pas_payı": 0.99,
+   "pres": -0.8,
+   "ileri_pres_payı": 0.05,
+   "çalım": 1.21
+  },
+  "Darmstadt 98": {
+   "pas": -2.57,
+   "pas_uzunluk_ort": 4.0,
+   "uzun_pas_payı": 3.1,
+   "pres": 1.5,
+   "ileri_pres_payı": -1.19,
+   "çalım": -2.52
+  },
+  "Eibar": {
+   "pas": -0.88,
+   "pas_uzunluk_ort": 1.09,
+   "uzun_pas_payı": 1.4,
+   "pres": 0.13,
+   "ileri_pres_payı": 0.46,
+   "çalım": -0.45
+  },
+  "Eintracht Frankfurt": {
+   "pas": -1.14,
+   "pas_uzunluk_ort": -0.18,
+   "uzun_pas_payı": 0.09,
+   "pres": 0.82,
+   "ileri_pres_payı": -0.45,
+   "çalım": -0.57
+  },
+  "Empoli": {
+   "pas": 0.25,
+   "pas_uzunluk_ort": -1.49,
+   "uzun_pas_payı": -1.26,
+   "pres": -0.02,
+   "ileri_pres_payı": 0.98,
+   "çalım": -0.14
+  },
+  "Espanyol": {
+   "pas": -0.51,
+   "pas_uzunluk_ort": 0.17,
+   "uzun_pas_payı": 0.32,
+   "pres": -0.4,
+   "ileri_pres_payı": 0.14,
+   "çalım": 0.97
+  },
+  "Everton": {
+   "pas": 0.68,
+   "pas_uzunluk_ort": -0.45,
+   "uzun_pas_payı": -0.66,
+   "pres": -1.14,
+   "ileri_pres_payı": -0.52,
+   "çalım": 1.12
+  },
+  "FC Köln": {
+   "pas": -0.94,
+   "pas_uzunluk_ort": 2.03,
+   "uzun_pas_payı": 2.81,
+   "pres": -1.57,
+   "ileri_pres_payı": -0.51,
+   "çalım": -0.57
+  },
+  "FSV Mainz 05": {
+   "pas": -1.68,
+   "pas_uzunluk_ort": 1.8,
+   "uzun_pas_payı": 2.23,
+   "pres": 2.88,
+   "ileri_pres_payı": -2.07,
+   "çalım": -3.07
+  },
+  "Fiorentina": {
+   "pas": 2.13,
+   "pas_uzunluk_ort": -1.23,
+   "uzun_pas_payı": -1.65,
+   "pres": -0.06,
+   "ileri_pres_payı": 1.26,
+   "çalım": -0.28
+  },
+  "Frosinone": {
+   "pas": -1.28,
+   "pas_uzunluk_ort": 0.84,
+   "uzun_pas_payı": 0.96,
+   "pres": 0.73,
+   "ileri_pres_payı": 0.87,
+   "çalım": -0.77
+  },
+  "Gazélec Ajaccio": {
+   "pas": -0.34,
+   "pas_uzunluk_ort": 1.09,
+   "uzun_pas_payı": 0.98,
+   "pres": 0.18,
+   "ileri_pres_payı": -0.53,
+   "çalım": -1.59
+  },
+  "Genoa": {
+   "pas": 0.04,
+   "pas_uzunluk_ort": -0.27,
+   "uzun_pas_payı": -0.42,
+   "pres": 0.2,
+   "ileri_pres_payı": 0.4,
+   "çalım": -0.88
+  },
+  "Getafe": {
+   "pas": -0.58,
+   "pas_uzunluk_ort": 0.27,
+   "uzun_pas_payı": 0.32,
+   "pres": -0.44,
+   "ileri_pres_payı": -0.2,
+   "çalım": 0.48
+  },
+  "Granada": {
+   "pas": -0.88,
+   "pas_uzunluk_ort": 0.8,
+   "uzun_pas_payı": 1.07,
+   "pres": -0.47,
+   "ileri_pres_payı": 0.11,
+   "çalım": 0.19
+  },
+  "Guingamp": {
+   "pas": -0.9,
+   "pas_uzunluk_ort": 0.34,
+   "uzun_pas_payı": 0.31,
+   "pres": 0.4,
+   "ileri_pres_payı": -0.45,
+   "çalım": -0.82
+  },
+  "Hamburger SV": {
+   "pas": -0.52,
+   "pas_uzunluk_ort": -0.42,
+   "uzun_pas_payı": 0.15,
+   "pres": 2.2,
+   "ileri_pres_payı": 0.09,
+   "çalım": 0.26
+  },
+  "Hannover 96": {
+   "pas": -0.99,
+   "pas_uzunluk_ort": 1.02,
+   "uzun_pas_payı": 0.32,
+   "pres": 0.25,
+   "ileri_pres_payı": -0.83,
+   "çalım": -0.29
+  },
+  "Hellas Verona": {
+   "pas": -0.37,
+   "pas_uzunluk_ort": 0.36,
+   "uzun_pas_payı": 0.61,
+   "pres": 0.22,
+   "ileri_pres_payı": 0.22,
+   "çalım": -1.37
+  },
+  "Hertha Berlin": {
+   "pas": 1.96,
+   "pas_uzunluk_ort": -0.63,
+   "uzun_pas_payı": -0.4,
+   "pres": 1.09,
+   "ileri_pres_payı": 2.06,
+   "çalım": 1.1
+  },
+  "Hoffenheim": {
+   "pas": -1.62,
+   "pas_uzunluk_ort": 1.26,
+   "uzun_pas_payı": 0.77,
+   "pres": 1.53,
+   "ileri_pres_payı": -2.51,
+   "çalım": -0.57
+  },
+  "Ingolstadt": {
+   "pas": -0.52,
+   "pas_uzunluk_ort": 1.01,
+   "uzun_pas_payı": 0.34,
+   "pres": 0.59,
+   "ileri_pres_payı": -0.03,
+   "çalım": -1.68
+  },
+  "Inter Milan": {
+   "pas": 0.79,
+   "pas_uzunluk_ort": -0.75,
+   "uzun_pas_payı": -0.91,
+   "pres": 0.2,
+   "ileri_pres_payı": 0.79,
+   "çalım": 0.09
+  },
+  "Juventus": {
+   "pas": 1.08,
+   "pas_uzunluk_ort": -0.78,
+   "uzun_pas_payı": -1.15,
+   "pres": -0.31,
+   "ileri_pres_payı": 1.94,
+   "çalım": 0.6
+  },
+  "Las Palmas": {
+   "pas": 0.74,
+   "pas_uzunluk_ort": -0.76,
+   "uzun_pas_payı": -0.92,
+   "pres": -1.04,
+   "ileri_pres_payı": -0.71,
+   "çalım": 1.37
+  },
+  "Lazio": {
+   "pas": 0.72,
+   "pas_uzunluk_ort": -0.58,
+   "uzun_pas_payı": -0.55,
+   "pres": 0.4,
+   "ileri_pres_payı": 1.21,
+   "çalım": 0.19
+  },
+  "Leicester City": {
+   "pas": -0.93,
+   "pas_uzunluk_ort": 0.91,
+   "uzun_pas_payı": 1.09,
+   "pres": -0.4,
+   "ileri_pres_payı": 0.64,
+   "çalım": 0.46
+  },
+  "Levante UD": {
+   "pas": -0.57,
+   "pas_uzunluk_ort": 0.42,
+   "uzun_pas_payı": 0.62,
+   "pres": -0.68,
+   "ileri_pres_payı": 0.67,
+   "çalım": 0.35
+  },
+  "Lille": {
+   "pas": -0.1,
+   "pas_uzunluk_ort": -0.48,
+   "uzun_pas_payı": -0.43,
+   "pres": -0.22,
+   "ileri_pres_payı": 0.91,
+   "çalım": 0.67
+  },
+  "Liverpool": {
+   "pas": 0.91,
+   "pas_uzunluk_ort": -0.6,
+   "uzun_pas_payı": -0.92,
+   "pres": -0.26,
+   "ileri_pres_payı": 0.32,
+   "çalım": 0.33
+  },
+  "Lorient": {
+   "pas": 0.4,
+   "pas_uzunluk_ort": -0.18,
+   "uzun_pas_payı": -0.27,
+   "pres": 0.13,
+   "ileri_pres_payı": -0.61,
+   "çalım": 0.19
+  },
+  "Lyon": {
+   "pas": 1.65,
+   "pas_uzunluk_ort": -0.87,
+   "uzun_pas_payı": -1.2,
+   "pres": 0.12,
+   "ileri_pres_payı": 1.25,
+   "çalım": -0.31
+  },
+  "Manchester City": {
+   "pas": 1.48,
+   "pas_uzunluk_ort": -1.1,
+   "uzun_pas_payı": -1.47,
+   "pres": -1.38,
+   "ileri_pres_payı": 0.56,
+   "çalım": 0.4
+  },
+  "Manchester United": {
+   "pas": 1.58,
+   "pas_uzunluk_ort": -0.5,
+   "uzun_pas_payı": -0.77,
+   "pres": -1.12,
+   "ileri_pres_payı": 0.39,
+   "çalım": 0.01
+  },
+  "Montpellier": {
+   "pas": 0.15,
+   "pas_uzunluk_ort": -0.3,
+   "uzun_pas_payı": -0.08,
+   "pres": 0.14,
+   "ileri_pres_payı": 0.1,
+   "çalım": 0.78
+  },
+  "Málaga": {
+   "pas": -0.2,
+   "pas_uzunluk_ort": 0.16,
+   "uzun_pas_payı": 0.41,
+   "pres": -1.33,
+   "ileri_pres_payı": 1.34,
+   "çalım": 0.17
+  },
+  "Nantes": {
+   "pas": -0.31,
+   "pas_uzunluk_ort": 0.39,
+   "uzun_pas_payı": 0.54,
+   "pres": 0.79,
+   "ileri_pres_payı": -0.09,
+   "çalım": -0.57
+  },
+  "Napoli": {
+   "pas": 2.4,
+   "pas_uzunluk_ort": -1.97,
+   "uzun_pas_payı": -1.94,
+   "pres": -0.25,
+   "ileri_pres_payı": 2.16,
+   "çalım": -0.32
+  },
+  "Newcastle United": {
+   "pas": -0.55,
+   "pas_uzunluk_ort": 0.21,
+   "uzun_pas_payı": 0.28,
+   "pres": -0.47,
+   "ileri_pres_payı": -1.15,
+   "çalım": 0.69
+  },
+  "Norwich City": {
+   "pas": -0.27,
+   "pas_uzunluk_ort": 0.11,
+   "uzun_pas_payı": 0.19,
+   "pres": -1.38,
+   "ileri_pres_payı": -0.53,
+   "çalım": -0.46
+  },
+  "OGC Nice": {
+   "pas": 1.29,
+   "pas_uzunluk_ort": -0.96,
+   "uzun_pas_payı": -1.19,
+   "pres": 0.25,
+   "ileri_pres_payı": -0.99,
+   "çalım": 0.54
+  },
+  "Olympique de Marseille": {
+   "pas": -0.63,
+   "pas_uzunluk_ort": -3.73,
+   "uzun_pas_payı": -2.32,
+   "pres": -1.41,
+   "ileri_pres_payı": -1.66,
+   "çalım": -0.35
+  },
+  "Palermo": {
+   "pas": -0.37,
+   "pas_uzunluk_ort": -0.22,
+   "uzun_pas_payı": 0.04,
+   "pres": 0.74,
+   "ileri_pres_payı": -0.12,
+   "çalım": -0.26
+  },
+  "Paris Saint-Germain": {
+   "pas": 3.31,
+   "pas_uzunluk_ort": -1.73,
+   "uzun_pas_payı": -2.01,
+   "pres": -0.46,
+   "ileri_pres_payı": 1.38,
+   "çalım": -0.15
+  },
+  "RC Deportivo La Coruña": {
+   "pas": -0.23,
+   "pas_uzunluk_ort": 0.87,
+   "uzun_pas_payı": 0.92,
+   "pres": -0.54,
+   "ileri_pres_payı": -0.46,
+   "çalım": -0.45
+  },
+  "Rayo Vallecano": {
+   "pas": 0.35,
+   "pas_uzunluk_ort": 0.2,
+   "uzun_pas_payı": 0.39,
+   "pres": -0.71,
+   "ileri_pres_payı": 0.65,
+   "çalım": 0.75
+  },
+  "Real Betis": {
+   "pas": -0.5,
+   "pas_uzunluk_ort": -0.13,
+   "uzun_pas_payı": -0.03,
+   "pres": -0.91,
+   "ileri_pres_payı": -0.22,
+   "çalım": 0.56
+  },
+  "Real Madrid": {
+   "pas": 1.56,
+   "pas_uzunluk_ort": -0.99,
+   "uzun_pas_payı": -1.15,
+   "pres": -1.42,
+   "ileri_pres_payı": 0.33,
+   "çalım": 0.89
+  },
+  "Real Sociedad": {
+   "pas": 0.44,
+   "pas_uzunluk_ort": -0.29,
+   "uzun_pas_payı": -0.24,
+   "pres": -0.95,
+   "ileri_pres_payı": 0.58,
+   "çalım": -0.25
+  },
+  "Rennes": {
+   "pas": 0.26,
+   "pas_uzunluk_ort": -0.29,
+   "uzun_pas_payı": -0.42,
+   "pres": 0.43,
+   "ileri_pres_payı": 0.03,
+   "çalım": 0.29
+  },
+  "Saint-Étienne": {
+   "pas": 0.23,
+   "pas_uzunluk_ort": -0.17,
+   "uzun_pas_payı": -0.25,
+   "pres": 0.29,
+   "ileri_pres_payı": 0.39,
+   "çalım": -1.36
+  },
+  "Sampdoria": {
+   "pas": 0.17,
+   "pas_uzunluk_ort": 0.02,
+   "uzun_pas_payı": -0.31,
+   "pres": 0.14,
+   "ileri_pres_payı": -0.82,
+   "çalım": -0.57
+  },
+  "Sassuolo": {
+   "pas": 0.06,
+   "pas_uzunluk_ort": -0.37,
+   "uzun_pas_payı": -0.31,
+   "pres": 0.55,
+   "ileri_pres_payı": 0.52,
+   "çalım": -0.13
+  },
+  "Schalke 04": {
+   "pas": -0.61,
+   "pas_uzunluk_ort": 1.1,
+   "uzun_pas_payı": 1.63,
+   "pres": 1.73,
+   "ileri_pres_payı": -4.04,
+   "çalım": 3.6
+  },
+  "Sevilla": {
+   "pas": -0.04,
+   "pas_uzunluk_ort": 0.0,
+   "uzun_pas_payı": -0.15,
+   "pres": -0.93,
+   "ileri_pres_payı": 1.0,
+   "çalım": -0.01
+  },
+  "Southampton": {
+   "pas": 0.28,
+   "pas_uzunluk_ort": 0.03,
+   "uzun_pas_payı": 0.08,
+   "pres": -0.77,
+   "ileri_pres_payı": -0.07,
+   "çalım": -0.78
+  },
+  "Sporting Gijón": {
+   "pas": -0.8,
+   "pas_uzunluk_ort": 1.07,
+   "uzun_pas_payı": 1.1,
+   "pres": -0.64,
+   "ileri_pres_payı": -0.71,
+   "çalım": 0.13
+  },
+  "Stade Malherbe Caen": {
+   "pas": -1.98,
+   "pas_uzunluk_ort": -1.69,
+   "uzun_pas_payı": -0.48,
+   "pres": -0.83,
+   "ileri_pres_payı": -1.82,
+   "çalım": -1.93
+  },
+  "Stade de Reims": {
+   "pas": -0.09,
+   "pas_uzunluk_ort": -0.05,
+   "uzun_pas_payı": -0.07,
+   "pres": -0.07,
+   "ileri_pres_payı": -0.2,
+   "çalım": -0.56
+  },
+  "Stoke City": {
+   "pas": -0.18,
+   "pas_uzunluk_ort": 0.41,
+   "uzun_pas_payı": -0.03,
+   "pres": -1.07,
+   "ileri_pres_payı": -1.74,
+   "çalım": 1.11
+  },
+  "Sunderland": {
+   "pas": -0.98,
+   "pas_uzunluk_ort": 1.02,
+   "uzun_pas_payı": 1.08,
+   "pres": -0.43,
+   "ileri_pres_payı": -1.15,
+   "çalım": -0.85
+  },
+  "Swansea City": {
+   "pas": 0.81,
+   "pas_uzunluk_ort": -0.27,
+   "uzun_pas_payı": -0.51,
+   "pres": -0.84,
+   "ileri_pres_payı": 1.03,
+   "çalım": -0.24
+  },
+  "Torino": {
+   "pas": -0.21,
+   "pas_uzunluk_ort": 0.96,
+   "uzun_pas_payı": 0.74,
+   "pres": 0.22,
+   "ileri_pres_payı": -1.04,
+   "çalım": -0.47
+  },
+  "Tottenham Hotspur": {
+   "pas": 0.65,
+   "pas_uzunluk_ort": -0.05,
+   "uzun_pas_payı": -0.4,
+   "pres": -0.77,
+   "ileri_pres_payı": 0.76,
+   "çalım": 0.79
+  },
+  "Toulouse": {
+   "pas": -0.19,
+   "pas_uzunluk_ort": -0.73,
+   "uzun_pas_payı": -0.73,
+   "pres": 0.83,
+   "ileri_pres_payı": -0.06,
+   "çalım": 0.39
+  },
+  "Troyes": {
+   "pas": -0.1,
+   "pas_uzunluk_ort": 0.28,
+   "uzun_pas_payı": 0.31,
+   "pres": 0.36,
+   "ileri_pres_payı": -0.17,
+   "çalım": -0.77
+  },
+  "Udinese": {
+   "pas": -0.28,
+   "pas_uzunluk_ort": 0.07,
+   "uzun_pas_payı": 0.2,
+   "pres": 0.22,
+   "ileri_pres_payı": -0.22,
+   "çalım": -0.7
+  },
+  "Valencia": {
+   "pas": -0.21,
+   "pas_uzunluk_ort": 0.18,
+   "uzun_pas_payı": 0.25,
+   "pres": 0.08,
+   "ileri_pres_payı": -0.74,
+   "çalım": 1.33
+  },
+  "VfB Stuttgart": {
+   "pas": -1.53,
+   "pas_uzunluk_ort": 1.27,
+   "uzun_pas_payı": 1.4,
+   "pres": 2.27,
+   "ileri_pres_payı": 1.35,
+   "çalım": 1.37
+  },
+  "Villarreal": {
+   "pas": -0.47,
+   "pas_uzunluk_ort": -0.05,
+   "uzun_pas_payı": -0.34,
+   "pres": -0.98,
+   "ileri_pres_payı": 0.23,
+   "çalım": -0.46
+  },
+  "Watford": {
+   "pas": -0.5,
+   "pas_uzunluk_ort": 0.5,
+   "uzun_pas_payı": 0.68,
+   "pres": -0.59,
+   "ileri_pres_payı": 0.15,
+   "çalım": -0.46
+  },
+  "Werder Bremen": {
+   "pas": -1.68,
+   "pas_uzunluk_ort": 1.66,
+   "uzun_pas_payı": 1.74,
+   "pres": 1.36,
+   "ileri_pres_payı": -1.09,
+   "çalım": -0.85
+  },
+  "West Bromwich Albion": {
+   "pas": -1.09,
+   "pas_uzunluk_ort": 1.38,
+   "uzun_pas_payı": 1.29,
+   "pres": -1.06,
+   "ileri_pres_payı": 0.33,
+   "çalım": -0.71
+  },
+  "West Ham United": {
+   "pas": -0.64,
+   "pas_uzunluk_ort": 0.42,
+   "uzun_pas_payı": 0.5,
+   "pres": -1.02,
+   "ileri_pres_payı": -0.76,
+   "çalım": 0.32
+  },
+  "Wolfsburg": {
+   "pas": -0.04,
+   "pas_uzunluk_ort": 0.14,
+   "uzun_pas_payı": 0.23,
+   "pres": 2.37,
+   "ileri_pres_payı": -0.2,
+   "çalım": 1.37
+  }
+ }
+}

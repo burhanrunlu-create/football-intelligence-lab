@@ -38,6 +38,7 @@ from futbol_lab.model import rps  # noqa: E402
 from futbol_lab.schema import outcome  # noqa: E402
 from futbol_lab.sources import football_data as fd  # noqa: E402
 from futbol_lab.versions import incumbent_for, incumbent_status  # noqa: E402
+from futbol_lab.forward_eval import evaluate, missed, pair_key  # noqa: E402,F401
 
 BASE = "https://www.football-data.co.uk/"
 FIRST_SEASON = 2017
@@ -45,7 +46,7 @@ DEFAULT_DIVS = ["T1", "E0", "SP1", "I1", "D1", "F1",
                 # İkinci ligler: modeller burada hiç sınanmadı; günlük, ileride dürüst bir değerlendirme
                 # için gerçek zaman damgalı tahmin biriktirir.
                 "E1", "SP2", "I2", "D2", "F2"]
-PRED_COLS = ["match_id", "season", "kickoff", "home_team", "away_team", "p_home", "p_draw", "p_away",
+PRED_COLS = ["match_id", "league", "model_status", "season", "kickoff", "home_team", "away_team", "p_home", "p_draw", "p_away",
              "model", "predicted_at", "odds_home", "odds_draw", "odds_away", "odds_known_by", "data_sha256", "code_commit"]
 
 
@@ -77,13 +78,8 @@ def fetch_texts(now: datetime, cache_dir: str | None, div: str = "T1", fixtures:
     return texts
 
 
-def pair_key(df: pd.DataFrame) -> pd.Series:
-    """Ertelenen maçta tarih değişebilir; eşleşme sezon + ev + deplasman ile yapılır."""
-    return df["season"].astype(str) + "|" + df["home_team"].astype(str) + "|" + df["away_team"].astype(str)
-
-
 def run(log_dir: str, now: datetime | None = None, texts: list | None = None, cache_dir: str | None = None,
-        div: str = "T1", fixtures: str | None = None) -> dict:
+        div: str = "T1", fixtures: str | None = None, collect: dict | None = None) -> dict:
     now = now or datetime.now(timezone.utc)
     stamp = now.isoformat(timespec="seconds")
     texts = texts if texts is not None else fetch_texts(now, cache_dir, div, fixtures)
@@ -119,6 +115,8 @@ def run(log_dir: str, now: datetime | None = None, texts: list | None = None, ca
                 "home_team": preds["home_team"], "away_team": preds["away_team"],
                 "p_home": preds["Ev sahibi kazanır"], "p_draw": preds["Beraberlik"], "p_away": preds["Deplasman kazanır"],
                 "model": preds["model"], "predicted_at": stamp,
+                "league": fd.LEAGUE_NAMES.get(div, div),
+                "model_status": incumbent_status(fd.LEAGUE_NAMES.get(div, div)),
                 "odds_home": odds[:, 0], "odds_draw": odds[:, 1], "odds_away": odds[:, 2],
                 "odds_known_by": np.where(np.isfinite(odds.astype(float)).all(1), stamp, ""),
                 "data_sha256": data_sha, "code_commit": os.environ.get("GITHUB_SHA", "yerel")[:12],
@@ -129,10 +127,16 @@ def run(log_dir: str, now: datetime | None = None, texts: list | None = None, ca
     runs = pd.read_csv(runs_path) if os.path.exists(runs_path) else pd.DataFrame(columns=list(run_row))
     pd.concat([runs, pd.DataFrame([run_row])], ignore_index=True).to_csv(runs_path, index=False)
 
-    summary = score(log, df)
     league = fd.LEAGUE_NAMES.get(div, div)
+    summary = score(log, df, status_of=lambda _l: incumbent_status(league))
+    runs_all = pd.read_csv(runs_path)
+    since = pd.Timestamp(runs_all["run_at"].iloc[0]).tz_convert("UTC")
+    summary["kaçırılan_maçlar"] = missed(log, df, since)
+    summary["günlük_başlangıcı"] = since.isoformat()
     summary.update({"lig": league, "son_çalıştırma": run_row, "yürürlükteki_sürüm": incumbent_for(league),
                     "sürüm_durumu": incumbent_status(league)})
+    if collect is not None:
+        collect[div] = (log.assign(league=league, model_status=incumbent_status(league)), df)
     json.dump(summary, open(os.path.join(log_dir, f"summary_{tag}.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     return summary
 
@@ -141,45 +145,36 @@ def run_all(log_dir: str, divs=None, cache_dir: str | None = None, now: datetime
     """Bir lig hata verirse diğerleri yine çalışır; hata özete yazılır."""
     now = now or datetime.now(timezone.utc)
     fixtures = _get(BASE + "fixtures.csv")
-    out = {}
+    out, collect = {}, {}
     for div in divs or DEFAULT_DIVS:
         try:
-            out[div] = run(log_dir, now=now, cache_dir=cache_dir, div=div, fixtures=fixtures)
+            out[div] = run(log_dir, now=now, cache_dir=cache_dir, div=div, fixtures=fixtures, collect=collect)
         except Exception as e:  # noqa: BLE001 — günlükte görünür olsun, diğer ligleri durdurmasın
             out[div] = {"lig": fd.LEAGUE_NAMES.get(div, div), "hata": f"{type(e).__name__}: {e}"}
     json.dump(out, open(os.path.join(log_dir, "summary_all.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    try:
+        overall = aggregate(collect)
+    except Exception as e:  # noqa: BLE001
+        overall = {"hata": f"{type(e).__name__}: {e}"}
+    overall["güncellendi"] = now.isoformat(timespec="seconds")
+    json.dump(overall, open(os.path.join(log_dir, "evaluation_all.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     return out
 
 
-def score(log: pd.DataFrame, df: pd.DataFrame) -> dict:
-    out = {"günlükteki_tahmin": int(len(log)), "sonuçlanan": 0}
-    if not len(log):
-        return out
-    played = df[df["match_status"] == "oynandı"].copy()
-    played["key"] = pair_key(played)
-    res = played.drop_duplicates("key").set_index("key")
-    lg = log.copy()
-    lg["key"] = pair_key(lg)
-    lg = lg[lg["key"].isin(res.index)]
-    hükmen = df[df["match_status"] == "hükmen"]
-    out["hükmen_nedeniyle_puanlanmayan"] = int(pair_key(log).isin(set(pair_key(hükmen))).sum())
-    if not len(lg):
-        return out
-    y = outcome(res.loc[lg["key"], "home_goals"], res.loc[lg["key"], "away_goals"])
-    p = lg[["p_home", "p_draw", "p_away"]].to_numpy(dtype=float)
-    out["sonuçlanan"] = int(len(lg))
-    out["model_rps"] = round(float(rps(p, y).mean()), 5)
-    o = lg[["odds_home", "odds_draw", "odds_away"]].to_numpy(dtype=float)
-    ok = np.isfinite(o).all(1)
-    if ok.any():
-        inv = 1 / o[ok]
-        pm = inv / inv.sum(1, keepdims=True)
-        out["oranlı_maç"] = int(ok.sum())
-        out["piyasa_rps_aynı_maçlar"] = round(float(rps(pm, y[ok]).mean()), 5)
-        out["model_rps_aynı_maçlar"] = round(float(rps(p[ok], y[ok]).mean()), 5)
+def score(log: pd.DataFrame, df: pd.DataFrame, status_of=None) -> dict:
+    out = evaluate(log, df, status_of=status_of)
     out["not"] = ("Betimleyici izleme. Biçimsel karşılaştırma yalnızca ön kayıtlı ara noktada yapılır; "
                   "ara sonuçlara bakarak sürüm değiştirilmez.")
     return out
+
+
+def aggregate(collect: dict) -> dict:
+    """Tüm liglerin günlüklerini birleştirip genel değerlendirme (lig, model, sürüm durumu kırılımlı)."""
+    if not collect:
+        return {}
+    log = pd.concat([lg for lg, _ in collect.values()], ignore_index=True)
+    res = pd.concat([d for _, d in collect.values()], ignore_index=True)
+    return score(log, res)
 
 
 if __name__ == "__main__":

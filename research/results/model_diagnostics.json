@@ -1,0 +1,1681 @@
+{
+ "yöntem": "Model teşhisi (GELİŞTİRME verisi; mühürlü veri `devdata.development` ile dışlanır).\n\n1. Kalibrasyon: güvenilirlik tabloları ve beklenen kalibrasyon hatası (ECE).\n2. Belirsizlik ve modeller arası görüş ayrılığı (v1 ↔ v5): ayrılık arttıkça hata artıyor mu?\n3. Otomatik hata sınıflandırma: büyük hataların türleri ve hangi maç özelliklerinde yoğunlaştığı;\n   yoğunlaşmalar \"aday hipotez\" olarak listelenir (doğrulanmış bulgu değildir).\n4. Ligler arası genellenebilirlik: bir ligde kurulan modelin diğer liglerdeki başarısı.\n5. Benzer maç motoru (kNN) tahmin olarak.\n6. Aday v8 = ½(v1s + v5), v1s = güç farkı + isabetli şut payı + bitiricilik şansı; v6 ile karşılaştırma.\nTest sezonları ileriye doğru: her sezon için model yalnızca önceki geliştirme sezonlarıyla kurulur.",
+ "test_sezonları": [
+  "2021/2022",
+  "2022/2023",
+  "2023/2024",
+  "2024/2025",
+  "2025/2026"
+ ],
+ "maç": 8877,
+ "modeller": {
+  "v1": {
+   "rps": 0.1999,
+   "brier": 0.5875,
+   "log_loss": 0.9857,
+   "isabet_1x2": 0.529,
+   "ece": 0.0133,
+   "kalibrasyon": {
+    "ev": [
+     [
+      0.133,
+      0.159,
+      888
+     ],
+     [
+      0.232,
+      0.231,
+      888
+     ],
+     [
+      0.303,
+      0.298,
+      887
+     ],
+     [
+      0.361,
+      0.358,
+      888
+     ],
+     [
+      0.411,
+      0.421,
+      887
+     ],
+     [
+      0.459,
+      0.458,
+      888
+     ],
+     [
+      0.511,
+      0.501,
+      888
+     ],
+     [
+      0.572,
+      0.55,
+      887
+     ],
+     [
+      0.647,
+      0.666,
+      888
+     ],
+     [
+      0.76,
+      0.747,
+      888
+     ]
+    ],
+    "beraberlik": [
+     [
+      0.166,
+      0.166,
+      888
+     ],
+     [
+      0.21,
+      0.194,
+      888
+     ],
+     [
+      0.232,
+      0.25,
+      887
+     ],
+     [
+      0.247,
+      0.252,
+      888
+     ],
+     [
+      0.257,
+      0.282,
+      887
+     ],
+     [
+      0.264,
+      0.26,
+      888
+     ],
+     [
+      0.269,
+      0.267,
+      888
+     ],
+     [
+      0.272,
+      0.294,
+      887
+     ],
+     [
+      0.274,
+      0.27,
+      888
+     ],
+     [
+      0.276,
+      0.297,
+      888
+     ]
+    ],
+    "deplasman": [
+     [
+      0.071,
+      0.077,
+      888
+     ],
+     [
+      0.133,
+      0.126,
+      888
+     ],
+     [
+      0.184,
+      0.189,
+      887
+     ],
+     [
+      0.23,
+      0.221,
+      888
+     ],
+     [
+      0.272,
+      0.262,
+      887
+     ],
+     [
+      0.315,
+      0.279,
+      888
+     ],
+     [
+      0.363,
+      0.334,
+      888
+     ],
+     [
+      0.424,
+      0.448,
+      887
+     ],
+     [
+      0.505,
+      0.525,
+      888
+     ],
+     [
+      0.645,
+      0.619,
+      888
+     ]
+    ]
+   }
+  },
+  "v1s": {
+   "rps": 0.199,
+   "brier": 0.5854,
+   "log_loss": 0.9825,
+   "isabet_1x2": 0.532,
+   "ece": 0.0136,
+   "kalibrasyon": {
+    "ev": [
+     [
+      0.133,
+      0.158,
+      888
+     ],
+     [
+      0.232,
+      0.233,
+      888
+     ],
+     [
+      0.299,
+      0.287,
+      887
+     ],
+     [
+      0.358,
+      0.348,
+      888
+     ],
+     [
+      0.412,
+      0.425,
+      887
+     ],
+     [
+      0.462,
+      0.452,
+      888
+     ],
+     [
+      0.513,
+      0.516,
+      888
+     ],
+     [
+      0.574,
+      0.55,
+      887
+     ],
+     [
+      0.648,
+      0.657,
+      888
+     ],
+     [
+      0.759,
+      0.762,
+      888
+     ]
+    ],
+    "beraberlik": [
+     [
+      0.168,
+      0.145,
+      888
+     ],
+     [
+      0.211,
+      0.215,
+      888
+     ],
+     [
+      0.233,
+      0.247,
+      887
+     ],
+     [
+      0.248,
+      0.279,
+      888
+     ],
+     [
+      0.258,
+      0.239,
+      887
+     ],
+     [
+      0.265,
+      0.284,
+      888
+     ],
+     [
+      0.27,
+      0.286,
+      888
+     ],
+     [
+      0.274,
+      0.266,
+      887
+     ],
+     [
+      0.277,
+      0.294,
+      888
+     ],
+     [
+      0.281,
+      0.277,
+      888
+     ]
+    ],
+    "deplasman": [
+     [
+      0.07,
+      0.068,
+      888
+     ],
+     [
+      0.131,
+      0.131,
+      888
+     ],
+     [
+      0.181,
+      0.189,
+      887
+     ],
+     [
+      0.227,
+      0.213,
+      888
+     ],
+     [
+      0.268,
+      0.264,
+      887
+     ],
+     [
+      0.313,
+      0.275,
+      888
+     ],
+     [
+      0.364,
+      0.359,
+      888
+     ],
+     [
+      0.425,
+      0.457,
+      887
+     ],
+     [
+      0.503,
+      0.514,
+      888
+     ],
+     [
+      0.643,
+      0.611,
+      888
+     ]
+    ]
+   }
+  },
+  "knn": {
+   "rps": 0.2004,
+   "brier": 0.5891,
+   "log_loss": 0.9886,
+   "isabet_1x2": 0.526,
+   "ece": 0.0153,
+   "kalibrasyon": {
+    "ev": [
+     [
+      0.183,
+      0.168,
+      785
+     ],
+     [
+      0.241,
+      0.223,
+      986
+     ],
+     [
+      0.305,
+      0.275,
+      874
+     ],
+     [
+      0.353,
+      0.38,
+      828
+     ],
+     [
+      0.403,
+      0.412,
+      946
+     ],
+     [
+      0.454,
+      0.449,
+      875
+     ],
+     [
+      0.496,
+      0.494,
+      836
+     ],
+     [
+      0.553,
+      0.549,
+      935
+     ],
+     [
+      0.641,
+      0.648,
+      913
+     ],
+     [
+      0.734,
+      0.764,
+      899
+     ]
+    ],
+    "beraberlik": [
+     [
+      0.147,
+      0.173,
+      747
+     ],
+     [
+      0.186,
+      0.193,
+      857
+     ],
+     [
+      0.215,
+      0.245,
+      958
+     ],
+     [
+      0.233,
+      0.242,
+      612
+     ],
+     [
+      0.248,
+      0.266,
+      1173
+     ],
+     [
+      0.264,
+      0.261,
+      797
+     ],
+     [
+      0.276,
+      0.275,
+      918
+     ],
+     [
+      0.288,
+      0.26,
+      811
+     ],
+     [
+      0.304,
+      0.293,
+      944
+     ],
+     [
+      0.336,
+      0.293,
+      1060
+     ]
+    ],
+    "deplasman": [
+     [
+      0.104,
+      0.076,
+      878
+     ],
+     [
+      0.147,
+      0.135,
+      865
+     ],
+     [
+      0.18,
+      0.181,
+      780
+     ],
+     [
+      0.217,
+      0.208,
+      1007
+     ],
+     [
+      0.255,
+      0.254,
+      800
+     ],
+     [
+      0.291,
+      0.279,
+      884
+     ],
+     [
+      0.342,
+      0.357,
+      921
+     ],
+     [
+      0.414,
+      0.427,
+      947
+     ],
+     [
+      0.501,
+      0.528,
+      844
+     ],
+     [
+      0.592,
+      0.6,
+      951
+     ]
+    ]
+   }
+  },
+  "v5": {
+   "rps": 0.201,
+   "brier": 0.5895,
+   "log_loss": 0.9893,
+   "isabet_1x2": 0.525,
+   "ece": 0.0178,
+   "kalibrasyon": {
+    "ev": [
+     [
+      0.162,
+      0.168,
+      888
+     ],
+     [
+      0.255,
+      0.239,
+      888
+     ],
+     [
+      0.315,
+      0.28,
+      887
+     ],
+     [
+      0.366,
+      0.385,
+      888
+     ],
+     [
+      0.414,
+      0.4,
+      887
+     ],
+     [
+      0.462,
+      0.453,
+      888
+     ],
+     [
+      0.51,
+      0.48,
+      888
+     ],
+     [
+      0.568,
+      0.575,
+      887
+     ],
+     [
+      0.64,
+      0.652,
+      888
+     ],
+     [
+      0.761,
+      0.757,
+      888
+     ]
+    ],
+    "beraberlik": [
+     [
+      0.141,
+      0.158,
+      888
+     ],
+     [
+      0.191,
+      0.206,
+      888
+     ],
+     [
+      0.212,
+      0.22,
+      887
+     ],
+     [
+      0.226,
+      0.248,
+      888
+     ],
+     [
+      0.235,
+      0.266,
+      887
+     ],
+     [
+      0.244,
+      0.269,
+      888
+     ],
+     [
+      0.252,
+      0.277,
+      888
+     ],
+     [
+      0.261,
+      0.286,
+      887
+     ],
+     [
+      0.273,
+      0.288,
+      888
+     ],
+     [
+      0.298,
+      0.314,
+      888
+     ]
+    ],
+    "deplasman": [
+     [
+      0.089,
+      0.081,
+      888
+     ],
+     [
+      0.154,
+      0.14,
+      888
+     ],
+     [
+      0.201,
+      0.162,
+      887
+     ],
+     [
+      0.243,
+      0.249,
+      888
+     ],
+     [
+      0.281,
+      0.258,
+      887
+     ],
+     [
+      0.323,
+      0.285,
+      888
+     ],
+     [
+      0.368,
+      0.352,
+      888
+     ],
+     [
+      0.424,
+      0.44,
+      887
+     ],
+     [
+      0.498,
+      0.492,
+      888
+     ],
+     [
+      0.635,
+      0.62,
+      888
+     ]
+    ]
+   }
+  },
+  "v6": {
+   "rps": 0.1996,
+   "brier": 0.5866,
+   "log_loss": 0.9844,
+   "isabet_1x2": 0.529,
+   "ece": 0.0151,
+   "kalibrasyon": {
+    "ev": [
+     [
+      0.151,
+      0.157,
+      888
+     ],
+     [
+      0.246,
+      0.235,
+      888
+     ],
+     [
+      0.31,
+      0.297,
+      887
+     ],
+     [
+      0.365,
+      0.355,
+      888
+     ],
+     [
+      0.413,
+      0.427,
+      887
+     ],
+     [
+      0.46,
+      0.435,
+      888
+     ],
+     [
+      0.51,
+      0.503,
+      888
+     ],
+     [
+      0.568,
+      0.56,
+      887
+     ],
+     [
+      0.641,
+      0.658,
+      888
+     ],
+     [
+      0.756,
+      0.761,
+      888
+     ]
+    ],
+    "beraberlik": [
+     [
+      0.157,
+      0.163,
+      888
+     ],
+     [
+      0.203,
+      0.186,
+      888
+     ],
+     [
+      0.224,
+      0.214,
+      887
+     ],
+     [
+      0.238,
+      0.271,
+      888
+     ],
+     [
+      0.247,
+      0.283,
+      887
+     ],
+     [
+      0.254,
+      0.266,
+      888
+     ],
+     [
+      0.259,
+      0.266,
+      888
+     ],
+     [
+      0.264,
+      0.28,
+      887
+     ],
+     [
+      0.271,
+      0.3,
+      888
+     ],
+     [
+      0.284,
+      0.304,
+      888
+     ]
+    ],
+    "deplasman": [
+     [
+      0.083,
+      0.077,
+      888
+     ],
+     [
+      0.146,
+      0.134,
+      888
+     ],
+     [
+      0.194,
+      0.176,
+      887
+     ],
+     [
+      0.237,
+      0.224,
+      888
+     ],
+     [
+      0.277,
+      0.263,
+      887
+     ],
+     [
+      0.319,
+      0.279,
+      888
+     ],
+     [
+      0.366,
+      0.351,
+      888
+     ],
+     [
+      0.423,
+      0.437,
+      887
+     ],
+     [
+      0.5,
+      0.512,
+      888
+     ],
+     [
+      0.635,
+      0.626,
+      888
+     ]
+    ]
+   }
+  },
+  "v8_aday": {
+   "rps": 0.199,
+   "brier": 0.5851,
+   "log_loss": 0.9822,
+   "isabet_1x2": 0.53,
+   "ece": 0.0145,
+   "kalibrasyon": {
+    "ev": [
+     [
+      0.152,
+      0.154,
+      888
+     ],
+     [
+      0.246,
+      0.231,
+      888
+     ],
+     [
+      0.31,
+      0.286,
+      887
+     ],
+     [
+      0.364,
+      0.357,
+      888
+     ],
+     [
+      0.412,
+      0.423,
+      887
+     ],
+     [
+      0.462,
+      0.445,
+      888
+     ],
+     [
+      0.51,
+      0.503,
+      888
+     ],
+     [
+      0.568,
+      0.555,
+      887
+     ],
+     [
+      0.64,
+      0.664,
+      888
+     ],
+     [
+      0.754,
+      0.769,
+      888
+     ]
+    ],
+    "beraberlik": [
+     [
+      0.158,
+      0.149,
+      888
+     ],
+     [
+      0.203,
+      0.195,
+      888
+     ],
+     [
+      0.225,
+      0.237,
+      887
+     ],
+     [
+      0.239,
+      0.261,
+      888
+     ],
+     [
+      0.248,
+      0.268,
+      887
+     ],
+     [
+      0.255,
+      0.279,
+      888
+     ],
+     [
+      0.26,
+      0.257,
+      888
+     ],
+     [
+      0.265,
+      0.292,
+      887
+     ],
+     [
+      0.272,
+      0.285,
+      888
+     ],
+     [
+      0.285,
+      0.31,
+      888
+     ]
+    ],
+    "deplasman": [
+     [
+      0.083,
+      0.073,
+      888
+     ],
+     [
+      0.146,
+      0.118,
+      888
+     ],
+     [
+      0.193,
+      0.192,
+      887
+     ],
+     [
+      0.236,
+      0.223,
+      888
+     ],
+     [
+      0.275,
+      0.251,
+      887
+     ],
+     [
+      0.318,
+      0.283,
+      888
+     ],
+     [
+      0.365,
+      0.366,
+      888
+     ],
+     [
+      0.423,
+      0.437,
+      887
+     ],
+     [
+      0.498,
+      0.505,
+      888
+     ],
+     [
+      0.633,
+      0.632,
+      888
+     ]
+    ]
+   }
+  }
+ },
+ "piyasa_referansı": {
+  "maç": 8876,
+  "rps": 0.1944,
+  "v6_aynı_maçlar": 0.1996,
+  "ece": 0.021,
+  "not": "Oran kayıt zamanı bilinmiyor; yalnız referans"
+ },
+ "karşılaştırmalar": {
+  "v1_eksi_v6": {
+   "fark": 0.00031,
+   "aralık": [
+    -3e-05,
+    0.00067
+   ]
+  },
+  "v5_eksi_v6": {
+   "fark": 0.00138,
+   "aralık": [
+    0.00102,
+    0.00173
+   ]
+  },
+  "v1s_eksi_v6": {
+   "fark": -0.00062,
+   "aralık": [
+    -0.0012,
+    -0.0
+   ]
+  },
+  "knn_eksi_v6": {
+   "fark": 0.00076,
+   "aralık": [
+    7e-05,
+    0.00148
+   ]
+  },
+  "v8_aday_eksi_v6": {
+   "fark": -0.00066,
+   "aralık": [
+    -0.00089,
+    -0.00041
+   ]
+  },
+  "v1s_eksi_v1": {
+   "fark": -0.00094,
+   "aralık": [
+    -0.0014,
+    -0.00044
+   ]
+  },
+  "v8_aday_eksi_v6_sezon": {
+   "2021/2022": {
+    "fark": -0.00068,
+    "aralık": [
+     -0.00118,
+     -0.00023
+    ]
+   },
+   "2022/2023": {
+    "fark": -0.00066,
+    "aralık": [
+     -0.0011,
+     -0.00022
+    ]
+   },
+   "2023/2024": {
+    "fark": -0.00056,
+    "aralık": [
+     -0.00101,
+     -0.00012
+    ]
+   },
+   "2024/2025": {
+    "fark": -0.00066,
+    "aralık": [
+     -0.00127,
+     -2e-05
+    ]
+   },
+   "2025/2026": {
+    "fark": -0.00114,
+    "aralık": [
+     -0.00235,
+     0.00015
+    ]
+   }
+  },
+  "v8_aday_eksi_v6_lig": {
+   "Süper Lig": {
+    "fark": -0.00084,
+    "aralık": [
+     -0.00135,
+     -0.0003
+    ]
+   },
+   "Premier League": {
+    "fark": -0.00086,
+    "aralık": [
+     -0.00143,
+     -0.00033
+    ]
+   },
+   "La Liga": {
+    "fark": -0.00063,
+    "aralık": [
+     -0.00127,
+     2e-05
+    ]
+   },
+   "Serie A": {
+    "fark": -0.00056,
+    "aralık": [
+     -0.00114,
+     0.0
+    ]
+   },
+   "Bundesliga": {
+    "fark": -0.00063,
+    "aralık": [
+     -0.00126,
+     -3e-05
+    ]
+   },
+   "Ligue 1": {
+    "fark": -0.00038,
+    "aralık": [
+     -0.00109,
+     0.00028
+    ]
+   }
+  }
+ },
+ "görüş_ayrılığı": [
+  {
+   "dilim": 0,
+   "ortalama_ayrılık": 0.019,
+   "v6_rps": 0.2002,
+   "v1_rps": 0.2003,
+   "v5_rps": 0.2003,
+   "maç": 1776
+  },
+  {
+   "dilim": 1,
+   "ortalama_ayrılık": 0.035,
+   "v6_rps": 0.194,
+   "v1_rps": 0.1938,
+   "v5_rps": 0.1946,
+   "maç": 1775
+  },
+  {
+   "dilim": 2,
+   "ortalama_ayrılık": 0.049,
+   "v6_rps": 0.2004,
+   "v1_rps": 0.2006,
+   "v5_rps": 0.201,
+   "maç": 1775
+  },
+  {
+   "dilim": 3,
+   "ortalama_ayrılık": 0.068,
+   "v6_rps": 0.2002,
+   "v1_rps": 0.2018,
+   "v5_rps": 0.2003,
+   "maç": 1775
+  },
+  {
+   "dilim": 4,
+   "ortalama_ayrılık": 0.116,
+   "v6_rps": 0.2031,
+   "v1_rps": 0.203,
+   "v5_rps": 0.2088,
+   "maç": 1776
+  }
+ ],
+ "belirsizlik": [
+  {
+   "dilim": 0,
+   "entropi": 0.775,
+   "v6_rps": 0.1434,
+   "isabet": 0.722
+  },
+  {
+   "dilim": 1,
+   "entropi": 0.961,
+   "v6_rps": 0.1927,
+   "isabet": 0.579
+  },
+  {
+   "dilim": 2,
+   "entropi": 1.034,
+   "v6_rps": 0.2118,
+   "isabet": 0.504
+  },
+  {
+   "dilim": 3,
+   "entropi": 1.07,
+   "v6_rps": 0.2239,
+   "isabet": 0.436
+  },
+  {
+   "dilim": 4,
+   "entropi": 1.087,
+   "v6_rps": 0.2263,
+   "isabet": 0.407
+  }
+ ],
+ "hata_sınıflandırma": {
+  "tanımlar": {
+   "favori_kaybetti": "v6 favorisi ≥%55 ve rakip kazandı",
+   "beraberlik_kaçtı": "beraberlik oldu, v6 beraberliğe <%25 verdi",
+   "sürpriz_galibiyet": "gerçekleşen sonuca v6 <%20 verdi"
+  },
+  "oranlar": {
+   "favori_kaybetti": 0.05,
+   "beraberlik_kaçtı": 0.108,
+   "sürpriz_galibiyet": 0.068
+  },
+  "yoğunlaşmalar": [
+   {
+    "hata": "favori_kaybetti",
+    "özellik": "isabetli_şut_üstünlüğü_sonuca_ters",
+    "maç": 414,
+    "oran": 0.188,
+    "genel_oran": 0.05,
+    "kat": 3.75,
+    "z": 12.9,
+    "maç_sonrası_bilgi": true
+   },
+   {
+    "hata": "sürpriz_galibiyet",
+    "özellik": "isabetli_şut_üstünlüğü_sonuca_ters",
+    "maç": 414,
+    "oran": 0.176,
+    "genel_oran": 0.068,
+    "kat": 2.6,
+    "z": 8.8,
+    "maç_sonrası_bilgi": true
+   },
+   {
+    "hata": "beraberlik_kaçtı",
+    "özellik": "isabetli_şut_üstünlüğü_sonuca_ters",
+    "maç": 414,
+    "oran": 0.0,
+    "genel_oran": 0.108,
+    "kat": 0.0,
+    "z": -7.1,
+    "maç_sonrası_bilgi": true
+   },
+   {
+    "hata": "beraberlik_kaçtı",
+    "özellik": "lig:Bundesliga",
+    "maç": 1224,
+    "oran": 0.15,
+    "genel_oran": 0.108,
+    "kat": 1.39,
+    "z": 4.7,
+    "maç_sonrası_bilgi": false
+   },
+   {
+    "hata": "beraberlik_kaçtı",
+    "özellik": "lig:La Liga",
+    "maç": 1520,
+    "oran": 0.086,
+    "genel_oran": 0.108,
+    "kat": 0.79,
+    "z": -2.9,
+    "maç_sonrası_bilgi": false
+   },
+   {
+    "hata": "favori_kaybetti",
+    "özellik": "sezon_başı",
+    "maç": 1886,
+    "oran": 0.037,
+    "genel_oran": 0.05,
+    "kat": 0.74,
+    "z": -2.6,
+    "maç_sonrası_bilgi": false
+   },
+   {
+    "hata": "sürpriz_galibiyet",
+    "özellik": "lig:Süper Lig",
+    "maç": 1721,
+    "oran": 0.052,
+    "genel_oran": 0.068,
+    "kat": 0.77,
+    "z": -2.5,
+    "maç_sonrası_bilgi": false
+   },
+   {
+    "hata": "sürpriz_galibiyet",
+    "özellik": "sezon_sonu",
+    "maç": 1587,
+    "oran": 0.083,
+    "genel_oran": 0.068,
+    "kat": 1.22,
+    "z": 2.4,
+    "maç_sonrası_bilgi": false
+   },
+   {
+    "hata": "favori_kaybetti",
+    "özellik": "lig:Süper Lig",
+    "maç": 1721,
+    "oran": 0.038,
+    "genel_oran": 0.05,
+    "kat": 0.76,
+    "z": -2.3,
+    "maç_sonrası_bilgi": false
+   },
+   {
+    "hata": "sürpriz_galibiyet",
+    "özellik": "sezon_başı",
+    "maç": 1886,
+    "oran": 0.055,
+    "genel_oran": 0.068,
+    "kat": 0.81,
+    "z": -2.2,
+    "maç_sonrası_bilgi": false
+   },
+   {
+    "hata": "sürpriz_galibiyet",
+    "özellik": "düşme_mücadelesi",
+    "maç": 1640,
+    "oran": 0.081,
+    "genel_oran": 0.068,
+    "kat": 1.2,
+    "z": 2.2,
+    "maç_sonrası_bilgi": false
+   },
+   {
+    "hata": "favori_kaybetti",
+    "özellik": "sezon_sonu",
+    "maç": 1587,
+    "oran": 0.061,
+    "genel_oran": 0.05,
+    "kat": 1.22,
+    "z": 2.0,
+    "maç_sonrası_bilgi": false
+   },
+   {
+    "hata": "beraberlik_kaçtı",
+    "özellik": "modeller_ayrışıyor",
+    "maç": 1776,
+    "oran": 0.122,
+    "genel_oran": 0.108,
+    "kat": 1.12,
+    "z": 1.8,
+    "maç_sonrası_bilgi": false
+   },
+   {
+    "hata": "beraberlik_kaçtı",
+    "özellik": "yükselen_takım_var",
+    "maç": 871,
+    "oran": 0.126,
+    "genel_oran": 0.108,
+    "kat": 1.17,
+    "z": 1.7,
+    "maç_sonrası_bilgi": false
+   },
+   {
+    "hata": "beraberlik_kaçtı",
+    "özellik": "maçta_kırmızı_kart",
+    "maç": 1546,
+    "oran": 0.122,
+    "genel_oran": 0.108,
+    "kat": 1.12,
+    "z": 1.7,
+    "maç_sonrası_bilgi": true
+   },
+   {
+    "hata": "beraberlik_kaçtı",
+    "özellik": "lig:Ligue 1",
+    "maç": 1372,
+    "oran": 0.094,
+    "genel_oran": 0.108,
+    "kat": 0.87,
+    "z": -1.7,
+    "maç_sonrası_bilgi": false
+   },
+   {
+    "hata": "sürpriz_galibiyet",
+    "özellik": "lig:Serie A",
+    "maç": 1520,
+    "oran": 0.079,
+    "genel_oran": 0.068,
+    "kat": 1.17,
+    "z": 1.7,
+    "maç_sonrası_bilgi": false
+   },
+   {
+    "hata": "sürpriz_galibiyet",
+    "özellik": "lig:Bundesliga",
+    "maç": 1224,
+    "oran": 0.079,
+    "genel_oran": 0.068,
+    "kat": 1.17,
+    "z": 1.6,
+    "maç_sonrası_bilgi": false
+   },
+   {
+    "hata": "favori_kaybetti",
+    "özellik": "yükselen_takım_var",
+    "maç": 871,
+    "oran": 0.04,
+    "genel_oran": 0.05,
+    "kat": 0.8,
+    "z": -1.4,
+    "maç_sonrası_bilgi": false
+   },
+   {
+    "hata": "beraberlik_kaçtı",
+    "özellik": "lig:Süper Lig",
+    "maç": 1721,
+    "oran": 0.098,
+    "genel_oran": 0.108,
+    "kat": 0.9,
+    "z": -1.4,
+    "maç_sonrası_bilgi": false
+   },
+   {
+    "hata": "beraberlik_kaçtı",
+    "özellik": "lig:Serie A",
+    "maç": 1520,
+    "oran": 0.118,
+    "genel_oran": 0.108,
+    "kat": 1.09,
+    "z": 1.3,
+    "maç_sonrası_bilgi": false
+   },
+   {
+    "hata": "sürpriz_galibiyet",
+    "özellik": "yükselen_takım_var",
+    "maç": 871,
+    "oran": 0.056,
+    "genel_oran": 0.068,
+    "kat": 0.83,
+    "z": -1.3,
+    "maç_sonrası_bilgi": false
+   },
+   {
+    "hata": "favori_kaybetti",
+    "özellik": "düşme_mücadelesi",
+    "maç": 1640,
+    "oran": 0.057,
+    "genel_oran": 0.05,
+    "kat": 1.13,
+    "z": 1.2,
+    "maç_sonrası_bilgi": false
+   },
+   {
+    "hata": "favori_kaybetti",
+    "özellik": "maçta_kırmızı_kart",
+    "maç": 1546,
+    "oran": 0.043,
+    "genel_oran": 0.05,
+    "kat": 0.86,
+    "z": -1.2,
+    "maç_sonrası_bilgi": true
+   },
+   {
+    "hata": "favori_kaybetti",
+    "özellik": "lig:Serie A",
+    "maç": 1520,
+    "oran": 0.057,
+    "genel_oran": 0.05,
+    "kat": 1.13,
+    "z": 1.1,
+    "maç_sonrası_bilgi": false
+   },
+   {
+    "hata": "beraberlik_kaçtı",
+    "özellik": "hedefsiz_takım_var",
+    "maç": 426,
+    "oran": 0.092,
+    "genel_oran": 0.108,
+    "kat": 0.85,
+    "z": -1.1,
+    "maç_sonrası_bilgi": false
+   },
+   {
+    "hata": "favori_kaybetti",
+    "özellik": "kısa_dinlenme",
+    "maç": 1227,
+    "oran": 0.056,
+    "genel_oran": 0.05,
+    "kat": 1.12,
+    "z": 1.0,
+    "maç_sonrası_bilgi": false
+   },
+   {
+    "hata": "favori_kaybetti",
+    "özellik": "lig:Bundesliga",
+    "maç": 1224,
+    "oran": 0.056,
+    "genel_oran": 0.05,
+    "kat": 1.12,
+    "z": 1.0,
+    "maç_sonrası_bilgi": false
+   },
+   {
+    "hata": "favori_kaybetti",
+    "özellik": "lig:Premier League",
+    "maç": 1520,
+    "oran": 0.055,
+    "genel_oran": 0.05,
+    "kat": 1.1,
+    "z": 0.9,
+    "maç_sonrası_bilgi": false
+   },
+   {
+    "hata": "sürpriz_galibiyet",
+    "özellik": "hedefsiz_takım_var",
+    "maç": 426,
+    "oran": 0.056,
+    "genel_oran": 0.068,
+    "kat": 0.83,
+    "z": -0.9,
+    "maç_sonrası_bilgi": false
+   },
+   {
+    "hata": "sürpriz_galibiyet",
+    "özellik": "kısa_dinlenme",
+    "maç": 1227,
+    "oran": 0.073,
+    "genel_oran": 0.068,
+    "kat": 1.08,
+    "z": 0.8,
+    "maç_sonrası_bilgi": false
+   },
+   {
+    "hata": "sürpriz_galibiyet",
+    "özellik": "lig:Ligue 1",
+    "maç": 1372,
+    "oran": 0.063,
+    "genel_oran": 0.068,
+    "kat": 0.93,
+    "z": -0.7,
+    "maç_sonrası_bilgi": false
+   },
+   {
+    "hata": "beraberlik_kaçtı",
+    "özellik": "sezon_başı",
+    "maç": 1886,
+    "oran": 0.112,
+    "genel_oran": 0.108,
+    "kat": 1.04,
+    "z": 0.6,
+    "maç_sonrası_bilgi": false
+   },
+   {
+    "hata": "sürpriz_galibiyet",
+    "özellik": "maçta_kırmızı_kart",
+    "maç": 1546,
+    "oran": 0.064,
+    "genel_oran": 0.068,
+    "kat": 0.95,
+    "z": -0.6,
+    "maç_sonrası_bilgi": true
+   },
+   {
+    "hata": "favori_kaybetti",
+    "özellik": "modeller_ayrışıyor",
+    "maç": 1776,
+    "oran": 0.048,
+    "genel_oran": 0.05,
+    "kat": 0.95,
+    "z": -0.5,
+    "maç_sonrası_bilgi": false
+   },
+   {
+    "hata": "beraberlik_kaçtı",
+    "özellik": "sezon_sonu",
+    "maç": 1587,
+    "oran": 0.104,
+    "genel_oran": 0.108,
+    "kat": 0.96,
+    "z": -0.5,
+    "maç_sonrası_bilgi": false
+   },
+   {
+    "hata": "sürpriz_galibiyet",
+    "özellik": "modeller_ayrışıyor",
+    "maç": 1776,
+    "oran": 0.065,
+    "genel_oran": 0.068,
+    "kat": 0.96,
+    "z": -0.5,
+    "maç_sonrası_bilgi": false
+   },
+   {
+    "hata": "favori_kaybetti",
+    "özellik": "lig:La Liga",
+    "maç": 1520,
+    "oran": 0.048,
+    "genel_oran": 0.05,
+    "kat": 0.96,
+    "z": -0.4,
+    "maç_sonrası_bilgi": false
+   },
+   {
+    "hata": "beraberlik_kaçtı",
+    "özellik": "lig:Premier League",
+    "maç": 1520,
+    "oran": 0.112,
+    "genel_oran": 0.108,
+    "kat": 1.03,
+    "z": 0.4,
+    "maç_sonrası_bilgi": false
+   },
+   {
+    "hata": "sürpriz_galibiyet",
+    "özellik": "lig:Premier League",
+    "maç": 1520,
+    "oran": 0.069,
+    "genel_oran": 0.068,
+    "kat": 1.02,
+    "z": 0.2,
+    "maç_sonrası_bilgi": false
+   }
+  ]
+ },
+ "aday_hipotezler": [
+  "isabetli_şut_üstünlüğü_sonuca_ters → 'favori_kaybetti' oranı 3.75 kat (z=12.9, 414 maç) [maç sonrası bilgi: tahminde kullanılamaz, açıklayıcıdır]",
+  "isabetli_şut_üstünlüğü_sonuca_ters → 'sürpriz_galibiyet' oranı 2.6 kat (z=8.8, 414 maç) [maç sonrası bilgi: tahminde kullanılamaz, açıklayıcıdır]",
+  "isabetli_şut_üstünlüğü_sonuca_ters → 'beraberlik_kaçtı' oranı 0.0 kat (z=-7.1, 414 maç) [maç sonrası bilgi: tahminde kullanılamaz, açıklayıcıdır]",
+  "lig:Bundesliga → 'beraberlik_kaçtı' oranı 1.39 kat (z=4.7, 1224 maç) [maç öncesi bilinir: model adayı]"
+ ],
+ "ligler_arası": {
+  "satır=eğitim ligi, sütun=test ligi (RPS, v1s)": {
+   "Bundesliga": {
+    "Bundesliga": 0.2053,
+    "La Liga": 0.1968,
+    "Ligue 1": 0.2067,
+    "Premier League": 0.1973,
+    "Serie A": 0.1942,
+    "Süper Lig": 0.1976
+   },
+   "La Liga": {
+    "Bundesliga": 0.2051,
+    "La Liga": 0.1957,
+    "Ligue 1": 0.2073,
+    "Premier League": 0.1978,
+    "Serie A": 0.1952,
+    "Süper Lig": 0.1972
+   },
+   "Ligue 1": {
+    "Bundesliga": 0.2044,
+    "La Liga": 0.1957,
+    "Ligue 1": 0.2065,
+    "Premier League": 0.1971,
+    "Serie A": 0.1941,
+    "Süper Lig": 0.198
+   },
+   "Premier League": {
+    "Bundesliga": 0.2052,
+    "La Liga": 0.1965,
+    "Ligue 1": 0.2063,
+    "Premier League": 0.1974,
+    "Serie A": 0.1944,
+    "Süper Lig": 0.1978
+   },
+   "Serie A": {
+    "Bundesliga": 0.2063,
+    "La Liga": 0.1977,
+    "Ligue 1": 0.2071,
+    "Premier League": 0.1987,
+    "Serie A": 0.1948,
+    "Süper Lig": 0.1994
+   },
+   "Süper Lig": {
+    "Bundesliga": 0.2049,
+    "La Liga": 0.1958,
+    "Ligue 1": 0.2066,
+    "Premier League": 0.1979,
+    "Serie A": 0.1947,
+    "Süper Lig": 0.1977
+   }
+  }
+ }
+}
