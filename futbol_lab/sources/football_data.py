@@ -29,7 +29,10 @@ TEAM_ALIASES = {
 }
 
 LEAGUE_NAMES = {"T1": "Süper Lig", "E0": "Premier League", "SP1": "La Liga", "I1": "Serie A", "D1": "Bundesliga", "F1": "Ligue 1",
-                "E1": "Championship", "SP2": "La Liga 2", "I2": "Serie B", "D2": "2. Bundesliga", "F2": "Ligue 2"}
+                "E1": "Championship", "SP2": "La Liga 2", "I2": "Serie B", "D2": "2. Bundesliga", "F2": "Ligue 2",
+                "E2": "League One", "E3": "League Two", "SC0": "İskoçya Premiership", "SC1": "İskoçya Championship",
+                "SC2": "İskoçya League One", "SC3": "İskoçya League Two", "B1": "Belçika Pro League", "N1": "Eredivisie",
+                "P1": "Primeira Liga", "G1": "Yunanistan Super League"}
 
 
 MATCH_STATS = {"ht_home_goals": "HTHG", "ht_away_goals": "HTAG", "home_shots": "HS", "away_shots": "AS",

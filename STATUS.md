@@ -1,6 +1,6 @@
 # Proje durumu
 
-Son güncelleme: 2026-12-12 (kilitli set E sonrası) · Dal: `claude/zealous-cori-5okand` → testler + tarayıcı testi geçince `main` → GitHub Pages.
+Son güncelleme: 2026-12-12 (aşama 4: hazır bülten deneyimi) · Dal: `claude/zealous-cori-5okand` → testler + tarayıcı testi geçince `main` → GitHub Pages.
 Bu dosya her aşama sonunda güncellenir; oturum kesilirse iş buradan sürdürülür.
 
 Sınıflar: ✅ tamamlandı · 🟡 kısmen · ⬜ geliştirilmedi · ⏳ veri nedeniyle beklemede
@@ -57,18 +57,38 @@ Sınıflar: ✅ tamamlandı · 🟡 kısmen · ⬜ geliştirilmedi · ⏳ veri n
 | Gölge aday tahminleri (Süper Lig ve ikinci liglerde v8, yürürlükteki sürümle aynı anda) | ✅ `shadow_<lig>.csv` |
 | Biçimsel ara değerlendirme (ön kayıt: `research/preregistration_forward.md`; G1 Süper Lig 300 maç, G2 ikinci ligler 1000 maç) | ⏳ yeterli maç birikmesi bekleniyor |
 
-## 4. Arayüz
+## 4. Arayüz (aşama 4: kullanıcı veri girmez; her şey hazır gelir)
 
-| Ekran | Durum |
+| Bölüm | Durum | Not |
+|---|---|---|
+| Ana Sayfa (en olası sonuçlar, skor tahminleri, kuponlar) | ✅ | Bülten GitHub Actions'ta her 3 saatte üretilir (`research/bulletin_run.py`) |
+| Günün Bülteni + filtreler (olasılık, lig, gün, tür, veri, belirsizlik, sıralama) | ✅ | 21 lig; yalnızca doğrulanmış türler |
+| Simülasyon Kuponları (min 3 / 5 / 15) | ✅ | Yalnızca gerçek piyasa oranı olan seçenekler; ulaşılamazsa üretilmez |
+| Canlı Analiz | ⏳ | İzinli ücretsiz canlı kaynak yok; canlı olasılık üretilmiyor (açıkça belirtiliyor) |
+| Geçmiş Performans (gün/hafta/ay/tüm; tür, lig, %50–100 dilim kalibrasyonu; kupon; skor) | 🟡 | Altyapı çalışıyor; sonuçlar maçlar oynandıkça birikir |
+| Ayarlar → Araştırma Merkezi (eski 9 ekran) | ✅ | Pyodide yalnızca burada yüklenir |
+| Mobil uyum | ✅ | Telefon görünümünde denetlendi |
+
+### 4.1 Sonuç türü doğrulaması (`research/results/selection_validation.json`, 21 lig, 2022/23–2024/25 ileriye doğru)
+Kural: log-loss lig sıklığından anlamlı iyi **ve** ECE ≤ 0.03; ligde ECE > 0.05 ise o ligde gizlenir.
+
+| Tür | Durum |
 |---|---|
-| Veri ve tahmin | ✅ |
-| Maç analizi + canlı model hesaplayıcı | ✅ |
-| Model karşılaştırma | ✅ |
-| Kör test geçmişi (kilitli setler + günlük) | ✅ |
-| Veri kalitesi | ✅ |
-| Veri kapsamı | ✅ |
-| Araştırma hipotezleri | ✅ |
-| Gelişim durumu (bu dosya) | ✅ |
+| Maç sonucu, çifte şans | ✅ doğrulandı |
+| İlk yarı sonucu | ✅ doğrulandı |
+| Takım golleri (ev/dep 0,5 ve 1,5 üst) | ✅ doğrulandı |
+| Toplam gol alt/üst 0,5–4,5, karşılıklı gol, 2. yarı gol, İY gol | ⬜ doğrulanmadı — lig ortalamasından iyi değil; olasılık gösterilmiyor |
+| Korner, kart | ⬜ doğrulanmadı (ECE 0.02–0.05, tabandan iyi değil) |
+| Skor dağılımı | ✅ Poisson seçildi (Dixon–Coles log-loss'ta +0.0012 kötü); geliştirmede birinci skor %12.5, ilk üç %33 |
+
+### 4.2 Veri kaynakları
+| İhtiyaç | Kaynak | Durum |
+|---|---|---|
+| Fikstür + 1X2 ve 2,5 oranları (piyasa ortalaması) | football-data.co.uk `fixtures.csv` | ✅ ücretsiz, kimlik gerekmez; haftada ~2 kez güncellenir (oranlar canlı değil) |
+| Sonuçlar, devre skoru, şut, korner, kart | football-data.co.uk sezon dosyaları | ✅ |
+| Ek ligler (Avusturya, Japonya, Norveç, Polonya, ...) | `new_league_fixtures.csv` | ⬜ değerlendirilmiyor: geçmişte devre/şut/korner verisi yok, modeller doğrulanmadı |
+| Canlı dakika/skor/şut/xG/kart | — | ⏳ izinli ücretsiz kaynak yok. Seçenek: ücretsiz kayıtla API anahtarı veren bir servis (ör. API-Football ücretsiz katman, football-data.org ücretsiz katman; ikisinde de gerçek xG yok). **Yeni yetkilendirme (anahtar) ve ağ izni gerektirir → kullanıcı kararı.** |
+| Çifte şans, KG, korner, kart oranları | — | Kaynakta yok; uydurulmuyor |
 
 ## 5. Kilitli setler
 
@@ -100,15 +120,27 @@ Sınıflar: ✅ tamamlandı · 🟡 kısmen · ⬜ geliştirilmedi · ⏳ veri n
 
 | No | Modül | Durum | Çıktı |
 |---|---|---|---|
-| Q1 | Güncel açık olay verisi (StatsBomb ≥2018 sezon/turnuvaları) + dönemler arası geçerlilik | ⬜ | `research/statsbomb.py --set güncel`, `results/era_study.json` |
-| Q2 | Oyuncu zekâsı (oyuncu xG/xA katkısı, ilk 11 kalitesi, yokluk, süreklilik, rotasyon, değişiklikler) | ⬜ | `results/player_study.json` |
-| Q3 | Takım karakteri (skor durumu, ilk/son dakikalar, eksik oyuncu, güçlü/zayıf rakip) ve tahmine bağımsız katkısı | ⬜ | `results/team_character.json` |
-| Q4 | Canlı motor: son 5/10/15 dk xG, şut kalitesi, baskı, kart, değişiklik, kalan süre, takım karakteri; dakika dakika yeniden oynatma | ⬜ | `futbol_lab/inplay.py`, `results/live_replay.json` |
-| Q5 | Motivasyon/senaryo motoru (sezon simülasyonu ile şampiyonluk/Avrupa/düşme olasılığına maç etkisi) | ⬜ | `futbol_lab/scenario.py`, `results/scenario_study.json` |
-| Q6 | Benzer maç motoru: maç içi durumlar, örneklem büyüklüğü ve belirsizlik | ⬜ | `futbol_lab/similarity.py` |
-| Q7 | Tutarlı sonuç olasılıkları: ilk/ikinci yarı, toplam gol, KG, skor, sonraki gol, gol zamanı, kart | ⬜ | `futbol_lab/markets.py`, `results/markets_study.json` |
-| Q8 | Otomatik hata araştırması (veri eksikliği / model yanlılığı / takım karakteri / olağan dışı olay / doğal belirsizlik) + çoklu test denetimi (BH) | ⬜ | `results/error_research.json` |
+| Q1 | Güncel açık olay verisi (StatsBomb ≥2018 sezon/turnuvaları) + dönemler arası geçerlilik | ✅ (630 güncel maç; 2015 canlı modeli güncelde sade modelden iyi 30/75/85. dk) | `research/statsbomb.py --set güncel`, `results/era_study.json` |
+| Q2 | Oyuncu zekâsı (oyuncu xG/xA katkısı, ilk 11 kalitesi, yokluk, süreklilik, rotasyon, değişiklikler) | 🟡 (ilk 11 kalitesi 2015'te RPS −0.0008 DAHA İYİ; güncelde belirsiz. Yaklaşan maçlar için kadro verisi yok → üretimde ⏳) | `results/player_study.json` |
+| Q3 | Takım karakteri (skor durumu, ilk/son dakikalar, eksik oyuncu, güçlü/zayıf rakip) ve tahmine bağımsız katkısı | ✅ sınandı: takıma özgü biçim yarım sezonluk veriyle tahmini KÖTÜLEŞTİRDİ (BH q<0.05) | `results/team_character.json` |
+| Q4 | Canlı motor: son 5/10/15 dk xG, şut kalitesi, baskı, kart, değişiklik, kalan süre, takım karakteri; dakika dakika yeniden oynatma | 🟡 yeniden oynatma ✅ (ivme/pres/şut kalitesi ayırt edilemedi); canlı veri akışı ⏳ | `futbol_lab/inplay.py`, `results/live_replay.json` |
+| Q5 | Motivasyon/senaryo motoru (sezon simülasyonu ile şampiyonluk/Avrupa/düşme olasılığına maç etkisi) | ✅ sınandı: desteklenmedi (+0.00036) | `futbol_lab/scenario.py`, `results/scenario_study.json` |
+| Q6 | Benzer maç motoru: maç içi durumlar, örneklem büyüklüğü ve belirsizlik | ✅ (tahminde canlı modelden zayıf; açıklama amaçlı) | `futbol_lab/similarity.py` |
+| Q7 | Tutarlı sonuç olasılıkları: ilk/ikinci yarı, toplam gol, KG, skor, sonraki gol, gol zamanı, kart | ✅ (tutarlılık testli; yayın kararı §4.1) | `futbol_lab/markets.py`, `results/markets_study.json` |
+| Q8 | Otomatik hata araştırması (veri eksikliği / model yanlılığı / takım karakteri / olağan dışı olay / doğal belirsizlik) + çoklu test denetimi (BH) | ✅ (başarısızlıkların %44'ü doğal belirsizlik; BH sonrası yeni sistematik hipotez yok) | `results/error_research.json` |
 | Q9 | Gölge modellerin genişletilmesi ve aynı maçlarda karşılaştırma | 🟡 (Süper Lig ve ikinci liglerde v8 gölge) | |
-| Q10 | Arayüz: araştırma ekranları (canlı test, oyuncu, karakter, senaryo, sonuç olasılıkları, hata analizi) | ⬜ | |
+| Q10 | Arayüz: araştırma ekranları (canlı test, oyuncu, karakter, senaryo, sonuç olasılıkları, hata analizi) | ✅ (Araştırma Merkezi → Araştırma çalışmaları) | |
 
 Kural: canlı sistem gerçek zamanlı veri akışı olmadan "tamamlandı" sayılmaz; yalnızca yeniden oynatma testleri yapılabilir.
+
+## 9. Aşama 4 iş kuyruğu (hazır bülten deneyimi)
+
+| # | İş | Durum |
+|---|---|---|
+| B1 | Seçenek türü doğrulaması (21 lig) | ✅ |
+| B2 | Otomatik bülten + kayıt + değerlendirme (`research/bulletin_run.py`, her 3 saatte) | ✅ |
+| B3 | Yeni menü ve ekranlar | ✅ |
+| B4 | Toplam gol/KG için λ toplam düzeyi kalibrasyonu (aday; geliştirmede sınanacak) | ⬜ |
+| B5 | Korner/kart modelleri (hakem etkisi, dağılım) | ⬜ |
+| B6 | Canlı veri kaynağı | ⏳ kullanıcı kararı (anahtar + ağ izni) |
+| B7 | Ek ligler (new_league) için yalnızca 1X2 doğrulaması | ⬜ |

@@ -1,0 +1,45 @@
+import numpy as np
+
+from futbol_lab.bulletin import build_selections, coupons, settle
+
+
+def _m(mid, p_home=0.6, suff="yüksek"):
+    stats = {"elo_ev": 1600, "elo_dep": 1500, "λ_ev": 1.6, "λ_dep": 1.0, "son5_puan_ev": 10, "son5_puan_dep": 5, "son10_attığı_ev": 1.8,
+             "son10_yediği_ev": 0.9, "son10_attığı_dep": 1.1, "son10_yediği_dep": 1.4, "son10_2.5üst_ev": 0.6, "son10_2.5üst_dep": 0.5,
+             "son10_kg_ev": 0.5, "son10_kg_dep": 0.5, "iç_saha_son5_puan_ev": 12, "dış_saha_son5_puan_dep": 4, "isabetli_şut_payı_ev": 0.55,
+             "isabetli_şut_payı_dep": 0.45, "lig_maç_başı_gol(bu sezon)": 2.7, "ilk_yarı_gol_payı(lig)": 0.44, "korner_beklentisi": 10.0,
+             "kart_beklentisi": 4.0, "v1": [0.6, 0.25, 0.15], "v5": [0.58, 0.25, 0.17], "v1_v5_ayrılığı": 0.02}
+    return {"match_id": mid, "lig": "Test", "lig_sürümü": "v1", "lig_sürüm_durumu": "sınanmadı", "başlama": "2030-01-01 15:00", "ev": "A" + mid, "deplasman": "B" + mid,
+            "veri_yeterliliği": suff, "sezon_maçı(ev,dep)": [10, 10], "olasılıklar": {"MS 1": p_home, "MS X": 0.25, "MS 2": 0.75 - p_home, "KG Var": 0.5},
+            "duyarlılık": {"KG Var": 0.01}, "ayrılık": 0.02, "istatistikler": stats}
+
+
+VAL = {"türler": {"MS 1": {"durum": "doğrulandı"}, "MS X": {"durum": "doğrulandı"}, "MS 2": {"durum": "doğrulandı"}, "KG Var": {"durum": "doğrulanmadı"}}}
+
+
+def test_unvalidated_types_are_hidden():
+    sels, hidden = build_selections([_m("X1")], VAL, {}, "2030-01-01T00:00:00+00:00")
+    assert "KG Var" in hidden["doğrulanmayan_türler"] and all(s["seçenek"] != "KG Var" for s in sels)
+    assert sels == sorted(sels, key=lambda s: -s["olasılık"])
+    assert all(s["gerekçeler"] for s in sels)
+
+
+def test_coupon_requires_real_odds_and_meets_minimum():
+    ms = [_m(f"M{i}", 0.55 + 0.02 * i) for i in range(6)]
+    odds = {m["match_id"]: {"MS 1": round(1 / m["olasılıklar"]["MS 1"] * 0.95, 2), "_p": {"MS 1": m["olasılıklar"]["MS 1"]}, "_kaynak": "test"} for m in ms}
+    sels, _ = build_selections(ms, VAL, odds, "t")
+    cs = coupons(sels, targets=(3.0, 1000.0))
+    ok = cs[0]
+    assert ok["durum"] == "üretildi" and ok["toplam_oran"] >= 3.0
+    assert len({l["match_id"] for l in ok["ayaklar"]}) == len(ok["ayaklar"])
+    assert abs(ok["birleşik_olasılık"] - np.prod([l["olasılık"] for l in ok["ayaklar"]])) < 1e-3
+    assert cs[1]["durum"] == "üretilemedi"  # hedef için oran uydurulmaz
+    assert all(s["piyasa_oranı"] is None for s in sels if s["seçenek"] != "MS 1")
+
+
+def test_settle():
+    r = {"home_goals": 2, "away_goals": 1, "ht_home_goals": 0, "ht_away_goals": 1, "home_corners": 6, "away_corners": 5, "home_yellow": 2, "away_yellow": 1}
+    assert settle("MS 1", r) == 1 and settle("ÇŞ X2", r) == 0 and settle("2,5 Üst", r) == 1 and settle("3,5 Üst", r) == 0
+    assert settle("İY 2", r) == 1 and settle("2Y 1,5 Üst", r) == 1 and settle("KG Var", r) == 1
+    assert settle("Korner 10,5 Üst", r) == 1 and settle("Kart 3,5 Alt", r) == 1 and settle("Dep 1,5 Üst", r) == 0
+    assert settle("MS 1", {"home_goals": float("nan"), "away_goals": 1}) is None

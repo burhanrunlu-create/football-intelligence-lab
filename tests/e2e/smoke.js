@@ -15,9 +15,34 @@ const fail = (m) => { console.error("BAŞARISIZ:", m); process.exit(1); };
   p.on("pageerror", (e) => errs.push(e.message));
   // Sitenin kendi dosyalarındaki yükleme hataları başarısızlıktır. İleriye dönük günlük
   // (prospective-log dalı) dış bir kaynaktır; henüz yoksa uygulama bunu zaten gösterir.
-  p.on("response", (r) => { if (r.status() >= 400 && !r.url().includes("/prospective-log/")) errs.push(`${r.status()} ${r.url()}`); });
+  p.on("response", (r) => { if (r.status() >= 400 && !r.url().includes("/prospective-log/") && !r.url().includes("/test-log/")) errs.push(`${r.status()} ${r.url()}`); });
   p.on("console", (m) => { if (m.type() === "error" && !m.text().startsWith("Failed to load resource")) errs.push(m.text()); });
-  await p.goto(URL);
+  // 1) Hazır sonuç ekranları (test günlüğü: tests/e2e/log_fixture → _site/test-log/)
+  await p.goto(URL + "?log=test-log/");
+  await p.waitForFunction(() => document.querySelectorAll("#homeTop .sel").length > 0 || /henüz|bulunamadı/.test(document.getElementById("homeTop").textContent), null, { timeout: 30000 });
+  if (!(await p.locator("#homeTop .sel").count())) fail("Ana sayfada seçenek yok: " + (await p.textContent("#homeTop")).slice(0, 200));
+  if (!/Son güncelleme/.test(await p.textContent("#homeHead"))) fail("Güncelleme zamanı gösterilmiyor");
+  if (!(await p.locator("#homeCoupons .sel").count())) fail("Kupon bölümü boş");
+  await p.click("#tabs button[data-view=bulten]");
+  await p.waitForFunction(() => document.querySelectorAll("#bList .sel").length > 0, null, { timeout: 15000 }).catch(() => {});
+  const nAll = await p.locator("#bList .sel").count();
+  if (!nAll) fail("Bülten listesi boş");
+  await p.fill("#fMin", "90"); await p.dispatchEvent("#fMin", "input");
+  if ((await p.locator("#bList .sel").count()) > nAll) fail("Olasılık filtresi çalışmıyor");
+  for (const [v, el] of [["kupon", "#cList"], ["canli", "#liveStatus"], ["performans", "#pOut"], ["ayarlar", "#setOut"]]) {
+    await p.click(`#tabs button[data-view=${v}]`);
+    await p.waitForFunction((sel) => document.querySelector(sel).textContent.length > 40 && !/Yükleniyor/.test(document.querySelector(sel).textContent), el, { timeout: 15000 }).catch(() => {});
+    const t = await p.textContent(el);
+    if (t.length < 40) fail(`${v} ekranı boş`);
+  }
+  if (!/kaynak yok/.test(await p.textContent("#liveStatus").catch(() => ""))) {
+    await p.click("#tabs button[data-view=canli]");
+    if (!/kaynak yok/.test(await p.textContent("#liveStatus"))) fail("Canlı veri durumu açıkça belirtilmiyor");
+  }
+
+  // 2) Araştırma Merkezi: Python (Pyodide) yalnızca burada yüklenir
+  await p.click("#tabs button[data-view=ayarlar]");
+  await p.click("#rcNav button[data-view=analiz]");
   await p.waitForFunction(() => /^(Hazır|Başlatılamadı)/.test(document.getElementById("status").textContent), null, { timeout: 240000 });
   const st = await p.textContent("#status");
   if (!st.startsWith("Hazır")) fail("Python ortamı başlatılamadı: " + st);
@@ -39,7 +64,7 @@ const fail = (m) => { console.error("BAŞARISIZ:", m); process.exit(1); };
   if (!/v8/.test(pred) || !/v1/.test(pred)) fail("Lig bazında sürüm seçimi görünmüyor: " + pred.slice(0, 300));
 
   // Maç analizi ekranı
-  await p.click("#tabs button[data-view=mac]");
+  await p.click("#rcNav button[data-view=mac]");
   if (!(await p.locator("#matchSel option").count())) fail("Maç listesi boş");
   await p.click("#runMatch");
   await p.waitForFunction(() => /Maç öncesi özellikler|Hata|engellendi/.test(document.getElementById("matchOut").textContent), null, { timeout: 180000 });
@@ -53,7 +78,7 @@ const fail = (m) => { console.error("BAŞARISIZ:", m); process.exit(1); };
 
   // Bilgi ekranları
   for (const [view, el, minRows] of [["modeller", "#modelOut", 5], ["kor", "#lockOut", 4], ["kapsam", "#covOut", 20], ["hipotez", "#hypOut", 20], ["arastirma", "#resOut", 30], ["durum", "#statusOut", 5]]) {
-    await p.click(`#tabs button[data-view=${view}]`);
+    await p.click(`#rcNav button[data-view=${view}]`);
     await p.waitForFunction((sel) => document.querySelectorAll(sel + " tbody tr").length > 0, el, { timeout: 30000 }).catch(() => {});
     const n = await p.locator(el + " tbody tr").count();
     if (n < minRows) fail(`${view} ekranı boş (${n} satır)`);

@@ -103,3 +103,30 @@ def consistency_errors(j: dict) -> dict:
         "toplam_gol_toplam": abs(j["toplam_gol"].sum() - 1),
         "üst_2.5_skor": abs(j["üst"]["2.5"] - sum(ft[i, k] for i in range(G) for k in range(G) if i + k >= 3)),
     }
+
+
+def dixon_coles(lam_h: float, lam_a: float, rho: float, n: int = G) -> np.ndarray:
+    """Dixon–Coles (1997) düşük skor düzeltmesi: 0-0, 1-0, 0-1, 1-1 hücreleri ρ ile düzeltilir, yeniden ölçeklenir."""
+    M = _outer(lam_h, lam_a)[:n, :n].copy()
+    M[0, 0] *= 1 - lam_h * lam_a * rho
+    M[0, 1] *= 1 + lam_h * rho
+    M[1, 0] *= 1 + lam_a * rho
+    M[1, 1] *= 1 - rho
+    M = np.clip(M, 0, None)
+    return M / M.sum()
+
+
+def fit_rho(lams, scores, grid=np.linspace(-0.2, 0.2, 41)) -> float:
+    """ρ'yu yalnızca eğitim maçlarında olabilirlikle seçer."""
+    best, br = -np.inf, 0.0
+    for rho in grid:
+        llk = 0.0
+        for (lh, la), (h, a) in zip(lams, scores):
+            if h <= 1 and a <= 1:
+                adj = {(0, 0): 1 - lh * la * rho, (0, 1): 1 + lh * rho, (1, 0): 1 + la * rho, (1, 1): 1 - rho}[(h, a)]
+                llk += np.log(max(adj, 1e-9))
+            # normalizasyon terimi: düzeltilmiş dağılımın toplamı
+            llk -= np.log(1 - lh * la * rho * np.exp(-lh - la) + lh * rho * np.exp(-lh - la) * la + la * rho * np.exp(-lh - la) * lh - rho * lh * la * np.exp(-lh - la))
+        if llk > best:
+            best, br = llk, float(rho)
+    return br

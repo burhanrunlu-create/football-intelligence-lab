@@ -1,4 +1,4 @@
-name: İleriye dönük tahmin günlüğü
+name: İleriye dönük tahmin günlüğü ve günün bülteni
 
 # Günde iki kez (kaynak hafta sonu fikstürünü cuma, hafta içini salı öğleden sonra yayınlar;
 # akşam çalıştırması ertesi günün maçlarını yakalar), altı ligde yaklaşan maçlar için yürürlükteki sürümün tahminini gerçek
@@ -7,8 +7,8 @@ name: İleriye dönük tahmin günlüğü
 
 on:
   schedule:
-    - cron: "17 5 * * *"
-    - cron: "17 17 * * *"
+    # Her 3 saatte bir: bülten (seçenekler, kombinasyonlar, skor tahminleri) yenilenir, sonuçlananlar değerlendirilir.
+    - cron: "17 */3 * * *"
   workflow_dispatch:
 
 permissions:
@@ -29,6 +29,12 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install numpy pandas
+      - name: Geçmiş sezon dosyaları önbelleği
+        uses: actions/cache@v4
+        with:
+          path: data/raw
+          key: football-data-${{ github.run_id }}
+          restore-keys: football-data-
       - name: Günlük dalını hazırla
         run: |
           set -euo pipefail
@@ -45,6 +51,11 @@ jobs:
         env:
           LOG_DIR: log
         run: python research/forward_t1.py
+      - name: Günün bülteni, kayıt ve değerlendirme
+        env:
+          LOG_DIR: log
+          CACHE_DIR: data/raw
+        run: python research/bulletin_run.py
       - name: Günlüğü gönder
         run: |
           set -euo pipefail

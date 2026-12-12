@@ -1,7 +1,7 @@
 // Python kodu (futbol_lab) tarayıcıda Pyodide ile çalışır. Kurulum gerekmez.
 const params = new URLSearchParams(location.search);
 const PYODIDE_BASE = params.get("pyodide") || "https://cdn.jsdelivr.net/pyodide/v0.27.2/full/";
-const MODULES = ["__init__", "schema", "validation", "gate", "features", "dynamics", "inplay", "similarity", "forward_eval", "scenario", "markets", "model", "evaluation",
+const MODULES = ["__init__", "schema", "validation", "gate", "features", "dynamics", "inplay", "similarity", "forward_eval", "scenario", "markets", "bulletin", "model", "evaluation",
                  "anomaly", "synthetic", "pipeline", "poisson", "versions", "web_api", "sources/__init__", "sources/football_data"];
 const REG_KEY = "futbol_lab_lockbox_registry";
 const $ = (id) => document.getElementById(id);
@@ -238,16 +238,25 @@ async function getJSON(path) {
 function ciText(x) { return x ? `${x["fark"] >= 0 ? "+" : ""}${x["fark"]} [${x["aralık"][0]}; ${x["aralık"][1]}]` : "–"; }
 function ciClass(x) { return !x ? "" : x["aralık"][1] < 0 ? "ok" : x["aralık"][0] > 0 ? "bad" : "warn"; }
 
+const MAIN_VIEWS = ["anasayfa", "bulten", "kupon", "canli", "performans", "ayarlar"];
+const RC_VIEWS = ["analiz", "mac", "modeller", "kor", "kalite", "kapsam", "hipotez", "arastirma", "durum"];
+let booting = null;
 function showView(v) {
+  if (![...MAIN_VIEWS, ...RC_VIEWS].includes(v)) v = "anasayfa";
   document.querySelectorAll(".view").forEach((el) => (el.hidden = el.id !== "view-" + v));
-  document.querySelectorAll("#tabs button").forEach((b) => b.classList.toggle("on", b.dataset.view === v));
+  const rc = RC_VIEWS.includes(v);
+  $("rcNav").hidden = !(rc || v === "ayarlar");
+  document.querySelectorAll("#tabs button").forEach((b) => b.classList.toggle("on", b.dataset.view === v || (rc && b.dataset.view === "ayarlar")));
+  document.querySelectorAll("#rcNav button").forEach((b) => b.classList.toggle("on", b.dataset.view === v));
+  if ((v === "analiz" || v === "mac") && !booting) booting = boot().catch((e) => setStatus("Başlatılamadı: " + e.message));
   if (loaded[v]) return;
   loaded[v] = true;
-  const r = { arastirma: renderResearch, kor: renderLockboxes, modeller: renderModels, kapsam: renderCoverage, hipotez: renderHypotheses, kalite: renderQuality, durum: renderStatus }[v];
+  const r = { anasayfa: renderHome, bulten: renderBulletin, kupon: renderCoupons, canli: renderLive, performans: renderPerformance, ayarlar: renderSettings,
+    arastirma: renderResearch, kor: renderLockboxes, modeller: renderModels, kapsam: renderCoverage, hipotez: renderHypotheses, kalite: renderQuality, durum: renderStatus }[v];
   if (r) r().catch((e) => { loaded[v] = false; console.warn(e); });
   if (v === "kor") loadForward();
 }
-document.querySelectorAll("#tabs button").forEach((b) => b.addEventListener("click", () => { showView(b.dataset.view); history.replaceState(null, "", "#" + b.dataset.view); }));
+document.querySelectorAll("#tabs button, #rcNav button").forEach((b) => b.addEventListener("click", () => { showView(b.dataset.view); history.replaceState(null, "", "#" + b.dataset.view); }));
 
 async function renderModels() {
   const d = await getJSON("results/model_diagnostics.json");
@@ -405,8 +414,6 @@ $("runLive").addEventListener("click", async () => {
   } catch (e) { $("liveOut").innerHTML = "<p class='bad'>Hata: " + esc(e.message) + "</p>"; }
 });
 
-showView((location.hash || "#analiz").slice(1) in { analiz: 1, mac: 1, arastirma: 1, modeller: 1, kor: 1, kalite: 1, kapsam: 1, hipotez: 1, durum: 1 } ? (location.hash || "#analiz").slice(1) : "analiz");
-boot().catch((e) => setStatus("Başlatılamadı: " + e.message));
 
 let liveBank = null;
 function flat(o, pre = "", out = []) {
@@ -443,3 +450,4 @@ async function renderResearch() {
   }
   $("resOut").innerHTML = h;
 }
+showView((location.hash || "#anasayfa").slice(1));

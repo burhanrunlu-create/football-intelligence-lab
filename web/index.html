@@ -33,30 +33,100 @@
   nav.tabs { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 18px; position:sticky; top:0; background:var(--bg); padding:8px 0; z-index:5; border-bottom:1px solid var(--line); }
   nav.tabs button { border-radius:99px; padding:5px 12px; font-size:13.5px; }
   nav.tabs button.on { background:var(--ink); color:var(--bg); border-color:var(--ink); }
-  .view[hidden] { display:none; }
+  .view[hidden], nav[hidden] { display:none; }
   .bar { display:inline-block; height:10px; background:var(--ink); opacity:.75; border-radius:2px; vertical-align:middle; }
   .md table { margin:8px 0 16px; } .md h1 { font-size:19px; } .md h2 { font-size:16px; margin-top:20px; }
+  nav.sub2 { top:46px; border-bottom:1px dashed var(--line); }
+  nav.sub2 .tag { align-self:center; }
+  .filters { display:flex; flex-wrap:wrap; gap:10px; margin:0 0 14px; }
+  select { font:inherit; padding:6px 8px; border-radius:7px; border:1px solid var(--line); background:var(--card); color:var(--ink); }
+  .sel { border:1px solid var(--line); border-radius:10px; padding:10px 12px; margin:0 0 10px; }
+  .sel .h { display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+  .sel .p { font-size:22px; font-weight:700; }
+  .sel ul { margin:6px 0 0 18px; padding:0; font-size:13.5px; }
+  .muted { color:var(--muted); font-size:13px; }
+  .scorebox { display:inline-block; border:1px solid var(--line); border-radius:8px; padding:4px 8px; margin:2px 4px 2px 0; font-variant-numeric:tabular-nums; }
+  @media (max-width:600px) { main { padding:12px 10px 48px; } nav.tabs button { font-size:12.5px; padding:4px 9px; } .sel .p { font-size:19px; } }
   .tag { font-size:12px; padding:1px 7px; border-radius:99px; border:1px solid var(--line); color:var(--muted); white-space:nowrap; }
 </style>
 </head>
 <body>
 <main>
-  <h1>Futbol Analiz Laboratuvarı</h1>
-  <p class="sub">Veri kalitesi denetimi, maç öncesi bilgi zamanlaması, tahmin ve model sürümü karşılaştırması. Tüm hesaplama bu tarayıcıda yapılır; veriniz hiçbir sunucuya gönderilmez.</p>
-
-  <nav class="tabs" id="tabs">
-    <button data-view="analiz" class="on">Veri ve tahmin</button>
-    <button data-view="mac">Maç analizi</button>
+  <header class="top">
+    <h1>Futbol Analiz Laboratuvarı</h1>
+    <p class="sub" id="topInfo">İstatistiksel araştırma ve parasız simülasyon. Kesin sonuç veya garanti sunulmaz.</p>
+  </header>
+  <nav class="tabs main" id="tabs">
+    <button data-view="anasayfa" class="on">Ana Sayfa</button>
+    <button data-view="bulten">Günün Bülteni</button>
+    <button data-view="kupon">Simülasyon Kuponları</button>
+    <button data-view="canli">Canlı Analiz</button>
+    <button data-view="performans">Geçmiş Performans</button>
+    <button data-view="ayarlar">Ayarlar</button>
+  </nav>
+  <nav class="tabs sub2" id="rcNav" hidden>
+    <span class="tag">Araştırma Merkezi</span>
+    <button data-view="analiz">Veri yükle ve sına</button>
+    <button data-view="mac">Maç analizi ve canlı hesaplayıcı</button>
     <button data-view="modeller">Model karşılaştırma</button>
     <button data-view="kor">Kör test geçmişi</button>
     <button data-view="kalite">Veri kalitesi</button>
     <button data-view="kapsam">Veri kapsamı</button>
-    <button data-view="hipotez">Araştırma hipotezleri</button>
+    <button data-view="hipotez">Hipotezler</button>
     <button data-view="arastirma">Araştırma çalışmaları</button>
     <button data-view="durum">Gelişim durumu</button>
   </nav>
 
-  <div class="view" id="view-analiz">
+  <div class="view" id="view-anasayfa">
+    <section class="card"><div id="homeHead" class="sub">Bülten yükleniyor…</div><div id="homeStats" class="grid"></div></section>
+    <section class="card"><h2>Günün en olası sonuçları</h2><div id="homeTop" class="sub">Yükleniyor…</div></section>
+    <section class="card"><h2>Günün skor tahminleri</h2>
+      <p class="sub">Skor tahmini doğası gereği çok belirsizdir: en olası skor bile genellikle %10–15 olasılıklıdır. En fazla 5 maç; yalnızca verisi yeterli ve modelleri uyumlu maçlar gösterilir.</p>
+      <div id="homeScores" class="sub">Yükleniyor…</div></section>
+    <section class="card"><h2>Simülasyon kuponları</h2><div id="homeCoupons" class="sub">Yükleniyor…</div></section>
+  </div>
+
+  <div class="view" id="view-bulten" hidden>
+    <section class="card">
+      <h2>Günün bülteni</h2>
+      <div id="bInfo" class="sub"></div>
+      <div class="filters">
+        <label>En düşük olasılık <input id="fMin" type="range" min="50" max="99" value="60"><span id="fMinV">%60</span></label>
+        <label>Lig <select id="fLig"><option value="">Tümü</option></select></label>
+        <label>Gün <select id="fGun"><option value="">Tümü</option></select></label>
+        <label>Sonuç türü <select id="fTur"><option value="">Tümü</option></select></label>
+        <label>Veri yeterliliği <select id="fVeri"><option value="">Tümü</option><option value="yüksek">Yüksek</option><option value="orta">Orta ve üstü</option></select></label>
+        <label>Belirsizlik <select id="fBel"><option value="">Tümü</option><option value="düşük">Düşük</option><option value="orta">Orta ve altı</option></select></label>
+        <label>Durum <select id="fDurum"><option value="">Başlamamış</option><option value="canli" disabled>Devam eden (canlı kaynak yok)</option></select></label>
+        <label>Sıralama <select id="fSira"><option value="p">Olasılık</option><option value="saat">Başlama saati</option></select></label>
+      </div>
+      <div id="bList"></div>
+    </section>
+    <section class="card"><details><summary>Olasılığı gösterilmeyen sonuç türleri</summary><div id="bHidden" class="sub"></div></details></section>
+  </div>
+
+  <div class="view" id="view-kupon" hidden>
+    <section class="card"><h2>Simülasyon kuponları</h2>
+      <p class="sub">Parasal işlem içermez; yalnızca araştırma ve geçmiş performans karşılaştırması için kaydedilir. Kategoriler en düşük toplam oran sınırıdır (3, 5, 15). Yalnızca gerçek piyasa oranı olan, doğrulanmış ve model ile piyasanın ayrışmadığı seçenekler kullanılır; hedefe bu şartlarla ulaşılamazsa kombinasyon üretilmez.</p>
+      <div id="cList" class="sub">Yükleniyor…</div></section>
+  </div>
+
+  <div class="view" id="view-canli" hidden>
+    <section class="card"><h2>Canlı analiz</h2><div id="liveStatus" class="sub">Yükleniyor…</div></section>
+  </div>
+
+  <div class="view" id="view-performans" hidden>
+    <section class="card"><h2>Geçmiş performans</h2><div id="pOut" class="sub">Yükleniyor…</div></section>
+  </div>
+
+  <div class="view" id="view-ayarlar" hidden>
+    <section class="card"><h2>Ayarlar</h2><div id="setOut" class="sub"></div></section>
+    <section class="card"><h2>Araştırma Merkezi</h2>
+      <p class="sub">Arka planda çalışan bütün modeller, testler ve araştırmalar. Bu ekranların hiçbiri günlük kullanım için gerekli değildir.</p>
+      <div class="grid" id="rcLinks"></div></section>
+  </div>
+
+  <div class="view" id="view-analiz" hidden>
   <section class="card">
     <h2>1. Veri</h2>
     <div class="row">
@@ -148,6 +218,7 @@
     </section>
   </div>
 </main>
+<script src="home.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
