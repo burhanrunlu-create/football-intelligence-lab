@@ -32,6 +32,12 @@ LEAGUE_NAMES = {"T1": "Süper Lig", "E0": "Premier League", "SP1": "La Liga", "I
                 "E1": "Championship", "SP2": "La Liga 2", "I2": "Serie B", "D2": "2. Bundesliga", "F2": "Ligue 2"}
 
 
+MATCH_STATS = {"ht_home_goals": "HTHG", "ht_away_goals": "HTAG", "home_shots": "HS", "away_shots": "AS",
+               "home_sot": "HST", "away_sot": "AST", "home_corners": "HC", "away_corners": "AC",
+               "home_fouls": "HF", "away_fouls": "AF", "home_yellow": "HY", "away_yellow": "AY",
+               "home_red": "HR", "away_red": "AR"}
+
+
 def _pick(df: pd.DataFrame, sets) -> tuple | None:
     for s in sets:
         if all(c in df.columns for c in s):
@@ -80,6 +86,10 @@ def convert(csv_text: str, season: str, source_name: str = "football-data.co.uk"
     c = _pick(raw, CLOSE_SETS)
     for dst, src in zip(["close_home", "close_draw", "close_away"], c or (None,) * 3):
         out[dst] = pd.to_numeric(raw[src], errors="coerce") if src else pd.NA
+    # Maç SONRASI istatistikler: yalnızca geçmiş maçlardan türetilen özelliklerde kullanılabilir,
+    # aynı maçın tahmininde asla (sızıntı). Kaynakta yoksa boş kalır.
+    for dst, src in MATCH_STATS.items():
+        out[dst] = pd.to_numeric(raw[src], errors="coerce") if src in raw.columns else float("nan")
     out["match_status"], out["match_status_basis"] = _infer_status(out)
     out["source"] = source_name
     return out

@@ -1,7 +1,7 @@
 // Python kodu (futbol_lab) tarayıcıda Pyodide ile çalışır. Kurulum gerekmez.
 const params = new URLSearchParams(location.search);
 const PYODIDE_BASE = params.get("pyodide") || "https://cdn.jsdelivr.net/pyodide/v0.27.2/full/";
-const MODULES = ["__init__", "schema", "validation", "gate", "features", "model", "evaluation",
+const MODULES = ["__init__", "schema", "validation", "gate", "features", "dynamics", "model", "evaluation",
                  "anomaly", "synthetic", "pipeline", "poisson", "versions", "web_api", "sources/__init__", "sources/football_data"];
 const REG_KEY = "futbol_lab_lockbox_registry";
 const $ = (id) => document.getElementById(id);

@@ -1,0 +1,1888 @@
+{
+ "yöntem": "Dinamik hipotezlerin GELİŞTİRME verisinde sınanması (mühürlü veri `devdata.development` ile dışlanır).\n\nYöntem: her özellik grubu için \"v1 (güç farkı) + grup\" lojistik modeli, yalnızca güç farkı\nkullanan v1 ile aynı maçlarda karşılaştırılır. Sezon sezon ileriye doğru: test sezonu S için\nmodel yalnızca S'den önceki geliştirme sezonlarıyla kurulur. Fark = yeni − v1 (negatif = iyi),\n%90 aralık hafta bloklu bootstrap. Ayrıca koşullara göre (sezon başı/sonu, dengeli/dengesiz\nmaç, lig) aynı fark raporlanır. Bu bir keşif çalışmasıdır: sonuç yürürlükteki sürümü\ndeğiştirmez; umut veren gruplar ancak ön kayıt + mühürlü setle sınanabilir.",
+ "test_maçı": 13154,
+ "test_sezonları": [
+  "2019/2020",
+  "2020/2021",
+  "2021/2022",
+  "2022/2023",
+  "2023/2024",
+  "2024/2025",
+  "2025/2026"
+ ],
+ "v1_rps": 0.20206,
+ "gruplar": {
+  "form_3": {
+   "özellikler": [
+    "elo_diff",
+    "pts_3_diff",
+    "gd_3_diff"
+   ],
+   "rps": {
+    "fark": -0.00019,
+    "aralık": [
+     -0.0004,
+     1e-05
+    ]
+   },
+   "log_loss": {
+    "fark": -0.0005,
+    "aralık": [
+     -0.00119,
+     0.00017
+    ]
+   },
+   "koşullar": {
+    "sezon_başı": {
+     "maç": 2814,
+     "fark": 0.0003,
+     "aralık": [
+      -0.0002,
+      0.0008
+     ]
+    },
+    "sezon_sonu": {
+     "maç": 2313,
+     "fark": -0.00023,
+     "aralık": [
+      -0.00067,
+      0.00018
+     ]
+    },
+    "dengeli_maç": {
+     "maç": 3755,
+     "fark": -0.00044,
+     "aralık": [
+      -0.00085,
+      -1e-05
+     ]
+    },
+    "favorili_maç": {
+     "maç": 4756,
+     "fark": -0.0001,
+     "aralık": [
+      -0.00037,
+      0.00019
+     ]
+    },
+    "lig:Süper Lig": {
+     "maç": 2447,
+     "fark": -0.00014,
+     "aralık": [
+      -0.00064,
+      0.00036
+     ]
+    },
+    "lig:Premier League": {
+     "maç": 2280,
+     "fark": -0.0002,
+     "aralık": [
+      -0.00079,
+      0.00031
+     ]
+    },
+    "lig:La Liga": {
+     "maç": 2280,
+     "fark": -6e-05,
+     "aralık": [
+      -0.00052,
+      0.00041
+     ]
+    },
+    "lig:Serie A": {
+     "maç": 2280,
+     "fark": -0.00026,
+     "aralık": [
+      -0.00073,
+      0.00023
+     ]
+    },
+    "lig:Bundesliga": {
+     "maç": 1836,
+     "fark": -0.00044,
+     "aralık": [
+      -0.00111,
+      0.00022
+     ]
+    },
+    "lig:Ligue 1": {
+     "maç": 2031,
+     "fark": -0.0001,
+     "aralık": [
+      -0.00067,
+      0.00047
+     ]
+    }
+   }
+  },
+  "form_5": {
+   "özellikler": [
+    "elo_diff",
+    "pts_5_diff",
+    "gd_5_diff"
+   ],
+   "rps": {
+    "fark": -9e-05,
+    "aralık": [
+     -0.00037,
+     0.00017
+    ]
+   },
+   "log_loss": {
+    "fark": -0.00032,
+    "aralık": [
+     -0.00119,
+     0.00053
+    ]
+   },
+   "koşullar": {
+    "sezon_başı": {
+     "maç": 2814,
+     "fark": 0.00087,
+     "aralık": [
+      0.00017,
+      0.00163
+     ]
+    },
+    "sezon_sonu": {
+     "maç": 2313,
+     "fark": -0.00039,
+     "aralık": [
+      -0.00102,
+      0.00026
+     ]
+    },
+    "dengeli_maç": {
+     "maç": 3755,
+     "fark": -0.00015,
+     "aralık": [
+      -0.00075,
+      0.00047
+     ]
+    },
+    "favorili_maç": {
+     "maç": 4756,
+     "fark": -0.00014,
+     "aralık": [
+      -0.00048,
+      0.00023
+     ]
+    },
+    "lig:Süper Lig": {
+     "maç": 2447,
+     "fark": -0.0005,
+     "aralık": [
+      -0.00112,
+      0.00014
+     ]
+    },
+    "lig:Premier League": {
+     "maç": 2280,
+     "fark": -4e-05,
+     "aralık": [
+      -0.00079,
+      0.00069
+     ]
+    },
+    "lig:La Liga": {
+     "maç": 2280,
+     "fark": 0.00031,
+     "aralık": [
+      -0.00026,
+      0.00088
+     ]
+    },
+    "lig:Serie A": {
+     "maç": 2280,
+     "fark": -0.00032,
+     "aralık": [
+      -0.00099,
+      0.00032
+     ]
+    },
+    "lig:Bundesliga": {
+     "maç": 1836,
+     "fark": -0.00024,
+     "aralık": [
+      -0.00112,
+      0.00059
+     ]
+    },
+    "lig:Ligue 1": {
+     "maç": 2031,
+     "fark": 0.00028,
+     "aralık": [
+      -0.00045,
+      0.00101
+     ]
+    }
+   }
+  },
+  "form_10": {
+   "özellikler": [
+    "elo_diff",
+    "pts_10_diff",
+    "gd_10_diff"
+   ],
+   "rps": {
+    "fark": -6e-05,
+    "aralık": [
+     -0.00035,
+     0.00023
+    ]
+   },
+   "log_loss": {
+    "fark": -0.00013,
+    "aralık": [
+     -0.00102,
+     0.00078
+    ]
+   },
+   "koşullar": {
+    "sezon_başı": {
+     "maç": 2814,
+     "fark": 0.00068,
+     "aralık": [
+      1e-05,
+      0.00141
+     ]
+    },
+    "sezon_sonu": {
+     "maç": 2313,
+     "fark": -0.00082,
+     "aralık": [
+      -0.00136,
+      -0.00026
+     ]
+    },
+    "dengeli_maç": {
+     "maç": 3755,
+     "fark": 0.00022,
+     "aralık": [
+      -0.00042,
+      0.00087
+     ]
+    },
+    "favorili_maç": {
+     "maç": 4756,
+     "fark": 0.0,
+     "aralık": [
+      -0.00037,
+      0.00038
+     ]
+    },
+    "lig:Süper Lig": {
+     "maç": 2447,
+     "fark": -5e-05,
+     "aralık": [
+      -0.00072,
+      0.00062
+     ]
+    },
+    "lig:Premier League": {
+     "maç": 2280,
+     "fark": -0.00032,
+     "aralık": [
+      -0.00103,
+      0.00038
+     ]
+    },
+    "lig:La Liga": {
+     "maç": 2280,
+     "fark": 0.00053,
+     "aralık": [
+      -9e-05,
+      0.00115
+     ]
+    },
+    "lig:Serie A": {
+     "maç": 2280,
+     "fark": -0.00067,
+     "aralık": [
+      -0.00138,
+      7e-05
+     ]
+    },
+    "lig:Bundesliga": {
+     "maç": 1836,
+     "fark": -6e-05,
+     "aralık": [
+      -0.00088,
+      0.0007
+     ]
+    },
+    "lig:Ligue 1": {
+     "maç": 2031,
+     "fark": 0.00025,
+     "aralık": [
+      -0.00051,
+      0.00101
+     ]
+    }
+   }
+  },
+  "form_20": {
+   "özellikler": [
+    "elo_diff",
+    "pts_20_diff",
+    "gd_20_diff"
+   ],
+   "rps": {
+    "fark": 4e-05,
+    "aralık": [
+     -0.00021,
+     0.0003
+    ]
+   },
+   "log_loss": {
+    "fark": 0.00012,
+    "aralık": [
+     -0.00069,
+     0.00094
+    ]
+   },
+   "koşullar": {
+    "sezon_başı": {
+     "maç": 2814,
+     "fark": 0.00052,
+     "aralık": [
+      -0.00013,
+      0.00117
+     ]
+    },
+    "sezon_sonu": {
+     "maç": 2313,
+     "fark": -0.00035,
+     "aralık": [
+      -0.00087,
+      0.00022
+     ]
+    },
+    "dengeli_maç": {
+     "maç": 3755,
+     "fark": 0.00035,
+     "aralık": [
+      -0.00022,
+      0.00094
+     ]
+    },
+    "favorili_maç": {
+     "maç": 4756,
+     "fark": -7e-05,
+     "aralık": [
+      -0.00046,
+      0.00033
+     ]
+    },
+    "lig:Süper Lig": {
+     "maç": 2447,
+     "fark": 0.00055,
+     "aralık": [
+      -0.00011,
+      0.00126
+     ]
+    },
+    "lig:Premier League": {
+     "maç": 2280,
+     "fark": -0.00035,
+     "aralık": [
+      -0.00099,
+      0.0003
+     ]
+    },
+    "lig:La Liga": {
+     "maç": 2280,
+     "fark": 0.00034,
+     "aralık": [
+      -0.00025,
+      0.00091
+     ]
+    },
+    "lig:Serie A": {
+     "maç": 2280,
+     "fark": -0.00047,
+     "aralık": [
+      -0.00126,
+      0.00028
+     ]
+    },
+    "lig:Bundesliga": {
+     "maç": 1836,
+     "fark": -7e-05,
+     "aralık": [
+      -0.00083,
+      0.00062
+     ]
+    },
+    "lig:Ligue 1": {
+     "maç": 2031,
+     "fark": 0.00022,
+     "aralık": [
+      -0.00045,
+      0.00087
+     ]
+    }
+   }
+  },
+  "düzeltilmiş_form_3": {
+   "özellikler": [
+    "elo_diff",
+    "adj_3_diff"
+   ],
+   "rps": {
+    "fark": -1e-05,
+    "aralık": [
+     -0.00019,
+     0.00016
+    ]
+   },
+   "log_loss": {
+    "fark": -4e-05,
+    "aralık": [
+     -0.00062,
+     0.00049
+    ]
+   },
+   "koşullar": {
+    "sezon_başı": {
+     "maç": 2814,
+     "fark": 0.00036,
+     "aralık": [
+      -3e-05,
+      0.00079
+     ]
+    },
+    "sezon_sonu": {
+     "maç": 2313,
+     "fark": -9e-05,
+     "aralık": [
+      -0.0005,
+      0.00032
+     ]
+    },
+    "dengeli_maç": {
+     "maç": 3755,
+     "fark": -9e-05,
+     "aralık": [
+      -0.00045,
+      0.00027
+     ]
+    },
+    "favorili_maç": {
+     "maç": 4756,
+     "fark": -0.00013,
+     "aralık": [
+      -0.00036,
+      0.00012
+     ]
+    },
+    "lig:Süper Lig": {
+     "maç": 2447,
+     "fark": -0.00017,
+     "aralık": [
+      -0.00059,
+      0.00022
+     ]
+    },
+    "lig:Premier League": {
+     "maç": 2280,
+     "fark": 0.0,
+     "aralık": [
+      -0.00045,
+      0.00041
+     ]
+    },
+    "lig:La Liga": {
+     "maç": 2280,
+     "fark": 0.00024,
+     "aralık": [
+      -0.00013,
+      0.00061
+     ]
+    },
+    "lig:Serie A": {
+     "maç": 2280,
+     "fark": 5e-05,
+     "aralık": [
+      -0.00034,
+      0.00044
+     ]
+    },
+    "lig:Bundesliga": {
+     "maç": 1836,
+     "fark": -0.00022,
+     "aralık": [
+      -0.00074,
+      0.00029
+     ]
+    },
+    "lig:Ligue 1": {
+     "maç": 2031,
+     "fark": -1e-05,
+     "aralık": [
+      -0.00049,
+      0.00047
+     ]
+    }
+   }
+  },
+  "düzeltilmiş_form_5": {
+   "özellikler": [
+    "elo_diff",
+    "adj_5_diff"
+   ],
+   "rps": {
+    "fark": 7e-05,
+    "aralık": [
+     -0.00018,
+     0.00033
+    ]
+   },
+   "log_loss": {
+    "fark": 0.00016,
+    "aralık": [
+     -0.00066,
+     0.00094
+    ]
+   },
+   "koşullar": {
+    "sezon_başı": {
+     "maç": 2814,
+     "fark": 0.00086,
+     "aralık": [
+      0.00023,
+      0.00154
+     ]
+    },
+    "sezon_sonu": {
+     "maç": 2313,
+     "fark": -0.00023,
+     "aralık": [
+      -0.00084,
+      0.0004
+     ]
+    },
+    "dengeli_maç": {
+     "maç": 3755,
+     "fark": 5e-05,
+     "aralık": [
+      -0.0005,
+      0.00064
+     ]
+    },
+    "favorili_maç": {
+     "maç": 4756,
+     "fark": -0.0001,
+     "aralık": [
+      -0.00043,
+      0.00024
+     ]
+    },
+    "lig:Süper Lig": {
+     "maç": 2447,
+     "fark": -0.00052,
+     "aralık": [
+      -0.00111,
+      8e-05
+     ]
+    },
+    "lig:Premier League": {
+     "maç": 2280,
+     "fark": 0.00015,
+     "aralık": [
+      -0.00053,
+      0.00081
+     ]
+    },
+    "lig:La Liga": {
+     "maç": 2280,
+     "fark": 0.00056,
+     "aralık": [
+      6e-05,
+      0.00108
+     ]
+    },
+    "lig:Serie A": {
+     "maç": 2280,
+     "fark": -4e-05,
+     "aralık": [
+      -0.00065,
+      0.00054
+     ]
+    },
+    "lig:Bundesliga": {
+     "maç": 1836,
+     "fark": -8e-05,
+     "aralık": [
+      -0.00084,
+      0.00065
+     ]
+    },
+    "lig:Ligue 1": {
+     "maç": 2031,
+     "fark": 0.00042,
+     "aralık": [
+      -0.00024,
+      0.00109
+     ]
+    }
+   }
+  },
+  "düzeltilmiş_form_10": {
+   "özellikler": [
+    "elo_diff",
+    "adj_10_diff"
+   ],
+   "rps": {
+    "fark": 0.00018,
+    "aralık": [
+     -0.0001,
+     0.00045
+    ]
+   },
+   "log_loss": {
+    "fark": 0.00052,
+    "aralık": [
+     -0.00032,
+     0.00139
+    ]
+   },
+   "koşullar": {
+    "sezon_başı": {
+     "maç": 2814,
+     "fark": 0.00088,
+     "aralık": [
+      0.0003,
+      0.00151
+     ]
+    },
+    "sezon_sonu": {
+     "maç": 2313,
+     "fark": -0.0005,
+     "aralık": [
+      -0.00108,
+      0.00011
+     ]
+    },
+    "dengeli_maç": {
+     "maç": 3755,
+     "fark": 0.00043,
+     "aralık": [
+      -0.00014,
+      0.00103
+     ]
+    },
+    "favorili_maç": {
+     "maç": 4756,
+     "fark": 8e-05,
+     "aralık": [
+      -0.00028,
+      0.00044
+     ]
+    },
+    "lig:Süper Lig": {
+     "maç": 2447,
+     "fark": -0.00015,
+     "aralık": [
+      -0.00074,
+      0.00046
+     ]
+    },
+    "lig:Premier League": {
+     "maç": 2280,
+     "fark": -9e-05,
+     "aralık": [
+      -0.00074,
+      0.00057
+     ]
+    },
+    "lig:La Liga": {
+     "maç": 2280,
+     "fark": 0.00088,
+     "aralık": [
+      0.00032,
+      0.00143
+     ]
+    },
+    "lig:Serie A": {
+     "maç": 2280,
+     "fark": -0.00012,
+     "aralık": [
+      -0.00078,
+      0.00056
+     ]
+    },
+    "lig:Bundesliga": {
+     "maç": 1836,
+     "fark": 2e-05,
+     "aralık": [
+      -0.00071,
+      0.0007
+     ]
+    },
+    "lig:Ligue 1": {
+     "maç": 2031,
+     "fark": 0.00056,
+     "aralık": [
+      -9e-05,
+      0.00126
+     ]
+    }
+   }
+  },
+  "düzeltilmiş_form_20": {
+   "özellikler": [
+    "elo_diff",
+    "adj_20_diff"
+   ],
+   "rps": {
+    "fark": 0.00028,
+    "aralık": [
+     4e-05,
+     0.00052
+    ]
+   },
+   "log_loss": {
+    "fark": 0.00075,
+    "aralık": [
+     1e-05,
+     0.00152
+    ]
+   },
+   "koşullar": {
+    "sezon_başı": {
+     "maç": 2814,
+     "fark": 0.00084,
+     "aralık": [
+      0.00026,
+      0.00144
+     ]
+    },
+    "sezon_sonu": {
+     "maç": 2313,
+     "fark": -0.00012,
+     "aralık": [
+      -0.00061,
+      0.00038
+     ]
+    },
+    "dengeli_maç": {
+     "maç": 3755,
+     "fark": 0.00064,
+     "aralık": [
+      0.0001,
+      0.00123
+     ]
+    },
+    "favorili_maç": {
+     "maç": 4756,
+     "fark": -0.0,
+     "aralık": [
+      -0.00039,
+      0.00037
+     ]
+    },
+    "lig:Süper Lig": {
+     "maç": 2447,
+     "fark": 0.00043,
+     "aralık": [
+      -0.0002,
+      0.0011
+     ]
+    },
+    "lig:Premier League": {
+     "maç": 2280,
+     "fark": -0.00017,
+     "aralık": [
+      -0.00079,
+      0.00043
+     ]
+    },
+    "lig:La Liga": {
+     "maç": 2280,
+     "fark": 0.00075,
+     "aralık": [
+      0.0002,
+      0.00129
+     ]
+    },
+    "lig:Serie A": {
+     "maç": 2280,
+     "fark": 9e-05,
+     "aralık": [
+      -0.00066,
+      0.00081
+     ]
+    },
+    "lig:Bundesliga": {
+     "maç": 1836,
+     "fark": 8e-05,
+     "aralık": [
+      -0.00063,
+      0.00073
+     ]
+    },
+    "lig:Ligue 1": {
+     "maç": 2031,
+     "fark": 0.00045,
+     "aralık": [
+      -0.00018,
+      0.0011
+     ]
+    }
+   }
+  },
+  "iç_dış_saha_formu": {
+   "özellikler": [
+    "elo_diff",
+    "venue_pts_diff",
+    "venue_gd_diff"
+   ],
+   "rps": {
+    "fark": -0.00024,
+    "aralık": [
+     -0.00048,
+     -2e-05
+    ]
+   },
+   "log_loss": {
+    "fark": -0.00075,
+    "aralık": [
+     -0.00149,
+     -2e-05
+    ]
+   },
+   "koşullar": {
+    "sezon_başı": {
+     "maç": 2814,
+     "fark": 0.00044,
+     "aralık": [
+      -8e-05,
+      0.00104
+     ]
+    },
+    "sezon_sonu": {
+     "maç": 2313,
+     "fark": -0.00103,
+     "aralık": [
+      -0.00142,
+      -0.00061
+     ]
+    },
+    "dengeli_maç": {
+     "maç": 3755,
+     "fark": -0.00011,
+     "aralık": [
+      -0.00062,
+      0.00041
+     ]
+    },
+    "favorili_maç": {
+     "maç": 4756,
+     "fark": -9e-05,
+     "aralık": [
+      -0.00039,
+      0.00021
+     ]
+    },
+    "lig:Süper Lig": {
+     "maç": 2447,
+     "fark": -0.00038,
+     "aralık": [
+      -0.00092,
+      0.00015
+     ]
+    },
+    "lig:Premier League": {
+     "maç": 2280,
+     "fark": -0.00066,
+     "aralık": [
+      -0.00123,
+      -7e-05
+     ]
+    },
+    "lig:La Liga": {
+     "maç": 2280,
+     "fark": -0.0002,
+     "aralık": [
+      -0.00061,
+      0.00023
+     ]
+    },
+    "lig:Serie A": {
+     "maç": 2280,
+     "fark": -0.00028,
+     "aralık": [
+      -0.00078,
+      0.00025
+     ]
+    },
+    "lig:Bundesliga": {
+     "maç": 1836,
+     "fark": 0.00025,
+     "aralık": [
+      -0.00047,
+      0.00094
+     ]
+    },
+    "lig:Ligue 1": {
+     "maç": 2031,
+     "fark": -6e-05,
+     "aralık": [
+      -0.00068,
+      0.00057
+     ]
+    }
+   }
+  },
+  "isabetli_şut_payı": {
+   "özellikler": [
+    "elo_diff",
+    "sot_share_diff"
+   ],
+   "rps": {
+    "fark": -0.00086,
+    "aralık": [
+     -0.00129,
+     -0.00044
+    ]
+   },
+   "log_loss": {
+    "fark": -0.00278,
+    "aralık": [
+     -0.0041,
+     -0.00146
+    ]
+   },
+   "koşullar": {
+    "sezon_başı": {
+     "maç": 2814,
+     "fark": -0.0008,
+     "aralık": [
+      -0.00183,
+      0.00032
+     ]
+    },
+    "sezon_sonu": {
+     "maç": 2313,
+     "fark": -0.00145,
+     "aralık": [
+      -0.00244,
+      -0.00036
+     ]
+    },
+    "dengeli_maç": {
+     "maç": 3755,
+     "fark": -0.00083,
+     "aralık": [
+      -0.00176,
+      9e-05
+     ]
+    },
+    "favorili_maç": {
+     "maç": 4756,
+     "fark": -0.00127,
+     "aralık": [
+      -0.00181,
+      -0.0007
+     ]
+    },
+    "lig:Süper Lig": {
+     "maç": 2447,
+     "fark": -0.00088,
+     "aralık": [
+      -0.00185,
+      3e-05
+     ]
+    },
+    "lig:Premier League": {
+     "maç": 2280,
+     "fark": -0.00123,
+     "aralık": [
+      -0.00228,
+      -0.00015
+     ]
+    },
+    "lig:La Liga": {
+     "maç": 2280,
+     "fark": -0.00041,
+     "aralık": [
+      -0.00151,
+      0.00066
+     ]
+    },
+    "lig:Serie A": {
+     "maç": 2280,
+     "fark": -0.00117,
+     "aralık": [
+      -0.00209,
+      -0.00015
+     ]
+    },
+    "lig:Bundesliga": {
+     "maç": 1836,
+     "fark": -0.00106,
+     "aralık": [
+      -0.00211,
+      3e-05
+     ]
+    },
+    "lig:Ligue 1": {
+     "maç": 2031,
+     "fark": -0.00043,
+     "aralık": [
+      -0.00163,
+      0.00078
+     ]
+    }
+   }
+  },
+  "bitiricilik_şansı": {
+   "özellikler": [
+    "elo_diff",
+    "finish_luck_diff"
+   ],
+   "rps": {
+    "fark": -0.00028,
+    "aralık": [
+     -0.00039,
+     -0.00016
+    ]
+   },
+   "log_loss": {
+    "fark": -0.00084,
+    "aralık": [
+     -0.00119,
+     -0.00048
+    ]
+   },
+   "koşullar": {
+    "sezon_başı": {
+     "maç": 2814,
+     "fark": -0.00039,
+     "aralık": [
+      -0.00063,
+      -0.00017
+     ]
+    },
+    "sezon_sonu": {
+     "maç": 2313,
+     "fark": -0.0002,
+     "aralık": [
+      -0.00044,
+      2e-05
+     ]
+    },
+    "dengeli_maç": {
+     "maç": 3755,
+     "fark": -0.00031,
+     "aralık": [
+      -0.00056,
+      -7e-05
+     ]
+    },
+    "favorili_maç": {
+     "maç": 4756,
+     "fark": -0.00034,
+     "aralık": [
+      -0.00047,
+      -0.00021
+     ]
+    },
+    "lig:Süper Lig": {
+     "maç": 2447,
+     "fark": -0.00021,
+     "aralık": [
+      -0.00045,
+      3e-05
+     ]
+    },
+    "lig:Premier League": {
+     "maç": 2280,
+     "fark": -0.00035,
+     "aralık": [
+      -0.0006,
+      -0.0001
+     ]
+    },
+    "lig:La Liga": {
+     "maç": 2280,
+     "fark": -0.00041,
+     "aralık": [
+      -0.00065,
+      -0.00017
+     ]
+    },
+    "lig:Serie A": {
+     "maç": 2280,
+     "fark": -0.00015,
+     "aralık": [
+      -0.00042,
+      0.00012
+     ]
+    },
+    "lig:Bundesliga": {
+     "maç": 1836,
+     "fark": -0.00022,
+     "aralık": [
+      -0.00053,
+      0.00011
+     ]
+    },
+    "lig:Ligue 1": {
+     "maç": 2031,
+     "fark": -0.00032,
+     "aralık": [
+      -0.00062,
+      -4e-05
+     ]
+    }
+   }
+  },
+  "ikinci_yarı_eğilimi": {
+   "özellikler": [
+    "elo_diff",
+    "half2_bias_diff"
+   ],
+   "rps": {
+    "fark": 3e-05,
+    "aralık": [
+     -2e-05,
+     7e-05
+    ]
+   },
+   "log_loss": {
+    "fark": 0.00012,
+    "aralık": [
+     -3e-05,
+     0.00027
+    ]
+   },
+   "koşullar": {
+    "sezon_başı": {
+     "maç": 2814,
+     "fark": 0.00016,
+     "aralık": [
+      5e-05,
+      0.00027
+     ]
+    },
+    "sezon_sonu": {
+     "maç": 2313,
+     "fark": -6e-05,
+     "aralık": [
+      -0.00019,
+      7e-05
+     ]
+    },
+    "dengeli_maç": {
+     "maç": 3755,
+     "fark": -7e-05,
+     "aralık": [
+      -0.00018,
+      5e-05
+     ]
+    },
+    "favorili_maç": {
+     "maç": 4756,
+     "fark": 0.0001,
+     "aralık": [
+      4e-05,
+      0.00015
+     ]
+    },
+    "lig:Süper Lig": {
+     "maç": 2447,
+     "fark": 0.00012,
+     "aralık": [
+      1e-05,
+      0.00025
+     ]
+    },
+    "lig:Premier League": {
+     "maç": 2280,
+     "fark": 6e-05,
+     "aralık": [
+      -8e-05,
+      0.00019
+     ]
+    },
+    "lig:La Liga": {
+     "maç": 2280,
+     "fark": -1e-05,
+     "aralık": [
+      -0.00014,
+      0.00011
+     ]
+    },
+    "lig:Serie A": {
+     "maç": 2280,
+     "fark": -4e-05,
+     "aralık": [
+      -0.00018,
+      0.0001
+     ]
+    },
+    "lig:Bundesliga": {
+     "maç": 1836,
+     "fark": -2e-05,
+     "aralık": [
+      -0.00016,
+      0.00012
+     ]
+    },
+    "lig:Ligue 1": {
+     "maç": 2031,
+     "fark": 3e-05,
+     "aralık": [
+      -0.00011,
+      0.00016
+     ]
+    }
+   }
+  },
+  "dinlenme": {
+   "özellikler": [
+    "elo_diff",
+    "rest_diff",
+    "rest_short_home",
+    "rest_short_away"
+   ],
+   "rps": {
+    "fark": 0.00022,
+    "aralık": [
+     0.0001,
+     0.00036
+    ]
+   },
+   "log_loss": {
+    "fark": 0.00081,
+    "aralık": [
+     0.00036,
+     0.00129
+    ]
+   },
+   "koşullar": {
+    "sezon_başı": {
+     "maç": 2814,
+     "fark": 0.00015,
+     "aralık": [
+      -8e-05,
+      0.00042
+     ]
+    },
+    "sezon_sonu": {
+     "maç": 2313,
+     "fark": 0.00022,
+     "aralık": [
+      -7e-05,
+      0.00053
+     ]
+    },
+    "dengeli_maç": {
+     "maç": 3755,
+     "fark": 0.00039,
+     "aralık": [
+      0.00014,
+      0.00064
+     ]
+    },
+    "favorili_maç": {
+     "maç": 4756,
+     "fark": 8e-05,
+     "aralık": [
+      -4e-05,
+      0.00021
+     ]
+    },
+    "lig:Süper Lig": {
+     "maç": 2447,
+     "fark": 0.00014,
+     "aralık": [
+      -7e-05,
+      0.00036
+     ]
+    },
+    "lig:Premier League": {
+     "maç": 2280,
+     "fark": 0.00013,
+     "aralık": [
+      -0.00019,
+      0.00043
+     ]
+    },
+    "lig:La Liga": {
+     "maç": 2280,
+     "fark": 0.00033,
+     "aralık": [
+      3e-05,
+      0.00065
+     ]
+    },
+    "lig:Serie A": {
+     "maç": 2280,
+     "fark": 0.00032,
+     "aralık": [
+      2e-05,
+      0.00065
+     ]
+    },
+    "lig:Bundesliga": {
+     "maç": 1836,
+     "fark": 0.00023,
+     "aralık": [
+      1e-05,
+      0.0005
+     ]
+    },
+    "lig:Ligue 1": {
+     "maç": 2031,
+     "fark": 0.00019,
+     "aralık": [
+      -9e-05,
+      0.00049
+     ]
+    }
+   }
+  },
+  "fikstür_yoğunluğu": {
+   "özellikler": [
+    "elo_diff",
+    "load14_diff"
+   ],
+   "rps": {
+    "fark": 1e-05,
+    "aralık": [
+     -4e-05,
+     5e-05
+    ]
+   },
+   "log_loss": {
+    "fark": 3e-05,
+    "aralık": [
+     -0.00019,
+     0.00027
+    ]
+   },
+   "koşullar": {
+    "sezon_başı": {
+     "maç": 2814,
+     "fark": 5e-05,
+     "aralık": [
+      -2e-05,
+      0.00012
+     ]
+    },
+    "sezon_sonu": {
+     "maç": 2313,
+     "fark": 0.00012,
+     "aralık": [
+      -1e-05,
+      0.00023
+     ]
+    },
+    "dengeli_maç": {
+     "maç": 3755,
+     "fark": -1e-05,
+     "aralık": [
+      -9e-05,
+      6e-05
+     ]
+    },
+    "favorili_maç": {
+     "maç": 4756,
+     "fark": -1e-05,
+     "aralık": [
+      -5e-05,
+      4e-05
+     ]
+    },
+    "lig:Süper Lig": {
+     "maç": 2447,
+     "fark": 2e-05,
+     "aralık": [
+      -5e-05,
+      0.0001
+     ]
+    },
+    "lig:Premier League": {
+     "maç": 2280,
+     "fark": 2e-05,
+     "aralık": [
+      -0.0001,
+      0.00015
+     ]
+    },
+    "lig:La Liga": {
+     "maç": 2280,
+     "fark": -4e-05,
+     "aralık": [
+      -0.00012,
+      4e-05
+     ]
+    },
+    "lig:Serie A": {
+     "maç": 2280,
+     "fark": -2e-05,
+     "aralık": [
+      -0.0001,
+      5e-05
+     ]
+    },
+    "lig:Bundesliga": {
+     "maç": 1836,
+     "fark": 1e-05,
+     "aralık": [
+      -7e-05,
+      9e-05
+     ]
+    },
+    "lig:Ligue 1": {
+     "maç": 2031,
+     "fark": 5e-05,
+     "aralık": [
+      -5e-05,
+      0.00016
+     ]
+    }
+   }
+  },
+  "sezon_evresi": {
+   "özellikler": [
+    "elo_diff",
+    "early_season",
+    "late_season"
+   ],
+   "rps": {
+    "fark": 1e-05,
+    "aralık": [
+     -7e-05,
+     9e-05
+    ]
+   },
+   "log_loss": {
+    "fark": 0.00013,
+    "aralık": [
+     -0.00015,
+     0.00042
+    ]
+   },
+   "koşullar": {
+    "sezon_başı": {
+     "maç": 2814,
+     "fark": -8e-05,
+     "aralık": [
+      -0.00035,
+      0.00019
+     ]
+    },
+    "sezon_sonu": {
+     "maç": 2313,
+     "fark": 0.00013,
+     "aralık": [
+      -5e-05,
+      0.00033
+     ]
+    },
+    "dengeli_maç": {
+     "maç": 3755,
+     "fark": -9e-05,
+     "aralık": [
+      -0.00027,
+      9e-05
+     ]
+    },
+    "favorili_maç": {
+     "maç": 4756,
+     "fark": 9e-05,
+     "aralık": [
+      0.0,
+      0.00018
+     ]
+    },
+    "lig:Süper Lig": {
+     "maç": 2447,
+     "fark": -0.00013,
+     "aralık": [
+      -0.00029,
+      2e-05
+     ]
+    },
+    "lig:Premier League": {
+     "maç": 2280,
+     "fark": -2e-05,
+     "aralık": [
+      -0.00019,
+      0.00016
+     ]
+    },
+    "lig:La Liga": {
+     "maç": 2280,
+     "fark": 1e-05,
+     "aralık": [
+      -0.00016,
+      0.00018
+     ]
+    },
+    "lig:Serie A": {
+     "maç": 2280,
+     "fark": 7e-05,
+     "aralık": [
+      -0.0001,
+      0.00022
+     ]
+    },
+    "lig:Bundesliga": {
+     "maç": 1836,
+     "fark": -7e-05,
+     "aralık": [
+      -0.00029,
+      0.00014
+     ]
+    },
+    "lig:Ligue 1": {
+     "maç": 2031,
+     "fark": 0.00023,
+     "aralık": [
+      4e-05,
+      0.00041
+     ]
+    }
+   }
+  },
+  "puan_durumu_motivasyonu": {
+   "özellikler": [
+    "elo_diff",
+    "aimless_diff",
+    "relegation_fight_diff",
+    "title_race_diff"
+   ],
+   "rps": {
+    "fark": 4e-05,
+    "aralık": [
+     -3e-05,
+     0.00011
+    ]
+   },
+   "log_loss": {
+    "fark": 0.00029,
+    "aralık": [
+     1e-05,
+     0.00059
+    ]
+   },
+   "koşullar": {
+    "sezon_başı": {
+     "maç": 2814,
+     "fark": 0.0,
+     "aralık": [
+      -4e-05,
+      5e-05
+     ]
+    },
+    "sezon_sonu": {
+     "maç": 2313,
+     "fark": 0.0002,
+     "aralık": [
+      -0.00014,
+      0.00055
+     ]
+    },
+    "dengeli_maç": {
+     "maç": 3755,
+     "fark": -0.0,
+     "aralık": [
+      -0.00011,
+      0.00011
+     ]
+    },
+    "favorili_maç": {
+     "maç": 4756,
+     "fark": 0.00016,
+     "aralık": [
+      2e-05,
+      0.00031
+     ]
+    },
+    "lig:Süper Lig": {
+     "maç": 2447,
+     "fark": -4e-05,
+     "aralık": [
+      -0.0002,
+      0.00012
+     ]
+    },
+    "lig:Premier League": {
+     "maç": 2280,
+     "fark": 6e-05,
+     "aralık": [
+      -0.0001,
+      0.00023
+     ]
+    },
+    "lig:La Liga": {
+     "maç": 2280,
+     "fark": -1e-05,
+     "aralık": [
+      -0.00017,
+      0.00014
+     ]
+    },
+    "lig:Serie A": {
+     "maç": 2280,
+     "fark": 7e-05,
+     "aralık": [
+      -0.0001,
+      0.00026
+     ]
+    },
+    "lig:Bundesliga": {
+     "maç": 1836,
+     "fark": 4e-05,
+     "aralık": [
+      -0.00016,
+      0.00023
+     ]
+    },
+    "lig:Ligue 1": {
+     "maç": 2031,
+     "fark": 0.00013,
+     "aralık": [
+      -0.0,
+      0.00026
+     ]
+    }
+   }
+  },
+  "puan_durumu_sırası": {
+   "özellikler": [
+    "elo_diff",
+    "rank_diff"
+   ],
+   "rps": {
+    "fark": 0.00017,
+    "aralık": [
+     6e-05,
+     0.00029
+    ]
+   },
+   "log_loss": {
+    "fark": 0.00061,
+    "aralık": [
+     0.00024,
+     0.00097
+    ]
+   },
+   "koşullar": {
+    "sezon_başı": {
+     "maç": 2814,
+     "fark": 0.00039,
+     "aralık": [
+      -4e-05,
+      0.00079
+     ]
+    },
+    "sezon_sonu": {
+     "maç": 2313,
+     "fark": 8e-05,
+     "aralık": [
+      -8e-05,
+      0.00024
+     ]
+    },
+    "dengeli_maç": {
+     "maç": 3755,
+     "fark": 0.00031,
+     "aralık": [
+      4e-05,
+      0.00058
+     ]
+    },
+    "favorili_maç": {
+     "maç": 4756,
+     "fark": 7e-05,
+     "aralık": [
+      -6e-05,
+      0.00021
+     ]
+    },
+    "lig:Süper Lig": {
+     "maç": 2447,
+     "fark": 0.00014,
+     "aralık": [
+      -0.00012,
+      0.0004
+     ]
+    },
+    "lig:Premier League": {
+     "maç": 2280,
+     "fark": 0.0002,
+     "aralık": [
+      -9e-05,
+      0.0005
+     ]
+    },
+    "lig:La Liga": {
+     "maç": 2280,
+     "fark": 0.00015,
+     "aralık": [
+      -0.00012,
+      0.0004
+     ]
+    },
+    "lig:Serie A": {
+     "maç": 2280,
+     "fark": 0.00027,
+     "aralık": [
+      4e-05,
+      0.00051
+     ]
+    },
+    "lig:Bundesliga": {
+     "maç": 1836,
+     "fark": -4e-05,
+     "aralık": [
+      -0.00036,
+      0.00026
+     ]
+    },
+    "lig:Ligue 1": {
+     "maç": 2031,
+     "fark": 0.0003,
+     "aralık": [
+      -1e-05,
+      0.00061
+     ]
+    }
+   }
+  },
+  "tümü": {
+   "özellikler": [
+    "elo_diff",
+    "pts_3_diff",
+    "gd_3_diff",
+    "pts_5_diff",
+    "gd_5_diff",
+    "pts_10_diff",
+    "gd_10_diff",
+    "pts_20_diff",
+    "gd_20_diff",
+    "adj_3_diff",
+    "adj_5_diff",
+    "adj_10_diff",
+    "adj_20_diff",
+    "venue_pts_diff",
+    "venue_gd_diff",
+    "sot_share_diff",
+    "finish_luck_diff",
+    "half2_bias_diff",
+    "rest_diff",
+    "rest_short_home",
+    "rest_short_away",
+    "load14_diff",
+    "early_season",
+    "late_season",
+    "aimless_diff",
+    "relegation_fight_diff",
+    "title_race_diff",
+    "rank_diff"
+   ],
+   "rps": {
+    "fark": -0.00082,
+    "aralık": [
+     -0.00139,
+     -0.00026
+    ]
+   },
+   "log_loss": {
+    "fark": -0.00217,
+    "aralık": [
+     -0.00399,
+     -0.00037
+    ]
+   },
+   "koşullar": {
+    "sezon_başı": {
+     "maç": 2814,
+     "fark": 0.00015,
+     "aralık": [
+      -0.00128,
+      0.00171
+     ]
+    },
+    "sezon_sonu": {
+     "maç": 2313,
+     "fark": -0.00168,
+     "aralık": [
+      -0.00295,
+      -0.00035
+     ]
+    },
+    "dengeli_maç": {
+     "maç": 3755,
+     "fark": -0.00055,
+     "aralık": [
+      -0.00186,
+      0.00074
+     ]
+    },
+    "favorili_maç": {
+     "maç": 4756,
+     "fark": -0.00113,
+     "aralık": [
+      -0.0018,
+      -0.00042
+     ]
+    },
+    "lig:Süper Lig": {
+     "maç": 2447,
+     "fark": -0.00113,
+     "aralık": [
+      -0.00236,
+      8e-05
+     ]
+    },
+    "lig:Premier League": {
+     "maç": 2280,
+     "fark": -0.00171,
+     "aralık": [
+      -0.00318,
+      -0.00031
+     ]
+    },
+    "lig:La Liga": {
+     "maç": 2280,
+     "fark": -0.0004,
+     "aralık": [
+      -0.00166,
+      0.00093
+     ]
+    },
+    "lig:Serie A": {
+     "maç": 2280,
+     "fark": -0.00106,
+     "aralık": [
+      -0.00238,
+      0.00024
+     ]
+    },
+    "lig:Bundesliga": {
+     "maç": 1836,
+     "fark": -0.00078,
+     "aralık": [
+      -0.00242,
+      0.00088
+     ]
+    },
+    "lig:Ligue 1": {
+     "maç": 2031,
+     "fark": 0.00029,
+     "aralık": [
+      -0.0012,
+      0.0018
+     ]
+    }
+   }
+  }
+ }
+}
