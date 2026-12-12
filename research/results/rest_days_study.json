@@ -1,0 +1,111 @@
+{
+ "veri": "21 lig, sezonlar ≤2024/25, 40693 maç",
+ "uyarı": "Dinlenme yalnızca lig maçlarından hesaplanır (kupa/Avrupa yok): vekil ölçüttür.",
+ "sonuçlar": [
+  {
+   "hedef": "ev galibiyeti",
+   "dilim": "ev ≥3 gün daha az dinlenmiş",
+   "maç": 2040,
+   "artık_ort(puan)": 1.13,
+   "%90_aralık": [
+    -0.57,
+    2.89
+   ],
+   "p": 0.2738,
+   "BH_q": 0.5477,
+   "sonuç": "ayırt edilemedi"
+  },
+  {
+   "hedef": "ev galibiyeti",
+   "dilim": "ev 1–2 gün daha az",
+   "maç": 8163,
+   "artık_ort(puan)": 1.1,
+   "%90_aralık": [
+    0.28,
+    1.92
+   ],
+   "p": 0.0311,
+   "BH_q": 0.1243,
+   "sonuç": "ayırt edilemedi"
+  },
+  {
+   "hedef": "ev galibiyeti",
+   "dilim": "ev 1–2 gün daha fazla",
+   "maç": 8138,
+   "artık_ort(puan)": -0.28,
+   "%90_aralık": [
+    -1.17,
+    0.59
+   ],
+   "p": 0.5902,
+   "BH_q": 0.6746,
+   "sonuç": "ayırt edilemedi"
+  },
+  {
+   "hedef": "ev galibiyeti",
+   "dilim": "ev ≥3 gün daha fazla",
+   "maç": 1902,
+   "artık_ort(puan)": 0.72,
+   "%90_aralık": [
+    -1.02,
+    2.52
+   ],
+   "p": 0.4983,
+   "BH_q": 0.6644,
+   "sonuç": "ayırt edilemedi"
+  },
+  {
+   "hedef": "2,5 üst",
+   "dilim": "ev ≥3 gün daha az dinlenmiş",
+   "maç": 2040,
+   "artık_ort(puan)": -0.74,
+   "%90_aralık": [
+    -2.49,
+    1.05
+   ],
+   "p": 0.4936,
+   "BH_q": 0.6644,
+   "sonuç": "ayırt edilemedi"
+  },
+  {
+   "hedef": "2,5 üst",
+   "dilim": "ev 1–2 gün daha az",
+   "maç": 8163,
+   "artık_ort(puan)": 1.77,
+   "%90_aralık": [
+    0.93,
+    2.66
+   ],
+   "p": 0.0011,
+   "BH_q": 0.0088,
+   "sonuç": "anlamlı (piyasanın ötesinde etki)"
+  },
+  {
+   "hedef": "2,5 üst",
+   "dilim": "ev 1–2 gün daha fazla",
+   "maç": 8138,
+   "artık_ort(puan)": -0.93,
+   "%90_aralık": [
+    -1.81,
+    -0.02
+   ],
+   "p": 0.0881,
+   "BH_q": 0.2349,
+   "sonuç": "ayırt edilemedi"
+  },
+  {
+   "hedef": "2,5 üst",
+   "dilim": "ev ≥3 gün daha fazla",
+   "maç": 1902,
+   "artık_ort(puan)": 0.19,
+   "%90_aralık": [
+    -1.75,
+    2.04
+   ],
+   "p": 0.869,
+   "BH_q": 0.869,
+   "sonuç": "ayırt edilemedi"
+  }
+ ],
+ "karar": "Bütün dilimlerde etki ayırt edilemiyorsa ya da pratik etki <1 puansa, dinlenme farkı aktif modele EKLENMEZ."
+}

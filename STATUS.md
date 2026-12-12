@@ -61,11 +61,12 @@ Sınıflar: ✅ tamamlandı · 🟡 kısmen · ⬜ geliştirilmedi · ⏳ veri n
 
 | Bölüm | Durum | Not |
 |---|---|---|
-| Ana Sayfa (en olası sonuçlar, skor tahminleri, kuponlar) | ✅ | Bülten GitHub Actions'ta her 3 saatte üretilir (`research/bulletin_run.py`) |
-| Günün Bülteni + filtreler (olasılık, lig, gün, tür, veri, belirsizlik, sıralama) | ✅ | 21 lig; yalnızca doğrulanmış türler |
-| Simülasyon Kuponları (min 3 / 5 / 15) | ✅ | Yalnızca gerçek piyasa oranı olan seçenekler; ulaşılamazsa üretilmez |
-| Canlı Analiz | 🟡 | Cloudflare Workers işçisi (`worker/`) yayında, 5 dk'da bir çalışır; API-Football ücretsiz paket (günde 100 sorgu, 8 sorgu yedek; canlı yoklama 15/30/60 dk aralıkla, bütçeye göre). Skor, dakika, olaylar (gol/kart/değişiklik), istatistik (gerçek xG, şut, topa sahip olma, korner; sırayla en fazla 2 maç), sakatlık/ceza listesi, canlı 1X2 + skor ilk 3 + kalan sürede gol. **Anahtar (APISPORTS_KEY) kullanıcı tarafından Cloudflare'e eklenene kadar veri gelmez.** Gerçek zamanlı değildir; veri yaşı her kartta yazar. |
-| Geçmiş Performans (gün/hafta/ay/tüm; tür, lig, %50–100 dilim kalibrasyonu; kupon; skor) | 🟡 | Altyapı çalışıyor; sonuçlar maçlar oynandıkça birikir |
+| Ana Sayfa (bülten, tekli analizler, kuponlar, skor, canlı ve performans özetleri; hızlı erişim düğmeleri) | ✅ | Bülten GitHub Actions'ta her 3 saatte üretilir (`research/bulletin_run.py`) |
+| Günün Bülteni: oranlı tercih listesi | ✅ | Yalnızca gerçek piyasa oranı ≥ 1,30 olan seçenekler (şu an kaynakta yalnızca MS 1/X/2 ve 2,5 Alt/Üst oranı var). Piyasa oranı, model olasılığı ve model güvenilirliği ayrı alanlar. Oran zamanı ve yaşı gösterilir; 24 saatten eski oran "güncel değil" uyarısı alır. Başlamış maçlar istemcide dakikada bir listeden düşer. Filtreler: olasılık, oran, lig, gün, başlama saati, sonuç türü, güvenilirlik; sıralama olasılık/oran/saat |
+| Günün Bülteni: maç analizleri | ✅ | Oranı olmayan istatistiksel tahminler (çifte şans, 0,5/1,5 üst, takım golleri, İY…) yalnızca burada |
+| Simülasyon Kuponları (3 civarı 2,6–3,8 · 5 civarı 4,2–6,5 · 15+ 12,5–30) | ✅ | En az 2 ayak; bir maç bütün kuponlarda en fazla bir kez; ayak oranı ≥ 1,30; güvenilirliği düşük ayak yok; günün ilk kuponu sabitlenir ve aynen gösterilir; maçlar arası bağımlılık ölçüldü (`coupon_dependence.json`, |ρ|<0,01) ve olasılık aralığına yansıtılır; uygun seçenek yoksa üretilmez |
+| Canlı Analiz | ⏸️ | **Duraklatıldı (13.12.2026):** API-Football hesabı askıya alındı; işçi `LIVE_SOURCE="paused"` ile hiçbir dış sorgu yapmıyor. Altyapı korunuyor: modüler sağlayıcılar (`worker/src/providers/`), 401/403/429'da otomatik kilit, sonraki gol ve skor dağılımı, maç öncesi–canlı karşılaştırma, veri yaşı uyarısı. Canlı tamamlanmış SAYILMAZ |
+| Geçmiş Performans | 🟡 | Tekli, oranlı liste, skor, 3 kupon kategorisi, canlı, lig, tür, oran aralığı, olasılık aralığı; gün/hafta/ay/tüm; kural tabanlı hata sınıfları. Sonuçlar maçlar oynandıkça birikir |
 | Ayarlar → Araştırma Merkezi (eski 9 ekran) | ✅ | Pyodide yalnızca burada yüklenir |
 | Mobil uyum | ✅ | Telefon görünümünde denetlendi |
 
@@ -147,5 +148,25 @@ Kural: canlı sistem gerçek zamanlı veri akışı olmadan "tamamlandı" sayıl
 | B3 | Yeni menü ve ekranlar | ✅ |
 | B4 | Toplam gol/KG için λ toplam düzeyi kalibrasyonu | ✅ v5g: 6 tür onaylandı, KG/4,5/İY 0,5/2Y 0,5 onaylanmadı |
 | B5 | Korner/kart modelleri (hakem etkisi, dağılım) | ⬜ |
-| B6 | Canlı veri kaynağı | 🟡 işçi kuruldu; kullanıcı APISPORTS_KEY gizli değişkenini Cloudflare'e eklemeli. Cloudflare API belirteci 19.12.2026'da sona erer (yalnızca işçiyi yeniden yayınlamak için gerekir). |
+| B6 | Canlı veri kaynağı | ⏸️ API-Football askıda → işçi duraklatıldı. Yeniden açmak: destek hesabı açınca `worker/wrangler.toml` içinde `LIVE_SOURCE = "api-football"` + yeniden yayın (kilit KV `block:api-football` varsa silinmeli). Cloudflare API belirteci 19.12.2026'da sona erer |
+| B8 | Alternatif ücretsiz canlı kaynak araştırması | 🟡 bkz. §10 |
+| B9 | Dinlenme süresi / fikstür yoğunluğu | ✅ çalışıldı, modele eklenmedi (bkz. §10) |
 | B7 | Ek ligler (new_league) için yalnızca 1X2 doğrulaması | ⬜ |
+
+
+## 10. Aşama 6 (13.12.2026): canlı kaynak askıda, bülten/kupon kuralları
+
+**Canlı veri alternatifleri** (bu ortamdan resmi sayfalar açılamadı; bilgiler üçüncü taraf kaynaklardan, etkinleştirmeden önce doğrulanmalı):
+
+| Kaynak | Ücret / yetki | Kapsam | Canlılık | Karar |
+|---|---|---|---|---|
+| API-Football (mevcut) | Ücretsiz, anahtar | Geniş; olay + istatistik + xG | 15–60 dk (günde 100 sorgu) | Askıda; destek yanıtı bekleniyor |
+| football-data.org | Ücretsiz, **kayıt + anahtar (yeni yetkilendirme)** | 12 lig/turnuva | Ücretsiz pakette skorlar gecikmeli veya yok (kaynaklar çelişkili); 10 sorgu/dk | Kullanıcı kararı gerektirir |
+| OpenLigaDB | Ücretsiz, anahtarsız; lisans ODbL olduğu bildiriliyor | Bundesliga, 2. Bundesliga | Topluluk girişli; gecikebilir; dakika/kart/şut yok, yalnızca goller | Aday sağlayıcı yazıldı (`providers/openligadb.js`, birim testli) ama **etkin değil**: koşullar doğrulanmadı |
+| TheSportsDB | Canlı skor yalnızca ücretli (Patreon) anahtarla | — | 2 dk | Ücretli → kullanılmaz |
+
+**Yeni çalışmalar (yalnızca geliştirme verisi, ≤ 2024/25):**
+- `research/coupon_dependence.py`: aynı gün aynı lig maçlarının sonuç artıkları arası korelasyon ≈ 0 (favori kazanır ρ=0,0007 [−0,0045; 0,0061]; 2,5 üst ρ=−0,0046 [−0,0092; 0,0009]; 96.282 çift). Kupon olasılığına bu aralık yansıtılıyor.
+- `research/rest_days_study.py`: dinlenme farkı (yalnızca lig maçlarından, vekil ölçüt) 8 testten 1'inde BH-anlamlı (ev 1–2 gün daha az dinlenmişken 2,5 üst +1,8 puan) ama monoton değil (≥3 gün farkta −0,7); büyük olasılıkla takvim (hafta içi turu) etkisi. **Modele eklenmedi**; aday hipotez H16 olarak kaydedildi, bağımsız teste kadar beklemede.
+
+**Devam eden eksikler:** canlı veri (kaynak yok), oranı olan tür sayısı az (kaynakta yalnızca 1X2 ve 2,5), oranlar ~1–3 gün eski olabiliyor (fixtures.csv haftada birkaç kez güncelleniyor), korner/kart (B5), ek ligler (B7), kadro/oyuncu verisi (yaklaşan maçlar için kaynak yok), teknik direktör değişikliği (veri yok).

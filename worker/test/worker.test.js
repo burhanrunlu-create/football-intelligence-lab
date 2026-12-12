@@ -90,3 +90,18 @@ test("analiz: devam eden maçta canlı olasılık, sonraki gol ve eksik veri not
   assert.ok(Math.abs(ng[0] + ng[1] + ng[2] - 1) < 1e-3 && ng[2] > ng[0]);
   assert.strictEqual(a.eksikler.length, 2);
 });
+
+test("OpenLigaDB aday sağlayıcı: ortak biçime çeviri (dakika tahmini işaretli)", async () => {
+  const { normMatch: olNorm } = await import("../src/providers/openligadb.js");
+  const x = { matchID: 9, matchDateTimeUTC: "2026-12-13T14:30:00Z", leagueName: "1. Fußball-Bundesliga 2026/2027", matchIsFinished: false,
+    team1: { teamId: 1, teamName: "FC Bayern München" }, team2: { teamId: 2, teamName: "Borussia Dortmund" },
+    goals: [{ matchMinute: 12, scoreTeam1: 1, scoreTeam2: 0, goalGetterName: "A" }, { matchMinute: 40, scoreTeam1: 1, scoreTeam2: 1, goalGetterName: "B", isPenalty: true }] };
+  const m = olNorm(x, "bl1", Date.parse("2026-12-13T15:50:00Z"));
+  assert.strictEqual(m.div, "D1");
+  assert.deepStrictEqual(m.skor, [1, 1]);
+  assert.strictEqual(m.durum, "oynanıyor");
+  assert.ok(m.dakika_tahmini && m.dakika === 65);
+  assert.deepStrictEqual(m.olaylar.map((e) => e.taraf), [0, 1]);
+  const a = analyse(m, null, params, null, "2026-12-13T15:50:00Z", Date.parse("2026-12-13T15:50:00Z"));
+  assert.ok(a.canlı);
+});

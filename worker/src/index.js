@@ -78,6 +78,7 @@ export function analyse(m, bm, params, stats, polledAt, nowMs) {
     bülten_eşleşmesi: bm ? `${bm.ev} – ${bm.deplasman}` : null, maç_öncesi_1x2: bm ? bm.maç_öncesi_1x2 : null, maç_öncesi_λ: lam, istatistik: null, eksikler: [] };
   if (stats) out.istatistik = { alındı: stats.t, yaş_dk: Math.round((nowMs - Date.parse(stats.t)) / 60000), ...stats.data };
   else out.eksikler.push("Maç istatistikleri (şut, xG, topa sahip olma, korner) bu maç için alınmadı: sorgu sınırı nedeniyle yalnızca sırayla seçilen maçlarda alınır.");
+  if (m.dakika_tahmini) out.eksikler.push("Kaynak dakika bilgisi vermiyor; dakika başlama saatinden tahmin edildi (devre arası ~15 dk varsayımı).");
   if (!bm) out.eksikler.push("Bu maç bültende eşleşmedi; maç öncesi beklenti yerine lig ortalaması (ev 1,45 / dep 1,15 gol) kullanıldı. Olasılıklar daha belirsizdir.");
   if (["oynanıyor", "devre arası"].includes(m.durum) && params) {
     const L = lam || [1.45, 1.15];
