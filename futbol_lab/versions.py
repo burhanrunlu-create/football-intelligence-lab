@@ -148,6 +148,35 @@ class EnsembleVersion:
 VERSIONS["v6"] = EnsembleVersion("v6", ModelVersion("v1", ["elo_diff"]), VERSIONS["v5"],
                                  description="v1 ve v5 olasılıklarının eşit ağırlıklı ortalaması")
 
+
+class DynamicsVersion(ModelVersion):
+    """ModelVersion + futbol_lab.dynamics özellikleri (yalnızca geçmiş maçlardan).
+    Eğitimde eksik özellikli satırlar dışlanır, tahminde eksik değer eğitim ortalamasıyla doldurulur
+    (LogisticModel davranışı). Veride hiç bulunmayan bir özellik (ör. şut verisi olmayan kaynak)
+    o eğitimde kullanılmaz ve `dropped` listesine yazılır."""
+
+    def featurize(self, data: pd.DataFrame, target_ids=None) -> pd.DataFrame:
+        from .dynamics import build_dynamics
+        d = normalize(data)
+        base = build_features(d, use_odds="none", elo_cfg=self.elo).set_index("match_id")
+        return base.join(build_dynamics(d))
+
+    def fit(self, feats: pd.DataFrame, train_ids):
+        tr = feats.loc[list(train_ids)]
+        tr = tr[tr["is_played"]]
+        use = [f for f in self.features if f in tr.columns and tr[f].notna().any()]
+        self.dropped = [f for f in self.features if f not in use]
+        self.model = LogisticModel(use, l2=self.l2, version=self.name).fit(tr)
+        return self
+
+
+# v8 (ön kayıt: research/preregistration_multi_E.md). Geliştirmede (2021/22–2025/26, 6 lig) v6'dan
+# her sezon ve her ligde daha iyiydi: −0,00066 RPS [−0,00089; −0,00041] (research/results/model_diagnostics.json).
+VERSIONS["v1s"] = DynamicsVersion("v1s", ["elo_diff", "sot_share_diff", "finish_luck_diff"],
+                                  description="Güç farkı + son 10 maçın isabetli şut payı farkı + bitiricilik şansı farkı")
+VERSIONS["v8"] = EnsembleVersion("v8", VERSIONS["v1s"], VERSIONS["v5"],
+                                 description="v1s ve v5 olasılıklarının eşit ağırlıklı ortalaması")
+
 # Yürürlükteki sürüm. Değişiklik yalnızca ön kayıtlı bir kilitli set sonucuyla ve yalnızca o
 # değerlendirmenin kapsadığı liglerde yapılır.
 #  - Süper Lig: v1. Kilitli set A'da v3 kötü (research/results/lockbox_t1_A.json); B'de v4 belirsiz
