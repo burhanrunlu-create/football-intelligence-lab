@@ -81,3 +81,16 @@ def test_forward_evaluation_metrics_breakdowns_and_missed(tmp_path):
     assert any("E–F" in x for x in s["kaçırılan_maçlar"]["örnekler"])
     log = pd.read_csv(tmp_path / "predictions_t1.csv")
     assert set(["league", "model_status", "data_sha256", "code_commit", "predicted_at"]) <= set(log.columns)
+
+
+def test_shadow_candidate_logged_and_compared(tmp_path):
+    forward_t1.run(str(tmp_path), now=NOW, texts=[_season(), FIX])
+    sh = pd.read_csv(tmp_path / "shadow_t1.csv")
+    main = pd.read_csv(tmp_path / "predictions_t1.csv")
+    assert len(sh) == len(main) and set(sh["model"]) == {"v8"} and set(main["model"]) == {"v1"}
+    assert set(sh["model_status"]) == {"gölge (aday, yayınlanmaz)"}
+    played = _season() + "T1,23/12/2026,17:00,A,B,0,1,A,1.9,3.4,4.0\n"
+    s = forward_t1.run(str(tmp_path), now=datetime(2026, 12, 25, tzinfo=timezone.utc), texts=[played, FIX_HDR])
+    assert s["gölge"]["ortak_sonuçlanan"] == 1 and "fark_aday_eksi_yürürlükteki" in s["gölge"]
+    sh2 = pd.read_csv(tmp_path / "shadow_t1.csv")
+    pd.testing.assert_frame_equal(sh, sh2)  # gölge kayıtları da değişmez

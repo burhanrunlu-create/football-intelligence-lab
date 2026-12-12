@@ -78,6 +78,33 @@ def fetch_texts(now: datetime, cache_dir: str | None, div: str = "T1", fixtures:
     return texts
 
 
+# Ligde yürürlükteki sürüme karşı ileriye dönük sınanan aday (ön kayıt: preregistration_forward.md)
+SHADOW = {"Süper Lig": "v8", "Championship": "v8", "La Liga 2": "v8", "Serie B": "v8", "2. Bundesliga": "v8", "Ligue 2": "v8"}
+
+
+def _new_rows(preds, meta, log, now, stamp, data_sha, league, status) -> pd.DataFrame:
+    """Yalnızca yarın ve sonrası, daha önce kaydedilmemiş maçlar (ilk tahmin değişmez)."""
+    if not len(preds):
+        return pd.DataFrame()
+    today = pd.Timestamp(now).tz_convert("UTC").floor("D")
+    preds = preds[pd.to_datetime(preds["kickoff"], utc=True).dt.floor("D") > today]  # saat dilimi belirsiz
+    known = set(pair_key(log)) if len(log) else set()
+    preds = preds.assign(season=meta.loc[preds["match_id"], "season"].to_numpy())
+    preds = preds[~pair_key(preds).isin(known)]
+    if not len(preds):
+        return pd.DataFrame()
+    odds = meta.loc[preds["match_id"], ["odds_home", "odds_draw", "odds_away"]].to_numpy()
+    return pd.DataFrame({
+        "match_id": preds["match_id"], "season": preds["season"], "kickoff": preds["kickoff"].astype(str),
+        "home_team": preds["home_team"], "away_team": preds["away_team"],
+        "p_home": preds["Ev sahibi kazanır"], "p_draw": preds["Beraberlik"], "p_away": preds["Deplasman kazanır"],
+        "model": preds["model"], "predicted_at": stamp, "league": league, "model_status": status,
+        "odds_home": odds[:, 0], "odds_draw": odds[:, 1], "odds_away": odds[:, 2],
+        "odds_known_by": np.where(np.isfinite(odds.astype(float)).all(1), stamp, ""),
+        "data_sha256": data_sha, "code_commit": os.environ.get("GITHUB_SHA", "yerel")[:12],
+    })
+
+
 def run(log_dir: str, now: datetime | None = None, texts: list | None = None, cache_dir: str | None = None,
         div: str = "T1", fixtures: str | None = None, collect: dict | None = None) -> dict:
     now = now or datetime.now(timezone.utc)
@@ -101,34 +128,35 @@ def run(log_dir: str, now: datetime | None = None, texts: list | None = None, ca
         run_row["status"] = "engellendi"
         run_row["reasons"] = " | ".join(e.decision.reasons)
 
-    if len(preds):
-        meta = df.set_index("match_id")
-        today = pd.Timestamp(now).tz_convert("UTC").floor("D")
-        preds = preds[pd.to_datetime(preds["kickoff"], utc=True).dt.floor("D") > today]  # saat dilimi belirsiz: yalnızca yarın ve sonrası
-        known = set(pair_key(log)) if len(log) else set()
-        preds = preds.assign(season=meta.loc[preds["match_id"], "season"].to_numpy())
-        preds = preds[~pair_key(preds).isin(known)]
-        if len(preds):
-            odds = meta.loc[preds["match_id"], ["odds_home", "odds_draw", "odds_away"]].to_numpy()
-            new = pd.DataFrame({
-                "match_id": preds["match_id"], "season": preds["season"], "kickoff": preds["kickoff"].astype(str),
-                "home_team": preds["home_team"], "away_team": preds["away_team"],
-                "p_home": preds["Ev sahibi kazanır"], "p_draw": preds["Beraberlik"], "p_away": preds["Deplasman kazanır"],
-                "model": preds["model"], "predicted_at": stamp,
-                "league": fd.LEAGUE_NAMES.get(div, div),
-                "model_status": incumbent_status(fd.LEAGUE_NAMES.get(div, div)),
-                "odds_home": odds[:, 0], "odds_draw": odds[:, 1], "odds_away": odds[:, 2],
-                "odds_known_by": np.where(np.isfinite(odds.astype(float)).all(1), stamp, ""),
-                "data_sha256": data_sha, "code_commit": os.environ.get("GITHUB_SHA", "yerel")[:12],
-            })
-            log = pd.concat([log, new], ignore_index=True)
-            run_row["new_predictions"] = len(new)
+    league = fd.LEAGUE_NAMES.get(div, div)
+    meta = df.set_index("match_id")
+    new = _new_rows(preds, meta, log, now, stamp, data_sha, league, incumbent_status(league))
+    if len(new):
+        log = pd.concat([log, new], ignore_index=True)
+        run_row["new_predictions"] = len(new)
+    # Gölge tahminler: aday sürüm, yürürlükteki sürümle aynı anda ve aynı kurallarla kaydedilir.
+    # Yalnızca ön kayıtlı ileriye dönük karşılaştırma içindir; yayınlanan tahmini değiştirmez.
+    shadow = SHADOW.get(league)
+    if shadow and run_row["status"] == "tamam":
+        sh_path = os.path.join(log_dir, f"shadow_{tag}.csv")
+        sh_log = pd.read_csv(sh_path) if os.path.exists(sh_path) else pd.DataFrame(columns=PRED_COLS)
+        try:
+            sp = pipeline.predict_upcoming(df, as_of=pd.Timestamp(now), version_name=shadow)["predictions"]
+            sh_new = _new_rows(sp, meta, sh_log, now, stamp, data_sha, league, "gölge (aday, yayınlanmaz)")
+            if len(sh_new):
+                sh_log = pd.concat([sh_log, sh_new], ignore_index=True)
+            run_row["shadow_predictions"] = len(sh_new)
+        except Exception as e:  # noqa: BLE001
+            run_row["shadow_error"] = f"{type(e).__name__}: {e}"
+        sh_log.to_csv(sh_path, index=False)
     log.to_csv(pred_path, index=False)
     runs = pd.read_csv(runs_path) if os.path.exists(runs_path) else pd.DataFrame(columns=list(run_row))
     pd.concat([runs, pd.DataFrame([run_row])], ignore_index=True).to_csv(runs_path, index=False)
 
-    league = fd.LEAGUE_NAMES.get(div, div)
     summary = score(log, df, status_of=lambda _l: incumbent_status(league))
+    sh_path = os.path.join(log_dir, f"shadow_{tag}.csv")
+    if os.path.exists(sh_path):
+        summary["gölge"] = shadow_compare(log, pd.read_csv(sh_path), df)
     runs_all = pd.read_csv(runs_path)
     since = pd.Timestamp(runs_all["run_at"].iloc[0]).tz_convert("UTC")
     summary["kaçırılan_maçlar"] = missed(log, df, since)
@@ -165,6 +193,26 @@ def score(log: pd.DataFrame, df: pd.DataFrame, status_of=None) -> dict:
     out = evaluate(log, df, status_of=status_of)
     out["not"] = ("Betimleyici izleme. Biçimsel karşılaştırma yalnızca ön kayıtlı ara noktada yapılır; "
                   "ara sonuçlara bakarak sürüm değiştirilmez.")
+    return out
+
+
+def shadow_compare(log: pd.DataFrame, sh: pd.DataFrame, df: pd.DataFrame) -> dict:
+    """Aynı maçlarda (her ikisinin de ilk tahmini kayıtlı ve sonuçlanmış) aday − yürürlükteki RPS farkı.
+    Betimleyici: karar yalnızca preregistration_forward.md'deki ara noktada verilir."""
+    out = {"model": str(sh["model"].iloc[0]) if len(sh) else None, "kayıtlı": int(len(sh))}
+    played = df[df["match_status"] == "oynandı"].copy()
+    played["key"] = pair_key(played)
+    res = played.drop_duplicates("key").set_index("key")
+    a, b = log.assign(key=pair_key(log)), sh.assign(key=pair_key(sh))
+    common = a.merge(b, on="key", suffixes=("_y", "_g"))
+    common = common[common["key"].isin(res.index)]
+    out["ortak_sonuçlanan"] = int(len(common))
+    if len(common):
+        y = outcome(res.loc[common["key"], "home_goals"], res.loc[common["key"], "away_goals"])
+        ra = rps(common[["p_home_y", "p_draw_y", "p_away_y"]].to_numpy(float), y)
+        rb = rps(common[["p_home_g", "p_draw_g", "p_away_g"]].to_numpy(float), y)
+        out.update({"yürürlükteki_rps": round(float(ra.mean()), 5), "aday_rps": round(float(rb.mean()), 5),
+                    "fark_aday_eksi_yürürlükteki": round(float((rb - ra).mean()), 5)})
     return out
 
 
