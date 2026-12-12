@@ -91,6 +91,10 @@ Kural: log-loss lig sıklığından anlamlı iyi **ve** ECE ≤ 0.03; ligde ECE 
 | Canlı dakika/skor/şut/xG/kart | — | ⏳ izinli ücretsiz kaynak yok. Seçenek: ücretsiz kayıtla API anahtarı veren bir servis (ör. API-Football ücretsiz katman, football-data.org ücretsiz katman; ikisinde de gerçek xG yok). **Yeni yetkilendirme (anahtar) ve ağ izni gerektirir → kullanıcı kararı.** |
 | Çifte şans, KG, korner, kart oranları | — | Kaynakta yok; uydurulmuyor |
 
+**Altyapı değerlendirmesi:** Bülten için GitHub Actions (her 3 saatte) + GitHub Pages yeterli ve ücretsiz. Canlı analiz için yetersiz:
+Actions zamanlayıcısı en sık 5 dakikadır ve gecikmelidir. Canlı veri bağlanırsa ücretsiz bir uç işlev (ör. Cloudflare Workers ücretsiz katman)
+anahtarı gizli tutarak dakikalık güncelleme yapabilir; bu da yeni hesap/yetkilendirme gerektirir.
+
 ## 5. Kilitli setler
 
 | Set | Kapsam | Durum |

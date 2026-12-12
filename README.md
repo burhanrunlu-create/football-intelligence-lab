@@ -12,7 +12,13 @@ uygulama şu adreste yayınlanır:
 `https://burhanrunlu-create.github.io/football-intelligence-lab/`
 
 İlk sefer için bir kez: GitHub'da depo → **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-Python kodu tarayıcıda (Pyodide) çalışır; yüklediğiniz CSV hiçbir sunucuya gönderilmez.
+Site açıldığında hazır sonuçlar gelir; veri yüklemek, maç seçmek veya elle hesaplamak gerekmez.
+Günün bülteni, parasız simülasyon kombinasyonları, skor tahminleri ve geçmiş performans GitHub Actions'ta her 3 saatte
+`research/bulletin_run.py` ile otomatik üretilir ve `prospective-log` dalına zaman damgasıyla kaydedilir.
+Menü: Ana Sayfa · Günün Bülteni · Simülasyon Kuponları · Canlı Analiz · Geçmiş Performans · Ayarlar (Araştırma Merkezi).
+Yalnızca doğrulanmış sonuç türlerinin olasılıkları gösterilir (`research/results/selection_validation.json`,
+`goal_calibration_confirm.json`). Canlı analiz için izinli ücretsiz bir veri kaynağı bağlı değildir; bu ekran bunu açıkça belirtir.
+Araştırma Merkezi'ndeki eski araçlarda Python kodu tarayıcıda (Pyodide) çalışır; yüklenen CSV hiçbir sunucuya gönderilmez.
 
 **Seçenek B — GitHub Codespaces.** Depo sayfasında **Code → Codespaces → Create codespace**.
 Açılan tarayıcı terminalinde:
