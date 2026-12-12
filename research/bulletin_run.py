@@ -175,6 +175,15 @@ def main():
     nts = pd.Timestamp(now)
     stamp = now.isoformat(timespec="seconds")
     validation = json.load(open(os.environ.get("VALIDATION", os.path.join(HERE, "results", "selection_validation.json")), encoding="utf-8"))
+    # Ön kayıtlı onay testinde doğrulanan toplam gol türleri (v5g) bültene alınır; diğerleri doğrulanmamış kalır.
+    conf_path = os.path.join(HERE, "results", "goal_calibration_confirm.json")
+    if os.path.exists(conf_path):
+        conf = json.load(open(conf_path, encoding="utf-8"))
+        validation["v5g_w"] = conf["w"]
+        for sel, v in conf["türler"].items():
+            sides = [sel, sel.replace("Üst", "Alt")] if sel[0].isdigit() else ([sel, "KG Yok"] if sel == "KG Var" else [sel])
+            for sd in sides:
+                validation["türler"][sd] = {"durum": v["durum"], "kaynak": "ön kayıtlı onay testi (15 lig, 2025/26)", "ECE": v["ECE"]}
     fx_text, hdr = get(BASE + "fixtures.csv")
     fx = pd.read_csv(io.StringIO(fx_text.lstrip("﻿")))
     fx_mod = hdr.get("Last-Modified")

@@ -47,7 +47,7 @@ function selCard(s, open = false) {
   return `<div class="sel"><div class="h"><div><b>${esc(s.ev)} – ${esc(s.deplasman)}</b><br><span class="muted">${esc(s.lig)} · ${fmtTime(s.başlama)}</span></div>
     <div style="text-align:right"><span class="tag">${esc(s.tür)}</span> <b>${esc(s.seçenek)}</b><div class="p">${pct(s.olasılık, 0)}</div></div></div>
     <div class="muted">Piyasa oranı: ${mk} · Belirsizlik: <span class="${uncClass(s.belirsizlik_düzeyi)}">${esc(s.belirsizlik_düzeyi)} (±${(100 * s.belirsizlik).toFixed(0)} puan)</span>
-      · Veri: <span class="${levelClass(s.veri_yeterliliği)}">${esc(s.veri_yeterliliği)}</span> · Model: ${esc(s.model)}${/sınanmadı/.test(s.lig_sürüm_durumu || "") ? ' · <span class="warn">ligde kilitli testle sınanmadı</span>' : ""}</div>
+      · Veri: <span class="${levelClass(s.veri_yeterliliği)}">${esc(s.veri_yeterliliği)}</span> · Model: ${esc(s.model)}${/^(MS|ÇŞ)/.test(s.seçenek) && /sınanmadı/.test(s.lig_sürüm_durumu || "") ? ' · <span class="warn">ligde kilitli testle sınanmadı</span>' : ""}</div>
     <details ${open ? "open" : ""}><summary>Gerekçeler ve riskler</summary>
       <b style="font-size:13px">Destekleyen veriler</b><ul>${s.gerekçeler.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
       <b style="font-size:13px">Gerçekleşmemesine yol açabilecekler</b><ul>${(s.riskler.length ? s.riskler : ["Bu maç için öne çıkan ek risk bulunmadı; doğal belirsizlik geçerli."]).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>

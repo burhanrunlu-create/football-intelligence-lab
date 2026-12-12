@@ -77,7 +77,8 @@ Kural: log-loss lig sıklığından anlamlı iyi **ve** ECE ≤ 0.03; ligde ECE 
 | Maç sonucu, çifte şans | ✅ doğrulandı |
 | İlk yarı sonucu | ✅ doğrulandı |
 | Takım golleri (ev/dep 0,5 ve 1,5 üst) | ✅ doğrulandı |
-| Toplam gol alt/üst 0,5–4,5, karşılıklı gol, 2. yarı gol, İY gol | ⬜ doğrulanmadı — lig ortalamasından iyi değil; olasılık gösterilmiyor |
+| Toplam gol 0,5 / 1,5 / 2,5 / 3,5 alt-üst, İY 1,5 üst, 2Y 1,5 üst | ✅ v5g (λ toplamı lig ortalamasına w=0.5 büzülür; w 2022/23'te seçildi, ön kayıtlı onay testi 15 lig 2025/26'da doğrulandı — `goal_calibration_confirm.json`) |
+| 4,5 alt-üst, karşılıklı gol, İY 0,5, 2Y 0,5 | ⬜ onay testinde doğrulanmadı; olasılık gösterilmiyor |
 | Korner, kart | ⬜ doğrulanmadı (ECE 0.02–0.05, tabandan iyi değil) |
 | Skor dağılımı | ✅ Poisson seçildi (Dixon–Coles log-loss'ta +0.0012 kötü); geliştirmede birinci skor %12.5, ilk üç %33 |
 
@@ -140,7 +141,7 @@ Kural: canlı sistem gerçek zamanlı veri akışı olmadan "tamamlandı" sayıl
 | B1 | Seçenek türü doğrulaması (21 lig) | ✅ |
 | B2 | Otomatik bülten + kayıt + değerlendirme (`research/bulletin_run.py`, her 3 saatte) | ✅ |
 | B3 | Yeni menü ve ekranlar | ✅ |
-| B4 | Toplam gol/KG için λ toplam düzeyi kalibrasyonu (aday; geliştirmede sınanacak) | ⬜ |
+| B4 | Toplam gol/KG için λ toplam düzeyi kalibrasyonu | ✅ v5g: 6 tür onaylandı, KG/4,5/İY 0,5/2Y 0,5 onaylanmadı |
 | B5 | Korner/kart modelleri (hakem etkisi, dağılım) | ⬜ |
 | B6 | Canlı veri kaynağı | ⏳ kullanıcı kararı (anahtar + ağ izni) |
 | B7 | Ek ligler (new_league) için yalnızca 1X2 doğrulaması | ⬜ |

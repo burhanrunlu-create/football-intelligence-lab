@@ -108,6 +108,12 @@ def league_matches(df_raw: pd.DataFrame, now: pd.Timestamp, validation: dict, ho
     tot = float(played["home_goals"].sum() + played["away_goals"].sum())
     f_first = float((played["ht_home_goals"].sum() + played["ht_away_goals"].sum()) / tot) if played["ht_home_goals"].notna().mean() > 0.8 else 0.44
     league_goals = float((last["home_goals"] + last["away_goals"]).mean())
+    # v5g: toplam gol hedefleri için λ toplamı önceki tamamlanmış sezonun lig ortalamasına doğru w=0.5 büzülür
+    # (research/preregistration_goal_calibration.md; onay: results/goal_calibration_confirm.json)
+    seasons = sorted(played["season"].unique())
+    prev_done = played[played["season"] == (seasons[-2] if len(seasons) > 1 else seasons[-1])]
+    L_prev = float((prev_done["home_goals"] + prev_done["away_goals"]).mean())
+    W_GOAL = float(validation.get("v5g_w", 0.5))
     rho = float(validation.get("skor_modelleri", {}).get("ρ(lig-sezon ortalaması)", 0.0))
     out = []
     for i, mid in enumerate(ids):
@@ -122,16 +128,19 @@ def league_matches(df_raw: pd.DataFrame, now: pd.Timestamp, validation: dict, ho
                         "veri_yeterliliği": "yetersiz", "not": "Takımlardan birinin yeterli geçmiş maçı yok; olasılık üretilmedi."})
             continue
         j = joint(lh, la, f_first)
+        kg = (W_GOAL * (lh + la) + (1 - W_GOAL) * L_prev) / (lh + la)
+        jg = joint(lh * kg, la * kg, f_first)
         ph, pdw, pa = (float(x) for x in pinc[i])
         P = {"MS 1": ph, "MS X": pdw, "MS 2": pa, "ÇŞ 1X": ph + pdw, "ÇŞ 12": ph + pa, "ÇŞ X2": pdw + pa,
-             "KG Var": j["karşılıklı_gol"], "KG Yok": 1 - j["karşılıklı_gol"]}
+             "KG Var": jg["karşılıklı_gol"], "KG Yok": 1 - jg["karşılıklı_gol"]}
         for k in range(5):
-            P[f"{k},5 Üst"], P[f"{k},5 Alt"] = j["üst"][f"{k}.5"], 1 - j["üst"][f"{k}.5"]
+            P[f"{k},5 Üst"], P[f"{k},5 Alt"] = jg["üst"][f"{k}.5"], 1 - jg["üst"][f"{k}.5"]
         P["İY 1"], P["İY X"], P["İY 2"] = (float(x) for x in j["ilk_yarı"])
         h1m = j["ilk_yarı_skor"]
-        ii, jj = np.indices(h1m.shape)
-        t1 = np.bincount((ii + jj).ravel(), weights=h1m.ravel())
-        l2 = (lh + la) * (1 - f_first)
+        h1g = jg["ilk_yarı_skor"]
+        ii, jj = np.indices(h1g.shape)
+        t1 = np.bincount((ii + jj).ravel(), weights=h1g.ravel())
+        l2 = (lh + la) * kg * (1 - f_first)
         t2 = np.exp(-l2) * np.array([l2 ** k / np.exp(lgamma(k + 1)) for k in range(12)])
         sk = j["skor"]
         for k in (0, 1):
@@ -152,10 +161,10 @@ def league_matches(df_raw: pd.DataFrame, now: pd.Timestamp, validation: dict, ho
                 P[f"Kart {str(ln).replace('.', ',')} Üst"], P[f"Kart {str(ln).replace('.', ',')} Alt"] = u, 1 - u
         # Model belirsizliği: 1X2 ailesi için v1 ↔ v5 ayrılığı; gol ailesi için λ ±%10 duyarlılığı
         dis = 0.5 * float(np.abs(p1[i] - p5[i]).sum())
-        jl, jh = joint(lh * 0.9, la * 0.9, f_first), joint(lh * 1.1, la * 1.1, f_first)
+        jl, jh = joint(lh * kg * 0.9, la * kg * 0.9, f_first), joint(lh * kg * 1.1, la * kg * 1.1, f_first)
         f = f1s.loc[mid]
         stats = {"elo_ev": round(float(f.get("elo_home", np.nan)), 0), "elo_dep": round(float(f.get("elo_away", np.nan)), 0),
-                 "λ_ev": round(lh, 2), "λ_dep": round(la, 2),
+                 "λ_ev": round(lh, 2), "λ_dep": round(la, 2), "kalibre_toplam_λ": round((lh + la) * kg, 2), "önceki_sezon_lig_golü": round(L_prev, 2),
                  "son5_puan_ev": _pts(hh.tail(5)), "son5_puan_dep": _pts(ha.tail(5)),
                  "son10_attığı_ev": round(float(hh["attığı"].mean()), 2), "son10_yediği_ev": round(float(hh["yediği"].mean()), 2),
                  "son10_attığı_dep": round(float(ha["attığı"].mean()), 2), "son10_yediği_dep": round(float(ha["yediği"].mean()), 2),
@@ -216,7 +225,10 @@ def reasons_for(sel: str, m: dict, p: float, market_p: float | None) -> tuple[li
         why.append(f"Takımların son 10 maçlık lehte/aleyhte ortalamalarından beklenen toplam: {s[key]}.")
         risk.append("Hakem ve maç gidişatı bu sayıları güçlü biçimde etkiler; hakem verisi modelde yok.")
     else:
-        why.append(f"Gol beklentisi (v5, geçmiş maçlardan): {ev} {s['λ_ev']}, {dep} {s['λ_dep']} (toplam {s['λ_ev'] + s['λ_dep']:.2f}; lig bu sezon maç başı {s['lig_maç_başı_gol(bu sezon)']}).")
+        if sel.startswith("Ev") or sel.startswith("Dep"):
+            why.append(f"Gol beklentisi (v5, geçmiş maçlardan): {ev} {s['λ_ev']}, {dep} {s['λ_dep']}.")
+        else:
+            why.append(f"Toplam gol beklentisi: modelde {s['λ_ev'] + s['λ_dep']:.2f}, lig ortalamasına (önceki sezon {s['önceki_sezon_lig_golü']}) doğru kalibre edilince {s['kalibre_toplam_λ']}; lig bu sezon maç başı {s['lig_maç_başı_gol(bu sezon)']}.")
         why.append(f"Son 10 maç: {ev} attığı {s['son10_attığı_ev']} / yediği {s['son10_yediği_ev']}; {dep} attığı {s['son10_attığı_dep']} / yediği {s['son10_yediği_dep']}.")
         if "Üst" in sel or "Alt" in sel:
             why.append(f"Son 10 maçta 2,5 üst biten maç oranı: {ev} %{100 * s['son10_2.5üst_ev']:.0f}, {dep} %{100 * s['son10_2.5üst_dep']:.0f}.")
@@ -233,7 +245,7 @@ def reasons_for(sel: str, m: dict, p: float, market_p: float | None) -> tuple[li
         risk.append(f"Piyasa (marjı arındırılmış) %{100 * market_p:.0f} veriyor; model %{100 * p:.0f}. Piyasa geçmişte modelden isabetliydi.")
     if m["veri_yeterliliği"] != "yüksek":
         risk.append(f"Bu sezon az maç verisi: {ev} {m['sezon_maçı(ev,dep)'][0]}, {dep} {m['sezon_maçı(ev,dep)'][1]} maç.")
-    if "sınanmadı" in str(m.get("lig_sürüm_durumu", "")):
+    if sel in RESULT_TYPES and "sınanmadı" in str(m.get("lig_sürüm_durumu", "")):
         risk.append("Bu ligde maç sonucu modeli kilitli sette sınanmadı.")
     return why, risk
 
@@ -251,6 +263,16 @@ def uncertainty(sel: str, m: dict, val: dict) -> tuple[float, str]:
         u += abs(band["ort_olasılık"] - band["gerçekleşme"])
     u = float(u)
     return u, ("düşük" if u < 0.03 else "orta" if u < 0.06 else "yüksek")
+
+
+def model_label(sel: str, m: dict) -> str:
+    if sel in RESULT_TYPES:
+        return m["lig_sürümü"]
+    if sel.startswith(("Ev", "Dep")) or sel in ("İY 1", "İY X", "İY 2"):
+        return "v5 + ortak skor dağılımı"
+    if sel in GOAL_TYPES:
+        return "v5g (lig ortalamasına kalibre toplam gol)"
+    return "son 10 maç ortalaması + negatif binom"
 
 
 def build_selections(matches: list, validation: dict, odds: dict, now_iso: str) -> tuple[list, list]:
@@ -278,7 +300,7 @@ def build_selections(matches: list, validation: dict, odds: dict, now_iso: str) 
                          "seçenek": sel, "tür": category(sel), "olasılık": round(p, 4), "piyasa_oranı": mo, "piyasa_olasılığı": None if mp is None else round(mp, 4),
                          "oran_kaynağı": o.get("_kaynak") if mo else None, "gerekçeler": why, "riskler": risk,
                          "belirsizlik": round(u, 3), "belirsizlik_düzeyi": ul, "veri_yeterliliği": m["veri_yeterliliği"],
-                         "model": m["lig_sürümü"] if sel in RESULT_TYPES else ("v5 + ortak skor dağılımı" if sel in GOAL_TYPES else "son 10 maç ortalaması + negatif binom"),
+                         "model": model_label(sel, m),
                          "lig_sürüm_durumu": m["lig_sürüm_durumu"], "güncellendi": now_iso})
     rows.sort(key=lambda r: -r["olasılık"])
     return rows, {"doğrulanmayan_türler": sorted(hidden),

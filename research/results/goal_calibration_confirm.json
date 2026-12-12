@@ -1,0 +1,97 @@
+{
+ "ön_kayıt": "research/preregistration_goal_calibration.md",
+ "maç": 5036,
+ "w": 0.5,
+ "türler": {
+  "0,5 Üst": {
+   "fark(model−taban)": -0.0023,
+   "aralık": [
+    -0.004,
+    -0.0006
+   ],
+   "ECE": 0.0037,
+   "durum": "doğrulandı"
+  },
+  "1,5 Üst": {
+   "fark(model−taban)": -0.0023,
+   "aralık": [
+    -0.0043,
+    -0.0003
+   ],
+   "ECE": 0.0174,
+   "durum": "doğrulandı"
+  },
+  "2,5 Üst": {
+   "fark(model−taban)": -0.0036,
+   "aralık": [
+    -0.0061,
+    -0.0012
+   ],
+   "ECE": 0.0262,
+   "durum": "doğrulandı"
+  },
+  "3,5 Üst": {
+   "fark(model−taban)": -0.0034,
+   "aralık": [
+    -0.0059,
+    -0.0007
+   ],
+   "ECE": 0.0152,
+   "durum": "doğrulandı"
+  },
+  "4,5 Üst": {
+   "fark(model−taban)": -0.0006,
+   "aralık": [
+    -0.0026,
+    0.0014
+   ],
+   "ECE": 0.0112,
+   "durum": "doğrulanmadı"
+  },
+  "KG Var": {
+   "fark(model−taban)": -0.0017,
+   "aralık": [
+    -0.0042,
+    0.0009
+   ],
+   "ECE": 0.0406,
+   "durum": "doğrulanmadı"
+  },
+  "İY 0,5 Üst": {
+   "fark(model−taban)": -0.0003,
+   "aralık": [
+    -0.0019,
+    0.0013
+   ],
+   "ECE": 0.0208,
+   "durum": "doğrulanmadı"
+  },
+  "İY 1,5 Üst": {
+   "fark(model−taban)": -0.0027,
+   "aralık": [
+    -0.0045,
+    -0.0008
+   ],
+   "ECE": 0.0181,
+   "durum": "doğrulandı"
+  },
+  "2Y 0,5 Üst": {
+   "fark(model−taban)": -0.001,
+   "aralık": [
+    -0.0028,
+    0.0006
+   ],
+   "ECE": 0.0154,
+   "durum": "doğrulanmadı"
+  },
+  "2Y 1,5 Üst": {
+   "fark(model−taban)": -0.0028,
+   "aralık": [
+    -0.0049,
+    -0.0009
+   ],
+   "ECE": 0.0241,
+   "durum": "doğrulandı"
+  }
+ }
+}
