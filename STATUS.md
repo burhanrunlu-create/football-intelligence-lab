@@ -95,3 +95,20 @@ Sınıflar: ✅ tamamlandı · 🟡 kısmen · ⬜ geliştirilmedi · ⏳ veri n
 2. ~~Bundesliga beraberlik yoğunlaşması~~ → geliştirmede sınandı, desteklenmedi (FINDINGS §11).
 3. Canlı modelin güncel liglere taşınması: güncel olay verisi gerektirir (⏳).
 4. Kilitli set F (5 lig 2026/27): yalnızca geliştirmede tutarlı kazanç gösteren bir sonraki aday için.
+
+## 8. Aşama 3 iş kuyruğu (2026-12-12'de başladı; oturum kesilirse buradan sürdürülür)
+
+| No | Modül | Durum | Çıktı |
+|---|---|---|---|
+| Q1 | Güncel açık olay verisi (StatsBomb ≥2018 sezon/turnuvaları) + dönemler arası geçerlilik | ⬜ | `research/statsbomb.py --set güncel`, `results/era_study.json` |
+| Q2 | Oyuncu zekâsı (oyuncu xG/xA katkısı, ilk 11 kalitesi, yokluk, süreklilik, rotasyon, değişiklikler) | ⬜ | `results/player_study.json` |
+| Q3 | Takım karakteri (skor durumu, ilk/son dakikalar, eksik oyuncu, güçlü/zayıf rakip) ve tahmine bağımsız katkısı | ⬜ | `results/team_character.json` |
+| Q4 | Canlı motor: son 5/10/15 dk xG, şut kalitesi, baskı, kart, değişiklik, kalan süre, takım karakteri; dakika dakika yeniden oynatma | ⬜ | `futbol_lab/inplay.py`, `results/live_replay.json` |
+| Q5 | Motivasyon/senaryo motoru (sezon simülasyonu ile şampiyonluk/Avrupa/düşme olasılığına maç etkisi) | ⬜ | `futbol_lab/scenario.py`, `results/scenario_study.json` |
+| Q6 | Benzer maç motoru: maç içi durumlar, örneklem büyüklüğü ve belirsizlik | ⬜ | `futbol_lab/similarity.py` |
+| Q7 | Tutarlı sonuç olasılıkları: ilk/ikinci yarı, toplam gol, KG, skor, sonraki gol, gol zamanı, kart | ⬜ | `futbol_lab/markets.py`, `results/markets_study.json` |
+| Q8 | Otomatik hata araştırması (veri eksikliği / model yanlılığı / takım karakteri / olağan dışı olay / doğal belirsizlik) + çoklu test denetimi (BH) | ⬜ | `results/error_research.json` |
+| Q9 | Gölge modellerin genişletilmesi ve aynı maçlarda karşılaştırma | 🟡 (Süper Lig ve ikinci liglerde v8 gölge) | |
+| Q10 | Arayüz: araştırma ekranları (canlı test, oyuncu, karakter, senaryo, sonuç olasılıkları, hata analizi) | ⬜ | |
+
+Kural: canlı sistem gerçek zamanlı veri akışı olmadan "tamamlandı" sayılmaz; yalnızca yeniden oynatma testleri yapılabilir.
