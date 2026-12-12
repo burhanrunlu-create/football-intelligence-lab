@@ -17,12 +17,12 @@
  "günlük_başlangıcı": "2026-12-12T08:45:42+00:00",
  "lig": "Ligue 2",
  "son_çalıştırma": {
-  "run_at": "2026-12-12T17:11:02+00:00",
+  "run_at": "2026-12-12T17:25:22+00:00",
   "data_sha256": "43c5067483c141a0",
   "status": "tamam",
   "new_predictions": 0,
   "reasons": "",
-  "shadow_predictions": 1
+  "shadow_predictions": 0
  },
  "yürürlükteki_sürüm": "v1",
  "sürüm_durumu": "sınanmadı (varsayılan sürüm)"
