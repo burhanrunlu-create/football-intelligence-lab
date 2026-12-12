@@ -54,7 +54,8 @@ Sınıflar: ✅ tamamlandı · 🟡 kısmen · ⬜ geliştirilmedi · ⏳ veri n
 | Lig / takım / model / sürüm durumu / favori gücü kırılımı, başarısızlık türleri | ✅ |
 | Fikstür eksikliği nedeniyle kaçırılan maçlar | ✅ (`kaçırılan_maçlar`) |
 | Doğrulanmamış lig ve modellerin işaretlenmesi | ✅ |
-| Biçimsel ara değerlendirme (ön kayıtlı) | ⏳ yeterli maç birikmesi bekleniyor |
+| Gölge aday tahminleri (Süper Lig ve ikinci liglerde v8, yürürlükteki sürümle aynı anda) | ✅ `shadow_<lig>.csv` |
+| Biçimsel ara değerlendirme (ön kayıt: `research/preregistration_forward.md`; G1 Süper Lig 300 maç, G2 ikinci ligler 1000 maç) | ⏳ yeterli maç birikmesi bekleniyor |
 
 ## 4. Arayüz
 
@@ -90,7 +91,7 @@ Sınıflar: ✅ tamamlandı · 🟡 kısmen · ⬜ geliştirilmedi · ⏳ veri n
 
 ## 7. Sıradaki adımlar (sırayla)
 
-1. Süper Lig için v8: kilitli set C (126 maç) güçsüz; ileriye dönük günlükte yeterli maç birikince ön kayıtlı ara değerlendirme.
+1. Süper Lig ve ikinci ligler için v8: gölge tahminler kaydediliyor; ön kayıtlı ara noktada (G1/G2) karar.
 2. ~~Bundesliga beraberlik yoğunlaşması~~ → geliştirmede sınandı, desteklenmedi (FINDINGS §11).
 3. Canlı modelin güncel liglere taşınması: güncel olay verisi gerektirir (⏳).
 4. Kilitli set F (5 lig 2026/27): yalnızca geliştirmede tutarlı kazanç gösteren bir sonraki aday için.
