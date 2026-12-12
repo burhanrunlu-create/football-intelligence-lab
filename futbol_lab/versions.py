@@ -186,7 +186,8 @@ VERSIONS["v8"] = EnsembleVersion("v8", VERSIONS["v1s"], VERSIONS["v5"],
 INCUMBENT = "v1"  # bilinmeyen lig ve sentetik veri için varsayılan
 INCUMBENT_BY_LEAGUE = {
     "Süper Lig": "v1",
-    "Premier League": "v6", "La Liga": "v6", "Serie A": "v6", "Bundesliga": "v6", "Ligue 1": "v6",
+    # Kilitli set E (2025/26, 1752 maç, ön kayıt 1297464): v8 − v6 RPS −0,00065 [−0,00122; −0,00007] → DAHA İYİ.
+    "Premier League": "v8", "La Liga": "v8", "Serie A": "v8", "Bundesliga": "v8", "Ligue 1": "v8",
 }
 
 
