@@ -4,6 +4,7 @@
 // * Sonuçlar KV'de saklanır; site /live, günlük kayıt /log ile okunur. Kullanıcıdan veri istenmez.
 import { predict } from "./model.js";
 import { select } from "./providers/index.js";
+import { collect, enabledResultSources, RESULT_PROVIDERS } from "./results.js";
 
 const BULLETIN = "https://raw.githubusercontent.com/burhanrunlu-create/football-intelligence-lab/prospective-log/bulletin/latest.json";
 const PARAMS = "https://burhanrunlu-create.github.io/football-intelligence-lab/results/inplay_study.json";
@@ -190,10 +191,41 @@ export async function tick(env, now = new Date()) {
   return log;
 }
 
+// ---- Kesinleşmiş sonuçlar (canlı kaynaktan bağımsız; saatte bir, bugün ve dün) ----
+export async function resultsTick(env, now = new Date(), force = false) {
+  const srcs = enabledResultSources(env);
+  if (!srcs.length) return { adım: "sonuç kaynağı yok" };
+  const last = await kvGet(env, "results_meta", { t: 0 });
+  if (!force && now.getTime() - last.t < 55 * 60e3) return { adım: "bekle" };
+  const blocked = {};
+  for (const a of srcs) { const b = await kvGet(env, "rblock:" + a); if (b) blocked[a] = b; }
+  const get = async (url, headers) => {
+    const r = await fetch(url, { headers: { "user-agent": "futbol-lab-arastirma/1.0", ...headers } });
+    if (!r.ok) {
+      const ad = Object.keys(RESULT_PROVIDERS).find((k) => url.includes(k === "football-data.org" ? "football-data.org" : k));
+      if ((r.status === 401 || r.status === 403) && ad) await kvPut(env, "rblock:" + ad, { t: now.toISOString(), durum: r.status }, 365);
+      const e = new Error(`HTTP ${r.status}`); e.status = r.status; throw e;
+    }
+    return r.json();
+  };
+  const out = {};
+  for (const off of [0, 1]) {
+    const d = day(new Date(now.getTime() - off * 86400e3));
+    const res = await collect(env, d, get, sim, blocked);
+    await kvPut(env, "fres:" + d, { ...res, güncellendi: now.toISOString() }, 120);
+    out[d] = res.kaynak_durumu;
+  }
+  await kvPut(env, "results_meta", { t: now.getTime(), durum: out }, 3);
+  return out;
+}
+
 const CORS = { "access-control-allow-origin": "*", "content-type": "application/json; charset=utf-8", "cache-control": "no-store" };
 
 export default {
-  async scheduled(event, env, ctx) { ctx.waitUntil(tick(env).catch(async (e) => kvPut(env, "lasterror", { t: new Date().toISOString(), e: String(e) }, 3))); },
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(tick(env).catch(async (e) => kvPut(env, "lasterror", { t: new Date().toISOString(), e: String(e) }, 3)));
+    ctx.waitUntil(resultsTick(env).catch(async (e) => kvPut(env, "results_error", { t: new Date().toISOString(), e: String(e) }, 3)));
+  },
   async fetch(req, env) {
     const u = new URL(req.url);
     const now = new Date();
@@ -216,6 +248,16 @@ export default {
       }
       return new Response(J(out), { headers: CORS });
     }
-    return new Response(J({ ad: "futbol-lab-canli", uçlar: ["/live", "/log?days=14"] }), { headers: CORS });
+    if (u.pathname === "/results") {
+      const days = Math.min(30, Number(u.searchParams.get("days") || 3));
+      const out = { şimdi: now.toISOString(), etkin_kaynaklar: enabledResultSources(env), son_toplama: await kvGet(env, "results_meta"), günler: {} };
+      for (let i = 0; i <= days; i++) {
+        const d = day(new Date(now.getTime() - i * 86400e3));
+        const r = await kvGet(env, "fres:" + d);
+        if (r) out.günler[d] = r;
+      }
+      return new Response(J(out), { headers: CORS });
+    }
+    return new Response(J({ ad: "futbol-lab-canli", uçlar: ["/live", "/log?days=14", "/results?days=3"] }), { headers: CORS });
   },
 };

@@ -16,3 +16,7 @@ crons = ["*/5 * * * *"]
 # Canlı veri kaynağı: "paused" (dış sorgu yok) | "api-football". Kaynağı açmak için değeri değiştirip yeniden yayınlayın.
 LIVE_SOURCE = "paused"
 LIVE_PAUSE_REASON = "API-Football hesabı askıya alındı; destek ekibinin yanıtı bekleniyor. Bu süre içinde hiçbir canlı veri sorgusu yapılmıyor."
+# Kesinleşmiş sonuç kaynakları (virgüllü): "thesportsdb" (resmî API, herkese açık ücretsiz anahtar), "openligadb" (açık API),
+# "football-data.org" (ücretsiz kayıt; FOOTBALL_DATA_ORG_KEY gizli değişkeni gerekir — tanımlanana kadar sorgu yapılmaz).
+# Yalnızca kullanım koşulları doğrulanmış kaynaklar eklenir. Boş: sonuç toplama yapılmaz.
+RESULT_SOURCES = "thesportsdb,openligadb"

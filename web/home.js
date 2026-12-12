@@ -269,10 +269,42 @@ function summaryRows(o) {
 }
 const H3 = (t) => `<h3 style='font-size:15px'>${t}</h3>`;
 
+async function dailyTestsHtml() {
+  let d;
+  try { const r = await fetch(logBase() + "bulletin/daily_tests.json", { cache: "no-store" }); if (!r.ok) return ""; d = await r.json(); } catch { return ""; }
+  if (!d || !d.length) return "";
+  let h = H3("Günlük kör testler") + `<p class="muted">Her gün tahminler sabitlenir (SHA-256 ile mühürlenir), sonuçlar ayrı kaynaklardan alınır ve sonradan karşılaştırılır.
+    <b>Maç önü kayıt</b> maç başlamadan kaydedilmiştir; <b>sonradan üretilmiş kör tahmin</b> maç sırasında/sonrasında yalnızca maç önü verilerle üretilmiştir ve ayrı tutulur. Tek günlük sonuçlar kesin başarı/başarısızlık kanıtı değildir.</p>`;
+  for (const r of d.slice().reverse()) {
+    const t = r.tahminler || {}, m = r.maç_sonucu_1x2 || {}, pq = r.piyasa_referansı || {}, sk = (r.skor || {}).maç_sonu || {}, si = (r.skor || {}).ilk_yarı || {};
+    const ks = r.sonuç_kaynakları || {};
+    h += `<details class="card"><summary><b>${esc(r.gün)}</b> · kesit ${fmtStamp(r.kesit_utc)} · sonuçlanan ${r.sonuçlanan_maç}/${r.maç} maç${t.n ? ` · isabet ${pct(t.isabet)} (${t.başarılı}/${t.n})` : ""}</summary>`;
+    h += `<p class="muted">${esc(r.bütünlük)}. Sonuç kaynakları: ${Object.entries(ks.işçi_kaynak_durumu || {}).map(([k, v]) => `${esc(k)}: ${esc(v)}`).join("; ") || "–"}; football-data.co.uk: ${ks["football-data.co.uk"] ?? 0} maç.
+      Bekleyen: ${r.bekleyen_maç ?? 0} maç (sonuç izinli kaynaklarda henüz yok).${(r.çelişkili_maçlar || []).length ? ` Kaynaklar çelişkili, değerlendirilmeyen: ${r.çelişkili_maçlar.map(esc).join(", ")}.` : ""}</p>`;
+    if (t.n) {
+      h += table([{ "tahmin": t.n, başarılı: t.başarılı, başarısız: t.başarısız, isabet: pct(t.isabet), "ort. olasılık": pct(t.ort_olasılık), Brier: t.Brier, "log-loss": t.log_loss }]);
+      h += table(Object.entries(r.sonuç_türüne_göre || {}).filter(([, v]) => v.n).map(([k, v]) => ({ tür: k, n: v.n, isabet: pct(v.isabet), "ort. olasılık": pct(v.ort_olasılık), Brier: v.Brier })));
+      if (m.n) h += table([{ "1X2 maç": m.n, "model RPS": m.RPS, "piyasa RPS": pq.piyasa_RPS ?? "–", "model log-loss": m.log_loss, "piyasa log-loss": pq.piyasa_log_loss ?? "–" }]);
+      if (sk.n) h += table([{ skor: "maç sonu", n: sk.n, "birinci skor": pct(sk.birinci_skor_isabeti), "ilk üç": pct(sk.ilk_üç_kapsama), "ilk üç ort. olasılık": pct(sk.ilk_üç_ort_olasılık) },
+        ...(si.n ? [{ skor: "ilk yarı", n: si.n, "birinci skor": pct(si.birinci_skor_isabeti), "ilk üç": pct(si.ilk_üç_kapsama), "ilk üç ort. olasılık": pct(si.ilk_üç_ort_olasılık) }] : [])]);
+      h += "<details><summary>Olasılık ve oran aralıkları</summary>" + table((r.olasılık_aralığı || []).map((c) => ({ "olasılık": c.aralık, n: c.n, "ort.": pct(c.ort_olasılık), gerçekleşme: pct(c.gerçekleşme) }))) +
+        table((r.oran_aralığı || []).map((c) => ({ "oran": c.oran, n: c.n, "model ort.": pct(c.ort_olasılık), gerçekleşme: pct(c.gerçekleşme) }))) + "</details>";
+      h += "<details><summary>Maç maç</summary>" + table((r.maçlar || []).map((e) => ({ maç: `${e.ev} – ${e.deplasman}`, lig: e.lig, "tahmin türü": e.tahmin_türü, tahmin: e.model_tahmini || "–", olasılık: e.olasılık != null ? pct(e.olasılık) : "–",
+        "oranlar (1/X/2)": (e.piyasa_1x2_oranları || []).map((x) => x ?? "–").join(" / "), sonuç: e.sonuç, durum: e.başarılı == null ? "–" : e.başarılı ? "tuttu" : "tutmadı", "olası neden": e.olası_neden || "", "skor ilk üç": (e.skor_ilk3 || []).join(", "),
+        kaynak: (e.sonuç_kaynakları || []).map((x) => x.kaynak).join(", ") }))) + "</details>";
+      if (r.hata_nedenleri && Object.keys(r.hata_nedenleri).length) h += table(Object.entries(r.hata_nedenleri).map(([k, v]) => ({ "başarısızlık nedeni (kural tabanlı)": k, adet: v })));
+    }
+    const kc = r.kayıtlı_kuponlar || [];
+    if (kc.length) h += `<p class="muted">Maç önü kaydedilmiş simülasyon kuponları: ${kc.map((c) => `${c.hedef} hedef → ${c.toplam_oran} oran: ${c.sonuç}`).join(" · ")}. Geçmişe dönük kupon üretilmez.</p>`;
+    h += `<p class="muted">Test edilemeyenler: ${(r.test_edilemeyenler || []).map(esc).join(" ")}</p></details>`;
+  }
+  return h;
+}
+
 async function renderPerformance() {
   try {
     const p = await loadPerf();
-    let h = `<p class="muted">Güncellendi: ${fmtStamp(p.güncellendi)}. ${esc(p.not)} Bekleyen (sonucu henüz yayımlanmamış) tekli tahmin: ${p.bekleyen_tekil ?? 0}.</p>`;
+    let h = (await dailyTestsHtml()) + `<p class="muted">Güncellendi: ${fmtStamp(p.güncellendi)}. ${esc(p.not)} Bekleyen (sonucu henüz yayımlanmamış) tekli tahmin: ${p.bekleyen_tekil ?? 0}.</p>`;
     h += H3("Oranlı tercih listesi") + (p.ana_liste ? table(summaryRows(p.ana_liste)) : "<p class='muted'>Henüz sonuçlanmış oranlı tercih yok (yeni liste biçimi).</p>");
     h += H3("Bütün tekli tahminler") + table(summaryRows(p.tekil));
     if (p.kalibrasyon) h += H3("Model olasılığı aralığına göre") + "<p class='muted'>Model %70 dediğinde gerçekten yaklaşık %70 sıklıkta gerçekleşiyor mu?</p>" +

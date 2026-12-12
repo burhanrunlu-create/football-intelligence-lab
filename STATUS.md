@@ -170,3 +170,32 @@ Kural: canlı sistem gerçek zamanlı veri akışı olmadan "tamamlandı" sayıl
 - `research/rest_days_study.py`: dinlenme farkı (yalnızca lig maçlarından, vekil ölçüt) 8 testten 1'inde BH-anlamlı (ev 1–2 gün daha az dinlenmişken 2,5 üst +1,8 puan) ama monoton değil (≥3 gün farkta −0,7); büyük olasılıkla takvim (hafta içi turu) etkisi. **Modele eklenmedi**; aday hipotez H16 olarak kaydedildi, bağımsız teste kadar beklemede.
 
 **Devam eden eksikler:** canlı veri (kaynak yok), oranı olan tür sayısı az (kaynakta yalnızca 1X2 ve 2,5), oranlar ~1–3 gün eski olabiliyor (fixtures.csv haftada birkaç kez güncelleniyor), korner/kart (B5), ek ligler (B7), kadro/oyuncu verisi (yaklaşan maçlar için kaynak yok), teknik direktör değişikliği (veri yok).
+
+## 11. Veri kaynakları ve günlük kör test (12 Aralık 2026)
+
+### Günlük kör test
+| Bileşen | Durum | Not |
+|---|---|---|
+| 12 Aralık kesiti (22.54 TR = 19:54 UTC) | **tamamlandı** | `research/daily_tests/2026-12-12/snapshot.json`, SHA-256 `cf6ce126…`, commit 7cab3e6 (20:00 UTC). 103 maç: 4 maç önü kayıt, 99 sonradan üretilmiş kör tahmin (girdi: 12 Aralık öncesi sonuçlar + 11 Aralık 13:07 oranları). 14 maçta gerçek maç önü bülten kaydı, 6 maç önü kupon ayrıca saklandı. Geriye dönük kupon üretilmedi. |
+| Değerlendirme | **kısmen** | Sonuç bulunan maçlar değerlendirildi (ilk kesitte 7/103, yalnızca Almanya — OpenLigaDB). Diğerleri "sonuç bekleniyor"; kaynaklar geldikçe otomatik dolar. |
+| Otomasyon | **tamamlandı** | `forward.yml` her 3 saatte `day_test.py auto`: günün ilk çalıştırmasında o günün tahminleri sabitlenir (`prospective-log/daily_tests/`), bütün günler yeniden değerlendirilir → `bulletin/daily_tests.json` → Geçmiş Performans "Günlük kör testler". |
+| Bütünlük | **tamamlandı** | Her değerlendirmede SHA-256 denetlenir; tahmin ve sonuç verisi ayrı dosyalarda. |
+
+### Sonuç kaynakları (işçi `/results`, `worker/src/results.js`)
+| Kaynak | Durum | Kapsam / sınır |
+|---|---|---|
+| OpenLigaDB | **etkin** | Açık, anahtarsız API; Bundesliga + 2. Bundesliga; dakikalar içinde. Lisans metni (openligadb.de/lizenz) bu ortamdan okunamadı. |
+| TheSportsDB (ücretsiz anahtar "123") | **etkin, kısıtlı** | Resmî API; geniş kapsam (Türkiye dahil, topluluk verisi). İlk denemede 429 (paylaşılan IP sınırı); saatlik yeniden denenir, kilitlenmez. |
+| football-data.org | **hazır, anahtar bekliyor** | Ücretsiz kayıt gerekir; 12 turnuva (TR/BE/SCO/GR yok), dakikada 10 istek. Anahtar Cloudflare gizli değişkeni `FOOTBALL_DATA_ORG_KEY` olarak eklenmeli. |
+| football-data.co.uk | **etkin (temel)** | Sezon dosyaları; 2–5 gün gecikme. |
+| Sportmonks ücretsiz | değerlendirildi | Yalnızca Danimarka + İskoçya Premiership; kayıt gerekir. |
+| Mackolik, Sahadan, SofaScore, Flashscore, FotMob, LiveScore, ESPN, lig siteleri | **kullanılmıyor** | Otomatik erişim yasak (FotMob, Flashscore, Bundesliga açıkça) ya da izin doğrulanamadı / resmî API yok. |
+| The Odds API (oran) | değerlendirildi | Ücretsiz 500 kredi/ay (kayıt); güncel oran için aday, henüz bağlı değil. |
+| Wikipedia/Wikidata | değerlendirildi | CC BY-SA; teknik direktör/kadro için aday, henüz bağlı değil. |
+
+Eşleştirme: aynı gün + lig içinde iki takımın birlikte ad benzerliği; belirsizse eşleşme yapılmaz (eksik kalır). Kaynaklar arası farklı skor → "çelişkili", değerlendirmeye girmez. Her sonuç kaynağı ve alınma zamanıyla saklanır.
+
+### Bekleyenler
+- Canlı veri: izinli ücretsiz kaynak yok (API-Football askıda). Sportmonks ücretsiz paketi yalnızca İskoçya için canlı olabilir.
+- Maç önü kadro, sakatlık ve teknik direktör: izinli ücretsiz geniş kapsamlı kaynak bulunamadı.
+- Güncel oranlar: The Odds API kaydı gerekiyor.

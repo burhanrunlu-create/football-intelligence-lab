@@ -56,6 +56,11 @@ jobs:
           LOG_DIR: log
           CACHE_DIR: data/raw
         run: python research/bulletin_run.py
+      - name: Günlük kör test (sabitle + değerlendir)
+        env:
+          LOG_DIR: log
+          CACHE_DIR: data/raw
+        run: python research/day_test.py auto log
       - name: Günlüğü gönder
         run: |
           set -euo pipefail

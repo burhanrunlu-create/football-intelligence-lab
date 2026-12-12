@@ -34,6 +34,7 @@ import bulletin_run as br  # noqa: E402
 from futbol_lab.bulletin import RESULT_TYPES, build_selections, league_matches, market_odds_from_fixtures, settle  # noqa: E402
 from futbol_lab.schema import normalize  # noqa: E402
 from futbol_lab.sources import football_data as fd  # noqa: E402
+from futbol_lab import results_feed as rf  # noqa: E402
 
 TESTS = os.path.join(HERE, "daily_tests")
 LOG_URL = "https://raw.githubusercontent.com/burhanrunlu-create/football-intelligence-lab/prospective-log/"
@@ -62,8 +63,8 @@ def read_log(name: str, log_dir: str | None):
         return pd.DataFrame()
 
 
-def freeze(day: str, cutoff: str, log_dir: str | None = None) -> str:
-    out_dir = os.path.join(TESTS, day)
+def freeze(day: str, cutoff: str, log_dir: str | None = None, base_dir: str = TESTS) -> str:
+    out_dir = os.path.join(base_dir, day)
     path = os.path.join(out_dir, "snapshot.json")
     if os.path.exists(path):
         raise SystemExit(f"{path} zaten var: sabitlenmiş tahminler değiştirilmez.")
@@ -96,6 +97,8 @@ def freeze(day: str, cutoff: str, log_dir: str | None = None) -> str:
             ids_by_key[(div, r.home_team, r.away_team)] = r.match_id
         matches += ms
         cov[name] = f"{len(ms)} maç"
+    if not matches:
+        raise SystemExit(f"{day}: kapsamdaki liglerde değerlendirilebilir maç yok; sabitleme yapılmadı.")
     for m in matches:
         m["başlama_utc"] = br.uk_to_utc(m["başlama"])
     odds = market_odds_from_fixtures(fx, ids_by_key, fx_time.isoformat())
@@ -154,17 +157,32 @@ def freeze(day: str, cutoff: str, log_dir: str | None = None) -> str:
 
 
 # ---------------- değerlendirme ----------------
-def results_for(snap: dict) -> pd.DataFrame:
+def results_for(snap: dict, feed: dict | None = None):
+    """Sonuçlar tahminlerden AYRI toplanır: (1) football-data.co.uk sezon dosyaları, (2) canlı işçinin /results ucu
+    (izinli ek kaynaklar). Döner: çözümleyici fonksiyon (div, ev, dep) → kayıt ya da None, ve kaynak özeti."""
+    day = snap["gün"]
     divs = sorted({m["match_id"].split("-")[0] for m in snap["maçlar"]})
-    out = []
+    base, now = [], datetime.now(timezone.utc).isoformat(timespec="seconds")
     for div in divs:
         try:
             hist = br.history_texts(div, datetime.now(timezone.utc), None)[-1:]
             df = normalize(fd.convert_auto(hist))
-            out.append(df[df["home_goals"].notna()])
+            df = df[df["home_goals"].notna() & (df["kickoff"].astype(str).str[:10] == day)]
+            for r in df.itertuples():
+                base.append({"div": div, "ev": r.home_team, "deplasman": r.away_team, "ms": [int(r.home_goals), int(r.away_goals)], "alındı": now,
+                             "iy": None if pd.isna(r.ht_home_goals) else [int(r.ht_home_goals), int(r.ht_away_goals)]})
         except Exception:  # noqa: BLE001
             continue
-    return pd.concat(out, ignore_index=True) if out else pd.DataFrame()
+    if feed is None:
+        feed = rf.fetch_worker(br.LIVE_URL)
+    b, fm = rf.combine(day, base, feed)
+    info = {"football-data.co.uk": len(base), "işçi_/results": len(fm), "işçi_kaynak_durumu": ((feed.get("günler", {}).get(day) or {}).get("kaynak_durumu")), "işçi_hatası": feed.get("hata")}
+    return (lambda div, ev, dep: rf.resolve(day, div, ev, dep, b, fm)), info
+
+
+def as_row(rec: dict) -> dict:
+    return {"home_goals": rec["ms"][0], "away_goals": rec["ms"][1],
+            "ht_home_goals": rec["iy"][0] if rec.get("iy") else np.nan, "ht_away_goals": rec["iy"][1] if rec.get("iy") else np.nan}
 
 
 def bins_table(rows, key, edges, label):
@@ -195,26 +213,31 @@ def failure_reason(r: dict, m: dict) -> str:
     return "doğal belirsizlik (olasılık zaten sınırlıydı)"
 
 
-def evaluate_day(day_dir: str) -> dict:
+def evaluate_day(day_dir: str, feed: dict | None = None) -> dict:
     path = os.path.join(day_dir, "snapshot.json")
     digest = hashlib.sha256(open(path, "rb").read()).hexdigest()
     expected = open(os.path.join(day_dir, "snapshot.sha256")).read().split()[0]
     snap = json.load(open(path, encoding="utf-8"))
-    res = results_for(snap)
-    idx = {}
-    for r in res.itertuples():
-        idx[(str(r.home_team), str(r.away_team), str(r.date)[:10])] = r._asdict()
+    resolve, src_info = results_for(snap, feed)
+    conflicts = []
     per_match, all_rows, groups = [], [], {}
     mo_1x2 = {"model": [], "piyasa": []}
     score = {"maç_sonu": [], "ilk_yarı": []}
     for m in snap["maçlar"]:
-        r = idx.get((m["ev"], m["deplasman"], snap["gün"]))
         entry = {k: m[k] for k in ("lig", "ev", "deplasman", "başlama_utc", "tahmin_türü")}
-        entry["tahmin_oluşturuldu"] = snap["kesit_utc"] if m["tahmin_türü"] != "maç önü kayıt (bülten)" else None
-        if r is None or pd.isna(r.get("home_goals")):
-            entry["durum"] = "sonuç bekleniyor"
+        entry["tahmin_oluşturuldu"] = snap["kesit_utc"]
+        rec = resolve(m["match_id"].split("-")[0], m["ev"], m["deplasman"])
+        if rec is None:
+            entry["durum"] = "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
             per_match.append(entry)
             continue
+        entry["sonuç_kaynakları"] = rec["kaynaklar"]
+        if rec["çelişki"]:
+            entry["durum"] = "kaynaklar çelişkili — değerlendirilmedi"
+            conflicts.append(f'{m["ev"]}–{m["deplasman"]}')
+            per_match.append(entry)
+            continue
+        r = as_row(rec)
         hg, ag = int(r["home_goals"]), int(r["away_goals"])
         ht = None if pd.isna(r.get("ht_home_goals")) else (int(r["ht_home_goals"]), int(r["ht_away_goals"]))
         entry.update({"durum": "sonuçlandı", "sonuç": f"{hg}-{ag}" + (f" (İY {ht[0]}-{ht[1]})" if ht else "")})
@@ -227,6 +250,14 @@ def evaluate_day(day_dir: str) -> dict:
             if not y:
                 row["olası_neden"] = failure_reason(row, m)
             evals.append(row)
+        # Modelin "tahmini": 1X2 / İY 1X2 / çifte şansta en olası seçenek; iki yönlü (alt/üst, takım golü, İY gol) seçeneklerde olasılığı > %50 olan taraf.
+        for fam in ("Maç sonucu", "İlk yarı sonucu", "Çifte şans"):
+            g = [e for e in evals if e["aile"] == fam]
+            if g:
+                max(g, key=lambda e: e["olasılık"])["tahmin"] = True
+        for e in evals:
+            if e["aile"] not in ("Maç sonucu", "İlk yarı sonucu", "Çifte şans") and e["olasılık"] > 0.5:
+                e["tahmin"] = True
         all_rows += evals
         # 1X2 olasılık vektörü: RPS / piyasa karşılaştırması
         pv = {s["seçenek"]: s for s in m["seçenekler"]}
@@ -275,22 +306,29 @@ def evaluate_day(day_dir: str) -> dict:
     for c in snap["kayıtlı_kuponlar"]:
         ys = []
         for l in c["ayaklar"]:
-            r = idx.get((l["ev"], l["deplasman"], snap["gün"])) or idx.get((l["ev"], l["deplasman"], str(l["başlama"])[:10]))
-            ys.append(None if r is None or pd.isna(r.get("home_goals")) else settle(l["seçenek"], r))
+            rec = resolve(l["match_id"].split("-")[0], l["ev"], l["deplasman"]) if str(l["başlama"])[:10] == snap["gün"] else None
+            ys.append(None if rec is None or rec["çelişki"] else settle(l["seçenek"], as_row(rec)))
         coup.append({**{k: c[k] for k in ("kaydedildi", "hedef", "toplam_oran", "birleşik_olasılık", "maç_önü")},
                      "sonuç": "tuttu" if all(v == 1 for v in ys) else "tutmadı" if any(v == 0 for v in ys) else "bekliyor",
                      "ayaklar": [{**{k: l[k] for k in ("ev", "deplasman", "seçenek", "piyasa_oranı")}, "y": v} for l, v in zip(c["ayaklar"], ys)]})
     m1 = mo_1x2["model"]
+    picks = [r for r in all_rows if r.get("tahmin")]
     rep = {"gün": snap["gün"], "kesit_utc": snap["kesit_utc"], "değerlendirildi_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
            "bütünlük": "SHA-256 eşleşti; sabitlenmiş tahminler değişmedi" if digest == expected else "UYARI: snapshot.json değişmiş!",
            "maç": len(snap["maçlar"]), "sonuçlanan_maç": sum(e["durum"] == "sonuçlandı" for e in per_match),
-           "tüm_seçenekler": summarize(all_rows),
-           "tahmin_türüne_göre": {t: summarize([r for r in all_rows if r["tahmin_türü"] == t]) for t in sorted({r["tahmin_türü"] for r in all_rows})},
-           "oranlı_tercihler": summarize([r for r in all_rows if r.get("ana_liste")]),
-           "sonuç_türüne_göre": {f: summarize([r for r in all_rows if r["aile"] == f]) for f in FAMILIES},
-           "lige_göre": {l: summarize([r for r in all_rows if r["lig"] == l]) for l in sorted({r["lig"] for r in all_rows})},
-           "olasılık_aralığı": bins_table(all_rows, "olasılık", [0, .3, .5, .6, .7, .8, .9, 1.01], "aralık"),
-           "oran_aralığı": bins_table([r for r in all_rows if r.get("piyasa_oranı")], "piyasa_oranı", [1.0, 1.3, 1.5, 1.8, 2.2, 3.0, 5.0, 100], "oran"),
+           "sonuç_kaynakları": src_info, "çelişkili_maçlar": conflicts,
+           "gerçek_maç_önü_vs_sonradan": {"maç önü kayıt": sum(e["tahmin_türü"].startswith("maç önü") and e["durum"] == "sonuçlandı" for e in per_match),
+                                           "sonradan üretilmiş kör tahmin": sum(e["tahmin_türü"].startswith("sonradan") and e["durum"] == "sonuçlandı" for e in per_match)},
+           "tahminler": summarize(picks),
+           "tüm_seçenekler_olasılık_puanı": summarize(all_rows),
+           "açıklama": "'tahminler': modelin her pazarda öne çıkardığı taraf (1X2'de en olası sonuç, alt/üstte olasılığı %50'yi aşan taraf). İsabet oranı bunlardan hesaplanır. Brier/log-loss ayrıca bütün seçenek olasılıkları üzerinden verilir.",
+           "tahmin_türüne_göre": {t: summarize([r for r in picks if r["tahmin_türü"] == t]) for t in sorted({r["tahmin_türü"] for r in picks})},
+           "oranlı_tercihler(ana liste)": summarize([r for r in all_rows if r.get("ana_liste")]),
+           "sonuç_türüne_göre": {f: summarize([r for r in picks if r["aile"] == f]) for f in FAMILIES},
+           "lige_göre": {l: summarize([r for r in picks if r["lig"] == l]) for l in sorted({r["lig"] for r in picks})},
+           "olasılık_aralığı": bins_table(picks, "olasılık", [0, .3, .5, .6, .7, .8, .9, 1.01], "aralık"),
+           "oran_aralığı": bins_table([r for r in picks if r.get("piyasa_oranı")], "piyasa_oranı", [1.0, 1.3, 1.5, 1.8, 2.2, 3.0, 5.0, 100], "oran"),
+           "kalibrasyon_tüm_seçenekler": bins_table(all_rows, "olasılık", [0, .1, .2, .3, .4, .5, .6, .7, .8, .9, 1.01], "aralık"),
            "maç_sonucu_1x2": {"n": len(m1), "RPS": round(float(np.mean([x[0] for x in m1])), 4) if m1 else None,
                                "log_loss": round(float(np.mean([x[1] for x in m1])), 4) if m1 else None, "Brier(3 sınıf)": round(float(np.mean([x[2] for x in m1])), 4) if m1 else None},
            "piyasa_referansı": {"n": len(mo_1x2["piyasa"]), "model_RPS": round(float(np.mean([x[0] for x in mo_1x2["piyasa"]])), 4) if mo_1x2["piyasa"] else None,
@@ -300,7 +338,7 @@ def evaluate_day(day_dir: str) -> dict:
            "skor": {"maç_sonu": sc(score["maç_sonu"]), "ilk_yarı": sc(score["ilk_yarı"])},
            "maç_önü_kayıtlı_bülten_tahminleri": summarize(pre_rows),
            "kayıtlı_kuponlar": coup,
-           "hata_nedenleri": pd.Series([r.get("olası_neden") for r in all_rows if not r["y"]]).value_counts().to_dict() if all_rows else {},
+           "hata_nedenleri": pd.Series([r.get("olası_neden") for r in picks if not r["y"]]).value_counts().to_dict() if picks else {},
            "test_edilemeyenler": ["Karşılıklı gol: doğrulanmış model yok (onay testinde geçmedi); olasılık üretilmedi ve test edilmedi.",
                                   "Korner ve kart: doğrulanmış model yok.", "Canlı tahminler: canlı veri kaynağı askıda; kayıt yok."],
            "uyarı": "Tek günlük sonuçlar kesin başarı/başarısızlık kanıtı değildir; maçlar ve seçenekler birbirinden bağımsız değildir (aynı maçın birçok seçeneği). Model bu sonuçlara göre değiştirilmez.",
@@ -309,13 +347,30 @@ def evaluate_day(day_dir: str) -> dict:
     return rep
 
 
+def test_dirs(log_dir: str | None) -> list:
+    """Elle sabitlenen günler (depoda) + otomatik sabitlenen günler (günlük dalında). Aynı gün ikisinde varsa depodaki kullanılır."""
+    seen, out = set(), []
+    for base in [TESTS] + ([os.path.join(log_dir, "daily_tests")] if log_dir else []):
+        for d in sorted(glob.glob(os.path.join(base, "*", "snapshot.json"))):
+            day = os.path.basename(os.path.dirname(d))
+            if day not in seen:
+                seen.add(day); out.append(os.path.dirname(d))
+    return sorted(out, key=os.path.basename)
+
+
 def evaluate_all(log_dir: str | None) -> list:
-    reps = []
-    for d in sorted(glob.glob(os.path.join(TESTS, "*", "snapshot.json"))):
-        reps.append(evaluate_day(os.path.dirname(d)))
+    reps, feed = [], rf.fetch_worker(br.LIVE_URL, days=30)
+    for d in test_dirs(log_dir):
+        # Sonuç kaynağına göre değerlendirme yalnızca son 30 gün için yenilenir; daha eski raporlar olduğu gibi kalır.
+        if os.path.exists(os.path.join(d, "report.json")) and (datetime.now(timezone.utc).date() - datetime.fromisoformat(os.path.basename(d)).date()).days > 30:
+            reps.append(json.load(open(os.path.join(d, "report.json"), encoding="utf-8")))
+            continue
+        reps.append(evaluate_day(d, feed))
     if log_dir:
         os.makedirs(os.path.join(log_dir, "bulletin"), exist_ok=True)
-        json.dump(reps, open(os.path.join(log_dir, "bulletin", "daily_tests.json"), "w", encoding="utf-8"), ensure_ascii=False, default=str)
+        slim = [{k: v for k, v in r.items() if k != "maçlar"} | {"maçlar": [e for e in r["maçlar"] if e["durum"] == "sonuçlandı"],
+                "bekleyen_maç": sum(e["durum"] != "sonuçlandı" for e in r["maçlar"])} for r in reps]
+        json.dump(slim, open(os.path.join(log_dir, "bulletin", "daily_tests.json"), "w", encoding="utf-8"), ensure_ascii=False, default=str)
     return reps
 
 
@@ -324,8 +379,19 @@ if __name__ == "__main__":
     if a and a[0] == "freeze":
         cutoff = a[a.index("--cutoff") + 1] if "--cutoff" in a else datetime.now(timezone.utc).isoformat()
         print(freeze(a[1], cutoff, os.environ.get("LOG_DIR")))
+    elif a and a[0] == "auto":
+        # Otomatik akış (GitHub Actions): bugünün tahminlerini ilk çalıştırmada sabitle (günlük dalına), sonra bütün günleri değerlendir.
+        log = a[1] if len(a) > 1 else os.environ.get("LOG_DIR")
+        today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        if not any(os.path.basename(d) == today for d in test_dirs(log)):
+            try:
+                print("sabitlendi", freeze(today, datetime.now(timezone.utc).isoformat(), log, os.path.join(log, "daily_tests")))
+            except Exception as e:  # noqa: BLE001 — fikstürde o gün maç yoksa vb.
+                print("sabitlenemedi:", e)
+        for r in evaluate_all(log):
+            print(r["gün"], r["sonuçlanan_maç"], "/", r["maç"], r["tahminler"])
     elif a and a[0] == "evaluate":
         for r in evaluate_all(a[1] if len(a) > 1 else os.environ.get("LOG_DIR")):
-            print(r["gün"], r["sonuçlanan_maç"], "/", r["maç"], r["tüm_seçenekler"])
+            print(r["gün"], r["sonuçlanan_maç"], "/", r["maç"], r["tahminler"])
     else:
         print(__doc__)

@@ -105,3 +105,42 @@ test("OpenLigaDB aday sağlayıcı: ortak biçime çeviri (dakika tahmini işare
   const a = analyse(m, null, params, null, "2026-12-13T15:50:00Z", Date.parse("2026-12-13T15:50:00Z"));
   assert.ok(a.canlı);
 });
+
+// ---- sonuç katmanı ----
+import { merge, collect } from "../src/results.js";
+import { sim as simFn } from "../src/index.js";
+test("sonuç birleştirme: aynı maç eşleşir, çelişki işaretlenir, bitmemiş maç alınmaz", () => {
+  const a = { kaynak: "A", alındı: "t", maçlar: [{ div: "D1", başlama: "2026-12-12T14:30:00Z", ev: "Borussia Dortmund", deplasman: "FC Augsburg", durum: "bitti", ms: [2, 0], iy: [1, 0] },
+    { div: "D1", başlama: "2026-12-12T17:30:00Z", ev: "Werder Bremen", deplasman: "Bayer Leverkusen", durum: "oynanıyor", ms: [0, 0] }] };
+  const b = { kaynak: "B", alındı: "t", maçlar: [{ div: "D1", başlama: "2026-12-12T14:30:00Z", ev: "Dortmund", deplasman: "Augsburg", durum: "bitti", ms: [2, 1], iy: [1, 0] }] };
+  const m = merge([a, b], simFn);
+  assert.equal(m.length, 1);
+  assert.equal(m[0].kaynaklar.length, 2);
+  assert.equal(m[0].çelişki, true);
+});
+test("sonuç kaynağı yoksa veya anahtar yoksa dış sorgu yapılmaz", async () => {
+  let calls = 0;
+  const get = async () => { calls++; return {}; };
+  const r1 = await collect({ RESULT_SOURCES: "" }, "2026-12-12", get, simFn);
+  const r2 = await collect({ RESULT_SOURCES: "football-data.org" }, "2026-12-12", get, simFn);
+  assert.equal(calls, 0);
+  assert.match(r2.kaynak_durumu["football-data.org"], /hazır değil/);
+  assert.equal(r1.maçlar.length, 0);
+});
+test("football-data.org normalizasyonu ve 403 kilidi", async () => {
+  const get = async (url, h) => { assert.equal(h["X-Auth-Token"], "proxy-injected"); return { matches: [{ competition: { code: "PL", name: "Premier League" }, utcDate: "2026-12-12T15:00:00Z", status: "FINISHED",
+    homeTeam: { name: "Arsenal FC", shortName: "Arsenal" }, awayTeam: { name: "Chelsea FC", shortName: "Chelsea" }, score: { fullTime: { home: 1, away: 1 }, halfTime: { home: 0, away: 1 } }, id: 1 }] }; };
+  const r = await collect({ RESULT_SOURCES: "football-data.org", FOOTBALL_DATA_ORG_KEY: "proxy-injected" }, "2026-12-12", get, simFn);
+  assert.deepEqual(r.maçlar[0].ms, [1, 1]); assert.equal(r.maçlar[0].div, "E0");
+  const r3 = await collect({ RESULT_SOURCES: "football-data.org", FOOTBALL_DATA_ORG_KEY: "x" }, "2026-12-12", async () => { const e = new Error("HTTP 403"); e.status = 403; throw e; }, simFn);
+  assert.match(r3.kaynak_durumu["football-data.org"], /kilitlendi/);
+});
+test("TheSportsDB normalizasyonu: yalnızca bitmiş ve skoru olan maç sonuç sayılır", async () => {
+  const get = async () => ({ events: [
+    { strLeague: "Turkish Super Lig", strTimestamp: "2026-12-12T16:00:00", dateEvent: "2026-12-12", strHomeTeam: "Galatasaray", strAwayTeam: "Rizespor", strStatus: "Match Finished", intHomeScore: "3", intAwayScore: "1", idEvent: "1" },
+    { strLeague: "Turkish Super Lig", strTimestamp: "2026-12-12T19:00:00", dateEvent: "2026-12-12", strHomeTeam: "Samsunspor", strAwayTeam: "Alanyaspor", strStatus: "2H", intHomeScore: "1", intAwayScore: "0", idEvent: "2" },
+    { strLeague: "Unknown League", strTimestamp: "2026-12-12T12:00:00+00:00", dateEvent: "2026-12-12", strHomeTeam: "A", strAwayTeam: "B", strStatus: "FT", intHomeScore: null, intAwayScore: null, idEvent: "3" }] });
+  const r = await collect({ RESULT_SOURCES: "thesportsdb" }, "2026-12-12", get, simFn);
+  assert.equal(r.maçlar.length, 1);
+  assert.equal(r.maçlar[0].div, "T1"); assert.deepEqual(r.maçlar[0].ms, [3, 1]); assert.equal(r.maçlar[0].başlama, "2026-12-12T16:00:00Z");
+});
