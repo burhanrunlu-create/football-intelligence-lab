@@ -27,3 +27,14 @@ def test_live_eval_appends_first_and_scores(tmp_path):
     out = br.live_eval(d, None, {})
     assert out["tüm"]["n"] == 1
     assert json.load(open(os.path.join(d, "live_results.json"))) == {"7": [1, 0]}
+
+
+def test_append_first_tolerates_old_format(tmp_path):
+    import pandas as pd
+    p = str(tmp_path / "c.csv")
+    pd.DataFrame([{"tarih": "2026-12-12", "hedef_oran": 3.0, "x": 1}]).to_csv(p, index=False)
+    n = br.append_first(p, pd.DataFrame([{"tarih": "2026-12-12", "hedef_oran": 3.0, "kategori": "3 oran civarı", "x": 2}]), ["tarih", "kategori"])
+    assert n == 1
+    d = pd.read_csv(p)
+    assert len(d) == 2 and d.loc[0, "x"] == 1  # eski satır değişmedi
+    assert br.append_first(p, pd.DataFrame([{"tarih": "2026-12-12", "hedef_oran": 3.0, "kategori": "3 oran civarı", "x": 3}]), ["tarih", "kategori"]) == 0

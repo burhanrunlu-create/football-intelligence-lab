@@ -61,14 +61,22 @@ def history_texts(div: str, now: datetime, cache: str | None) -> list:
     return out
 
 
+def _keys(df: pd.DataFrame, key: list) -> pd.Series:
+    """Anahtar sütunlarından metin anahtar; boş değerler "" olur (pandas sürümünden bağımsız)."""
+    return df[key].apply(lambda col: col.map(lambda v: "" if pd.isna(v) else str(v))).agg("|".join, axis=1)
+
+
 def append_first(path: str, rows: pd.DataFrame, key: list) -> int:
     """Yalnızca daha önce kaydedilmemiş anahtarlar eklenir; mevcut satırlar asla değişmez."""
     if not len(rows):
         return 0
     old = pd.read_csv(path) if os.path.exists(path) else pd.DataFrame(columns=rows.columns)
+    for k in key:  # eski kayıt biçiminde olmayan anahtar sütunu boş sayılır (eski satırlar değişmez)
+        if k not in old.columns:
+            old[k] = np.nan
     if len(old):
-        k_old = set(old[key].astype(str).agg("|".join, axis=1))
-        rows = rows[~rows[key].astype(str).agg("|".join, axis=1).isin(k_old)]
+        k_old = set(_keys(old, key))
+        rows = rows[~_keys(rows, key).isin(k_old)]
     if len(rows):
         pd.concat([old, rows], ignore_index=True).to_csv(path, index=False)
     return int(len(rows))
