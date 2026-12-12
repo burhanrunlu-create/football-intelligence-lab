@@ -176,7 +176,7 @@ def live_eval(log_dir: str, now, fetched: dict | None = None) -> dict:
     lp, rp = os.path.join(log_dir, "live_predictions.csv"), os.path.join(log_dir, "live_results.json")
     if fetched is None:
         try:
-            with urllib.request.urlopen(LIVE_URL + "log?days=30", timeout=60) as r:
+            with urllib.request.urlopen(urllib.request.Request(LIVE_URL + "log?days=30", headers={"User-Agent": "futbol-lab-bulletin/1.0"}), timeout=60) as r:  # Cloudflare varsayılan Python kimliğini reddeder
                 fetched = json.loads(r.read().decode())
         except Exception as e:  # işçiye ulaşılamazsa mevcut kayıtlar yine değerlendirilir
             fetched, err = {}, str(e)
