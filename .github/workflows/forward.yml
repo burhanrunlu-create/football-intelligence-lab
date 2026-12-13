@@ -9,6 +9,8 @@ on:
   schedule:
     # Her 3 saatte bir: bülten (seçenekler, kombinasyonlar, skor tahminleri) yenilenir, sonuçlananlar değerlendirilir.
     - cron: "17 */3 * * *"
+    # GitHub zamanlanmış çalıştırmaları yoğunlukta atlayabiliyor: ara saatlerde yedek tetikleyici (aynı anda tek çalıştırma).
+    - cron: "47 1-23/3 * * *"
   workflow_dispatch:
 
 permissions:
