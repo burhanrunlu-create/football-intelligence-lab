@@ -1,7 +1,7 @@
 {
  "gün": "2026-12-13",
  "kesit_utc": "2026-12-13T07:40:14.543809+00:00",
- "değerlendirildi_utc": "2026-12-13T07:46:51+00:00",
+ "değerlendirildi_utc": "2026-12-13T09:29:04+00:00",
  "bütünlük": "SHA-256 eşleşti; sabitlenmiş tahminler değişmedi",
  "maç": 54,
  "sonuçlanan_maç": 0,
@@ -157,6 +157,8 @@
    ]
   }
  ],
+ "seçim_kayıtları": [],
+ "hata_incelemeleri": [],
  "hata_nedenleri": {},
  "test_edilemeyenler": [
   "Karşılıklı gol: doğrulanmış model yok (onay testinde geçmedi); olasılık üretilmedi ve test edilmedi.",
