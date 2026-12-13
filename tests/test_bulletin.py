@@ -37,7 +37,7 @@ def test_coupon_requires_real_odds_and_meets_minimum():
     assert cs[1]["durum"] == "üretilemedi"  # hedef için oran uydurulmaz
     assert all(s["piyasa_oranı"] is None for s in sels if s["seçenek"] != "MS 1")
     # ana liste yalnızca gerçek oranı olan seçenekler
-    assert all(s["ana_liste"] == (s["piyasa_oranı"] is not None and s["piyasa_oranı"] >= 1.30) for s in sels)
+    assert all(s["ana_liste"] == (s["piyasa_oranı"] is not None and s["piyasa_oranı"] >= 1.50) for s in sels)
 
 
 def test_coupons_disjoint_minimal_and_no_tiny_odds():
@@ -50,7 +50,7 @@ def test_coupons_disjoint_minimal_and_no_tiny_odds():
     assert made
     ids = [l["match_id"] for c in made for l in c["ayaklar"]]
     assert len(ids) == len(set(ids)), "aynı maç iki kuponda"
-    assert all(l["piyasa_oranı"] >= 1.30 for c in made for l in c["ayaklar"])
+    assert all(l["piyasa_oranı"] >= 1.50 for c in made for l in c["ayaklar"])
     for c in made:  # en az ayak: bir ayak çıkarılınca alt sınırın altına düşmeli
         lo = {"3 oran civarı": 2.6, "5 oran civarı": 4.2, "15 oran ve üzeri": 12.5}[c["kategori"]]
         assert all(c["toplam_oran"] / l["piyasa_oranı"] < lo for l in c["ayaklar"]) or len(c["ayaklar"]) == 1

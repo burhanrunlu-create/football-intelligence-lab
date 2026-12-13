@@ -275,7 +275,7 @@ def model_label(sel: str, m: dict) -> str:
     return "son 10 maç ortalaması + negatif binom"
 
 
-MIN_ODDS = 1.30  # ana listede bundan düşük oranlı seçenek gösterilmez (yüksek isabet görüntüsünü yapay biçimde şişirir)
+MIN_ODDS = 1.50  # makul oran: ana listede bundan düşük oranlı seçenek gösterilmez (yüksek isabet görüntüsünü yapay biçimde şişirir)
 
 
 def reliability(sel: str, m: dict, v: dict, lig_ece, ul: str) -> dict:

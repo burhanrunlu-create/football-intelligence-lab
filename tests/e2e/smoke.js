@@ -30,9 +30,9 @@ const fail = (m) => { console.error("BAŞARISIZ:", m); process.exit(1); };
   // Tercih listesi: yalnızca gerçek oranı ≥ 1,30 olan seçenekler
   const odds = await p.$$eval("#bList .sel .kv > div:first-child b", (els) => els.map((e) => Number(e.textContent)));
   if (!odds.length || odds.some((o) => !(o >= 1.3))) fail("Tercih listesinde oranı olmayan veya 1,30 altı seçenek var: " + odds.slice(0, 10));
-  await p.selectOption("#fOran", "1.6-2.2");
+  await p.selectOption("#fOran", "1.8-2.2");
   const odds2 = await p.$$eval("#bList .sel .kv > div:first-child b", (els) => els.map((e) => Number(e.textContent)));
-  if (odds2.some((o) => o < 1.6 || o >= 2.2)) fail("Oran filtresi çalışmıyor");
+  if (odds2.some((o) => o < 1.8 || o >= 2.2)) fail("Oran filtresi çalışmıyor");
   await p.selectOption("#fOran", "");
   await p.fill("#fMin", "90"); await p.dispatchEvent("#fMin", "input");
   if ((await p.locator("#bList .sel").count()) > nAll) fail("Olasılık filtresi çalışmıyor");
@@ -44,7 +44,7 @@ const fail = (m) => { console.error("BAŞARISIZ:", m); process.exit(1); };
     await p.waitForFunction((sel) => document.querySelector(sel).textContent.length > 40 && !/Yükleniyor/.test(document.querySelector(sel).textContent), el, { timeout: 15000 }).catch(() => {});
     const t = await p.textContent(el);
     if (t.length < 40) fail(`${v} ekranı boş`);
-    if (v === "performans" && !/Günlük kör testler/.test(t)) fail("Günlük kör test bölümü görünmüyor");
+    if (v === "performans" && !(/Günlük kör testler/.test(t) && /Sistematik hata taraması/.test(t))) fail("Günlük kör test bölümü görünmüyor");
   }
   // Canlı ekran: test işçi yanıtı (tests/e2e/log_fixture/livefx/live) ile olasılık, veri yaşı ve istatistik gösterilmeli
   await p.goto(URL + "?log=test-log/&live=test-log/livefx/");

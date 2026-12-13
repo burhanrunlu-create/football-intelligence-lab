@@ -200,3 +200,12 @@ Eşleştirme: aynı gün + lig içinde iki takımın birlikte ad benzerliği; be
 - Canlı veri: izinli ücretsiz kaynak yok (API-Football askıda). Sportmonks ücretsiz paketi yalnızca İskoçya için canlı olabilir.
 - Maç önü kadro, sakatlık ve teknik direktör: izinli ücretsiz geniş kapsamlı kaynak bulunamadı.
 - Güncel oranlar: The Odds API kaydı gerekiyor.
+
+## 12. Hatalardan öğrenme döngüsü (13 Aralık 2026)
+| Bileşen | Durum | Not |
+|---|---|---|
+| Maç sonrası hata incelemesi (`futbol_lab/postmortem.py`) | **tamamlandı** | Her başarısız tahmin için: kırmızı kart, isabetli şut farkı (oyun da tersine mi / oyun üstündü ama gol yok mu), tahmin anı → kapanış oranı hareketi (geç bilgi), son 5 maç formu, model–piyasa ayrışması, veri yeterliliği. İstatistik yoksa "açıklanamadı (istatistik bekleniyor)"; neden uydurulmaz. |
+| Sistematik hata taraması (`bulletin/error_scan.json`) | **tamamlandı** | Lig, sonuç türü, taraf, model–piyasa farkı ve olasılık dilimine göre ortalama (olasılık − gerçekleşme); BH q<0,10, n≥30. İlk gün: anlamlı sapma yok (669 tahmin, tek gün). |
+| Haftalık araştırma görevi | **kuruldu** | Her pazartesi 10.37 (TR), yeni bulut oturumu: hatalardan hipotez → geliştirme verisinde sınama → yalnızca bağımsız testte doğrulananı sürüme alma. |
+| Makul oran | **tamamlandı** | Ana liste ve kuponlarda en düşük oran 1,50 (önce 1,30). Çifte şans ve 0,5/1,5 üst gibi oranı olmayan/düşük oranlı sonuçlar yalnızca maç analizinde. |
+| Canlı (anlık) tahmin | **veri nedeniyle beklemede** | İzinli canlı kaynak yok; maç önü tahminler her 3 saatte yenilenip kaydediliyor. |

@@ -19,6 +19,7 @@ import glob
 import hashlib
 import io
 import json
+import math
 import os
 import sys
 from datetime import datetime, timezone
@@ -36,6 +37,7 @@ from futbol_lab.schema import normalize  # noqa: E402
 from futbol_lab.sources import football_data as fd  # noqa: E402
 from futbol_lab import results_feed as rf  # noqa: E402
 from futbol_lab.sources import wikipedia_results as wr  # noqa: E402
+from futbol_lab import postmortem as pm  # noqa: E402
 
 TESTS = os.path.join(HERE, "daily_tests")
 LOG_URL = "https://raw.githubusercontent.com/burhanrunlu-create/football-intelligence-lab/prospective-log/"
@@ -164,7 +166,7 @@ def results_for(snap: dict, feed: dict | None = None):
     day = snap["gün"]
     divs = sorted({m["match_id"].split("-")[0] for m in snap["maçlar"]})
     base, now = [], datetime.now(timezone.utc).isoformat(timespec="seconds")
-    teams, earlier = {}, set()
+    teams, earlier, ctx = {}, set(), {"form": {}, "lig_ort": {}}
     for div in divs:
         try:
             hist = br.history_texts(div, datetime.now(timezone.utc), None)[-1:]
@@ -172,10 +174,17 @@ def results_for(snap: dict, feed: dict | None = None):
             teams[div] = sorted(set(df["home_team"]) | set(df["away_team"]))
             played = df[df["home_goals"].notna()]
             earlier |= {(div, a, b) for a, b, k in zip(played["home_team"], played["away_team"], played["kickoff"].astype(str)) if k[:10] < day}
+            before = played[played["kickoff"].astype(str).str[:10] < day].sort_values("kickoff")
+            ctx["form"].update(team_form(div, before))
+            sot = (before["home_sot"].astype(float) + before["away_sot"].astype(float)).dropna()
+            ctx["lig_ort"][div] = {"sot_total": float(sot.mean()) if len(sot) else None}
             df = df[df["home_goals"].notna() & (df["kickoff"].astype(str).str[:10] == day)]
             for r in df.itertuples():
+                g = lambda c: None if pd.isna(getattr(r, c, None)) else float(getattr(r, c))  # noqa: E731
                 base.append({"div": div, "ev": r.home_team, "deplasman": r.away_team, "ms": [int(r.home_goals), int(r.away_goals)], "alındı": now,
-                             "iy": None if pd.isna(r.ht_home_goals) else [int(r.ht_home_goals), int(r.ht_away_goals)]})
+                             "iy": None if pd.isna(r.ht_home_goals) else [int(r.ht_home_goals), int(r.ht_away_goals)],
+                             "ist": {k: g(k) for k in ("home_shots", "away_shots", "home_sot", "away_sot", "home_corners", "away_corners", "home_red", "away_red")}
+                                    | {"close_odds": [g("close_home"), g("close_draw"), g("close_away")]}})
         except Exception:  # noqa: BLE001
             continue
     if feed is None:
@@ -183,7 +192,21 @@ def results_for(snap: dict, feed: dict | None = None):
     b, fm = rf.combine(day, base, feed)
     fm = list(fm) + wiki_matches(snap, teams, earlier)
     info = {"football-data.co.uk": len(base), "işçi_/results+Wikipedia": len(fm), "Wikipedia": sum(1 for m in fm if m["kaynaklar"][0]["kaynak"].startswith("Wikipedia")), "işçi_kaynak_durumu": ((feed.get("günler", {}).get(day) or {}).get("kaynak_durumu")), "işçi_hatası": feed.get("hata")}
-    return (lambda div, ev, dep: rf.resolve(day, div, ev, dep, b, fm)), info
+    return (lambda div, ev, dep: rf.resolve(day, div, ev, dep, b, fm)), info, ctx
+
+
+def team_form(div: str, played: pd.DataFrame) -> dict:
+    """Takım başına maç önü form: son 5 maç ve sezon geneli maç başı puan (yalnızca test gününden önceki maçlar)."""
+    rows = []
+    for r in played.itertuples():
+        hg, ag = int(r.home_goals), int(r.away_goals)
+        rows += [(r.home_team, 3 if hg > ag else 1 if hg == ag else 0), (r.away_team, 3 if ag > hg else 1 if hg == ag else 0)]
+    out = {}
+    for t in {x for x, _ in rows}:
+        pts = [p for x, p in rows if x == t]
+        if len(pts) >= 6:
+            out[(div, t)] = {"son5_ppg": sum(pts[-5:]) / 5, "sezon_ppg": sum(pts) / len(pts)}
+    return out
 
 
 def wiki_matches(snap: dict, teams: dict, earlier: set) -> list:
@@ -235,22 +258,12 @@ def summarize(rows: list) -> dict:
             "Brier": round(float(((p - y) ** 2).mean()), 4), "log_loss": round(float(-np.mean(y * np.log(np.clip(p, 1e-9, 1)) + (1 - y) * np.log(np.clip(1 - p, 1e-9, 1)))), 4)}
 
 
-def failure_reason(r: dict, m: dict) -> str:
-    if m["veri_yeterliliği"] in ("düşük", "orta"):
-        return "veri yetersizliği (takımların bu sezon az maçı var)"
-    if r.get("piyasa_olasılığı") is not None and abs(r["olasılık"] - r["piyasa_olasılığı"]) > 0.07:
-        return "model–piyasa ayrışması: model yanlılığı adayı (piyasa farklı görüyordu)"
-    if r["olasılık"] >= 0.75:
-        return "yüksek olasılıkla yanılma: olağandışı sonuç adayı (tek maçta belirlenemez)"
-    return "doğal belirsizlik (olasılık zaten sınırlıydı)"
-
-
 def evaluate_day(day_dir: str, feed: dict | None = None) -> dict:
     path = os.path.join(day_dir, "snapshot.json")
     digest = hashlib.sha256(open(path, "rb").read()).hexdigest()
     expected = open(os.path.join(day_dir, "snapshot.sha256")).read().split()[0]
     snap = json.load(open(path, encoding="utf-8"))
-    resolve, src_info = results_for(snap, feed)
+    resolve, src_info, ctx = results_for(snap, feed)
     conflicts = []
     per_match, all_rows, groups = [], [], {}
     mo_1x2 = {"model": [], "piyasa": []}
@@ -273,14 +286,28 @@ def evaluate_day(day_dir: str, feed: dict | None = None) -> dict:
         hg, ag = int(r["home_goals"]), int(r["away_goals"])
         ht = None if pd.isna(r.get("ht_home_goals")) else (int(r["ht_home_goals"]), int(r["ht_away_goals"]))
         entry.update({"durum": "sonuçlandı", "sonuç": f"{hg}-{ag}" + (f" (İY {ht[0]}-{ht[1]})" if ht else "")})
+        div = m["match_id"].split("-")[0]
+        pv0 = {s["seçenek"]: s for s in m["seçenekler"]}
+        ist = dict(rec.get("ist") or {})
+        ist["open_odds"] = [(pv0.get(k) or {}).get("piyasa_oranı") for k in ("MS 1", "MS X", "MS 2")]
+        ist["goals"] = [hg, ag]
+        fe, fd_ = ctx["form"].get((div, m["ev"])), ctx["form"].get((div, m["deplasman"]))
+        form = {"ev_son5_ppg": fe["son5_ppg"], "ev_sezon_ppg": fe["sezon_ppg"], "dep_son5_ppg": fd_["son5_ppg"], "dep_sezon_ppg": fd_["sezon_ppg"]} if fe and fd_ else None
+
+        def why(x):
+            a = pm.analyse(x["seçenek"], x["olasılık"], x.get("piyasa_olasılığı"), m["veri_yeterliliği"], ist, form, ctx["lig_ort"].get(div))
+            return a["ana_neden"], a["bulgular"]
+        if ist.get("home_sot") is not None:
+            entry["maç_istatistikleri"] = {"isabetli şut": f'{int(ist["home_sot"])}–{int(ist["away_sot"])}', "şut": f'{int(ist["home_shots"] or 0)}–{int(ist["away_shots"] or 0)}',
+                                           "korner": f'{int(ist["home_corners"] or 0)}–{int(ist["away_corners"] or 0)}', "kırmızı": f'{int(ist["home_red"] or 0)}–{int(ist["away_red"] or 0)}'}
         evals = []
         for s in m["seçenekler"]:
             y = settle(s["seçenek"], r)
             if y is None:
                 continue
-            row = {**s, "y": int(y), "aile": family(s["seçenek"]), "lig": m["lig"], "tahmin_türü": m["tahmin_türü"]}
+            row = {**s, "y": int(y), "aile": family(s["seçenek"]), "lig": m["lig"], "tahmin_türü": m["tahmin_türü"], "ev": m["ev"], "deplasman": m["deplasman"], "sonuç": entry["sonuç"]}
             if not y:
-                row["olası_neden"] = failure_reason(row, m)
+                row["olası_neden"], row["bulgular"] = why(row)
             evals.append(row)
         # Modelin "tahmini": 1X2 / İY 1X2 / çifte şansta en olası seçenek; iki yönlü (alt/üst, takım golü, İY gol) seçeneklerde olasılığı > %50 olan taraf.
         for fam in ("Maç sonucu", "İlk yarı sonucu", "Çifte şans"):
@@ -308,7 +335,7 @@ def evaluate_day(day_dir: str, feed: dict | None = None) -> dict:
             entry["olasılık"] = round(pv[best]["olasılık"], 3)
             entry["başarılı"] = bool(settle(best, r))
             if not entry["başarılı"]:
-                entry["olası_neden"] = failure_reason(pv[best], m)
+                entry["olası_neden"], entry["bulgular"] = why(pv[best])
         sk = m.get("skor") or {}
         if sk.get("maç_sonu_ilk3"):
             real = f"{hg}-{ag}"
@@ -370,6 +397,12 @@ def evaluate_day(day_dir: str, feed: dict | None = None) -> dict:
            "skor": {"maç_sonu": sc(score["maç_sonu"]), "ilk_yarı": sc(score["ilk_yarı"])},
            "maç_önü_kayıtlı_bülten_tahminleri": summarize(pre_rows),
            "kayıtlı_kuponlar": coup,
+           "seçim_kayıtları": [{"lig": r["lig"], "aile": r["aile"], "seçenek": r["seçenek"], "p": round(r["olasılık"], 4),
+                                "q": None if r.get("piyasa_olasılığı") is None else round(r["piyasa_olasılığı"], 4), "oran": r.get("piyasa_oranı"), "y": r["y"],
+                                "neden": r.get("olası_neden")} for r in picks],
+           "hata_incelemeleri": [{"maç": f'{r["ev"]} – {r["deplasman"]}', "lig": r["lig"], "tahmin": r["seçenek"], "olasılık": round(r["olasılık"], 3),
+                                  "oran": r.get("piyasa_oranı"), "sonuç": r["sonuç"], "ana_neden": r["olası_neden"], "bulgular": r.get("bulgular", [])}
+                                 for r in sorted([r for r in picks if not r["y"]], key=lambda r: (not r.get("ana_liste"), -r["olasılık"]))[:40]],
            "hata_nedenleri": pd.Series([r.get("olası_neden") for r in picks if not r["y"]]).value_counts().to_dict() if picks else {},
            "test_edilemeyenler": ["Karşılıklı gol: doğrulanmış model yok (onay testinde geçmedi); olasılık üretilmedi ve test edilmedi.",
                                   "Korner ve kart: doğrulanmış model yok.", "Canlı tahminler: canlı veri kaynağı askıda; kayıt yok."],
@@ -377,6 +410,43 @@ def evaluate_day(day_dir: str, feed: dict | None = None) -> dict:
            "maçlar": per_match}
     json.dump(rep, open(os.path.join(day_dir, "report.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1, default=str)
     return rep
+
+
+def systematic_scan(reports: list, min_n: int = 30, fdr: float = 0.10) -> dict:
+    """Bütün sonuçlanmış model tahminlerinde sistematik yanlılık taraması: her grupta ortalama (olasılık − gerçekleşme).
+    Pozitif = model fazla iyimser. Çoklu test: Benjamini–Hochberg (q < %10). Az örnekli gruplar test edilmez, yalnızca listelenir.
+    Bulunan sapma modele doğrudan eklenmez: haftalık araştırmada geliştirme verisinde hipotez olarak sınanır."""
+    rows = [x for r in reports for x in r.get("seçim_kayıtları", [])]
+    if not rows:
+        return {"n": 0, "gruplar": []}
+    df = pd.DataFrame(rows)
+    df["taraf"] = df["seçenek"].map(lambda s: "ev" if s in ("MS 1", "İY 1", "ÇŞ 1X") or s.startswith("Ev ") else "deplasman" if s in ("MS 2", "İY 2", "ÇŞ X2") or s.startswith("Dep ")
+                                    else "beraberlik" if s in ("MS X", "İY X") else "üst" if "Üst" in s else "alt" if "Alt" in s else "diğer")
+    df["model_piyasa"] = np.where(df["q"].isna(), "piyasa oranı yok", np.where(df["p"] - df["q"].fillna(0) > 0.05, "model piyasadan iyimser (>5 puan)",
+                                  np.where(df["q"].fillna(0) - df["p"] > 0.05, "model piyasadan temkinli (>5 puan)", "model ≈ piyasa")))
+    df["olasılık_dilimi"] = pd.cut(df["p"], [0, .5, .6, .7, .8, .9, 1.0], labels=["<50", "50–60", "60–70", "70–80", "80–90", "90+"]).astype(str)
+    out = []
+    for dim in ("lig", "aile", "taraf", "model_piyasa", "olasılık_dilimi"):
+        for k, g in df.groupby(dim):
+            n = len(g)
+            gap = float((g["p"] - g["y"]).mean())
+            se = float(np.sqrt((g["p"] * (1 - g["p"])).sum()) / n) if n else float("nan")
+            z = gap / se if se > 0 else 0.0
+            pval = float(math.erfc(abs(z) / math.sqrt(2)))
+            out.append({"boyut": dim, "grup": str(k), "n": n, "ort_olasılık": round(float(g["p"].mean()), 3), "gerçekleşme": round(float(g["y"].mean()), 3),
+                        "sapma": round(gap, 3), "p_değeri": round(pval, 4) if n >= min_n else None})
+    tested = sorted([o for o in out if o["p_değeri"] is not None], key=lambda o: o["p_değeri"])
+    m = len(tested)
+    for i, o in enumerate(tested, 1):
+        o["q"] = round(min(1.0, o["p_değeri"] * m / i), 4)
+    for i in range(m - 2, -1, -1):  # BH monotonluk
+        tested[i]["q"] = min(tested[i]["q"], tested[i + 1]["q"])
+    for o in out:
+        o["durum"] = ("az örnek (test edilmedi)" if o["p_değeri"] is None else
+                      ("SİSTEMATİK: model fazla iyimser" if o["sapma"] > 0 else "SİSTEMATİK: model fazla temkinli") if o.get("q", 1) < fdr else "anlamlı sapma yok")
+    return {"n": len(df), "gün": len(reports), "yöntem": "ortalama(olasılık − gerçekleşme), binom standart hata, Benjamini–Hochberg q<0,10; en az 30 tahmin",
+            "uyarı": "Aynı maçın birçok seçeneği birbirinden bağımsız değildir; p-değerleri iyimserdir. Bulgular hipotezdir, model değişikliği değildir.",
+            "gruplar": sorted(out, key=lambda o: (o["durum"].startswith("az"), o.get("q", 1)))}
 
 
 def test_dirs(log_dir: str | None) -> list:
@@ -402,7 +472,10 @@ def evaluate_all(log_dir: str | None) -> list:
         os.makedirs(os.path.join(log_dir, "bulletin"), exist_ok=True)
         slim = [{k: v for k, v in r.items() if k != "maçlar"} | {"maçlar": [e for e in r["maçlar"] if e["durum"] == "sonuçlandı"],
                 "bekleyen_maç": sum(e["durum"] != "sonuçlandı" for e in r["maçlar"])} for r in reps]
+        for x in slim:
+            x.pop("seçim_kayıtları", None)
         json.dump(slim, open(os.path.join(log_dir, "bulletin", "daily_tests.json"), "w", encoding="utf-8"), ensure_ascii=False, default=str)
+        json.dump(systematic_scan(reps), open(os.path.join(log_dir, "bulletin", "error_scan.json"), "w", encoding="utf-8"), ensure_ascii=False, default=str)
     return reps
 
 

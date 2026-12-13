@@ -70,7 +70,8 @@ def combine(day: str, primary: list, feed: dict) -> dict:
     feed: işçinin /results yanıtı. Döner: (div, ev, dep) → {ms, iy, kaynaklar, çelişki}."""
     out = {}
     for r in primary:
-        out[(r["div"], r["ev"], r["deplasman"])] = {"ms": r["ms"], "iy": r.get("iy"), "kaynaklar": [{"kaynak": "football-data.co.uk", "alındı": r.get("alındı")}], "çelişki": False}
+        out[(r["div"], r["ev"], r["deplasman"])] = {"ms": r["ms"], "iy": r.get("iy"), "kaynaklar": [{"kaynak": "football-data.co.uk", "alındı": r.get("alındı")}], "çelişki": False,
+                                                    "ist": r.get("ist")}
     fmatches = (feed.get("günler", {}).get(day) or {}).get("maçlar", [])
     return out, fmatches
 
@@ -105,6 +106,7 @@ def resolve(day: str, div: str, ev: str, dep: str, base: dict, fmatches: list) -
     if not recs:
         return None
     out = {"ms": recs[0]["ms"], "iy": next((r["iy"] for r in recs if r.get("iy")), None), "kaynaklar": [k for r in recs for k in r["kaynaklar"]],
+           "ist": next((r["ist"] for r in recs if r.get("ist")), None),
            "çelişki": any(r["çelişki"] for r in recs)}
     for r in recs[1:]:
         if list(r["ms"]) != list(out["ms"]) or (r.get("iy") and out.get("iy") and list(r["iy"]) != list(out["iy"])):

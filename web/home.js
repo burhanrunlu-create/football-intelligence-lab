@@ -128,7 +128,7 @@ async function renderHome() {
     const best = Object.values(mainList(b).filter((s) => s.model_güvenilirliği && s.model_güvenilirliği.düzey !== "düşük" && s.veri_yeterliliği !== "düşük")
       .reduce((a, s) => ((a[s.match_id] = a[s.match_id] && a[s.match_id].olasılık >= s.olasılık ? a[s.match_id] : s), a), {}))
       .sort((a, c) => c.olasılık - a.olasılık).slice(0, 5);
-    $("homeTop").innerHTML = `<p class="muted">Yalnızca gerçek piyasa oranı (≥1,30) olan, başlamamış maçlardan; maç başına bir. Tamamı ve filtreler “Günün bülteni”nde.</p>` +
+    $("homeTop").innerHTML = `<p class="muted">Yalnızca gerçek piyasa oranı (≥1,50) olan, başlamamış maçlardan; maç başına bir. Tamamı ve filtreler “Günün bülteni”nde.</p>` +
       (best.length ? best.map((s) => selCard(s)).join("") : "<p>Şu an bu koşulları sağlayan başlamamış maç yok.</p>");
     const sc = b.skor_tahminleri.filter(notStarted);
     $("homeScores").innerHTML = sc.length ? sc.map(scoreCard).join("") : "<p>Şu an skor tahmini koşullarını (yeterli veri, uyumlu modeller) sağlayan başlamamış maç yok.</p>";
@@ -167,7 +167,7 @@ async function renderBulletin() {
   document.querySelectorAll("#bSub button").forEach((x) => x.addEventListener("click", () => setBulletinTab(x.dataset.b)));
   try {
     const b = await loadBulletin();
-    $("bInfo").innerHTML = headerText(b) + `<br><span class="muted">Tercih listesinde yalnızca gerçek piyasa oranı 1,30 ve üzeri olan, doğrulanmış ve başlamamış maçlara ait seçenekler yer alır. Piyasa oranı, model olasılığı ve model güvenilirliği ayrı gösterilir.</span>`;
+    $("bInfo").innerHTML = headerText(b) + `<br><span class="muted">Tercih listesinde yalnızca gerçek piyasa oranı 1,50 ve üzeri olan, doğrulanmış ve başlamamış maçlara ait seçenekler yer alır. Piyasa oranı, model olasılığı ve model güvenilirliği ayrı gösterilir.</span>`;
     const all = mainList(b);
     fillSelect("fLig", [...new Set(all.map((s) => s.lig))].sort());
     fillSelect("fTur", [...new Set(all.map((s) => s.seçenek))].sort());
@@ -194,7 +194,7 @@ async function renderBulletin() {
     const nl = Object.entries(b.ligler).filter(([, v]) => v.durum !== "tamam").map(([k, v]) => `${k}: ${v.durum} (${v.neden || ""})`);
     const gh = b.gösterilmeyen_türler, lw = Object.entries(gh["ligde_kalibrasyonu_zayıf(ECE>0.05)"] || {});
     const noOdds = b.seçenekler.filter((s) => !s.ana_liste).length;
-    $("bHidden").innerHTML = `<p>Oranı olmayan veya oranı 1,30'un altında olan ${noOdds} istatistiksel tahmin tercih listesinde gösterilmez; bunlar “Maç analizleri” sekmesindedir (çifte şans, 0,5/1,5 üst gibi yüksek olasılıklı ama düşük oranlı sonuçlar dahil).</p>` +
+    $("bHidden").innerHTML = `<p>Oranı olmayan veya oranı 1,50'nin altında olan ${noOdds} istatistiksel tahmin tercih listesinde gösterilmez; bunlar “Maç analizleri” sekmesindedir (çifte şans, 0,5/1,5 üst gibi yüksek olasılıklı ama düşük oranlı sonuçlar dahil).</p>` +
       `<p>Geliştirme verisinde doğrulanmadığı için hiç olasılığı gösterilmeyen türler: ${gh["doğrulanmayan_türler"].map(esc).join(", ") || "yok"}.</p>` +
       (lw.length ? `<p>Belirli liglerde kalibrasyonu zayıf olduğu için o liglerde gösterilmeyenler: ${lw.map(([k, v]) => `${esc(k)} (${v.map(esc).join(", ")})`).join(" · ")}</p>` : "") +
       (nl.length ? `<p>Değerlendirilemeyen ligler: ${nl.map(esc).join(" · ")}</p>` : "") +
@@ -292,6 +292,8 @@ async function dailyTestsHtml() {
       h += "<details><summary>Maç maç</summary>" + table((r.maçlar || []).map((e) => ({ maç: `${e.ev} – ${e.deplasman}`, lig: e.lig, "tahmin türü": e.tahmin_türü, tahmin: e.model_tahmini || "–", olasılık: e.olasılık != null ? pct(e.olasılık) : "–",
         "oranlar (1/X/2)": (e.piyasa_1x2_oranları || []).map((x) => x ?? "–").join(" / "), sonuç: e.sonuç, durum: e.başarılı == null ? "–" : e.başarılı ? "tuttu" : "tutmadı", "olası neden": e.olası_neden || "", "skor ilk üç": (e.skor_ilk3 || []).join(", "),
         kaynak: (e.sonuç_kaynakları || []).map((x) => x.kaynak).join(", ") }))) + "</details>";
+      if ((r.hata_incelemeleri || []).length) h += "<details><summary>Hata incelemeleri: neden tutmadı?</summary><p class='muted'>Önce oranlı tercihler. Nedenler maç istatistiklerinden (isabetli şut, kırmızı kart), tahmin anı ile kapanış oranı farkından ve takımların son 5 maçından aranır; istatistik yayımlanmadıysa “açıklanamadı” yazar ve sonra yeniden incelenir.</p>" +
+        table(r.hata_incelemeleri.map((x) => ({ maç: x.maç, tahmin: x.tahmin, olasılık: pct(x.olasılık), oran: x.oran ?? "–", sonuç: x.sonuç, "ana neden": x.ana_neden, kanıt: (x.bulgular || []).map((b) => b.kanıt).join(" · ") }))) + "</details>";
       if (r.hata_nedenleri && Object.keys(r.hata_nedenleri).length) h += table(Object.entries(r.hata_nedenleri).map(([k, v]) => ({ "başarısızlık nedeni (kural tabanlı)": k, adet: v })));
     }
     const kc = r.kayıtlı_kuponlar || [];
@@ -301,10 +303,19 @@ async function dailyTestsHtml() {
   return h;
 }
 
+async function errorScanHtml() {
+  let e;
+  try { const r = await fetch(logBase() + "bulletin/error_scan.json", { cache: "no-store" }); if (!r.ok) return ""; e = await r.json(); } catch { return ""; }
+  if (!e || !e.n) return "";
+  const g = (e.gruplar || []).filter((x) => x.p_değeri != null).slice(0, 14);
+  return H3("Sistematik hata taraması") + `<p class="muted">${e.gün} gün, ${e.n} sonuçlanmış model tahmini. Model bir grupta sürekli fazla iyimser/temkinli mi? ${esc(e.yöntem)}. ${esc(e.uyarı)}</p>` +
+    table(g.map((x) => ({ boyut: x.boyut, grup: x.grup, n: x.n, "ort. olasılık": pct(x.ort_olasılık), gerçekleşme: pct(x.gerçekleşme), sapma: (x.sapma > 0 ? "+" : "") + (100 * x.sapma).toFixed(1) + " puan", q: x.q, durum: x.durum })));
+}
+
 async function renderPerformance() {
   try {
     const p = await loadPerf();
-    let h = (await dailyTestsHtml()) + `<p class="muted">Güncellendi: ${fmtStamp(p.güncellendi)}. ${esc(p.not)} Bekleyen (sonucu henüz yayımlanmamış) tekli tahmin: ${p.bekleyen_tekil ?? 0}.</p>`;
+    let h = (await dailyTestsHtml()) + (await errorScanHtml()) + `<p class="muted">Güncellendi: ${fmtStamp(p.güncellendi)}. ${esc(p.not)} Bekleyen (sonucu henüz yayımlanmamış) tekli tahmin: ${p.bekleyen_tekil ?? 0}.</p>`;
     h += H3("Oranlı tercih listesi") + (p.ana_liste ? table(summaryRows(p.ana_liste)) : "<p class='muted'>Henüz sonuçlanmış oranlı tercih yok (yeni liste biçimi).</p>");
     h += H3("Bütün tekli tahminler") + table(summaryRows(p.tekil));
     if (p.kalibrasyon) h += H3("Model olasılığı aralığına göre") + "<p class='muted'>Model %70 dediğinde gerçekten yaklaşık %70 sıklıkta gerçekleşiyor mu?</p>" +
