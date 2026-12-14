@@ -1,39 +1,13 @@
 {
  "gün": "2026-12-14",
- "sabitlendi_utc": "2026-12-14T16:52:52+00:00",
+ "sabitlendi_utc": "2026-12-14T16:53:47+00:00",
  "kural": "Her kasa 1000 sanal birimle başladı ve bakiyesiyle devam eder. Gerçek para yok.",
  "oran_kaynağı": "2026-12-11T13:07:46+00:00",
  "oran_notu": "Oranlar fikstür dosyasının son güncellendiği andaki piyasa ortalamasıdır; güncel değildir.",
  "kasalar": {
   "Cesur": {
-   "tanım": "Sistemin kuponları (3 civarı, 5 civarı, 15 ve üzeri; en fazla 8 maç). Kupon başına 20 birim.",
+   "tanım": "Hedef 15 ve üzeri oran: sistemin 15+ kuponu (en fazla 8 maç). Kupon başına 20 birim.",
    "bahisler": [
-    {
-     "kategori": "3 oran civarı",
-     "toplam_oran": 3.53,
-     "olasılık": 0.2329,
-     "pay": 20.0,
-     "ayaklar": [
-      {
-       "match_id": "I1-20262027-20261214-Atalanta-Genoa",
-       "ev": "Atalanta",
-       "deplasman": "Genoa",
-       "başlama_utc": "2026-12-14T17:30:00+00:00",
-       "seçenek": "MS 1",
-       "olasılık": 0.5599,
-       "piyasa_oranı": 1.79
-      },
-      {
-       "match_id": "F2-20262027-20261214-Sochaux-Montpellier",
-       "ev": "Sochaux",
-       "deplasman": "Montpellier",
-       "başlama_utc": "2026-12-14T19:45:00+00:00",
-       "seçenek": "MS 2",
-       "olasılık": 0.416,
-       "piyasa_oranı": 1.97
-      }
-     ]
-    },
     {
      "kategori": "15 oran ve üzeri",
      "toplam_oran": 14.28,
@@ -61,12 +35,12 @@
      ]
     }
    ],
-   "bahis": 2,
-   "yatırılan": 40.0,
-   "model_beklenen_net": -4.17
+   "bahis": 1,
+   "yatırılan": 20.0,
+   "model_beklenen_net": -0.61
   },
   "Kalibre": {
-   "tanım": "Modelin piyasadan 2–7 puan yüksek olasılık verdiği tekliler (oran 1,50–3,50). Daha büyük farklar geçmişte yanıltıcı çıktığı için (H20) alınmaz. Pay: çeyrek Kelly, kasanın en fazla %3'ü, en az 5 birim.",
+   "tanım": "Hedef 5 oran civarı: sistemin ~5 kuponu (20 birim) + modelin piyasadan 2–7 puan yüksek olasılık verdiği tekliler (oran 1,50–3,50). Daha büyük farklar geçmişte yanıltıcı çıktığı için (H20) alınmaz. Pay: çeyrek Kelly, kasanın en fazla %3'ü, en az 5 birim.",
    "bahisler": [
     {
      "match_id": "F2-20262027-20261214-Sochaux-Montpellier",
@@ -146,7 +120,7 @@
    "model_beklenen_net": 0.93
   },
   "Temkinli": {
-   "tanım": "Model ve piyasanın uyuştuğu (fark ≤ 4 puan), olasılığı ≥ %55 ve oranı 1,50–2,10 olan tekliler. Sabit 20 birim.",
+   "tanım": "Hedef 3 oran civarı: sistemin ~3 kuponu (20 birim) + model ve piyasanın uyuştuğu (fark ≤ 4 puan), olasılığı ≥ %55 ve oranı 1,50–2,10 olan tekliler. Sabit 20 birim.",
    "bahisler": [
     {
      "match_id": "I1-20262027-20261214-Atalanta-Genoa",
@@ -159,11 +133,37 @@
      "oran": 1.79,
      "piyasa_olasılığı": 0.5243,
      "pay": 20.0
+    },
+    {
+     "kategori": "3 oran civarı",
+     "toplam_oran": 3.53,
+     "olasılık": 0.2329,
+     "pay": 20.0,
+     "ayaklar": [
+      {
+       "match_id": "I1-20262027-20261214-Atalanta-Genoa",
+       "ev": "Atalanta",
+       "deplasman": "Genoa",
+       "başlama_utc": "2026-12-14T17:30:00+00:00",
+       "seçenek": "MS 1",
+       "olasılık": 0.5599,
+       "piyasa_oranı": 1.79
+      },
+      {
+       "match_id": "F2-20262027-20261214-Sochaux-Montpellier",
+       "ev": "Sochaux",
+       "deplasman": "Montpellier",
+       "başlama_utc": "2026-12-14T19:45:00+00:00",
+       "seçenek": "MS 2",
+       "olasılık": 0.416,
+       "piyasa_oranı": 1.97
+      }
+     ]
     }
    ],
-   "bahis": 1,
-   "yatırılan": 20.0,
-   "model_beklenen_net": 0.04
+   "bahis": 2,
+   "yatırılan": 40.0,
+   "model_beklenen_net": -3.51
   }
  }
 }

@@ -28,10 +28,10 @@ def won(sel, hg, ag):
 TEMKİNLİ = dict(oran=(1.50, 2.10), en_fark=0.04, en_az_olasılık=0.55)
 KALİBRE = dict(oran=(1.50, 3.50), fark=(0.02, 0.07), kelly=0.25, tavan=0.03, taban=5.0)
 TANIM = {
-    "Cesur": "Sistemin kuponları (3 civarı, 5 civarı, 15 ve üzeri; en fazla 8 maç). Kupon başına 20 birim.",
-    "Kalibre": "Modelin piyasadan 2–7 puan yüksek olasılık verdiği tekliler (oran 1,50–3,50). Daha büyük farklar "
+    "Cesur": "Hedef 15 ve üzeri oran: sistemin 15+ kuponu (en fazla 8 maç). Kupon başına 20 birim.",
+    "Kalibre": "Hedef 5 oran civarı: sistemin ~5 kuponu (20 birim) + modelin piyasadan 2–7 puan yüksek olasılık verdiği tekliler (oran 1,50–3,50). Daha büyük farklar "
                "geçmişte yanıltıcı çıktığı için (H20) alınmaz. Pay: çeyrek Kelly, kasanın en fazla %3'ü, en az 5 birim.",
-    "Temkinli": "Model ve piyasanın uyuştuğu (fark ≤ 4 puan), olasılığı ≥ %55 ve oranı 1,50–2,10 olan tekliler. Sabit 20 birim.",
+    "Temkinli": "Hedef 3 oran civarı: sistemin ~3 kuponu (20 birim) + model ve piyasanın uyuştuğu (fark ≤ 4 puan), olasılığı ≥ %55 ve oranı 1,50–2,10 olan tekliler. Sabit 20 birim.",
 }
 
 
@@ -65,11 +65,12 @@ def freeze(day, snap_p, bull_p, root=ROOT):
             o = max(k, key=lambda o: o["olasılık"] * o["piyasa_oranı"])
             f = max(0.0, (o["olasılık"] * o["piyasa_oranı"] - 1) / (o["piyasa_oranı"] - 1)) * KALİBRE["kelly"]
             kal.append(row(o, round(max(KALİBRE["taban"], min(f, KALİBRE["tavan"]) * bal), 1)))
-    ces = []
+    HEDEF = {"3 oran civarı": "Temkinli", "5 oran civarı": "Kalibre", "15 oran ve üzeri": "Cesur"}
+    ces, cps = [], {"Cesur": [], "Kalibre": [], "Temkinli": []}
     for c in b["kombinasyonlar"]:
         if c.get("durum") != "üretildi": continue
         if any(dt.datetime.fromisoformat(a["başlama_utc"]) <= now for a in c["ayaklar"]): continue
-        ces.append({"kategori": c["kategori"], "toplam_oran": c["toplam_oran"], "olasılık": c["birleşik_olasılık"], "pay": PAY,
+        cps[HEDEF.get(c["kategori"], "Cesur")].append({"kategori": c["kategori"], "toplam_oran": c["toplam_oran"], "olasılık": c["birleşik_olasılık"], "pay": PAY,
                     "ayaklar": [{k: a[k] for k in ("match_id", "ev", "deplasman", "başlama_utc", "seçenek",
                                                    "olasılık", "piyasa_oranı")} for a in c["ayaklar"]]})
 
@@ -81,7 +82,7 @@ def freeze(day, snap_p, bull_p, root=ROOT):
            "oran_kaynağı": b["kaynak"].get("oran_zamanı"),
            "oran_notu": "Oranlar fikstür dosyasının son güncellendiği andaki piyasa ortalamasıdır; güncel değildir.",
            "kasalar": {n: {"tanım": TANIM[n], "bahisler": bs, **ozet(bs)}
-                       for n, bs in (("Cesur", ces), ("Kalibre", kal), ("Temkinli", tem))}}
+                       for n, bs in (("Cesur", cps["Cesur"]), ("Kalibre", kal + cps["Kalibre"]), ("Temkinli", tem + cps["Temkinli"]))}}
     txt = json.dumps(out, ensure_ascii=False, indent=1)
     d = Path(root) / day; d.mkdir(parents=True, exist_ok=True)
     (d / "picks.json").write_text(txt)
