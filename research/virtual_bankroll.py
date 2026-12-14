@@ -152,7 +152,10 @@ def ledger(root):
                                  "bekleyen": r["bekleyen"], "gün_sonu_bakiye": a["bakiye"],
                                  "model_beklenen_net": k.get("model_beklenen_net")}
         days.append(row)
-    for a in names.values():
+    for kn, a in names.items():
+        if kn in HEDEF_KASA:
+            a["hedef_bakiye"] = HEDEF_KASA[kn]
+            a["hedefe_ilerleme"] = round((a["bakiye"] - KASA) / (HEDEF_KASA[kn] - KASA), 3)
         n = a["tuttu"] + a["tutmadı"]
         a["isabet"] = round(a["tuttu"] / n, 3) if n else None
         a["getiri_oranı"] = round(a["net"] / a["yatırılan"], 3) if a["yatırılan"] else None

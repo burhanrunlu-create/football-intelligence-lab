@@ -27,12 +27,12 @@ def test_evaluate_and_carry_over(tmp_path):
                                           {"ev": "C", "deplasman": "B", "sonuç": "0-0"},
                                           {"ev": "D", "deplasman": "B", "sonuç": "1-0"}]}))
     r1 = vb.evaluate("2026-12-14", rep, tmp_path)["kasalar"]["Kasa 1"]
-    assert r1["net"] == 20.0 - 20.0 and r1["bekleyen"] == 0
+    assert r1["net"] == 0.0 and r1["bekleyen"] == 0
     r2 = vb.evaluate("2026-12-15", rep, tmp_path)["kasalar"]["Kasa 1"]
     assert r2["bekleyen"] == 1 and r2["net"] == 0  # E maçı sonuçlanmadı → kupon bekliyor
     led = vb.ledger(tmp_path)
     a = led["kasalar"]["Kasa 1"]
-    assert a["bakiye"] == 1000.0 and a["tuttu"] == 1 and a["tutmadı"] == 1 and a["bekleyen"] == 1
+    assert a["bakiye"] == vb.KASA and a["tuttu"] == 1 and a["tutmadı"] == 1 and a["bekleyen"] == 1
     assert led["günler"][0]["gün"] == "2026-12-15"
 
 
