@@ -1,24 +1,85 @@
 {
  "günlükteki_tahmin": 1,
- "sonuçlanan": 0,
+ "sonuçlanan": 1,
  "hükmen_nedeniyle_puanlanmayan": 0,
+ "maç": 1,
+ "rps": 0.13324,
+ "brier": 0.782,
+ "log_loss": 1.26585,
+ "isabet_1x2": 0.0,
+ "model_rps": 0.13324,
+ "kalibrasyon": [
+  {
+   "aralık": "0.20–0.35",
+   "tahmin": 0.287,
+   "gerçekleşme": 0.5,
+   "n": 2
+  },
+  {
+   "aralık": "0.35–0.50",
+   "tahmin": 0.425,
+   "gerçekleşme": 0.0,
+   "n": 1
+  }
+ ],
+ "oranlı_maç": 1,
+ "piyasa_rps_aynı_maçlar": 0.1404,
+ "model_rps_aynı_maçlar": 0.13324,
+ "kırılımlar": {
+  "model": {
+   "v1": {
+    "maç": 1,
+    "rps": 0.13324,
+    "brier": 0.782,
+    "log_loss": 1.26585,
+    "isabet_1x2": 0.0
+   }
+  },
+  "model_status": {
+   "sınanmadı (varsayılan sürüm)": {
+    "maç": 1,
+    "rps": 0.13324,
+    "brier": 0.782,
+    "log_loss": 1.26585,
+    "isabet_1x2": 0.0
+   }
+  },
+  "favori_gücü": {
+   "dengeli (<%45)": {
+    "maç": 1,
+    "rps": 0.13324,
+    "brier": 0.782,
+    "log_loss": 1.26585,
+    "isabet_1x2": 0.0
+   }
+  },
+  "takım (en az 3 maç)": {}
+ },
+ "başarısızlık_türleri": {
+  "favori_kaybetti": 0,
+  "beraberlik_kaçtı": 0,
+  "sürpriz_sonuç(<%20)": 0
+ },
  "not": "Betimleyici izleme. Biçimsel karşılaştırma yalnızca ön kayıtlı ara noktada yapılır; ara sonuçlara bakarak sürüm değiştirilmez.",
  "gölge": {
   "model": "v8",
   "kayıtlı": 1,
-  "ortak_sonuçlanan": 0
+  "ortak_sonuçlanan": 1,
+  "yürürlükteki_rps": 0.13324,
+  "aday_rps": 0.13225,
+  "fark_aday_eksi_yürürlükteki": -0.00099
  },
  "kaçırılan_maçlar": {
-  "başlangıçtan_sonra_oynanan": 0,
+  "başlangıçtan_sonra_oynanan": 1,
   "kaçırılan": 0,
-  "kapsama": null,
+  "kapsama": 1.0,
   "örnekler": []
  },
  "günlük_başlangıcı": "2026-12-12T08:45:42+00:00",
  "lig": "Ligue 2",
  "son_çalıştırma": {
-  "run_at": "2026-12-14T19:23:43+00:00",
-  "data_sha256": "43c5067483c141a0",
+  "run_at": "2026-12-14T23:30:52+00:00",
+  "data_sha256": "dc3273c7a73ff79d",
   "status": "tamam",
   "new_predictions": 0,
   "reasons": "",

@@ -1,24 +1,115 @@
 {
  "günlükteki_tahmin": 5,
- "sonuçlanan": 0,
+ "sonuçlanan": 5,
  "hükmen_nedeniyle_puanlanmayan": 0,
+ "maç": 5,
+ "rps": 0.15271,
+ "brier": 0.37024,
+ "log_loss": 0.6844,
+ "isabet_1x2": 0.8,
+ "model_rps": 0.15271,
+ "kalibrasyon": [
+  {
+   "aralık": "0.00–0.20",
+   "tahmin": 0.171,
+   "gerçekleşme": 0.0,
+   "n": 3
+  },
+  {
+   "aralık": "0.20–0.35",
+   "tahmin": 0.258,
+   "gerçekleşme": 0.143,
+   "n": 7
+  },
+  {
+   "aralık": "0.35–0.50",
+   "tahmin": 0.409,
+   "gerçekleşme": 0.0,
+   "n": 1
+  },
+  {
+   "aralık": "0.50–0.65",
+   "tahmin": 0.568,
+   "gerçekleşme": 1.0,
+   "n": 4
+  }
+ ],
+ "oranlı_maç": 5,
+ "piyasa_rps_aynı_maçlar": 0.14675,
+ "model_rps_aynı_maçlar": 0.15271,
+ "kırılımlar": {
+  "model": {
+   "v1": {
+    "maç": 5,
+    "rps": 0.15271,
+    "brier": 0.37024,
+    "log_loss": 0.6844,
+    "isabet_1x2": 0.8
+   }
+  },
+  "model_status": {
+   "kilitli sette sınandı": {
+    "maç": 5,
+    "rps": 0.15271,
+    "brier": 0.37024,
+    "log_loss": 0.6844,
+    "isabet_1x2": 0.8
+   }
+  },
+  "favori_gücü": {
+   "dengeli (<%45)": {
+    "maç": 1,
+    "rps": 0.31511,
+    "brier": 0.70557,
+    "log_loss": 1.14256,
+    "isabet_1x2": 0.0
+   },
+   "orta (%45–60)": {
+    "maç": 3,
+    "rps": 0.12538,
+    "brier": 0.3185,
+    "log_loss": 0.61468,
+    "isabet_1x2": 1.0
+   },
+   "net favori (≥%60)": {
+    "maç": 1,
+    "rps": 0.07232,
+    "brier": 0.19015,
+    "log_loss": 0.43541,
+    "isabet_1x2": 1.0
+   }
+  },
+  "takım (en az 3 maç)": {}
+ },
+ "başarısızlık_türleri": {
+  "favori_kaybetti": 0,
+  "beraberlik_kaçtı": 0,
+  "sürpriz_sonuç(<%20)": 0
+ },
  "not": "Betimleyici izleme. Biçimsel karşılaştırma yalnızca ön kayıtlı ara noktada yapılır; ara sonuçlara bakarak sürüm değiştirilmez.",
  "gölge": {
   "model": "v8",
   "kayıtlı": 5,
-  "ortak_sonuçlanan": 0
+  "ortak_sonuçlanan": 5,
+  "yürürlükteki_rps": 0.15271,
+  "aday_rps": 0.15821,
+  "fark_aday_eksi_yürürlükteki": 0.0055
  },
  "kaçırılan_maçlar": {
-  "başlangıçtan_sonra_oynanan": 0,
-  "kaçırılan": 0,
-  "kapsama": null,
-  "örnekler": []
+  "başlangıçtan_sonra_oynanan": 8,
+  "kaçırılan": 3,
+  "kapsama": 0.625,
+  "örnekler": [
+   "2026-12-12 Erzurumspor–Kasimpasa",
+   "2026-12-12 Alanyaspor–Samsunspor",
+   "2026-12-12 Eyupspor–Galatasaray"
+  ]
  },
  "günlük_başlangıcı": "2026-12-11T06:38:16+00:00",
  "lig": "Süper Lig",
  "son_çalıştırma": {
-  "run_at": "2026-12-14T19:23:43+00:00",
-  "data_sha256": "ee635908867f1a7d",
+  "run_at": "2026-12-14T23:30:52+00:00",
+  "data_sha256": "f50d63f68e0a967d",
   "status": "tamam",
   "new_predictions": 0,
   "reasons": "",

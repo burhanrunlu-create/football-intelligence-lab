@@ -20,28 +20,28 @@
   "Kalibre": {
    "tanım": "Orta halli kasa. Sistemin ~5 kuponu (bakiyenin %2'si) + modelin piyasadan 2–7 puan yüksek olasılık verdiği tekliler (oran 1,50–3,50). Daha büyük farklar geçmişte yanıltıcı çıktığı için (H20) alınmaz. Pay: çeyrek Kelly, bakiyenin en fazla %3'ü, en az 50 birim.",
    "başlangıç": 10000.0,
-   "bakiye": 10048.5,
+   "bakiye": 9813.0,
    "bahis": 6,
-   "tuttu": 1,
-   "tutmadı": 0,
-   "bekleyen": 5,
-   "yatırılan": 50.0,
-   "net": 48.5,
-   "isabet": 1.0,
-   "getiri_oranı": 0.97
+   "tuttu": 2,
+   "tutmadı": 4,
+   "bekleyen": 0,
+   "yatırılan": 375.0,
+   "net": -187.0,
+   "isabet": 0.333,
+   "getiri_oranı": -0.499
   },
   "Temkinli": {
    "tanım": "Kazanma odaklı kasa. Model ve piyasanın uyuştuğu (fark ≤ 4 puan), olasılığı ≥ %55 ve oranı 1,50–2,10 olan tekliler + sistemin ~3 kuponu. Bahis başına bakiyenin %2'si.",
    "başlangıç": 10000.0,
-   "bakiye": 10000.0,
+   "bakiye": 9958.0,
    "bahis": 2,
-   "tuttu": 0,
-   "tutmadı": 0,
-   "bekleyen": 2,
-   "yatırılan": 0.0,
-   "net": 0.0,
-   "isabet": null,
-   "getiri_oranı": null
+   "tuttu": 1,
+   "tutmadı": 1,
+   "bekleyen": 0,
+   "yatırılan": 400.0,
+   "net": -42.0,
+   "isabet": 0.5,
+   "getiri_oranı": -0.105
   }
  },
  "günler": [
@@ -171,7 +171,7 @@
        "bahis": "Sochaux-Montpellier MS 1",
        "oran": 3.48,
        "pay": 50.0,
-       "sonuç": "bekliyor"
+       "sonuç": "tutmadı"
       },
       {
        "bahis": "Kifisia-OFI Crete 2,5 Üst",
@@ -183,30 +183,30 @@
        "bahis": "Atalanta-Genoa MS 1",
        "oran": 1.79,
        "pay": 50.0,
-       "sonuç": "bekliyor"
+       "sonuç": "tuttu"
       },
       {
        "bahis": "Juventus-Monza 2,5 Alt",
        "oran": 2.11,
        "pay": 104.9,
-       "sonuç": "bekliyor"
+       "sonuç": "tutmadı"
       },
       {
        "bahis": "Benfica-Sp Braga 2,5 Alt",
        "oran": 2.33,
        "pay": 70.1,
-       "sonuç": "bekliyor"
+       "sonuç": "tutmadı"
       },
       {
        "bahis": "Espanol-Celta MS 1",
        "oran": 2.55,
        "pay": 50.0,
-       "sonuç": "bekliyor"
+       "sonuç": "tutmadı"
       }
      ],
-     "net": 48.5,
-     "bekleyen": 5,
-     "gün_sonu_bakiye": 10048.5,
+     "net": -187.0,
+     "bekleyen": 0,
+     "gün_sonu_bakiye": 9813.0,
      "model_beklenen_net": 9.33
     },
     "Temkinli": {
@@ -255,18 +255,18 @@
        "bahis": "Atalanta-Genoa MS 1",
        "oran": 1.79,
        "pay": 200.0,
-       "sonuç": "bekliyor"
+       "sonuç": "tuttu"
       },
       {
        "bahis": "Atalanta-Genoa MS 1 + Sochaux-Montpellier MS 2",
        "oran": 3.53,
        "pay": 200.0,
-       "sonuç": "bekliyor"
+       "sonuç": "tutmadı"
       }
      ],
-     "net": 0.0,
-     "bekleyen": 2,
-     "gün_sonu_bakiye": 10000.0,
+     "net": -42.0,
+     "bekleyen": 0,
+     "gün_sonu_bakiye": 9958.0,
      "model_beklenen_net": -35.13
     }
    }

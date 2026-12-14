@@ -1,19 +1,113 @@
 {
  "günlükteki_tahmin": 6,
- "sonuçlanan": 0,
+ "sonuçlanan": 6,
  "hükmen_nedeniyle_puanlanmayan": 0,
+ "maç": 6,
+ "rps": 0.30294,
+ "brier": 0.85396,
+ "log_loss": 1.3682,
+ "isabet_1x2": 0.167,
+ "model_rps": 0.30294,
+ "kalibrasyon": [
+  {
+   "aralık": "0.00–0.20",
+   "tahmin": 0.135,
+   "gerçekleşme": 0.5,
+   "n": 4
+  },
+  {
+   "aralık": "0.20–0.35",
+   "tahmin": 0.279,
+   "gerçekleşme": 0.375,
+   "n": 8
+  },
+  {
+   "aralık": "0.35–0.50",
+   "tahmin": 0.407,
+   "gerçekleşme": 0.0,
+   "n": 3
+  },
+  {
+   "aralık": "0.50–0.65",
+   "tahmin": 0.564,
+   "gerçekleşme": 1.0,
+   "n": 1
+  },
+  {
+   "aralık": "0.65–1.00",
+   "tahmin": 0.722,
+   "gerçekleşme": 0.0,
+   "n": 2
+  }
+ ],
+ "oranlı_maç": 6,
+ "piyasa_rps_aynı_maçlar": 0.34397,
+ "model_rps_aynı_maçlar": 0.30294,
+ "kırılımlar": {
+  "model": {
+   "v6": {
+    "maç": 6,
+    "rps": 0.30294,
+    "brier": 0.85396,
+    "log_loss": 1.3682,
+    "isabet_1x2": 0.167
+   }
+  },
+  "model_status": {
+   "kilitli sette sınandı": {
+    "maç": 6,
+    "rps": 0.30294,
+    "brier": 0.85396,
+    "log_loss": 1.3682,
+    "isabet_1x2": 0.167
+   }
+  },
+  "favori_gücü": {
+   "dengeli (<%45)": {
+    "maç": 3,
+    "rps": 0.2636,
+    "brier": 0.75162,
+    "log_loss": 1.21944,
+    "isabet_1x2": 0.0
+   },
+   "orta (%45–60)": {
+    "maç": 1,
+    "rps": 0.11329,
+    "brier": 0.2866,
+    "log_loss": 0.5727,
+    "isabet_1x2": 1.0
+   },
+   "net favori (≥%60)": {
+    "maç": 2,
+    "rps": 0.45677,
+    "brier": 1.29114,
+    "log_loss": 1.98908,
+    "isabet_1x2": 0.0
+   }
+  },
+  "takım (en az 3 maç)": {}
+ },
+ "başarısızlık_türleri": {
+  "favori_kaybetti": 1,
+  "beraberlik_kaçtı": 1,
+  "sürpriz_sonuç(<%20)": 2
+ },
  "not": "Betimleyici izleme. Biçimsel karşılaştırma yalnızca ön kayıtlı ara noktada yapılır; ara sonuçlara bakarak sürüm değiştirilmez.",
  "kaçırılan_maçlar": {
-  "başlangıçtan_sonra_oynanan": 0,
-  "kaçırılan": 0,
-  "kapsama": null,
-  "örnekler": []
+  "başlangıçtan_sonra_oynanan": 9,
+  "kaçırılan": 3,
+  "kapsama": 0.667,
+  "örnekler": [
+   "2026-12-12 Cagliari–Venezia",
+   "2026-12-12 Lecce–Sassuolo",
+   "2026-12-12 Como–Bologna"
+  ]
  },
  "günlük_başlangıcı": "2026-12-11T06:56:00+00:00",
  "lig": "Serie A",
  "son_çalıştırma": {
-  "run_at": "2026-12-14T19:23:43+00:00",
-  "data_sha256": "70c0ec6eb60d3c61",
+  "run_at": "2026-12-14T23:30:52+00:00",
+  "data_sha256": "a0c055461d9347e8",
   "status": "tamam",
   "new_predictions": 0,
   "reasons": ""

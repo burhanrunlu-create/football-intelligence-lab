@@ -1,19 +1,115 @@
 {
  "günlükteki_tahmin": 3,
- "sonuçlanan": 0,
+ "sonuçlanan": 3,
  "hükmen_nedeniyle_puanlanmayan": 0,
+ "maç": 3,
+ "rps": 0.35673,
+ "brier": 0.76388,
+ "log_loss": 1.26638,
+ "isabet_1x2": 0.333,
+ "model_rps": 0.35673,
+ "kalibrasyon": [
+  {
+   "aralık": "0.00–0.20",
+   "tahmin": 0.151,
+   "gerçekleşme": 0.5,
+   "n": 2
+  },
+  {
+   "aralık": "0.20–0.35",
+   "tahmin": 0.27,
+   "gerçekleşme": 0.25,
+   "n": 4
+  },
+  {
+   "aralık": "0.35–0.50",
+   "tahmin": 0.403,
+   "gerçekleşme": 0.0,
+   "n": 1
+  },
+  {
+   "aralık": "0.50–0.65",
+   "tahmin": 0.517,
+   "gerçekleşme": 1.0,
+   "n": 1
+  },
+  {
+   "aralık": "0.65–1.00",
+   "tahmin": 0.697,
+   "gerçekleşme": 0.0,
+   "n": 1
+  }
+ ],
+ "oranlı_maç": 3,
+ "piyasa_rps_aynı_maçlar": 0.2946,
+ "model_rps_aynı_maçlar": 0.35673,
+ "kırılımlar": {
+  "model": {
+   "v6": {
+    "maç": 3,
+    "rps": 0.35673,
+    "brier": 0.76388,
+    "log_loss": 1.26638,
+    "isabet_1x2": 0.333
+   }
+  },
+  "model_status": {
+   "kilitli sette sınandı": {
+    "maç": 3,
+    "rps": 0.35673,
+    "brier": 0.76388,
+    "log_loss": 1.26638,
+    "isabet_1x2": 0.333
+   }
+  },
+  "favori_gücü": {
+   "dengeli (<%45)": {
+    "maç": 1,
+    "rps": 0.29835,
+    "brier": 0.66223,
+    "log_loss": 1.07587,
+    "isabet_1x2": 0.0
+   },
+   "orta (%45–60)": {
+    "maç": 1,
+    "rps": 0.14788,
+    "brier": 0.35049,
+    "log_loss": 0.65971,
+    "isabet_1x2": 1.0
+   },
+   "net favori (≥%60)": {
+    "maç": 1,
+    "rps": 0.62397,
+    "brier": 1.27891,
+    "log_loss": 2.06357,
+    "isabet_1x2": 0.0
+   }
+  },
+  "takım (en az 3 maç)": {}
+ },
+ "başarısızlık_türleri": {
+  "favori_kaybetti": 1,
+  "beraberlik_kaçtı": 0,
+  "sürpriz_sonuç(<%20)": 1
+ },
  "not": "Betimleyici izleme. Biçimsel karşılaştırma yalnızca ön kayıtlı ara noktada yapılır; ara sonuçlara bakarak sürüm değiştirilmez.",
  "kaçırılan_maçlar": {
-  "başlangıçtan_sonra_oynanan": 0,
-  "kaçırılan": 0,
-  "kapsama": null,
-  "örnekler": []
+  "başlangıçtan_sonra_oynanan": 8,
+  "kaçırılan": 5,
+  "kapsama": 0.375,
+  "örnekler": [
+   "2026-12-12 FC Koln–RB Leipzig",
+   "2026-12-12 Dortmund–Augsburg",
+   "2026-12-12 Paderborn–Elversberg",
+   "2026-12-12 Stuttgart–Union Berlin",
+   "2026-12-12 M'gladbach–Ein Frankfurt"
+  ]
  },
  "günlük_başlangıcı": "2026-12-11T06:56:00+00:00",
  "lig": "Bundesliga",
  "son_çalıştırma": {
-  "run_at": "2026-12-14T19:23:43+00:00",
-  "data_sha256": "e185fd4bf6e6005f",
+  "run_at": "2026-12-14T23:30:52+00:00",
+  "data_sha256": "7763be5a4a2b578c",
   "status": "tamam",
   "new_predictions": 0,
   "reasons": ""

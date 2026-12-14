@@ -1,19 +1,114 @@
 {
  "günlükteki_tahmin": 5,
- "sonuçlanan": 0,
+ "sonuçlanan": 5,
  "hükmen_nedeniyle_puanlanmayan": 0,
+ "maç": 5,
+ "rps": 0.13153,
+ "brier": 0.61188,
+ "log_loss": 1.00076,
+ "isabet_1x2": 0.4,
+ "model_rps": 0.13153,
+ "kalibrasyon": [
+  {
+   "aralık": "0.00–0.20",
+   "tahmin": 0.116,
+   "gerçekleşme": 0.0,
+   "n": 3
+  },
+  {
+   "aralık": "0.20–0.35",
+   "tahmin": 0.274,
+   "gerçekleşme": 0.429,
+   "n": 7
+  },
+  {
+   "aralık": "0.35–0.50",
+   "tahmin": 0.393,
+   "gerçekleşme": 0.0,
+   "n": 2
+  },
+  {
+   "aralık": "0.50–0.65",
+   "tahmin": 0.505,
+   "gerçekleşme": 1.0,
+   "n": 1
+  },
+  {
+   "aralık": "0.65–1.00",
+   "tahmin": 0.723,
+   "gerçekleşme": 0.5,
+   "n": 2
+  }
+ ],
+ "oranlı_maç": 5,
+ "piyasa_rps_aynı_maçlar": 0.1247,
+ "model_rps_aynı_maçlar": 0.13153,
+ "kırılımlar": {
+  "model": {
+   "v6": {
+    "maç": 5,
+    "rps": 0.13153,
+    "brier": 0.61188,
+    "log_loss": 1.00076,
+    "isabet_1x2": 0.4
+   }
+  },
+  "model_status": {
+   "kilitli sette sınandı": {
+    "maç": 5,
+    "rps": 0.13153,
+    "brier": 0.61188,
+    "log_loss": 1.00076,
+    "isabet_1x2": 0.4
+   }
+  },
+  "favori_gücü": {
+   "dengeli (<%45)": {
+    "maç": 2,
+    "rps": 0.12892,
+    "brier": 0.76803,
+    "log_loss": 1.25351,
+    "isabet_1x2": 0.0
+   },
+   "orta (%45–60)": {
+    "maç": 1,
+    "rps": 0.14715,
+    "brier": 0.36884,
+    "log_loss": 0.6832,
+    "isabet_1x2": 1.0
+   },
+   "net favori (≥%60)": {
+    "maç": 2,
+    "rps": 0.12634,
+    "brier": 0.57727,
+    "log_loss": 0.90678,
+    "isabet_1x2": 0.5
+   }
+  },
+  "takım (en az 3 maç)": {}
+ },
+ "başarısızlık_türleri": {
+  "favori_kaybetti": 0,
+  "beraberlik_kaçtı": 1,
+  "sürpriz_sonuç(<%20)": 0
+ },
  "not": "Betimleyici izleme. Biçimsel karşılaştırma yalnızca ön kayıtlı ara noktada yapılır; ara sonuçlara bakarak sürüm değiştirilmez.",
  "kaçırılan_maçlar": {
-  "başlangıçtan_sonra_oynanan": 0,
-  "kaçırılan": 0,
-  "kapsama": null,
-  "örnekler": []
+  "başlangıçtan_sonra_oynanan": 9,
+  "kaçırılan": 4,
+  "kapsama": 0.556,
+  "örnekler": [
+   "2026-12-12 Levante–Alaves",
+   "2026-12-12 Villarreal–Vallecano",
+   "2026-12-12 Malaga–Barcelona",
+   "2026-12-12 Betis–Santander"
+  ]
  },
  "günlük_başlangıcı": "2026-12-11T06:56:00+00:00",
  "lig": "La Liga",
  "son_çalıştırma": {
-  "run_at": "2026-12-14T19:23:43+00:00",
-  "data_sha256": "204f8093448d3ebe",
+  "run_at": "2026-12-14T23:30:52+00:00",
+  "data_sha256": "40ede68965f44be9",
   "status": "tamam",
   "new_predictions": 0,
   "reasons": ""

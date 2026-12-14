@@ -1,19 +1,83 @@
 {
  "günlükteki_tahmin": 3,
- "sonuçlanan": 0,
+ "sonuçlanan": 3,
  "hükmen_nedeniyle_puanlanmayan": 0,
+ "maç": 3,
+ "rps": 0.29603,
+ "brier": 0.65952,
+ "log_loss": 1.07634,
+ "isabet_1x2": 0.333,
+ "model_rps": 0.29603,
+ "kalibrasyon": [
+  {
+   "aralık": "0.20–0.35",
+   "tahmin": 0.282,
+   "gerçekleşme": 0.4,
+   "n": 5
+  },
+  {
+   "aralık": "0.35–0.50",
+   "tahmin": 0.397,
+   "gerçekleşme": 0.25,
+   "n": 4
+  }
+ ],
+ "oranlı_maç": 3,
+ "piyasa_rps_aynı_maçlar": 0.29439,
+ "model_rps_aynı_maçlar": 0.29603,
+ "kırılımlar": {
+  "model": {
+   "v6": {
+    "maç": 3,
+    "rps": 0.29603,
+    "brier": 0.65952,
+    "log_loss": 1.07634,
+    "isabet_1x2": 0.333
+   }
+  },
+  "model_status": {
+   "kilitli sette sınandı": {
+    "maç": 3,
+    "rps": 0.29603,
+    "brier": 0.65952,
+    "log_loss": 1.07634,
+    "isabet_1x2": 0.333
+   }
+  },
+  "favori_gücü": {
+   "dengeli (<%45)": {
+    "maç": 3,
+    "rps": 0.29603,
+    "brier": 0.65952,
+    "log_loss": 1.07634,
+    "isabet_1x2": 0.333
+   }
+  },
+  "takım (en az 3 maç)": {}
+ },
+ "başarısızlık_türleri": {
+  "favori_kaybetti": 0,
+  "beraberlik_kaçtı": 0,
+  "sürpriz_sonuç(<%20)": 0
+ },
  "not": "Betimleyici izleme. Biçimsel karşılaştırma yalnızca ön kayıtlı ara noktada yapılır; ara sonuçlara bakarak sürüm değiştirilmez.",
  "kaçırılan_maçlar": {
-  "başlangıçtan_sonra_oynanan": 0,
-  "kaçırılan": 0,
-  "kapsama": null,
-  "örnekler": []
+  "başlangıçtan_sonra_oynanan": 8,
+  "kaçırılan": 5,
+  "kapsama": 0.375,
+  "örnekler": [
+   "2026-12-12 Paris SG–Paris FC",
+   "2026-12-12 Brest–Troyes",
+   "2026-12-12 Nice–Lens",
+   "2026-12-12 Angers–Strasbourg",
+   "2026-12-12 Le Havre–Le Mans"
+  ]
  },
  "günlük_başlangıcı": "2026-12-11T06:56:00+00:00",
  "lig": "Ligue 1",
  "son_çalıştırma": {
-  "run_at": "2026-12-14T19:23:43+00:00",
-  "data_sha256": "c504c993c9835420",
+  "run_at": "2026-12-14T23:30:52+00:00",
+  "data_sha256": "484f714cbe62dbb5",
   "status": "tamam",
   "new_predictions": 0,
   "reasons": ""

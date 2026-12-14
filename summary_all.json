@@ -1,25 +1,116 @@
 {
  "T1": {
   "günlükteki_tahmin": 5,
-  "sonuçlanan": 0,
+  "sonuçlanan": 5,
   "hükmen_nedeniyle_puanlanmayan": 0,
+  "maç": 5,
+  "rps": 0.15271,
+  "brier": 0.37024,
+  "log_loss": 0.6844,
+  "isabet_1x2": 0.8,
+  "model_rps": 0.15271,
+  "kalibrasyon": [
+   {
+    "aralık": "0.00–0.20",
+    "tahmin": 0.171,
+    "gerçekleşme": 0.0,
+    "n": 3
+   },
+   {
+    "aralık": "0.20–0.35",
+    "tahmin": 0.258,
+    "gerçekleşme": 0.143,
+    "n": 7
+   },
+   {
+    "aralık": "0.35–0.50",
+    "tahmin": 0.409,
+    "gerçekleşme": 0.0,
+    "n": 1
+   },
+   {
+    "aralık": "0.50–0.65",
+    "tahmin": 0.568,
+    "gerçekleşme": 1.0,
+    "n": 4
+   }
+  ],
+  "oranlı_maç": 5,
+  "piyasa_rps_aynı_maçlar": 0.14675,
+  "model_rps_aynı_maçlar": 0.15271,
+  "kırılımlar": {
+   "model": {
+    "v1": {
+     "maç": 5,
+     "rps": 0.15271,
+     "brier": 0.37024,
+     "log_loss": 0.6844,
+     "isabet_1x2": 0.8
+    }
+   },
+   "model_status": {
+    "kilitli sette sınandı": {
+     "maç": 5,
+     "rps": 0.15271,
+     "brier": 0.37024,
+     "log_loss": 0.6844,
+     "isabet_1x2": 0.8
+    }
+   },
+   "favori_gücü": {
+    "dengeli (<%45)": {
+     "maç": 1,
+     "rps": 0.31511,
+     "brier": 0.70557,
+     "log_loss": 1.14256,
+     "isabet_1x2": 0.0
+    },
+    "orta (%45–60)": {
+     "maç": 3,
+     "rps": 0.12538,
+     "brier": 0.3185,
+     "log_loss": 0.61468,
+     "isabet_1x2": 1.0
+    },
+    "net favori (≥%60)": {
+     "maç": 1,
+     "rps": 0.07232,
+     "brier": 0.19015,
+     "log_loss": 0.43541,
+     "isabet_1x2": 1.0
+    }
+   },
+   "takım (en az 3 maç)": {}
+  },
+  "başarısızlık_türleri": {
+   "favori_kaybetti": 0,
+   "beraberlik_kaçtı": 0,
+   "sürpriz_sonuç(<%20)": 0
+  },
   "not": "Betimleyici izleme. Biçimsel karşılaştırma yalnızca ön kayıtlı ara noktada yapılır; ara sonuçlara bakarak sürüm değiştirilmez.",
   "gölge": {
    "model": "v8",
    "kayıtlı": 5,
-   "ortak_sonuçlanan": 0
+   "ortak_sonuçlanan": 5,
+   "yürürlükteki_rps": 0.15271,
+   "aday_rps": 0.15821,
+   "fark_aday_eksi_yürürlükteki": 0.0055
   },
   "kaçırılan_maçlar": {
-   "başlangıçtan_sonra_oynanan": 0,
-   "kaçırılan": 0,
-   "kapsama": null,
-   "örnekler": []
+   "başlangıçtan_sonra_oynanan": 8,
+   "kaçırılan": 3,
+   "kapsama": 0.625,
+   "örnekler": [
+    "2026-12-12 Erzurumspor–Kasimpasa",
+    "2026-12-12 Alanyaspor–Samsunspor",
+    "2026-12-12 Eyupspor–Galatasaray"
+   ]
   },
   "günlük_başlangıcı": "2026-12-11T06:38:16+00:00",
   "lig": "Süper Lig",
   "son_çalıştırma": {
-   "run_at": "2026-12-14T19:23:43+00:00",
-   "data_sha256": "ee635908867f1a7d",
+   "run_at": "2026-12-14T23:30:52+00:00",
+   "data_sha256": "f50d63f68e0a967d",
    "status": "tamam",
    "new_predictions": 0,
    "reasons": "",
@@ -30,20 +121,109 @@
  },
  "E0": {
   "günlükteki_tahmin": 6,
-  "sonuçlanan": 0,
+  "sonuçlanan": 6,
   "hükmen_nedeniyle_puanlanmayan": 0,
+  "maç": 6,
+  "rps": 0.16097,
+  "brier": 0.45618,
+  "log_loss": 0.80652,
+  "isabet_1x2": 0.667,
+  "model_rps": 0.16097,
+  "kalibrasyon": [
+   {
+    "aralık": "0.00–0.20",
+    "tahmin": 0.145,
+    "gerçekleşme": 0.0,
+    "n": 1
+   },
+   {
+    "aralık": "0.20–0.35",
+    "tahmin": 0.256,
+    "gerçekleşme": 0.2,
+    "n": 10
+   },
+   {
+    "aralık": "0.35–0.50",
+    "tahmin": 0.399,
+    "gerçekleşme": 0.25,
+    "n": 4
+   },
+   {
+    "aralık": "0.50–0.65",
+    "tahmin": 0.567,
+    "gerçekleşme": 1.0,
+    "n": 3
+   }
+  ],
+  "oranlı_maç": 6,
+  "piyasa_rps_aynı_maçlar": 0.21939,
+  "model_rps_aynı_maçlar": 0.16097,
+  "kırılımlar": {
+   "model": {
+    "v6": {
+     "maç": 6,
+     "rps": 0.16097,
+     "brier": 0.45618,
+     "log_loss": 0.80652,
+     "isabet_1x2": 0.667
+    }
+   },
+   "model_status": {
+    "kilitli sette sınandı": {
+     "maç": 6,
+     "rps": 0.16097,
+     "brier": 0.45618,
+     "log_loss": 0.80652,
+     "isabet_1x2": 0.667
+    }
+   },
+   "favori_gücü": {
+    "dengeli (<%45)": {
+     "maç": 2,
+     "rps": 0.21696,
+     "brier": 0.72349,
+     "log_loss": 1.17854,
+     "isabet_1x2": 0.0
+    },
+    "orta (%45–60)": {
+     "maç": 3,
+     "rps": 0.15267,
+     "brier": 0.36593,
+     "log_loss": 0.68067,
+     "isabet_1x2": 1.0
+    },
+    "net favori (≥%60)": {
+     "maç": 1,
+     "rps": 0.07388,
+     "brier": 0.19228,
+     "log_loss": 0.44006,
+     "isabet_1x2": 1.0
+    }
+   },
+   "takım (en az 3 maç)": {}
+  },
+  "başarısızlık_türleri": {
+   "favori_kaybetti": 0,
+   "beraberlik_kaçtı": 0,
+   "sürpriz_sonuç(<%20)": 0
+  },
   "not": "Betimleyici izleme. Biçimsel karşılaştırma yalnızca ön kayıtlı ara noktada yapılır; ara sonuçlara bakarak sürüm değiştirilmez.",
   "kaçırılan_maçlar": {
-   "başlangıçtan_sonra_oynanan": 0,
-   "kaçırılan": 0,
-   "kapsama": null,
-   "örnekler": []
+   "başlangıçtan_sonra_oynanan": 10,
+   "kaçırılan": 4,
+   "kapsama": 0.6,
+   "örnekler": [
+    "2026-12-12 Liverpool–Leeds",
+    "2026-12-12 Fulham–Brentford",
+    "2026-12-12 Ipswich–Newcastle",
+    "2026-12-12 Man City–Chelsea"
+   ]
   },
   "günlük_başlangıcı": "2026-12-11T06:56:00+00:00",
   "lig": "Premier League",
   "son_çalıştırma": {
-   "run_at": "2026-12-14T19:23:43+00:00",
-   "data_sha256": "b5fc3f768ec2b286",
+   "run_at": "2026-12-14T23:30:52+00:00",
+   "data_sha256": "da3e494e0a48d7c1",
    "status": "tamam",
    "new_predictions": 0,
    "reasons": ""
@@ -53,20 +233,115 @@
  },
  "SP1": {
   "günlükteki_tahmin": 5,
-  "sonuçlanan": 0,
+  "sonuçlanan": 5,
   "hükmen_nedeniyle_puanlanmayan": 0,
+  "maç": 5,
+  "rps": 0.13153,
+  "brier": 0.61188,
+  "log_loss": 1.00076,
+  "isabet_1x2": 0.4,
+  "model_rps": 0.13153,
+  "kalibrasyon": [
+   {
+    "aralık": "0.00–0.20",
+    "tahmin": 0.116,
+    "gerçekleşme": 0.0,
+    "n": 3
+   },
+   {
+    "aralık": "0.20–0.35",
+    "tahmin": 0.274,
+    "gerçekleşme": 0.429,
+    "n": 7
+   },
+   {
+    "aralık": "0.35–0.50",
+    "tahmin": 0.393,
+    "gerçekleşme": 0.0,
+    "n": 2
+   },
+   {
+    "aralık": "0.50–0.65",
+    "tahmin": 0.505,
+    "gerçekleşme": 1.0,
+    "n": 1
+   },
+   {
+    "aralık": "0.65–1.00",
+    "tahmin": 0.723,
+    "gerçekleşme": 0.5,
+    "n": 2
+   }
+  ],
+  "oranlı_maç": 5,
+  "piyasa_rps_aynı_maçlar": 0.1247,
+  "model_rps_aynı_maçlar": 0.13153,
+  "kırılımlar": {
+   "model": {
+    "v6": {
+     "maç": 5,
+     "rps": 0.13153,
+     "brier": 0.61188,
+     "log_loss": 1.00076,
+     "isabet_1x2": 0.4
+    }
+   },
+   "model_status": {
+    "kilitli sette sınandı": {
+     "maç": 5,
+     "rps": 0.13153,
+     "brier": 0.61188,
+     "log_loss": 1.00076,
+     "isabet_1x2": 0.4
+    }
+   },
+   "favori_gücü": {
+    "dengeli (<%45)": {
+     "maç": 2,
+     "rps": 0.12892,
+     "brier": 0.76803,
+     "log_loss": 1.25351,
+     "isabet_1x2": 0.0
+    },
+    "orta (%45–60)": {
+     "maç": 1,
+     "rps": 0.14715,
+     "brier": 0.36884,
+     "log_loss": 0.6832,
+     "isabet_1x2": 1.0
+    },
+    "net favori (≥%60)": {
+     "maç": 2,
+     "rps": 0.12634,
+     "brier": 0.57727,
+     "log_loss": 0.90678,
+     "isabet_1x2": 0.5
+    }
+   },
+   "takım (en az 3 maç)": {}
+  },
+  "başarısızlık_türleri": {
+   "favori_kaybetti": 0,
+   "beraberlik_kaçtı": 1,
+   "sürpriz_sonuç(<%20)": 0
+  },
   "not": "Betimleyici izleme. Biçimsel karşılaştırma yalnızca ön kayıtlı ara noktada yapılır; ara sonuçlara bakarak sürüm değiştirilmez.",
   "kaçırılan_maçlar": {
-   "başlangıçtan_sonra_oynanan": 0,
-   "kaçırılan": 0,
-   "kapsama": null,
-   "örnekler": []
+   "başlangıçtan_sonra_oynanan": 9,
+   "kaçırılan": 4,
+   "kapsama": 0.556,
+   "örnekler": [
+    "2026-12-12 Levante–Alaves",
+    "2026-12-12 Villarreal–Vallecano",
+    "2026-12-12 Malaga–Barcelona",
+    "2026-12-12 Betis–Santander"
+   ]
   },
   "günlük_başlangıcı": "2026-12-11T06:56:00+00:00",
   "lig": "La Liga",
   "son_çalıştırma": {
-   "run_at": "2026-12-14T19:23:43+00:00",
-   "data_sha256": "204f8093448d3ebe",
+   "run_at": "2026-12-14T23:30:52+00:00",
+   "data_sha256": "40ede68965f44be9",
    "status": "tamam",
    "new_predictions": 0,
    "reasons": ""
@@ -76,20 +351,114 @@
  },
  "I1": {
   "günlükteki_tahmin": 6,
-  "sonuçlanan": 0,
+  "sonuçlanan": 6,
   "hükmen_nedeniyle_puanlanmayan": 0,
+  "maç": 6,
+  "rps": 0.30294,
+  "brier": 0.85396,
+  "log_loss": 1.3682,
+  "isabet_1x2": 0.167,
+  "model_rps": 0.30294,
+  "kalibrasyon": [
+   {
+    "aralık": "0.00–0.20",
+    "tahmin": 0.135,
+    "gerçekleşme": 0.5,
+    "n": 4
+   },
+   {
+    "aralık": "0.20–0.35",
+    "tahmin": 0.279,
+    "gerçekleşme": 0.375,
+    "n": 8
+   },
+   {
+    "aralık": "0.35–0.50",
+    "tahmin": 0.407,
+    "gerçekleşme": 0.0,
+    "n": 3
+   },
+   {
+    "aralık": "0.50–0.65",
+    "tahmin": 0.564,
+    "gerçekleşme": 1.0,
+    "n": 1
+   },
+   {
+    "aralık": "0.65–1.00",
+    "tahmin": 0.722,
+    "gerçekleşme": 0.0,
+    "n": 2
+   }
+  ],
+  "oranlı_maç": 6,
+  "piyasa_rps_aynı_maçlar": 0.34397,
+  "model_rps_aynı_maçlar": 0.30294,
+  "kırılımlar": {
+   "model": {
+    "v6": {
+     "maç": 6,
+     "rps": 0.30294,
+     "brier": 0.85396,
+     "log_loss": 1.3682,
+     "isabet_1x2": 0.167
+    }
+   },
+   "model_status": {
+    "kilitli sette sınandı": {
+     "maç": 6,
+     "rps": 0.30294,
+     "brier": 0.85396,
+     "log_loss": 1.3682,
+     "isabet_1x2": 0.167
+    }
+   },
+   "favori_gücü": {
+    "dengeli (<%45)": {
+     "maç": 3,
+     "rps": 0.2636,
+     "brier": 0.75162,
+     "log_loss": 1.21944,
+     "isabet_1x2": 0.0
+    },
+    "orta (%45–60)": {
+     "maç": 1,
+     "rps": 0.11329,
+     "brier": 0.2866,
+     "log_loss": 0.5727,
+     "isabet_1x2": 1.0
+    },
+    "net favori (≥%60)": {
+     "maç": 2,
+     "rps": 0.45677,
+     "brier": 1.29114,
+     "log_loss": 1.98908,
+     "isabet_1x2": 0.0
+    }
+   },
+   "takım (en az 3 maç)": {}
+  },
+  "başarısızlık_türleri": {
+   "favori_kaybetti": 1,
+   "beraberlik_kaçtı": 1,
+   "sürpriz_sonuç(<%20)": 2
+  },
   "not": "Betimleyici izleme. Biçimsel karşılaştırma yalnızca ön kayıtlı ara noktada yapılır; ara sonuçlara bakarak sürüm değiştirilmez.",
   "kaçırılan_maçlar": {
-   "başlangıçtan_sonra_oynanan": 0,
-   "kaçırılan": 0,
-   "kapsama": null,
-   "örnekler": []
+   "başlangıçtan_sonra_oynanan": 9,
+   "kaçırılan": 3,
+   "kapsama": 0.667,
+   "örnekler": [
+    "2026-12-12 Cagliari–Venezia",
+    "2026-12-12 Lecce–Sassuolo",
+    "2026-12-12 Como–Bologna"
+   ]
   },
   "günlük_başlangıcı": "2026-12-11T06:56:00+00:00",
   "lig": "Serie A",
   "son_çalıştırma": {
-   "run_at": "2026-12-14T19:23:43+00:00",
-   "data_sha256": "70c0ec6eb60d3c61",
+   "run_at": "2026-12-14T23:30:52+00:00",
+   "data_sha256": "a0c055461d9347e8",
    "status": "tamam",
    "new_predictions": 0,
    "reasons": ""
@@ -99,20 +468,116 @@
  },
  "D1": {
   "günlükteki_tahmin": 3,
-  "sonuçlanan": 0,
+  "sonuçlanan": 3,
   "hükmen_nedeniyle_puanlanmayan": 0,
+  "maç": 3,
+  "rps": 0.35673,
+  "brier": 0.76388,
+  "log_loss": 1.26638,
+  "isabet_1x2": 0.333,
+  "model_rps": 0.35673,
+  "kalibrasyon": [
+   {
+    "aralık": "0.00–0.20",
+    "tahmin": 0.151,
+    "gerçekleşme": 0.5,
+    "n": 2
+   },
+   {
+    "aralık": "0.20–0.35",
+    "tahmin": 0.27,
+    "gerçekleşme": 0.25,
+    "n": 4
+   },
+   {
+    "aralık": "0.35–0.50",
+    "tahmin": 0.403,
+    "gerçekleşme": 0.0,
+    "n": 1
+   },
+   {
+    "aralık": "0.50–0.65",
+    "tahmin": 0.517,
+    "gerçekleşme": 1.0,
+    "n": 1
+   },
+   {
+    "aralık": "0.65–1.00",
+    "tahmin": 0.697,
+    "gerçekleşme": 0.0,
+    "n": 1
+   }
+  ],
+  "oranlı_maç": 3,
+  "piyasa_rps_aynı_maçlar": 0.2946,
+  "model_rps_aynı_maçlar": 0.35673,
+  "kırılımlar": {
+   "model": {
+    "v6": {
+     "maç": 3,
+     "rps": 0.35673,
+     "brier": 0.76388,
+     "log_loss": 1.26638,
+     "isabet_1x2": 0.333
+    }
+   },
+   "model_status": {
+    "kilitli sette sınandı": {
+     "maç": 3,
+     "rps": 0.35673,
+     "brier": 0.76388,
+     "log_loss": 1.26638,
+     "isabet_1x2": 0.333
+    }
+   },
+   "favori_gücü": {
+    "dengeli (<%45)": {
+     "maç": 1,
+     "rps": 0.29835,
+     "brier": 0.66223,
+     "log_loss": 1.07587,
+     "isabet_1x2": 0.0
+    },
+    "orta (%45–60)": {
+     "maç": 1,
+     "rps": 0.14788,
+     "brier": 0.35049,
+     "log_loss": 0.65971,
+     "isabet_1x2": 1.0
+    },
+    "net favori (≥%60)": {
+     "maç": 1,
+     "rps": 0.62397,
+     "brier": 1.27891,
+     "log_loss": 2.06357,
+     "isabet_1x2": 0.0
+    }
+   },
+   "takım (en az 3 maç)": {}
+  },
+  "başarısızlık_türleri": {
+   "favori_kaybetti": 1,
+   "beraberlik_kaçtı": 0,
+   "sürpriz_sonuç(<%20)": 1
+  },
   "not": "Betimleyici izleme. Biçimsel karşılaştırma yalnızca ön kayıtlı ara noktada yapılır; ara sonuçlara bakarak sürüm değiştirilmez.",
   "kaçırılan_maçlar": {
-   "başlangıçtan_sonra_oynanan": 0,
-   "kaçırılan": 0,
-   "kapsama": null,
-   "örnekler": []
+   "başlangıçtan_sonra_oynanan": 8,
+   "kaçırılan": 5,
+   "kapsama": 0.375,
+   "örnekler": [
+    "2026-12-12 FC Koln–RB Leipzig",
+    "2026-12-12 Dortmund–Augsburg",
+    "2026-12-12 Paderborn–Elversberg",
+    "2026-12-12 Stuttgart–Union Berlin",
+    "2026-12-12 M'gladbach–Ein Frankfurt"
+   ]
   },
   "günlük_başlangıcı": "2026-12-11T06:56:00+00:00",
   "lig": "Bundesliga",
   "son_çalıştırma": {
-   "run_at": "2026-12-14T19:23:43+00:00",
-   "data_sha256": "e185fd4bf6e6005f",
+   "run_at": "2026-12-14T23:30:52+00:00",
+   "data_sha256": "7763be5a4a2b578c",
    "status": "tamam",
    "new_predictions": 0,
    "reasons": ""
@@ -122,20 +587,84 @@
  },
  "F1": {
   "günlükteki_tahmin": 3,
-  "sonuçlanan": 0,
+  "sonuçlanan": 3,
   "hükmen_nedeniyle_puanlanmayan": 0,
+  "maç": 3,
+  "rps": 0.29603,
+  "brier": 0.65952,
+  "log_loss": 1.07634,
+  "isabet_1x2": 0.333,
+  "model_rps": 0.29603,
+  "kalibrasyon": [
+   {
+    "aralık": "0.20–0.35",
+    "tahmin": 0.282,
+    "gerçekleşme": 0.4,
+    "n": 5
+   },
+   {
+    "aralık": "0.35–0.50",
+    "tahmin": 0.397,
+    "gerçekleşme": 0.25,
+    "n": 4
+   }
+  ],
+  "oranlı_maç": 3,
+  "piyasa_rps_aynı_maçlar": 0.29439,
+  "model_rps_aynı_maçlar": 0.29603,
+  "kırılımlar": {
+   "model": {
+    "v6": {
+     "maç": 3,
+     "rps": 0.29603,
+     "brier": 0.65952,
+     "log_loss": 1.07634,
+     "isabet_1x2": 0.333
+    }
+   },
+   "model_status": {
+    "kilitli sette sınandı": {
+     "maç": 3,
+     "rps": 0.29603,
+     "brier": 0.65952,
+     "log_loss": 1.07634,
+     "isabet_1x2": 0.333
+    }
+   },
+   "favori_gücü": {
+    "dengeli (<%45)": {
+     "maç": 3,
+     "rps": 0.29603,
+     "brier": 0.65952,
+     "log_loss": 1.07634,
+     "isabet_1x2": 0.333
+    }
+   },
+   "takım (en az 3 maç)": {}
+  },
+  "başarısızlık_türleri": {
+   "favori_kaybetti": 0,
+   "beraberlik_kaçtı": 0,
+   "sürpriz_sonuç(<%20)": 0
+  },
   "not": "Betimleyici izleme. Biçimsel karşılaştırma yalnızca ön kayıtlı ara noktada yapılır; ara sonuçlara bakarak sürüm değiştirilmez.",
   "kaçırılan_maçlar": {
-   "başlangıçtan_sonra_oynanan": 0,
-   "kaçırılan": 0,
-   "kapsama": null,
-   "örnekler": []
+   "başlangıçtan_sonra_oynanan": 8,
+   "kaçırılan": 5,
+   "kapsama": 0.375,
+   "örnekler": [
+    "2026-12-12 Paris SG–Paris FC",
+    "2026-12-12 Brest–Troyes",
+    "2026-12-12 Nice–Lens",
+    "2026-12-12 Angers–Strasbourg",
+    "2026-12-12 Le Havre–Le Mans"
+   ]
   },
   "günlük_başlangıcı": "2026-12-11T06:56:00+00:00",
   "lig": "Ligue 1",
   "son_çalıştırma": {
-   "run_at": "2026-12-14T19:23:43+00:00",
-   "data_sha256": "c504c993c9835420",
+   "run_at": "2026-12-14T23:30:52+00:00",
+   "data_sha256": "484f714cbe62dbb5",
    "status": "tamam",
    "new_predictions": 0,
    "reasons": ""
@@ -145,25 +674,86 @@
  },
  "E1": {
   "günlükteki_tahmin": 1,
-  "sonuçlanan": 0,
+  "sonuçlanan": 1,
   "hükmen_nedeniyle_puanlanmayan": 0,
+  "maç": 1,
+  "rps": 0.13375,
+  "brier": 0.79167,
+  "log_loss": 1.28735,
+  "isabet_1x2": 0.0,
+  "model_rps": 0.13375,
+  "kalibrasyon": [
+   {
+    "aralık": "0.20–0.35",
+    "tahmin": 0.293,
+    "gerçekleşme": 0.5,
+    "n": 2
+   },
+   {
+    "aralık": "0.35–0.50",
+    "tahmin": 0.414,
+    "gerçekleşme": 0.0,
+    "n": 1
+   }
+  ],
+  "oranlı_maç": 1,
+  "piyasa_rps_aynı_maçlar": 0.1466,
+  "model_rps_aynı_maçlar": 0.13375,
+  "kırılımlar": {
+   "model": {
+    "v1": {
+     "maç": 1,
+     "rps": 0.13375,
+     "brier": 0.79167,
+     "log_loss": 1.28735,
+     "isabet_1x2": 0.0
+    }
+   },
+   "model_status": {
+    "sınanmadı (varsayılan sürüm)": {
+     "maç": 1,
+     "rps": 0.13375,
+     "brier": 0.79167,
+     "log_loss": 1.28735,
+     "isabet_1x2": 0.0
+    }
+   },
+   "favori_gücü": {
+    "dengeli (<%45)": {
+     "maç": 1,
+     "rps": 0.13375,
+     "brier": 0.79167,
+     "log_loss": 1.28735,
+     "isabet_1x2": 0.0
+    }
+   },
+   "takım (en az 3 maç)": {}
+  },
+  "başarısızlık_türleri": {
+   "favori_kaybetti": 0,
+   "beraberlik_kaçtı": 0,
+   "sürpriz_sonuç(<%20)": 0
+  },
   "not": "Betimleyici izleme. Biçimsel karşılaştırma yalnızca ön kayıtlı ara noktada yapılır; ara sonuçlara bakarak sürüm değiştirilmez.",
   "gölge": {
    "model": "v8",
    "kayıtlı": 1,
-   "ortak_sonuçlanan": 0
+   "ortak_sonuçlanan": 1,
+   "yürürlükteki_rps": 0.13375,
+   "aday_rps": 0.1498,
+   "fark_aday_eksi_yürürlükteki": 0.01606
   },
   "kaçırılan_maçlar": {
-   "başlangıçtan_sonra_oynanan": 0,
+   "başlangıçtan_sonra_oynanan": 1,
    "kaçırılan": 0,
-   "kapsama": null,
+   "kapsama": 1.0,
    "örnekler": []
   },
   "günlük_başlangıcı": "2026-12-12T08:45:42+00:00",
   "lig": "Championship",
   "son_çalıştırma": {
-   "run_at": "2026-12-14T19:23:43+00:00",
-   "data_sha256": "f35bab87f378ffda",
+   "run_at": "2026-12-14T23:30:52+00:00",
+   "data_sha256": "b75a957b62e86fb8",
    "status": "tamam",
    "new_predictions": 0,
    "reasons": "",
@@ -174,25 +764,105 @@
  },
  "SP2": {
   "günlükteki_tahmin": 6,
-  "sonuçlanan": 0,
+  "sonuçlanan": 6,
   "hükmen_nedeniyle_puanlanmayan": 0,
+  "maç": 6,
+  "rps": 0.22631,
+  "brier": 0.6791,
+  "log_loss": 1.10717,
+  "isabet_1x2": 0.5,
+  "model_rps": 0.22631,
+  "kalibrasyon": [
+   {
+    "aralık": "0.00–0.20",
+    "tahmin": 0.181,
+    "gerçekleşme": 0.0,
+    "n": 1
+   },
+   {
+    "aralık": "0.20–0.35",
+    "tahmin": 0.29,
+    "gerçekleşme": 0.273,
+    "n": 11
+   },
+   {
+    "aralık": "0.35–0.50",
+    "tahmin": 0.419,
+    "gerçekleşme": 0.6,
+    "n": 5
+   },
+   {
+    "aralık": "0.50–0.65",
+    "tahmin": 0.534,
+    "gerçekleşme": 0.0,
+    "n": 1
+   }
+  ],
+  "oranlı_maç": 6,
+  "piyasa_rps_aynı_maçlar": 0.18442,
+  "model_rps_aynı_maçlar": 0.22631,
+  "kırılımlar": {
+   "model": {
+    "v1": {
+     "maç": 6,
+     "rps": 0.22631,
+     "brier": 0.6791,
+     "log_loss": 1.10717,
+     "isabet_1x2": 0.5
+    }
+   },
+   "model_status": {
+    "sınanmadı (varsayılan sürüm)": {
+     "maç": 6,
+     "rps": 0.22631,
+     "brier": 0.6791,
+     "log_loss": 1.10717,
+     "isabet_1x2": 0.5
+    }
+   },
+   "favori_gücü": {
+    "dengeli (<%45)": {
+     "maç": 4,
+     "rps": 0.19838,
+     "brier": 0.58649,
+     "log_loss": 0.98168,
+     "isabet_1x2": 0.75
+    },
+    "orta (%45–60)": {
+     "maç": 2,
+     "rps": 0.28216,
+     "brier": 0.86434,
+     "log_loss": 1.35814,
+     "isabet_1x2": 0.0
+    }
+   },
+   "takım (en az 3 maç)": {}
+  },
+  "başarısızlık_türleri": {
+   "favori_kaybetti": 0,
+   "beraberlik_kaçtı": 0,
+   "sürpriz_sonuç(<%20)": 0
+  },
   "not": "Betimleyici izleme. Biçimsel karşılaştırma yalnızca ön kayıtlı ara noktada yapılır; ara sonuçlara bakarak sürüm değiştirilmez.",
   "gölge": {
    "model": "v8",
    "kayıtlı": 6,
-   "ortak_sonuçlanan": 0
+   "ortak_sonuçlanan": 6,
+   "yürürlükteki_rps": 0.22631,
+   "aday_rps": 0.20846,
+   "fark_aday_eksi_yürürlükteki": -0.01785
   },
   "kaçırılan_maçlar": {
-   "başlangıçtan_sonra_oynanan": 0,
+   "başlangıçtan_sonra_oynanan": 6,
    "kaçırılan": 0,
-   "kapsama": null,
+   "kapsama": 1.0,
    "örnekler": []
   },
   "günlük_başlangıcı": "2026-12-12T08:45:42+00:00",
   "lig": "La Liga 2",
   "son_çalıştırma": {
-   "run_at": "2026-12-14T19:23:43+00:00",
-   "data_sha256": "611bf9ede23717e2",
+   "run_at": "2026-12-14T23:30:52+00:00",
+   "data_sha256": "eceae1e23b8c91f5",
    "status": "tamam",
    "new_predictions": 0,
    "reasons": "",
@@ -203,25 +873,105 @@
  },
  "I2": {
   "günlükteki_tahmin": 5,
-  "sonuçlanan": 0,
+  "sonuçlanan": 5,
   "hükmen_nedeniyle_puanlanmayan": 0,
+  "maç": 5,
+  "rps": 0.18928,
+  "brier": 0.54957,
+  "log_loss": 0.93036,
+  "isabet_1x2": 0.6,
+  "model_rps": 0.18928,
+  "kalibrasyon": [
+   {
+    "aralık": "0.00–0.20",
+    "tahmin": 0.158,
+    "gerçekleşme": 0.0,
+    "n": 1
+   },
+   {
+    "aralık": "0.20–0.35",
+    "tahmin": 0.295,
+    "gerçekleşme": 0.222,
+    "n": 9
+   },
+   {
+    "aralık": "0.35–0.50",
+    "tahmin": 0.407,
+    "gerçekleşme": 0.5,
+    "n": 4
+   },
+   {
+    "aralık": "0.50–0.65",
+    "tahmin": 0.564,
+    "gerçekleşme": 1.0,
+    "n": 1
+   }
+  ],
+  "oranlı_maç": 5,
+  "piyasa_rps_aynı_maçlar": 0.22916,
+  "model_rps_aynı_maçlar": 0.18928,
+  "kırılımlar": {
+   "model": {
+    "v1": {
+     "maç": 5,
+     "rps": 0.18928,
+     "brier": 0.54957,
+     "log_loss": 0.93036,
+     "isabet_1x2": 0.6
+    }
+   },
+   "model_status": {
+    "sınanmadı (varsayılan sürüm)": {
+     "maç": 5,
+     "rps": 0.18928,
+     "brier": 0.54957,
+     "log_loss": 0.93036,
+     "isabet_1x2": 0.6
+    }
+   },
+   "favori_gücü": {
+    "dengeli (<%45)": {
+     "maç": 3,
+     "rps": 0.22645,
+     "brier": 0.68005,
+     "log_loss": 1.11295,
+     "isabet_1x2": 0.333
+    },
+    "orta (%45–60)": {
+     "maç": 2,
+     "rps": 0.13352,
+     "brier": 0.35385,
+     "log_loss": 0.65647,
+     "isabet_1x2": 1.0
+    }
+   },
+   "takım (en az 3 maç)": {}
+  },
+  "başarısızlık_türleri": {
+   "favori_kaybetti": 0,
+   "beraberlik_kaçtı": 0,
+   "sürpriz_sonuç(<%20)": 0
+  },
   "not": "Betimleyici izleme. Biçimsel karşılaştırma yalnızca ön kayıtlı ara noktada yapılır; ara sonuçlara bakarak sürüm değiştirilmez.",
   "gölge": {
    "model": "v8",
    "kayıtlı": 5,
-   "ortak_sonuçlanan": 0
+   "ortak_sonuçlanan": 5,
+   "yürürlükteki_rps": 0.18928,
+   "aday_rps": 0.20697,
+   "fark_aday_eksi_yürürlükteki": 0.01769
   },
   "kaçırılan_maçlar": {
-   "başlangıçtan_sonra_oynanan": 0,
+   "başlangıçtan_sonra_oynanan": 5,
    "kaçırılan": 0,
-   "kapsama": null,
+   "kapsama": 1.0,
    "örnekler": []
   },
   "günlük_başlangıcı": "2026-12-12T08:45:42+00:00",
   "lig": "Serie B",
   "son_çalıştırma": {
-   "run_at": "2026-12-14T19:23:43+00:00",
-   "data_sha256": "365ea6b380772a5f",
+   "run_at": "2026-12-14T23:30:52+00:00",
+   "data_sha256": "cd451492f398895e",
    "status": "tamam",
    "new_predictions": 0,
    "reasons": "",
@@ -232,25 +982,93 @@
  },
  "D2": {
   "günlükteki_tahmin": 3,
-  "sonuçlanan": 0,
+  "sonuçlanan": 3,
   "hükmen_nedeniyle_puanlanmayan": 0,
+  "maç": 3,
+  "rps": 0.18231,
+  "brier": 0.58814,
+  "log_loss": 0.99205,
+  "isabet_1x2": 0.667,
+  "model_rps": 0.18231,
+  "kalibrasyon": [
+   {
+    "aralık": "0.20–0.35",
+    "tahmin": 0.295,
+    "gerçekleşme": 0.167,
+    "n": 6
+   },
+   {
+    "aralık": "0.35–0.50",
+    "tahmin": 0.409,
+    "gerçekleşme": 0.667,
+    "n": 3
+   }
+  ],
+  "oranlı_maç": 3,
+  "piyasa_rps_aynı_maçlar": 0.1734,
+  "model_rps_aynı_maçlar": 0.18231,
+  "kırılımlar": {
+   "model": {
+    "v1": {
+     "maç": 3,
+     "rps": 0.18231,
+     "brier": 0.58814,
+     "log_loss": 0.99205,
+     "isabet_1x2": 0.667
+    }
+   },
+   "model_status": {
+    "sınanmadı (varsayılan sürüm)": {
+     "maç": 3,
+     "rps": 0.18231,
+     "brier": 0.58814,
+     "log_loss": 0.99205,
+     "isabet_1x2": 0.667
+    }
+   },
+   "favori_gücü": {
+    "dengeli (<%45)": {
+     "maç": 2,
+     "rps": 0.18057,
+     "brier": 0.66183,
+     "log_loss": 1.09764,
+     "isabet_1x2": 0.5
+    },
+    "orta (%45–60)": {
+     "maç": 1,
+     "rps": 0.1858,
+     "brier": 0.44077,
+     "log_loss": 0.78089,
+     "isabet_1x2": 1.0
+    }
+   },
+   "takım (en az 3 maç)": {}
+  },
+  "başarısızlık_türleri": {
+   "favori_kaybetti": 0,
+   "beraberlik_kaçtı": 0,
+   "sürpriz_sonuç(<%20)": 0
+  },
   "not": "Betimleyici izleme. Biçimsel karşılaştırma yalnızca ön kayıtlı ara noktada yapılır; ara sonuçlara bakarak sürüm değiştirilmez.",
   "gölge": {
    "model": "v8",
    "kayıtlı": 3,
-   "ortak_sonuçlanan": 0
+   "ortak_sonuçlanan": 3,
+   "yürürlükteki_rps": 0.18231,
+   "aday_rps": 0.16929,
+   "fark_aday_eksi_yürürlükteki": -0.01303
   },
   "kaçırılan_maçlar": {
-   "başlangıçtan_sonra_oynanan": 0,
+   "başlangıçtan_sonra_oynanan": 3,
    "kaçırılan": 0,
-   "kapsama": null,
+   "kapsama": 1.0,
    "örnekler": []
   },
   "günlük_başlangıcı": "2026-12-12T08:45:42+00:00",
   "lig": "2. Bundesliga",
   "son_çalıştırma": {
-   "run_at": "2026-12-14T19:23:43+00:00",
-   "data_sha256": "72085fdb810d3034",
+   "run_at": "2026-12-14T23:30:52+00:00",
+   "data_sha256": "1d0705de0e0ba4cb",
    "status": "tamam",
    "new_predictions": 0,
    "reasons": "",
@@ -261,25 +1079,86 @@
  },
  "F2": {
   "günlükteki_tahmin": 1,
-  "sonuçlanan": 0,
+  "sonuçlanan": 1,
   "hükmen_nedeniyle_puanlanmayan": 0,
+  "maç": 1,
+  "rps": 0.13324,
+  "brier": 0.782,
+  "log_loss": 1.26585,
+  "isabet_1x2": 0.0,
+  "model_rps": 0.13324,
+  "kalibrasyon": [
+   {
+    "aralık": "0.20–0.35",
+    "tahmin": 0.287,
+    "gerçekleşme": 0.5,
+    "n": 2
+   },
+   {
+    "aralık": "0.35–0.50",
+    "tahmin": 0.425,
+    "gerçekleşme": 0.0,
+    "n": 1
+   }
+  ],
+  "oranlı_maç": 1,
+  "piyasa_rps_aynı_maçlar": 0.1404,
+  "model_rps_aynı_maçlar": 0.13324,
+  "kırılımlar": {
+   "model": {
+    "v1": {
+     "maç": 1,
+     "rps": 0.13324,
+     "brier": 0.782,
+     "log_loss": 1.26585,
+     "isabet_1x2": 0.0
+    }
+   },
+   "model_status": {
+    "sınanmadı (varsayılan sürüm)": {
+     "maç": 1,
+     "rps": 0.13324,
+     "brier": 0.782,
+     "log_loss": 1.26585,
+     "isabet_1x2": 0.0
+    }
+   },
+   "favori_gücü": {
+    "dengeli (<%45)": {
+     "maç": 1,
+     "rps": 0.13324,
+     "brier": 0.782,
+     "log_loss": 1.26585,
+     "isabet_1x2": 0.0
+    }
+   },
+   "takım (en az 3 maç)": {}
+  },
+  "başarısızlık_türleri": {
+   "favori_kaybetti": 0,
+   "beraberlik_kaçtı": 0,
+   "sürpriz_sonuç(<%20)": 0
+  },
   "not": "Betimleyici izleme. Biçimsel karşılaştırma yalnızca ön kayıtlı ara noktada yapılır; ara sonuçlara bakarak sürüm değiştirilmez.",
   "gölge": {
    "model": "v8",
    "kayıtlı": 1,
-   "ortak_sonuçlanan": 0
+   "ortak_sonuçlanan": 1,
+   "yürürlükteki_rps": 0.13324,
+   "aday_rps": 0.13225,
+   "fark_aday_eksi_yürürlükteki": -0.00099
   },
   "kaçırılan_maçlar": {
-   "başlangıçtan_sonra_oynanan": 0,
+   "başlangıçtan_sonra_oynanan": 1,
    "kaçırılan": 0,
-   "kapsama": null,
+   "kapsama": 1.0,
    "örnekler": []
   },
   "günlük_başlangıcı": "2026-12-12T08:45:42+00:00",
   "lig": "Ligue 2",
   "son_çalıştırma": {
-   "run_at": "2026-12-14T19:23:43+00:00",
-   "data_sha256": "43c5067483c141a0",
+   "run_at": "2026-12-14T23:30:52+00:00",
+   "data_sha256": "dc3273c7a73ff79d",
    "status": "tamam",
    "new_predictions": 0,
    "reasons": "",

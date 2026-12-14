@@ -1,24 +1,104 @@
 {
  "günlükteki_tahmin": 6,
- "sonuçlanan": 0,
+ "sonuçlanan": 6,
  "hükmen_nedeniyle_puanlanmayan": 0,
+ "maç": 6,
+ "rps": 0.22631,
+ "brier": 0.6791,
+ "log_loss": 1.10717,
+ "isabet_1x2": 0.5,
+ "model_rps": 0.22631,
+ "kalibrasyon": [
+  {
+   "aralık": "0.00–0.20",
+   "tahmin": 0.181,
+   "gerçekleşme": 0.0,
+   "n": 1
+  },
+  {
+   "aralık": "0.20–0.35",
+   "tahmin": 0.29,
+   "gerçekleşme": 0.273,
+   "n": 11
+  },
+  {
+   "aralık": "0.35–0.50",
+   "tahmin": 0.419,
+   "gerçekleşme": 0.6,
+   "n": 5
+  },
+  {
+   "aralık": "0.50–0.65",
+   "tahmin": 0.534,
+   "gerçekleşme": 0.0,
+   "n": 1
+  }
+ ],
+ "oranlı_maç": 6,
+ "piyasa_rps_aynı_maçlar": 0.18442,
+ "model_rps_aynı_maçlar": 0.22631,
+ "kırılımlar": {
+  "model": {
+   "v1": {
+    "maç": 6,
+    "rps": 0.22631,
+    "brier": 0.6791,
+    "log_loss": 1.10717,
+    "isabet_1x2": 0.5
+   }
+  },
+  "model_status": {
+   "sınanmadı (varsayılan sürüm)": {
+    "maç": 6,
+    "rps": 0.22631,
+    "brier": 0.6791,
+    "log_loss": 1.10717,
+    "isabet_1x2": 0.5
+   }
+  },
+  "favori_gücü": {
+   "dengeli (<%45)": {
+    "maç": 4,
+    "rps": 0.19838,
+    "brier": 0.58649,
+    "log_loss": 0.98168,
+    "isabet_1x2": 0.75
+   },
+   "orta (%45–60)": {
+    "maç": 2,
+    "rps": 0.28216,
+    "brier": 0.86434,
+    "log_loss": 1.35814,
+    "isabet_1x2": 0.0
+   }
+  },
+  "takım (en az 3 maç)": {}
+ },
+ "başarısızlık_türleri": {
+  "favori_kaybetti": 0,
+  "beraberlik_kaçtı": 0,
+  "sürpriz_sonuç(<%20)": 0
+ },
  "not": "Betimleyici izleme. Biçimsel karşılaştırma yalnızca ön kayıtlı ara noktada yapılır; ara sonuçlara bakarak sürüm değiştirilmez.",
  "gölge": {
   "model": "v8",
   "kayıtlı": 6,
-  "ortak_sonuçlanan": 0
+  "ortak_sonuçlanan": 6,
+  "yürürlükteki_rps": 0.22631,
+  "aday_rps": 0.20846,
+  "fark_aday_eksi_yürürlükteki": -0.01785
  },
  "kaçırılan_maçlar": {
-  "başlangıçtan_sonra_oynanan": 0,
+  "başlangıçtan_sonra_oynanan": 6,
   "kaçırılan": 0,
-  "kapsama": null,
+  "kapsama": 1.0,
   "örnekler": []
  },
  "günlük_başlangıcı": "2026-12-12T08:45:42+00:00",
  "lig": "La Liga 2",
  "son_çalıştırma": {
-  "run_at": "2026-12-14T19:23:43+00:00",
-  "data_sha256": "611bf9ede23717e2",
+  "run_at": "2026-12-14T23:30:52+00:00",
+  "data_sha256": "eceae1e23b8c91f5",
   "status": "tamam",
   "new_predictions": 0,
   "reasons": "",

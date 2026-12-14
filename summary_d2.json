@@ -1,24 +1,92 @@
 {
  "günlükteki_tahmin": 3,
- "sonuçlanan": 0,
+ "sonuçlanan": 3,
  "hükmen_nedeniyle_puanlanmayan": 0,
+ "maç": 3,
+ "rps": 0.18231,
+ "brier": 0.58814,
+ "log_loss": 0.99205,
+ "isabet_1x2": 0.667,
+ "model_rps": 0.18231,
+ "kalibrasyon": [
+  {
+   "aralık": "0.20–0.35",
+   "tahmin": 0.295,
+   "gerçekleşme": 0.167,
+   "n": 6
+  },
+  {
+   "aralık": "0.35–0.50",
+   "tahmin": 0.409,
+   "gerçekleşme": 0.667,
+   "n": 3
+  }
+ ],
+ "oranlı_maç": 3,
+ "piyasa_rps_aynı_maçlar": 0.1734,
+ "model_rps_aynı_maçlar": 0.18231,
+ "kırılımlar": {
+  "model": {
+   "v1": {
+    "maç": 3,
+    "rps": 0.18231,
+    "brier": 0.58814,
+    "log_loss": 0.99205,
+    "isabet_1x2": 0.667
+   }
+  },
+  "model_status": {
+   "sınanmadı (varsayılan sürüm)": {
+    "maç": 3,
+    "rps": 0.18231,
+    "brier": 0.58814,
+    "log_loss": 0.99205,
+    "isabet_1x2": 0.667
+   }
+  },
+  "favori_gücü": {
+   "dengeli (<%45)": {
+    "maç": 2,
+    "rps": 0.18057,
+    "brier": 0.66183,
+    "log_loss": 1.09764,
+    "isabet_1x2": 0.5
+   },
+   "orta (%45–60)": {
+    "maç": 1,
+    "rps": 0.1858,
+    "brier": 0.44077,
+    "log_loss": 0.78089,
+    "isabet_1x2": 1.0
+   }
+  },
+  "takım (en az 3 maç)": {}
+ },
+ "başarısızlık_türleri": {
+  "favori_kaybetti": 0,
+  "beraberlik_kaçtı": 0,
+  "sürpriz_sonuç(<%20)": 0
+ },
  "not": "Betimleyici izleme. Biçimsel karşılaştırma yalnızca ön kayıtlı ara noktada yapılır; ara sonuçlara bakarak sürüm değiştirilmez.",
  "gölge": {
   "model": "v8",
   "kayıtlı": 3,
-  "ortak_sonuçlanan": 0
+  "ortak_sonuçlanan": 3,
+  "yürürlükteki_rps": 0.18231,
+  "aday_rps": 0.16929,
+  "fark_aday_eksi_yürürlükteki": -0.01303
  },
  "kaçırılan_maçlar": {
-  "başlangıçtan_sonra_oynanan": 0,
+  "başlangıçtan_sonra_oynanan": 3,
   "kaçırılan": 0,
-  "kapsama": null,
+  "kapsama": 1.0,
   "örnekler": []
  },
  "günlük_başlangıcı": "2026-12-12T08:45:42+00:00",
  "lig": "2. Bundesliga",
  "son_çalıştırma": {
-  "run_at": "2026-12-14T19:23:43+00:00",
-  "data_sha256": "72085fdb810d3034",
+  "run_at": "2026-12-14T23:30:52+00:00",
+  "data_sha256": "1d0705de0e0ba4cb",
   "status": "tamam",
   "new_predictions": 0,
   "reasons": "",
