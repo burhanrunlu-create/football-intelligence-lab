@@ -209,3 +209,12 @@ Eşleştirme: aynı gün + lig içinde iki takımın birlikte ad benzerliği; be
 | Haftalık araştırma görevi | **kuruldu** | Her pazartesi 10.37 (TR), yeni bulut oturumu: hatalardan hipotez → geliştirme verisinde sınama → yalnızca bağımsız testte doğrulananı sürüme alma. |
 | Makul oran | **tamamlandı** | Ana liste ve kuponlarda en düşük oran 1,50 (önce 1,30). Çifte şans ve 0,5/1,5 üst gibi oranı olmayan/düşük oranlı sonuçlar yalnızca maç analizinde. |
 | Canlı (anlık) tahmin | **veri nedeniyle beklemede** | İzinli canlı kaynak yok; maç önü tahminler her 3 saatte yenilenip kaydediliyor. |
+
+## 14. Sanal kasalar (parasız simülasyon) — 14 Aralık 2026
+| Bileşen | Durum | Not |
+|---|---|---|
+| Üç sanal kasa (Model tekli · 2,5 Üst tekli · Sistem kuponları) | **çalışıyor** | 1000 sanal birimle başladı, sabit 20 birim/bahis; günden güne bakiyesiyle devam eder (`research/virtual_bankroll.py`, `bulletin/kasalar.json`) |
+| Günlük sabitleme | **otomatik** | Günün ilk çalıştırmasında yalnızca başlamamış maçlar için; SHA-256 ile mühürlü; sonradan değiştirilmez |
+| 15 ve üzeri kupon | **güncellendi** | Kupon kurucu en fazla 8 ayak kullanabilir (önce 6); bir maç yine yalnızca bir kuponda |
+| Arayüz | **yayında** | Simülasyon Kuponları ekranında kasa bakiyeleri ve gün gün seçimler |
+| Bilinen sınır | — | Oranlar fikstür dosyasındaki piyasa ortalaması (güncel olmayabilir); GitHub zamanlayıcısı bazı çalıştırmaları atlıyor |
