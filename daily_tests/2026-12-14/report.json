@@ -1,7 +1,7 @@
 {
  "gün": "2026-12-14",
  "kesit_utc": "2026-12-14T01:02:16.519833+00:00",
- "değerlendirildi_utc": "2026-12-14T01:08:39+00:00",
+ "değerlendirildi_utc": "2026-12-14T08:59:03+00:00",
  "bütünlük": "SHA-256 eşleşti; sabitlenmiş tahminler değişmedi",
  "maç": 9,
  "sonuçlanan_maç": 0,
@@ -11,7 +11,7 @@
   "Wikipedia": 0,
   "işçi_kaynak_durumu": {
    "openligadb": "tamam (0 biten maç)",
-   "thesportsdb": "hata: 429 HTTP 429",
+   "thesportsdb": "tamam (0 biten maç)",
    "football-data.org": "hazır değil: API anahtarı tanımlı değil (FOOTBALL_DATA_ORG_KEY)."
   },
   "işçi_hatası": null
