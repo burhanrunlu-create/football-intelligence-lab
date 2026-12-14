@@ -1,18 +1,19 @@
 {
  "gün": "2026-12-14",
- "sabitlendi_utc": "2026-12-14T16:53:47+00:00",
- "kural": "Her kasa 1000 sanal birimle başladı ve bakiyesiyle devam eder. Gerçek para yok.",
+ "sabitlendi_utc": "2026-12-14T16:58:25+00:00",
+ "kural": "Her kasa 10.000 sanal birimle başladı ve bakiyesiyle devam eder. Gerçek para yok.",
+ "kasa_başlangıç": 10000.0,
  "oran_kaynağı": "2026-12-11T13:07:46+00:00",
  "oran_notu": "Oranlar fikstür dosyasının son güncellendiği andaki piyasa ortalamasıdır; güncel değildir.",
  "kasalar": {
   "Cesur": {
-   "tanım": "Hedef 15 ve üzeri oran: sistemin 15+ kuponu (en fazla 8 maç). Kupon başına 20 birim.",
+   "tanım": "Risk alan kasa; amaç bakiyeyi kısa sürede 5 katına (50.000) çıkarmak. Sistemin 15 ve üzeri kuponu (en fazla 8 maç); kupon başına güncel bakiyenin %10'u.",
    "bahisler": [
     {
      "kategori": "15 oran ve üzeri",
      "toplam_oran": 14.28,
      "olasılık": 0.0679,
-     "pay": 20.0,
+     "pay": 1000.0,
      "ayaklar": [
       {
        "match_id": "G1-20262027-20261214-Kifisia-OFI_Crete",
@@ -36,11 +37,11 @@
     }
    ],
    "bahis": 1,
-   "yatırılan": 20.0,
-   "model_beklenen_net": -0.61
+   "yatırılan": 1000.0,
+   "model_beklenen_net": -30.39
   },
   "Kalibre": {
-   "tanım": "Hedef 5 oran civarı: sistemin ~5 kuponu (20 birim) + modelin piyasadan 2–7 puan yüksek olasılık verdiği tekliler (oran 1,50–3,50). Daha büyük farklar geçmişte yanıltıcı çıktığı için (H20) alınmaz. Pay: çeyrek Kelly, kasanın en fazla %3'ü, en az 5 birim.",
+   "tanım": "Orta halli kasa. Sistemin ~5 kuponu (bakiyenin %2'si) + modelin piyasadan 2–7 puan yüksek olasılık verdiği tekliler (oran 1,50–3,50). Daha büyük farklar geçmişte yanıltıcı çıktığı için (H20) alınmaz. Pay: çeyrek Kelly, bakiyenin en fazla %3'ü, en az 50 birim.",
    "bahisler": [
     {
      "match_id": "F2-20262027-20261214-Sochaux-Montpellier",
@@ -52,7 +53,7 @@
      "olasılık": 0.2898,
      "oran": 3.48,
      "piyasa_olasılığı": 0.261,
-     "pay": 5.0
+     "pay": 50.0
     },
     {
      "match_id": "G1-20262027-20261214-Kifisia-OFI_Crete",
@@ -64,7 +65,7 @@
      "olasılık": 0.5154,
      "oran": 1.97,
      "piyasa_olasılığı": 0.4704,
-     "pay": 5.0
+     "pay": 50.0
     },
     {
      "match_id": "I1-20262027-20261214-Atalanta-Genoa",
@@ -76,7 +77,7 @@
      "olasılık": 0.5599,
      "oran": 1.79,
      "piyasa_olasılığı": 0.5243,
-     "pay": 5.0
+     "pay": 50.0
     },
     {
      "match_id": "I1-20262027-20261214-Juventus-Monza",
@@ -88,7 +89,7 @@
      "olasılık": 0.496,
      "oran": 2.11,
      "piyasa_olasılığı": 0.4433,
-     "pay": 10.5
+     "pay": 104.9
     },
     {
      "match_id": "P1-20262027-20261214-Benfica-Sp_Braga",
@@ -100,7 +101,7 @@
      "olasılık": 0.4452,
      "oran": 2.33,
      "piyasa_olasılığı": 0.3995,
-     "pay": 7.0
+     "pay": 70.1
     },
     {
      "match_id": "SP1-20262027-20261214-Espanol-Celta",
@@ -112,15 +113,15 @@
      "olasılık": 0.3963,
      "oran": 2.55,
      "piyasa_olasılığı": 0.3676,
-     "pay": 5.0
+     "pay": 50.0
     }
    ],
    "bahis": 6,
-   "yatırılan": 37.5,
-   "model_beklenen_net": 0.93
+   "yatırılan": 375.0,
+   "model_beklenen_net": 9.33
   },
   "Temkinli": {
-   "tanım": "Hedef 3 oran civarı: sistemin ~3 kuponu (20 birim) + model ve piyasanın uyuştuğu (fark ≤ 4 puan), olasılığı ≥ %55 ve oranı 1,50–2,10 olan tekliler. Sabit 20 birim.",
+   "tanım": "Kazanma odaklı kasa. Model ve piyasanın uyuştuğu (fark ≤ 4 puan), olasılığı ≥ %55 ve oranı 1,50–2,10 olan tekliler + sistemin ~3 kuponu. Bahis başına bakiyenin %2'si.",
    "bahisler": [
     {
      "match_id": "I1-20262027-20261214-Atalanta-Genoa",
@@ -132,13 +133,13 @@
      "olasılık": 0.5599,
      "oran": 1.79,
      "piyasa_olasılığı": 0.5243,
-     "pay": 20.0
+     "pay": 200.0
     },
     {
      "kategori": "3 oran civarı",
      "toplam_oran": 3.53,
      "olasılık": 0.2329,
-     "pay": 20.0,
+     "pay": 200.0,
      "ayaklar": [
       {
        "match_id": "I1-20262027-20261214-Atalanta-Genoa",
@@ -162,8 +163,8 @@
     }
    ],
    "bahis": 2,
-   "yatırılan": 40.0,
-   "model_beklenen_net": -3.51
+   "yatırılan": 400.0,
+   "model_beklenen_net": -35.13
   }
  }
 }

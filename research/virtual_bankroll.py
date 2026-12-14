@@ -10,7 +10,9 @@ import hashlib, json, re, sys, datetime as dt
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent / "virtual_bankroll"
-KASA, PAY = 1000.0, 20.0
+KASA, PAY = 10000.0, 200.0
+PAY_ORANI = {"Temkinli": 0.02, "Kalibre": 0.02, "Cesur": 0.10}  # güncel bakiyenin payı
+HEDEF_KASA = {"Cesur": 5 * KASA}
 
 
 def won(sel, hg, ag):
@@ -26,12 +28,12 @@ def won(sel, hg, ag):
 
 
 TEMKİNLİ = dict(oran=(1.50, 2.10), en_fark=0.04, en_az_olasılık=0.55)
-KALİBRE = dict(oran=(1.50, 3.50), fark=(0.02, 0.07), kelly=0.25, tavan=0.03, taban=5.0)
+KALİBRE = dict(oran=(1.50, 3.50), fark=(0.02, 0.07), kelly=0.25, tavan=0.03, taban=50.0)
 TANIM = {
-    "Cesur": "Hedef 15 ve üzeri oran: sistemin 15+ kuponu (en fazla 8 maç). Kupon başına 20 birim.",
-    "Kalibre": "Hedef 5 oran civarı: sistemin ~5 kuponu (20 birim) + modelin piyasadan 2–7 puan yüksek olasılık verdiği tekliler (oran 1,50–3,50). Daha büyük farklar "
-               "geçmişte yanıltıcı çıktığı için (H20) alınmaz. Pay: çeyrek Kelly, kasanın en fazla %3'ü, en az 5 birim.",
-    "Temkinli": "Hedef 3 oran civarı: sistemin ~3 kuponu (20 birim) + model ve piyasanın uyuştuğu (fark ≤ 4 puan), olasılığı ≥ %55 ve oranı 1,50–2,10 olan tekliler. Sabit 20 birim.",
+    "Cesur": "Risk alan kasa; amaç bakiyeyi kısa sürede 5 katına (50.000) çıkarmak. Sistemin 15 ve üzeri kuponu (en fazla 8 maç); kupon başına güncel bakiyenin %10'u.",
+    "Kalibre": "Orta halli kasa. Sistemin ~5 kuponu (bakiyenin %2'si) + modelin piyasadan 2–7 puan yüksek olasılık verdiği tekliler (oran 1,50–3,50). Daha büyük farklar "
+               "geçmişte yanıltıcı çıktığı için (H20) alınmaz. Pay: çeyrek Kelly, bakiyenin en fazla %3'ü, en az 50 birim.",
+    "Temkinli": "Kazanma odaklı kasa. Model ve piyasanın uyuştuğu (fark ≤ 4 puan), olasılığı ≥ %55 ve oranı 1,50–2,10 olan tekliler + sistemin ~3 kuponu. Bahis başına bakiyenin %2'si.",
 }
 
 
@@ -46,7 +48,9 @@ def freeze(day, snap_p, bull_p, root=ROOT):
     s = json.loads(Path(snap_p).read_text())
     b = json.loads(Path(bull_p).read_text())
     now = dt.datetime.now(dt.timezone.utc)
-    bal = _balances(root).get("Kalibre", KASA)
+    B = _balances(root)
+    bal = B.get("Kalibre", KASA)
+    stake = {n: round(B.get(n, KASA) * PAY_ORANI[n], 1) for n in PAY_ORANI}
     ms = [m for m in s["maçlar"] if dt.datetime.fromisoformat(m["başlama_utc"]) > now]
     tem, kal = [], []
     for m in ms:
@@ -58,7 +62,7 @@ def freeze(day, snap_p, bull_p, root=ROOT):
         t = [o for o in ops if TEMKİNLİ["oran"][0] <= o["piyasa_oranı"] <= TEMKİNLİ["oran"][1]
              and abs(o["olasılık"] - o["piyasa_olasılığı"]) <= TEMKİNLİ["en_fark"] and o["olasılık"] >= TEMKİNLİ["en_az_olasılık"]]
         if t:
-            tem.append(row(max(t, key=lambda o: o["olasılık"]), PAY))
+            tem.append(row(max(t, key=lambda o: o["olasılık"]), stake["Temkinli"]))
         k = [o for o in ops if KALİBRE["oran"][0] <= o["piyasa_oranı"] <= KALİBRE["oran"][1]
              and KALİBRE["fark"][0] <= o["olasılık"] - o["piyasa_olasılığı"] <= KALİBRE["fark"][1]]
         if k:
@@ -70,7 +74,8 @@ def freeze(day, snap_p, bull_p, root=ROOT):
     for c in b["kombinasyonlar"]:
         if c.get("durum") != "üretildi": continue
         if any(dt.datetime.fromisoformat(a["başlama_utc"]) <= now for a in c["ayaklar"]): continue
-        cps[HEDEF.get(c["kategori"], "Cesur")].append({"kategori": c["kategori"], "toplam_oran": c["toplam_oran"], "olasılık": c["birleşik_olasılık"], "pay": PAY,
+        kn = HEDEF.get(c["kategori"], "Cesur")
+        cps[kn].append({"kategori": c["kategori"], "toplam_oran": c["toplam_oran"], "olasılık": c["birleşik_olasılık"], "pay": stake[kn],
                     "ayaklar": [{k: a[k] for k in ("match_id", "ev", "deplasman", "başlama_utc", "seçenek",
                                                    "olasılık", "piyasa_oranı")} for a in c["ayaklar"]]})
 
@@ -78,7 +83,7 @@ def freeze(day, snap_p, bull_p, root=ROOT):
         return {"bahis": len(bs), "yatırılan": round(sum(x["pay"] for x in bs), 1),
                 "model_beklenen_net": round(sum(x["pay"] * (x["olasılık"] * (x.get("toplam_oran") or x["oran"]) - 1) for x in bs), 2)}
     out = {"gün": day, "sabitlendi_utc": now.isoformat(timespec="seconds"),
-           "kural": "Her kasa 1000 sanal birimle başladı ve bakiyesiyle devam eder. Gerçek para yok.",
+           "kural": "Her kasa 10.000 sanal birimle başladı ve bakiyesiyle devam eder. Gerçek para yok.", "kasa_başlangıç": KASA,
            "oran_kaynağı": b["kaynak"].get("oran_zamanı"),
            "oran_notu": "Oranlar fikstür dosyasının son güncellendiği andaki piyasa ortalamasıdır; güncel değildir.",
            "kasalar": {n: {"tanım": TANIM[n], "bahisler": bs, **ozet(bs)}
