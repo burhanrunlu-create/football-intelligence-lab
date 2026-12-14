@@ -25,46 +25,63 @@ def won(sel, hg, ag):
     raise ValueError(sel)
 
 
+TEMKİNLİ = dict(oran=(1.50, 2.10), en_fark=0.04, en_az_olasılık=0.55)
+KALİBRE = dict(oran=(1.50, 3.50), fark=(0.02, 0.07), kelly=0.25, tavan=0.03, taban=5.0)
+TANIM = {
+    "Cesur": "Sistemin kuponları (3 civarı, 5 civarı, 15 ve üzeri; en fazla 8 maç). Kupon başına 20 birim.",
+    "Kalibre": "Modelin piyasadan 2–7 puan yüksek olasılık verdiği tekliler (oran 1,50–3,50). Daha büyük farklar "
+               "geçmişte yanıltıcı çıktığı için (H20) alınmaz. Pay: çeyrek Kelly, kasanın en fazla %3'ü, en az 5 birim.",
+    "Temkinli": "Model ve piyasanın uyuştuğu (fark ≤ 4 puan), olasılığı ≥ %55 ve oranı 1,50–2,10 olan tekliler. Sabit 20 birim.",
+}
+
+
+def _balances(root):
+    try:
+        return {n: a["bakiye"] for n, a in ledger(root)["kasalar"].items()}
+    except Exception:
+        return {}
+
+
 def freeze(day, snap_p, bull_p, root=ROOT):
     s = json.loads(Path(snap_p).read_text())
     b = json.loads(Path(bull_p).read_text())
     now = dt.datetime.now(dt.timezone.utc)
+    bal = _balances(root).get("Kalibre", KASA)
     ms = [m for m in s["maçlar"] if dt.datetime.fromisoformat(m["başlama_utc"]) > now]
-    k1, k2 = [], []
+    tem, kal = [], []
     for m in ms:
         base = {"match_id": m["match_id"], "lig": m["lig"], "ev": m["ev"], "deplasman": m["deplasman"],
                 "başlama_utc": m["başlama_utc"]}
-        ana = [o for o in m["seçenekler"] if o["ana_liste"] and o["piyasa_oranı"]]
-        if ana:
-            o = max(ana, key=lambda o: o["olasılık"])
-            k1.append({**base, "seçenek": o["seçenek"], "olasılık": o["olasılık"], "oran": o["piyasa_oranı"],
-                       "piyasa_olasılığı": o["piyasa_olasılığı"]})
-        u = next((o for o in m["seçenekler"] if o["seçenek"] == "2,5 Üst" and o["piyasa_oranı"]), None)
-        if u:
-            k2.append({**base, "seçenek": "2,5 Üst", "olasılık": u["olasılık"], "oran": u["piyasa_oranı"],
-                       "piyasa_olasılığı": u["piyasa_olasılığı"]})
-    k3 = []
+        ops = [o for o in m["seçenekler"] if o["ana_liste"] and o["piyasa_oranı"] and o["piyasa_olasılığı"] is not None]
+        row = lambda o, pay: {**base, "seçenek": o["seçenek"], "olasılık": o["olasılık"], "oran": o["piyasa_oranı"],
+                              "piyasa_olasılığı": o["piyasa_olasılığı"], "pay": pay}
+        t = [o for o in ops if TEMKİNLİ["oran"][0] <= o["piyasa_oranı"] <= TEMKİNLİ["oran"][1]
+             and abs(o["olasılık"] - o["piyasa_olasılığı"]) <= TEMKİNLİ["en_fark"] and o["olasılık"] >= TEMKİNLİ["en_az_olasılık"]]
+        if t:
+            tem.append(row(max(t, key=lambda o: o["olasılık"]), PAY))
+        k = [o for o in ops if KALİBRE["oran"][0] <= o["piyasa_oranı"] <= KALİBRE["oran"][1]
+             and KALİBRE["fark"][0] <= o["olasılık"] - o["piyasa_olasılığı"] <= KALİBRE["fark"][1]]
+        if k:
+            o = max(k, key=lambda o: o["olasılık"] * o["piyasa_oranı"])
+            f = max(0.0, (o["olasılık"] * o["piyasa_oranı"] - 1) / (o["piyasa_oranı"] - 1)) * KALİBRE["kelly"]
+            kal.append(row(o, round(max(KALİBRE["taban"], min(f, KALİBRE["tavan"]) * bal), 1)))
+    ces = []
     for c in b["kombinasyonlar"]:
         if c.get("durum") != "üretildi": continue
         if any(dt.datetime.fromisoformat(a["başlama_utc"]) <= now for a in c["ayaklar"]): continue
-        k3.append({"kategori": c["kategori"], "toplam_oran": c["toplam_oran"], "olasılık": c["birleşik_olasılık"],
-                   "ayaklar": [{k: a[k] for k in ("match_id", "ev", "deplasman", "başlama_utc", "seçenek",
+        ces.append({"kategori": c["kategori"], "toplam_oran": c["toplam_oran"], "olasılık": c["birleşik_olasılık"], "pay": PAY,
+                    "ayaklar": [{k: a[k] for k in ("match_id", "ev", "deplasman", "başlama_utc", "seçenek",
                                                    "olasılık", "piyasa_oranı")} for a in c["ayaklar"]]})
 
-    def ozet(bs, p="olasılık", o="oran"):
-        return {"bahis": len(bs), "yatırılan": PAY * len(bs),
-                "model_beklenen_net": round(sum(PAY * (x[p] * x[o] - 1) for x in bs), 2)}
+    def ozet(bs):
+        return {"bahis": len(bs), "yatırılan": round(sum(x["pay"] for x in bs), 1),
+                "model_beklenen_net": round(sum(x["pay"] * (x["olasılık"] * (x.get("toplam_oran") or x["oran"]) - 1) for x in bs), 2)}
     out = {"gün": day, "sabitlendi_utc": now.isoformat(timespec="seconds"),
-           "kural": f"Her kasa {KASA:.0f} sanal birim; her bahis sabit {PAY:.0f} birim. Gerçek para yok.",
+           "kural": "Her kasa 1000 sanal birimle başladı ve bakiyesiyle devam eder. Gerçek para yok.",
            "oran_kaynağı": b["kaynak"].get("oran_zamanı"),
            "oran_notu": "Oranlar fikstür dosyasının son güncellendiği andaki piyasa ortalamasıdır; güncel değildir.",
-           "kasalar": {
-               "Kasa 1 – Model tekli": {"tanım": "Her maçta ana listedeki (oran ≥ 1,50) model olasılığı en yüksek seçenek.",
-                                        "bahisler": k1, **ozet(k1)},
-               "Kasa 2 – 2,5 Üst tekli": {"tanım": "Her maçta 2,5 Üst (H18 / kullanıcı gözlemi sınaması).",
-                                          "bahisler": k2, **ozet(k2)},
-               "Kasa 3 – Sistem kuponları": {"tanım": "Sistemin maç önü kaydettiği kuponlar.",
-                                             "bahisler": k3, **ozet(k3, o="toplam_oran")}}}
+           "kasalar": {n: {"tanım": TANIM[n], "bahisler": bs, **ozet(bs)}
+                       for n, bs in (("Cesur", ces), ("Kalibre", kal), ("Temkinli", tem))}}
     txt = json.dumps(out, ensure_ascii=False, indent=1)
     d = Path(root) / day; d.mkdir(parents=True, exist_ok=True)
     (d / "picks.json").write_text(txt)
@@ -95,10 +112,11 @@ def evaluate(day, report_p, root=ROOT):
             elif None in st: ok = None
             else: ok = True
             o = x.get("toplam_oran") or x["oran"]
+            pay = x.get("pay", PAY)
             if ok is None: acik += 1
-            else: net += PAY * (o - 1) if ok else -PAY
+            else: net += pay * (o - 1) if ok else -pay
             rows.append({"bahis": " + ".join(f'{a["ev"]}-{a["deplasman"]} {a["seçenek"]}' for a in legs),
-                         "oran": o, "sonuç": {True: "tuttu", False: "tutmadı", None: "bekliyor"}[ok]})
+                         "oran": o, "pay": pay, "sonuç": {True: "tuttu", False: "tutmadı", None: "bekliyor"}[ok]})
         out["kasalar"][name] = {"satırlar": rows, "net": round(net, 2), "kasa": round(KASA + net, 2),
                                 "bekleyen": acik}
     (d / "result.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))
@@ -109,7 +127,7 @@ def ledger(root):
     """Birikimli defter: her kasa ilk gün 1000 sanal birimle başlar, sonraki günlere bakiyesiyle devam eder."""
     root = Path(root)
     names, days = {}, []
-    for d in sorted(p for p in root.iterdir() if (p / "picks.json").exists()):
+    for d in sorted(p for p in root.iterdir() if (p / "picks.json").exists() and not p.name.startswith("_")):
         pk = json.loads((d / "picks.json").read_text())
         rs = json.loads((d / "result.json").read_text()) if (d / "result.json").exists() else {"kasalar": {}}
         row = {"gün": d.name, "sabitlendi_utc": pk["sabitlendi_utc"], "kasalar": {}}
@@ -122,7 +140,8 @@ def ledger(root):
             a["bakiye"] = round(a["bakiye"] + r["net"], 2)
             a["net"] = round(a["net"] + r["net"], 2)
             a["bahis"] += len(k["bahisler"]); a["tuttu"] += won; a["tutmadı"] += lost
-            a["bekleyen"] += r["bekleyen"]; a["yatırılan"] += PAY * (won + lost)
+            a["bekleyen"] += r["bekleyen"]
+            a["yatırılan"] += sum(x.get("pay", PAY) for x in r["satırlar"] if x["sonuç"] != "bekliyor")
             row["kasalar"][n] = {"bahisler": k["bahisler"], "satırlar": r["satırlar"], "net": r["net"],
                                  "bekleyen": r["bekleyen"], "gün_sonu_bakiye": a["bakiye"],
                                  "model_beklenen_net": k.get("model_beklenen_net")}
@@ -131,7 +150,7 @@ def ledger(root):
         n = a["tuttu"] + a["tutmadı"]
         a["isabet"] = round(a["tuttu"] / n, 3) if n else None
         a["getiri_oranı"] = round(a["net"] / a["yatırılan"], 3) if a["yatırılan"] else None
-    return {"kural": f"Her kasa {KASA:.0f} sanal birimle başladı; her bahis sabit {PAY:.0f} birim. Gerçek para yok.",
+    return {"kural": f"Her kasa {KASA:.0f} sanal birimle başladı ve bakiyesiyle devam eder. Gerçek para yok.",
             "not": "Oranlar fikstür dosyasındaki piyasa ortalamasıdır ve güncel olmayabilir. Seçimler maç önü sabitlenir, sonradan değiştirilmez.",
             "kasalar": names, "günler": days[::-1]}
 
@@ -140,6 +159,12 @@ def auto(log_dir, seed=ROOT):
     log = Path(log_dir)
     root = log / "virtual_bankroll"
     root.mkdir(parents=True, exist_ok=True)
+    # Eski adlı (Kasa 1/2/3) deneme günleri birikimli deftere girmez; _deneme altında saklanır, silinmez.
+    for d in list(root.iterdir()):
+        if (d / "picks.json").exists() and not set(json.loads((d / "picks.json").read_text())["kasalar"]) <= set(TANIM):
+            (root / "_deneme").mkdir(exist_ok=True)
+            if not (root / "_deneme" / d.name).exists():
+                d.rename(root / "_deneme" / d.name)
     seed = Path(seed)
     if seed.exists():  # depoda elle sabitlenmiş günler (ör. 14 Aralık) deftere taşınır; var olan değişmez
         for d in seed.iterdir():
@@ -152,7 +177,7 @@ def auto(log_dir, seed=ROOT):
     bull = log / "bulletin" / "latest.json"
     if not (root / today / "picks.json").exists() and snap.exists() and bull.exists():
         freeze(today, snap, bull, root)
-    for d in root.iterdir():
+    for d in list(root.iterdir()) + list((root / "_deneme").iterdir() if (root / "_deneme").exists() else []):
         rep = log / "daily_tests" / d.name / "report.json"
         if (d / "picks.json").exists() and rep.exists():
             evaluate(d.name, rep, root)
