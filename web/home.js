@@ -203,11 +203,30 @@ async function renderBulletin() {
   } catch (e) { $("bList").innerHTML = `<p class="warn">${esc(e.message)}</p>`; }
 }
 
+async function bankrollHtml() {
+  let d;
+  try { const r = await fetch(logBase() + "bulletin/kasalar.json", { cache: "no-store" }); if (!r.ok) return ""; d = await r.json(); } catch { return ""; }
+  if (!d || !d.kasalar) return "";
+  const num = (x) => (x == null ? "–" : (x > 0 ? "+" : "") + Number(x).toFixed(1));
+  let h = H3("Sanal kasalar (parasız simülasyon)") + `<p class="muted">${esc(d.kural)} ${esc(d.not)}</p>`;
+  h += table(Object.entries(d.kasalar).map(([n, a]) => ({ kasa: n, bakiye: a.bakiye.toFixed(1), net: num(a.net), "tuttu/tutmadı": `${a.tuttu}/${a.tutmadı}`, bekleyen: a.bekleyen, isabet: a.isabet == null ? "–" : pct(a.isabet), getiri: a.getiri_oranı == null ? "–" : pct(a.getiri_oranı) })));
+  for (const g of d.günler) {
+    h += `<details><summary>${esc(g.gün)} · seçimler ${fmtStamp(g.sabitlendi_utc)} sabitlendi</summary>`;
+    for (const [n, k] of Object.entries(g.kasalar)) {
+      const rows = (k.satırlar.length ? k.satırlar : k.bahisler.map((b) => ({ bahis: b.ayaklar ? b.ayaklar.map((a) => `${a.ev}-${a.deplasman} ${a.seçenek}`).join(" + ") : `${b.ev}-${b.deplasman} ${b.seçenek}`, oran: b.toplam_oran || b.oran, sonuç: "bekliyor" })));
+      h += `<p><b>${esc(n)}</b> · gün net ${num(k.net)} · gün sonu ${Number(k.gün_sonu_bakiye).toFixed(1)}${k.bekleyen ? ` · ${k.bekleyen} bekliyor` : ""}</p>` + table(rows.map((x) => ({ bahis: x.bahis, oran: x.oran, sonuç: x.sonuç })));
+    }
+    h += `</details>`;
+  }
+  return h;
+}
+
 async function renderCoupons() {
   try {
     const b = await loadBulletin();
     $("cList").innerHTML = `<p class="muted">Güncellendi: ${fmtStamp(b.üretildi)}. Gün içindeki ilk kupon kaydedilir ve gün boyunca değişmez; sonuçları Geçmiş Performans'ta değerlendirilir.</p>` + b.kombinasyonlar.map((c) => couponCard(c)).join("");
   } catch (e) { $("cList").innerHTML = `<p class="warn">${esc(e.message)}</p>`; }
+  try { const k = await bankrollHtml(); if (k) $("cList").insertAdjacentHTML("beforeend", k); } catch {}
 }
 
 // ---- Canlı analiz (Cloudflare işçisi; kaynak duraklatılmışsa açıkça söylenir) ----

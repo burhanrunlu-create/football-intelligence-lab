@@ -44,6 +44,7 @@ const fail = (m) => { console.error("BAŞARISIZ:", m); process.exit(1); };
     await p.waitForFunction((sel) => document.querySelector(sel).textContent.length > 40 && !/Yükleniyor/.test(document.querySelector(sel).textContent), el, { timeout: 15000 }).catch(() => {});
     const t = await p.textContent(el);
     if (t.length < 40) fail(`${v} ekranı boş`);
+    if (v === "kupon") { await p.waitForFunction(() => /Sanal kasalar/.test(document.querySelector("#cList").textContent), null, { timeout: 10000 }).catch(() => {}); if (!/Sanal kasalar/.test(await p.textContent(el))) fail("Sanal kasa bölümü görünmüyor"); }
     if (v === "performans" && !(/Günlük kör testler/.test(t) && /Sistematik hata taraması/.test(t))) fail("Günlük kör test bölümü görünmüyor");
   }
   // Canlı ekran: test işçi yanıtı (tests/e2e/log_fixture/livefx/live) ile olasılık, veri yaşı ve istatistik gösterilmeli

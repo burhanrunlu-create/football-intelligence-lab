@@ -362,7 +362,7 @@ def _dep_range(a: dict, b: dict, which: int) -> float:
     return DEPENDENCE[same][kind][which]
 
 
-def coupons(selections: list, categories=COUPON_CATEGORIES, pool: int = 80, max_legs: int = 6, max_gap: float = 0.07,
+def coupons(selections: list, categories=COUPON_CATEGORIES, pool: int = 80, max_legs: int = 8, max_gap: float = 0.07,
             min_odds: float = MIN_ODDS, max_per_league: int = 2, min_legs: int = 2, history: dict | None = None, fixed: dict | None = None) -> list:
     """Parasız simülasyon kombinasyonları.
     * Yalnızca GERÇEK piyasa oranı olan, oranı ≥ min_odds, doğrulanmış, verisi yeterli, belirsizliği yüksek olmayan ve

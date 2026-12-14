@@ -63,6 +63,8 @@ jobs:
           LOG_DIR: log
           CACHE_DIR: data/raw
         run: python research/day_test.py auto log
+      - name: Sanal kasalar (parasız simülasyon)
+        run: python research/virtual_bankroll.py auto log
       - name: Günlüğü gönder
         run: |
           set -euo pipefail
