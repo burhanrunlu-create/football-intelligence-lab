@@ -1,37 +1,39 @@
 {
- "kural": "Her kasa 1000 sanal birimle başladı; her bahis sabit 20 birim. Gerçek para yok.",
+ "kural": "Her kasa 10000 sanal birimle başladı ve bakiyesiyle devam eder. Gerçek para yok.",
  "not": "Oranlar fikstür dosyasındaki piyasa ortalamasıdır ve güncel olmayabilir. Seçimler maç önü sabitlenir, sonradan değiştirilmez.",
  "kasalar": {
-  "Kasa 1 – Model tekli": {
-   "tanım": "Her maçta ana listedeki (oran ≥ 1,50) model olasılığı en yüksek seçenek.",
-   "başlangıç": 1000.0,
-   "bakiye": 1000.0,
-   "bahis": 9,
+  "Cesur": {
+   "tanım": "Risk alan kasa; amaç bakiyeyi kısa sürede 5 katına (50.000) çıkarmak. Sistemin 15 ve üzeri kuponu (en fazla 8 maç); kupon başına güncel bakiyenin %10'u.",
+   "başlangıç": 10000.0,
+   "bakiye": 9000.0,
+   "bahis": 1,
    "tuttu": 0,
-   "tutmadı": 0,
-   "bekleyen": 9,
-   "yatırılan": 0.0,
-   "net": 0.0,
-   "isabet": null,
-   "getiri_oranı": null
+   "tutmadı": 1,
+   "bekleyen": 0,
+   "yatırılan": 1000.0,
+   "net": -1000.0,
+   "hedef_bakiye": 50000.0,
+   "hedefe_ilerleme": -0.025,
+   "isabet": 0.0,
+   "getiri_oranı": -1.0
   },
-  "Kasa 2 – 2,5 Üst tekli": {
-   "tanım": "Her maçta 2,5 Üst (H18 / kullanıcı gözlemi sınaması).",
-   "başlangıç": 1000.0,
-   "bakiye": 1000.0,
-   "bahis": 9,
-   "tuttu": 0,
+  "Kalibre": {
+   "tanım": "Orta halli kasa. Sistemin ~5 kuponu (bakiyenin %2'si) + modelin piyasadan 2–7 puan yüksek olasılık verdiği tekliler (oran 1,50–3,50). Daha büyük farklar geçmişte yanıltıcı çıktığı için (H20) alınmaz. Pay: çeyrek Kelly, bakiyenin en fazla %3'ü, en az 50 birim.",
+   "başlangıç": 10000.0,
+   "bakiye": 10048.5,
+   "bahis": 6,
+   "tuttu": 1,
    "tutmadı": 0,
-   "bekleyen": 9,
-   "yatırılan": 0.0,
-   "net": 0.0,
-   "isabet": null,
-   "getiri_oranı": null
+   "bekleyen": 5,
+   "yatırılan": 50.0,
+   "net": 48.5,
+   "isabet": 1.0,
+   "getiri_oranı": 0.97
   },
-  "Kasa 3 – Sistem kuponları": {
-   "tanım": "Sistemin maç önü kaydettiği kuponlar.",
-   "başlangıç": 1000.0,
-   "bakiye": 1000.0,
+  "Temkinli": {
+   "tanım": "Kazanma odaklı kasa. Model ve piyasanın uyuştuğu (fark ≤ 4 puan), olasılığı ≥ %55 ve oranı 1,50–2,10 olan tekliler + sistemin ~3 kuponu. Bahis başına bakiyenin %2'si.",
+   "başlangıç": 10000.0,
+   "bakiye": 10000.0,
    "bahis": 2,
    "tuttu": 0,
    "tutmadı": 0,
@@ -45,347 +47,15 @@
  "günler": [
   {
    "gün": "2026-12-14",
-   "sabitlendi_utc": "2026-12-14T16:11:45+00:00",
+   "sabitlendi_utc": "2026-12-14T16:58:25+00:00",
    "kasalar": {
-    "Kasa 1 – Model tekli": {
+    "Cesur": {
      "bahisler": [
-      {
-       "match_id": "E0-20262027-20261214-Hull-Tottenham",
-       "lig": "Premier League",
-       "ev": "Hull",
-       "deplasman": "Tottenham",
-       "başlama_utc": "2026-12-14T20:00:00+00:00",
-       "seçenek": "2,5 Alt",
-       "olasılık": 0.5149,
-       "oran": 1.86,
-       "piyasa_olasılığı": 0.5013
-      },
-      {
-       "match_id": "F2-20262027-20261214-Sochaux-Montpellier",
-       "lig": "Ligue 2",
-       "ev": "Sochaux",
-       "deplasman": "Montpellier",
-       "başlama_utc": "2026-12-14T19:45:00+00:00",
-       "seçenek": "2,5 Alt",
-       "olasılık": 0.6355,
-       "oran": 1.79,
-       "piyasa_olasılığı": 0.5175
-      },
-      {
-       "match_id": "G1-20262027-20261214-Kifisia-OFI_Crete",
-       "lig": "Yunanistan Super League",
-       "ev": "Kifisia",
-       "deplasman": "OFI Crete",
-       "başlama_utc": "2026-12-14T17:00:00+00:00",
-       "seçenek": "2,5 Üst",
-       "olasılık": 0.5154,
-       "oran": 1.97,
-       "piyasa_olasılığı": 0.4704
-      },
-      {
-       "match_id": "I1-20262027-20261214-Atalanta-Genoa",
-       "lig": "Serie A",
-       "ev": "Atalanta",
-       "deplasman": "Genoa",
-       "başlama_utc": "2026-12-14T17:30:00+00:00",
-       "seçenek": "MS 1",
-       "olasılık": 0.5599,
-       "oran": 1.79,
-       "piyasa_olasılığı": 0.5243
-      },
-      {
-       "match_id": "I1-20262027-20261214-Juventus-Monza",
-       "lig": "Serie A",
-       "ev": "Juventus",
-       "deplasman": "Monza",
-       "başlama_utc": "2026-12-14T19:45:00+00:00",
-       "seçenek": "2,5 Üst",
-       "olasılık": 0.504,
-       "oran": 1.68,
-       "piyasa_olasılığı": 0.5567
-      },
-      {
-       "match_id": "P1-20262027-20261214-Benfica-Sp_Braga",
-       "lig": "Primeira Liga",
-       "ev": "Benfica",
-       "deplasman": "Sp Braga",
-       "başlama_utc": "2026-12-14T20:15:00+00:00",
-       "seçenek": "2,5 Üst",
-       "olasılık": 0.5548,
-       "oran": 1.55,
-       "piyasa_olasılığı": 0.6005
-      },
-      {
-       "match_id": "SP1-20262027-20261214-Espanol-Celta",
-       "lig": "La Liga",
-       "ev": "Espanol",
-       "deplasman": "Celta",
-       "başlama_utc": "2026-12-14T20:00:00+00:00",
-       "seçenek": "2,5 Alt",
-       "olasılık": 0.5445,
-       "oran": 1.7,
-       "piyasa_olasılığı": 0.5491
-      },
-      {
-       "match_id": "SP2-20262027-20261214-Eldense-Andorra",
-       "lig": "La Liga 2",
-       "ev": "Eldense",
-       "deplasman": "Andorra",
-       "başlama_utc": "2026-12-14T19:30:00+00:00",
-       "seçenek": "2,5 Alt",
-       "olasılık": 0.5011,
-       "oran": 1.83,
-       "piyasa_olasılığı": 0.5067
-      },
-      {
-       "match_id": "T1-20262027-20261214-Gaziantep-Besiktas",
-       "lig": "Süper Lig",
-       "ev": "Gaziantep",
-       "deplasman": "Besiktas",
-       "başlama_utc": "2026-12-14T17:00:00+00:00",
-       "seçenek": "2,5 Alt",
-       "olasılık": 0.4828,
-       "oran": 2.5,
-       "piyasa_olasılığı": 0.3719
-      }
-     ],
-     "satırlar": [
-      {
-       "bahis": "Hull-Tottenham 2,5 Alt",
-       "oran": 1.86,
-       "sonuç": "bekliyor"
-      },
-      {
-       "bahis": "Sochaux-Montpellier 2,5 Alt",
-       "oran": 1.79,
-       "sonuç": "bekliyor"
-      },
-      {
-       "bahis": "Kifisia-OFI Crete 2,5 Üst",
-       "oran": 1.97,
-       "sonuç": "bekliyor"
-      },
-      {
-       "bahis": "Atalanta-Genoa MS 1",
-       "oran": 1.79,
-       "sonuç": "bekliyor"
-      },
-      {
-       "bahis": "Juventus-Monza 2,5 Üst",
-       "oran": 1.68,
-       "sonuç": "bekliyor"
-      },
-      {
-       "bahis": "Benfica-Sp Braga 2,5 Üst",
-       "oran": 1.55,
-       "sonuç": "bekliyor"
-      },
-      {
-       "bahis": "Espanol-Celta 2,5 Alt",
-       "oran": 1.7,
-       "sonuç": "bekliyor"
-      },
-      {
-       "bahis": "Eldense-Andorra 2,5 Alt",
-       "oran": 1.83,
-       "sonuç": "bekliyor"
-      },
-      {
-       "bahis": "Gaziantep-Besiktas 2,5 Alt",
-       "oran": 2.5,
-       "sonuç": "bekliyor"
-      }
-     ],
-     "net": 0.0,
-     "bekleyen": 9,
-     "gün_sonu_bakiye": 1000.0,
-     "model_beklenen_net": -2.62
-    },
-    "Kasa 2 – 2,5 Üst tekli": {
-     "bahisler": [
-      {
-       "match_id": "E0-20262027-20261214-Hull-Tottenham",
-       "lig": "Premier League",
-       "ev": "Hull",
-       "deplasman": "Tottenham",
-       "başlama_utc": "2026-12-14T20:00:00+00:00",
-       "seçenek": "2,5 Üst",
-       "olasılık": 0.4851,
-       "oran": 1.87,
-       "piyasa_olasılığı": 0.4987
-      },
-      {
-       "match_id": "F2-20262027-20261214-Sochaux-Montpellier",
-       "lig": "Ligue 2",
-       "ev": "Sochaux",
-       "deplasman": "Montpellier",
-       "başlama_utc": "2026-12-14T19:45:00+00:00",
-       "seçenek": "2,5 Üst",
-       "olasılık": 0.3645,
-       "oran": 1.92,
-       "piyasa_olasılığı": 0.4825
-      },
-      {
-       "match_id": "G1-20262027-20261214-Kifisia-OFI_Crete",
-       "lig": "Yunanistan Super League",
-       "ev": "Kifisia",
-       "deplasman": "OFI Crete",
-       "başlama_utc": "2026-12-14T17:00:00+00:00",
-       "seçenek": "2,5 Üst",
-       "olasılık": 0.5154,
-       "oran": 1.97,
-       "piyasa_olasılığı": 0.4704
-      },
-      {
-       "match_id": "I1-20262027-20261214-Atalanta-Genoa",
-       "lig": "Serie A",
-       "ev": "Atalanta",
-       "deplasman": "Genoa",
-       "başlama_utc": "2026-12-14T17:30:00+00:00",
-       "seçenek": "2,5 Üst",
-       "olasılık": 0.4791,
-       "oran": 1.65,
-       "piyasa_olasılığı": 0.5669
-      },
-      {
-       "match_id": "I1-20262027-20261214-Juventus-Monza",
-       "lig": "Serie A",
-       "ev": "Juventus",
-       "deplasman": "Monza",
-       "başlama_utc": "2026-12-14T19:45:00+00:00",
-       "seçenek": "2,5 Üst",
-       "olasılık": 0.504,
-       "oran": 1.68,
-       "piyasa_olasılığı": 0.5567
-      },
-      {
-       "match_id": "P1-20262027-20261214-Benfica-Sp_Braga",
-       "lig": "Primeira Liga",
-       "ev": "Benfica",
-       "deplasman": "Sp Braga",
-       "başlama_utc": "2026-12-14T20:15:00+00:00",
-       "seçenek": "2,5 Üst",
-       "olasılık": 0.5548,
-       "oran": 1.55,
-       "piyasa_olasılığı": 0.6005
-      },
-      {
-       "match_id": "SP1-20262027-20261214-Espanol-Celta",
-       "lig": "La Liga",
-       "ev": "Espanol",
-       "deplasman": "Celta",
-       "başlama_utc": "2026-12-14T20:00:00+00:00",
-       "seçenek": "2,5 Üst",
-       "olasılık": 0.4555,
-       "oran": 2.07,
-       "piyasa_olasılığı": 0.4509
-      },
-      {
-       "match_id": "SP2-20262027-20261214-Eldense-Andorra",
-       "lig": "La Liga 2",
-       "ev": "Eldense",
-       "deplasman": "Andorra",
-       "başlama_utc": "2026-12-14T19:30:00+00:00",
-       "seçenek": "2,5 Üst",
-       "olasılık": 0.4989,
-       "oran": 1.88,
-       "piyasa_olasılığı": 0.4933
-      },
-      {
-       "match_id": "T1-20262027-20261214-Gaziantep-Besiktas",
-       "lig": "Süper Lig",
-       "ev": "Gaziantep",
-       "deplasman": "Besiktas",
-       "başlama_utc": "2026-12-14T17:00:00+00:00",
-       "seçenek": "2,5 Üst",
-       "olasılık": 0.5172,
-       "oran": 1.48,
-       "piyasa_olasılığı": 0.6281
-      }
-     ],
-     "satırlar": [
-      {
-       "bahis": "Hull-Tottenham 2,5 Üst",
-       "oran": 1.87,
-       "sonuç": "bekliyor"
-      },
-      {
-       "bahis": "Sochaux-Montpellier 2,5 Üst",
-       "oran": 1.92,
-       "sonuç": "bekliyor"
-      },
-      {
-       "bahis": "Kifisia-OFI Crete 2,5 Üst",
-       "oran": 1.97,
-       "sonuç": "bekliyor"
-      },
-      {
-       "bahis": "Atalanta-Genoa 2,5 Üst",
-       "oran": 1.65,
-       "sonuç": "bekliyor"
-      },
-      {
-       "bahis": "Juventus-Monza 2,5 Üst",
-       "oran": 1.68,
-       "sonuç": "bekliyor"
-      },
-      {
-       "bahis": "Benfica-Sp Braga 2,5 Üst",
-       "oran": 1.55,
-       "sonuç": "bekliyor"
-      },
-      {
-       "bahis": "Espanol-Celta 2,5 Üst",
-       "oran": 2.07,
-       "sonuç": "bekliyor"
-      },
-      {
-       "bahis": "Eldense-Andorra 2,5 Üst",
-       "oran": 1.88,
-       "sonuç": "bekliyor"
-      },
-      {
-       "bahis": "Gaziantep-Besiktas 2,5 Üst",
-       "oran": 1.48,
-       "sonuç": "bekliyor"
-      }
-     ],
-     "net": 0.0,
-     "bekleyen": 9,
-     "gün_sonu_bakiye": 1000.0,
-     "model_beklenen_net": -24.68
-    },
-    "Kasa 3 – Sistem kuponları": {
-     "bahisler": [
-      {
-       "kategori": "3 oran civarı",
-       "toplam_oran": 3.53,
-       "olasılık": 0.2329,
-       "ayaklar": [
-        {
-         "match_id": "I1-20262027-20261214-Atalanta-Genoa",
-         "ev": "Atalanta",
-         "deplasman": "Genoa",
-         "başlama_utc": "2026-12-14T17:30:00+00:00",
-         "seçenek": "MS 1",
-         "olasılık": 0.5599,
-         "piyasa_oranı": 1.79
-        },
-        {
-         "match_id": "F2-20262027-20261214-Sochaux-Montpellier",
-         "ev": "Sochaux",
-         "deplasman": "Montpellier",
-         "başlama_utc": "2026-12-14T19:45:00+00:00",
-         "seçenek": "MS 2",
-         "olasılık": 0.416,
-         "piyasa_oranı": 1.97
-        }
-       ]
-      },
       {
        "kategori": "15 oran ve üzeri",
        "toplam_oran": 14.28,
        "olasılık": 0.0679,
+       "pay": 1000.0,
        "ayaklar": [
         {
          "match_id": "G1-20262027-20261214-Kifisia-OFI_Crete",
@@ -410,20 +80,194 @@
      ],
      "satırlar": [
       {
-       "bahis": "Atalanta-Genoa MS 1 + Sochaux-Montpellier MS 2",
-       "oran": 3.53,
+       "bahis": "Kifisia-OFI Crete MS 2 + Juventus-Monza MS X",
+       "oran": 14.28,
+       "pay": 1000.0,
+       "sonuç": "tutmadı"
+      }
+     ],
+     "net": -1000.0,
+     "bekleyen": 0,
+     "gün_sonu_bakiye": 9000.0,
+     "model_beklenen_net": -30.39
+    },
+    "Kalibre": {
+     "bahisler": [
+      {
+       "match_id": "F2-20262027-20261214-Sochaux-Montpellier",
+       "lig": "Ligue 2",
+       "ev": "Sochaux",
+       "deplasman": "Montpellier",
+       "başlama_utc": "2026-12-14T19:45:00+00:00",
+       "seçenek": "MS 1",
+       "olasılık": 0.2898,
+       "oran": 3.48,
+       "piyasa_olasılığı": 0.261,
+       "pay": 50.0
+      },
+      {
+       "match_id": "G1-20262027-20261214-Kifisia-OFI_Crete",
+       "lig": "Yunanistan Super League",
+       "ev": "Kifisia",
+       "deplasman": "OFI Crete",
+       "başlama_utc": "2026-12-14T17:00:00+00:00",
+       "seçenek": "2,5 Üst",
+       "olasılık": 0.5154,
+       "oran": 1.97,
+       "piyasa_olasılığı": 0.4704,
+       "pay": 50.0
+      },
+      {
+       "match_id": "I1-20262027-20261214-Atalanta-Genoa",
+       "lig": "Serie A",
+       "ev": "Atalanta",
+       "deplasman": "Genoa",
+       "başlama_utc": "2026-12-14T17:30:00+00:00",
+       "seçenek": "MS 1",
+       "olasılık": 0.5599,
+       "oran": 1.79,
+       "piyasa_olasılığı": 0.5243,
+       "pay": 50.0
+      },
+      {
+       "match_id": "I1-20262027-20261214-Juventus-Monza",
+       "lig": "Serie A",
+       "ev": "Juventus",
+       "deplasman": "Monza",
+       "başlama_utc": "2026-12-14T19:45:00+00:00",
+       "seçenek": "2,5 Alt",
+       "olasılık": 0.496,
+       "oran": 2.11,
+       "piyasa_olasılığı": 0.4433,
+       "pay": 104.9
+      },
+      {
+       "match_id": "P1-20262027-20261214-Benfica-Sp_Braga",
+       "lig": "Primeira Liga",
+       "ev": "Benfica",
+       "deplasman": "Sp Braga",
+       "başlama_utc": "2026-12-14T20:15:00+00:00",
+       "seçenek": "2,5 Alt",
+       "olasılık": 0.4452,
+       "oran": 2.33,
+       "piyasa_olasılığı": 0.3995,
+       "pay": 70.1
+      },
+      {
+       "match_id": "SP1-20262027-20261214-Espanol-Celta",
+       "lig": "La Liga",
+       "ev": "Espanol",
+       "deplasman": "Celta",
+       "başlama_utc": "2026-12-14T20:00:00+00:00",
+       "seçenek": "MS 1",
+       "olasılık": 0.3963,
+       "oran": 2.55,
+       "piyasa_olasılığı": 0.3676,
+       "pay": 50.0
+      }
+     ],
+     "satırlar": [
+      {
+       "bahis": "Sochaux-Montpellier MS 1",
+       "oran": 3.48,
+       "pay": 50.0,
        "sonuç": "bekliyor"
       },
       {
-       "bahis": "Kifisia-OFI Crete MS 2 + Juventus-Monza MS X",
-       "oran": 14.28,
+       "bahis": "Kifisia-OFI Crete 2,5 Üst",
+       "oran": 1.97,
+       "pay": 50.0,
+       "sonuç": "tuttu"
+      },
+      {
+       "bahis": "Atalanta-Genoa MS 1",
+       "oran": 1.79,
+       "pay": 50.0,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "Juventus-Monza 2,5 Alt",
+       "oran": 2.11,
+       "pay": 104.9,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "Benfica-Sp Braga 2,5 Alt",
+       "oran": 2.33,
+       "pay": 70.1,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "Espanol-Celta MS 1",
+       "oran": 2.55,
+       "pay": 50.0,
+       "sonuç": "bekliyor"
+      }
+     ],
+     "net": 48.5,
+     "bekleyen": 5,
+     "gün_sonu_bakiye": 10048.5,
+     "model_beklenen_net": 9.33
+    },
+    "Temkinli": {
+     "bahisler": [
+      {
+       "match_id": "I1-20262027-20261214-Atalanta-Genoa",
+       "lig": "Serie A",
+       "ev": "Atalanta",
+       "deplasman": "Genoa",
+       "başlama_utc": "2026-12-14T17:30:00+00:00",
+       "seçenek": "MS 1",
+       "olasılık": 0.5599,
+       "oran": 1.79,
+       "piyasa_olasılığı": 0.5243,
+       "pay": 200.0
+      },
+      {
+       "kategori": "3 oran civarı",
+       "toplam_oran": 3.53,
+       "olasılık": 0.2329,
+       "pay": 200.0,
+       "ayaklar": [
+        {
+         "match_id": "I1-20262027-20261214-Atalanta-Genoa",
+         "ev": "Atalanta",
+         "deplasman": "Genoa",
+         "başlama_utc": "2026-12-14T17:30:00+00:00",
+         "seçenek": "MS 1",
+         "olasılık": 0.5599,
+         "piyasa_oranı": 1.79
+        },
+        {
+         "match_id": "F2-20262027-20261214-Sochaux-Montpellier",
+         "ev": "Sochaux",
+         "deplasman": "Montpellier",
+         "başlama_utc": "2026-12-14T19:45:00+00:00",
+         "seçenek": "MS 2",
+         "olasılık": 0.416,
+         "piyasa_oranı": 1.97
+        }
+       ]
+      }
+     ],
+     "satırlar": [
+      {
+       "bahis": "Atalanta-Genoa MS 1",
+       "oran": 1.79,
+       "pay": 200.0,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "Atalanta-Genoa MS 1 + Sochaux-Montpellier MS 2",
+       "oran": 3.53,
+       "pay": 200.0,
        "sonuç": "bekliyor"
       }
      ],
      "net": 0.0,
      "bekleyen": 2,
-     "gün_sonu_bakiye": 1000.0,
-     "model_beklenen_net": -4.17
+     "gün_sonu_bakiye": 10000.0,
+     "model_beklenen_net": -35.13
     }
    }
   }

@@ -1,64 +1,213 @@
 {
  "gün": "2026-12-14",
  "kesit_utc": "2026-12-14T01:02:16.519833+00:00",
- "değerlendirildi_utc": "2026-12-14T16:27:49+00:00",
+ "değerlendirildi_utc": "2026-12-14T19:35:55+00:00",
  "bütünlük": "SHA-256 eşleşti; sabitlenmiş tahminler değişmedi",
  "maç": 9,
- "sonuçlanan_maç": 0,
+ "sonuçlanan_maç": 1,
  "sonuç_kaynakları": {
   "football-data.co.uk": 0,
-  "işçi_/results+Wikipedia": 0,
-  "Wikipedia": 0,
+  "işçi_/results+Wikipedia": 2,
+  "Wikipedia": 1,
   "işçi_kaynak_durumu": {
    "openligadb": "tamam (0 biten maç)",
-   "thesportsdb": "hata: 429 HTTP 429",
+   "thesportsdb": "tamam (1 biten maç)",
    "football-data.org": "hazır değil: API anahtarı tanımlı değil (FOOTBALL_DATA_ORG_KEY)."
   },
   "işçi_hatası": null
  },
  "çelişkili_maçlar": [],
  "gerçek_maç_önü_vs_sonradan": {
-  "maç önü kayıt": 0,
+  "maç önü kayıt": 1,
   "sonradan üretilmiş kör tahmin": 0
  },
  "tahminler": {
-  "n": 0
+  "n": 8,
+  "başarılı": 5,
+  "başarısız": 3,
+  "isabet": 0.625,
+  "ort_olasılık": 0.685,
+  "Brier": 0.1885,
+  "log_loss": 0.5469
  },
  "tüm_seçenekler_olasılık_puanı": {
-  "n": 0
+  "n": 17,
+  "başarılı": 11,
+  "başarısız": 6,
+  "isabet": 0.647,
+  "ort_olasılık": 0.519,
+  "Brier": 0.2277,
+  "log_loss": 0.6313
  },
  "açıklama": "'tahminler': modelin her pazarda öne çıkardığı taraf (1X2'de en olası sonuç, alt/üstte olasılığı %50'yi aşan taraf). İsabet oranı bunlardan hesaplanır. Brier/log-loss ayrıca bütün seçenek olasılıkları üzerinden verilir.",
- "tahmin_türüne_göre": {},
+ "tahmin_türüne_göre": {
+  "maç önü kayıt (kesit)": {
+   "n": 8,
+   "başarılı": 5,
+   "başarısız": 3,
+   "isabet": 0.625,
+   "ort_olasılık": 0.685,
+   "Brier": 0.1885,
+   "log_loss": 0.5469
+  }
+ },
  "oranlı_tercihler(ana liste)": {
-  "n": 0
+  "n": 4,
+  "başarılı": 2,
+  "başarısız": 2,
+  "isabet": 0.5,
+  "ort_olasılık": 0.407,
+  "Brier": 0.2676,
+  "log_loss": 0.7337
  },
  "sonuç_türüne_göre": {
   "Maç sonucu": {
-   "n": 0
+   "n": 1,
+   "başarılı": 0,
+   "başarısız": 1,
+   "isabet": 0.0,
+   "ort_olasılık": 0.331,
+   "Brier": 0.1095,
+   "log_loss": 0.4018
   },
   "Çifte şans": {
-   "n": 0
+   "n": 1,
+   "başarılı": 0,
+   "başarısız": 1,
+   "isabet": 0.0,
+   "ort_olasılık": 0.701,
+   "Brier": 0.4914,
+   "log_loss": 1.2073
   },
   "İlk yarı sonucu": {
    "n": 0
   },
   "Toplam gol": {
-   "n": 0
+   "n": 4,
+   "başarılı": 3,
+   "başarısız": 1,
+   "isabet": 0.75,
+   "ort_olasılık": 0.729,
+   "Brier": 0.199,
+   "log_loss": 0.5577
   },
   "İlk/ikinci yarı gol": {
    "n": 0
   },
   "Takım golleri": {
-   "n": 0
+   "n": 2,
+   "başarılı": 2,
+   "başarısız": 0,
+   "isabet": 1.0,
+   "ort_olasılık": 0.765,
+   "Brier": 0.0554,
+   "log_loss": 0.2677
   },
   "Karşılıklı gol": {
    "n": 0
   }
  },
- "lige_göre": {},
- "olasılık_aralığı": [],
- "oran_aralığı": [],
- "kalibrasyon_tüm_seçenekler": [],
+ "lige_göre": {
+  "Yunanistan Super League": {
+   "n": 8,
+   "başarılı": 5,
+   "başarısız": 3,
+   "isabet": 0.625,
+   "ort_olasılık": 0.685,
+   "Brier": 0.1885,
+   "log_loss": 0.5469
+  }
+ },
+ "olasılık_aralığı": [
+  {
+   "aralık": "0.3–0.5",
+   "n": 1,
+   "ort_olasılık": 0.331,
+   "gerçekleşme": 0.0
+  },
+  {
+   "aralık": "0.5–0.6",
+   "n": 1,
+   "ort_olasılık": 0.515,
+   "gerçekleşme": 1.0
+  },
+  {
+   "aralık": "0.7–0.8",
+   "n": 5,
+   "ort_olasılık": 0.739,
+   "gerçekleşme": 0.6
+  },
+  {
+   "aralık": "0.9–1.01",
+   "n": 1,
+   "ort_olasılık": 0.935,
+   "gerçekleşme": 1.0
+  }
+ ],
+ "oran_aralığı": [
+  {
+   "oran": "1.8–2.2",
+   "n": 1,
+   "ort_olasılık": 0.515,
+   "gerçekleşme": 1.0
+  },
+  {
+   "oran": "3–5",
+   "n": 1,
+   "ort_olasılık": 0.331,
+   "gerçekleşme": 0.0
+  }
+ ],
+ "kalibrasyon_tüm_seçenekler": [
+  {
+   "aralık": "0–0.1",
+   "n": 1,
+   "ort_olasılık": 0.065,
+   "gerçekleşme": 0.0
+  },
+  {
+   "aralık": "0.2–0.3",
+   "n": 3,
+   "ort_olasılık": 0.278,
+   "gerçekleşme": 0.667
+  },
+  {
+   "aralık": "0.3–0.4",
+   "n": 2,
+   "ort_olasılık": 0.364,
+   "gerçekleşme": 0.5
+  },
+  {
+   "aralık": "0.4–0.5",
+   "n": 3,
+   "ort_olasılık": 0.462,
+   "gerçekleşme": 0.667
+  },
+  {
+   "aralık": "0.5–0.6",
+   "n": 1,
+   "ort_olasılık": 0.515,
+   "gerçekleşme": 1.0
+  },
+  {
+   "aralık": "0.6–0.7",
+   "n": 1,
+   "ort_olasılık": 0.669,
+   "gerçekleşme": 1.0
+  },
+  {
+   "aralık": "0.7–0.8",
+   "n": 5,
+   "ort_olasılık": 0.739,
+   "gerçekleşme": 0.6
+  },
+  {
+   "aralık": "0.9–1.01",
+   "n": 1,
+   "ort_olasılık": 0.935,
+   "gerçekleşme": 1.0
+  }
+ ],
  "maç_sonucu_1x2": {
   "n": 0,
   "RPS": null,
@@ -74,14 +223,24 @@
  },
  "skor": {
   "maç_sonu": {
-   "n": 0
+   "n": 1,
+   "birinci_skor_isabeti": 0.0,
+   "birinci_skor_ort_olasılık": 0.115,
+   "ilk_üç_kapsama": 0.0,
+   "ilk_üç_ort_olasılık": 0.288
   },
   "ilk_yarı": {
    "n": 0
   }
  },
  "maç_önü_kayıtlı_bülten_tahminleri": {
-  "n": 0
+  "n": 11,
+  "başarılı": 7,
+  "başarısız": 4,
+  "isabet": 0.636,
+  "ort_olasılık": 0.63,
+  "Brier": 0.213,
+  "log_loss": 0.6043
  },
  "kayıtlı_kuponlar": [
   {
@@ -114,14 +273,14 @@
    "toplam_oran": 14.28,
    "birleşik_olasılık": 0.0679,
    "maç_önü": true,
-   "sonuç": "bekliyor",
+   "sonuç": "tutmadı",
    "ayaklar": [
     {
      "ev": "Kifisia",
      "deplasman": "OFI Crete",
      "seçenek": "MS 2",
      "piyasa_oranı": 3.02,
-     "y": null
+     "y": 0
     },
     {
      "ev": "Juventus",
@@ -133,9 +292,138 @@
    ]
   }
  ],
- "seçim_kayıtları": [],
- "hata_incelemeleri": [],
- "hata_nedenleri": {},
+ "seçim_kayıtları": [
+  {
+   "lig": "Yunanistan Super League",
+   "aile": "Toplam gol",
+   "seçenek": "0,5 Üst",
+   "p": 0.9352,
+   "q": null,
+   "oran": null,
+   "y": 1,
+   "neden": null
+  },
+  {
+   "lig": "Yunanistan Super League",
+   "aile": "Takım golleri",
+   "seçenek": "Ev 0,5 Üst",
+   "p": 0.7848,
+   "q": null,
+   "oran": null,
+   "y": 1,
+   "neden": null
+  },
+  {
+   "lig": "Yunanistan Super League",
+   "aile": "Toplam gol",
+   "seçenek": "1,5 Üst",
+   "p": 0.758,
+   "q": null,
+   "oran": null,
+   "y": 1,
+   "neden": null
+  },
+  {
+   "lig": "Yunanistan Super League",
+   "aile": "Takım golleri",
+   "seçenek": "Dep 0,5 Üst",
+   "p": 0.746,
+   "q": null,
+   "oran": null,
+   "y": 1,
+   "neden": null
+  },
+  {
+   "lig": "Yunanistan Super League",
+   "aile": "Toplam gol",
+   "seçenek": "3,5 Alt",
+   "p": 0.7059,
+   "q": null,
+   "oran": null,
+   "y": 0,
+   "neden": "açıklanamadı (istatistik bekleniyor)"
+  },
+  {
+   "lig": "Yunanistan Super League",
+   "aile": "Çifte şans",
+   "seçenek": "ÇŞ 12",
+   "p": 0.701,
+   "q": 0.7171,
+   "oran": null,
+   "y": 0,
+   "neden": "açıklanamadı (istatistik bekleniyor)"
+  },
+  {
+   "lig": "Yunanistan Super League",
+   "aile": "Toplam gol",
+   "seçenek": "2,5 Üst",
+   "p": 0.5154,
+   "q": 0.4704,
+   "oran": 1.97,
+   "y": 1,
+   "neden": null
+  },
+  {
+   "lig": "Yunanistan Super League",
+   "aile": "Maç sonucu",
+   "seçenek": "MS 2",
+   "p": 0.3309,
+   "q": 0.3006,
+   "oran": 3.02,
+   "y": 0,
+   "neden": "açıklanamadı (istatistik bekleniyor)"
+  }
+ ],
+ "hata_incelemeleri": [
+  {
+   "maç": "Kifisia – OFI Crete",
+   "lig": "Yunanistan Super League",
+   "tahmin": "MS 2",
+   "olasılık": 0.331,
+   "oran": 3.02,
+   "sonuç": "2-2",
+   "ana_neden": "açıklanamadı (istatistik bekleniyor)",
+   "bulgular": [
+    {
+     "sınıf": "açıklanamadı (istatistik bekleniyor)",
+     "kanıt": "maç istatistikleri (şut, kart, kapanış oranı) henüz yayımlanmadı; yayımlanınca yeniden incelenir"
+    }
+   ]
+  },
+  {
+   "maç": "Kifisia – OFI Crete",
+   "lig": "Yunanistan Super League",
+   "tahmin": "3,5 Alt",
+   "olasılık": 0.706,
+   "oran": null,
+   "sonuç": "2-2",
+   "ana_neden": "açıklanamadı (istatistik bekleniyor)",
+   "bulgular": [
+    {
+     "sınıf": "açıklanamadı (istatistik bekleniyor)",
+     "kanıt": "maç istatistikleri (şut, kart, kapanış oranı) henüz yayımlanmadı; yayımlanınca yeniden incelenir"
+    }
+   ]
+  },
+  {
+   "maç": "Kifisia – OFI Crete",
+   "lig": "Yunanistan Super League",
+   "tahmin": "ÇŞ 12",
+   "olasılık": 0.701,
+   "oran": null,
+   "sonuç": "2-2",
+   "ana_neden": "açıklanamadı (istatistik bekleniyor)",
+   "bulgular": [
+    {
+     "sınıf": "açıklanamadı (istatistik bekleniyor)",
+     "kanıt": "maç istatistikleri (şut, kart, kapanış oranı) henüz yayımlanmadı; yayımlanınca yeniden incelenir"
+    }
+   ]
+  }
+ ],
+ "hata_nedenleri": {
+  "açıklanamadı (istatistik bekleniyor)": 3
+ },
  "test_edilemeyenler": [
   "Karşılıklı gol: doğrulanmış model yok (onay testinde geçmedi); olasılık üretilmedi ve test edilmedi.",
   "Korner ve kart: doğrulanmış model yok.",
@@ -168,7 +456,138 @@
    "başlama_utc": "2026-12-14T17:00:00+00:00",
    "tahmin_türü": "maç önü kayıt (kesit)",
    "tahmin_oluşturuldu": "2026-12-14T01:02:16.519833+00:00",
-   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+   "sonuç_kaynakları": [
+    {
+     "kaynak": "Wikipedia (CC BY-SA)",
+     "alındı": "2026-12-14T19:35:55+00:00",
+     "sayfa": "2026–27 Super League Greece",
+     "revizyon": "2026-12-14T19:06:53Z"
+    }
+   ],
+   "durum": "sonuçlandı",
+   "sonuç": "2-2",
+   "skor_ilk3": [
+    "1-1",
+    "2-1",
+    "1-0"
+   ],
+   "türler": {
+    "Maç sonucu": {
+     "n": 2,
+     "başarılı": 1,
+     "başarısız": 1,
+     "isabet": 0.5,
+     "ort_olasılık": 0.315,
+     "Brier": 0.3004,
+     "log_loss": 0.8046
+    },
+    "Takım golleri": {
+     "n": 4,
+     "başarılı": 4,
+     "başarısız": 0,
+     "isabet": 1.0,
+     "ort_olasılık": 0.596,
+     "Brier": 0.1928,
+     "log_loss": 0.5615
+    },
+    "Toplam gol": {
+     "n": 9,
+     "başarılı": 5,
+     "başarısız": 4,
+     "isabet": 0.556,
+     "ort_olasılık": 0.494,
+     "Brier": 0.2109,
+     "log_loss": 0.5853
+    },
+    "Çifte şans": {
+     "n": 2,
+     "başarılı": 1,
+     "başarısız": 1,
+     "isabet": 0.5,
+     "ort_olasılık": 0.685,
+     "Brier": 0.3004,
+     "log_loss": 0.8046
+    }
+   },
+   "maç_önü_bülten": [
+    {
+     "seçenek": "Ev 0,5 Üst",
+     "olasılık": 0.7848,
+     "piyasa_oranı": null,
+     "kaydedildi": "2026-12-12T17:13:52+00:00",
+     "y": 1
+    },
+    {
+     "seçenek": "Dep 0,5 Üst",
+     "olasılık": 0.746,
+     "piyasa_oranı": null,
+     "kaydedildi": "2026-12-12T17:13:52+00:00",
+     "y": 1
+    },
+    {
+     "seçenek": "ÇŞ 12",
+     "olasılık": 0.701,
+     "piyasa_oranı": null,
+     "kaydedildi": "2026-12-12T17:13:52+00:00",
+     "y": 0
+    },
+    {
+     "seçenek": "ÇŞ 1X",
+     "olasılık": 0.6691,
+     "piyasa_oranı": null,
+     "kaydedildi": "2026-12-12T17:13:52+00:00",
+     "y": 1
+    },
+    {
+     "seçenek": "0,5 Üst",
+     "olasılık": 0.9352,
+     "piyasa_oranı": null,
+     "kaydedildi": "2026-12-12T17:27:37+00:00",
+     "y": 1
+    },
+    {
+     "seçenek": "1,5 Üst",
+     "olasılık": 0.758,
+     "piyasa_oranı": null,
+     "kaydedildi": "2026-12-12T17:27:37+00:00",
+     "y": 1
+    },
+    {
+     "seçenek": "3,5 Alt",
+     "olasılık": 0.7059,
+     "piyasa_oranı": null,
+     "kaydedildi": "2026-12-12T17:27:37+00:00",
+     "y": 0
+    },
+    {
+     "seçenek": "2,5 Üst",
+     "olasılık": 0.5154,
+     "piyasa_oranı": 1.97,
+     "kaydedildi": "2026-12-12T17:27:37+00:00",
+     "y": 1
+    },
+    {
+     "seçenek": "2,5 Alt",
+     "olasılık": 0.4846,
+     "piyasa_oranı": 1.75,
+     "kaydedildi": "2026-12-12T19:02:13+00:00",
+     "y": 0
+    },
+    {
+     "seçenek": "MS 2",
+     "olasılık": 0.3309,
+     "piyasa_oranı": 3.02,
+     "kaydedildi": "2026-12-12T19:02:13+00:00",
+     "y": 0
+    },
+    {
+     "seçenek": "MS X",
+     "olasılık": 0.299,
+     "piyasa_oranı": 3.21,
+     "kaydedildi": "2026-12-12T19:02:13+00:00",
+     "y": 1
+    }
+   ]
   },
   {
    "lig": "Serie A",

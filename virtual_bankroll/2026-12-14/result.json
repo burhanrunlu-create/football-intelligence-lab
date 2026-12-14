@@ -1,126 +1,80 @@
 {
  "gün": "2026-12-14",
- "değerlendirildi_utc": "2026-12-14T16:27:49+00:00",
+ "değerlendirildi_utc": "2026-12-14T19:35:55+00:00",
  "kasalar": {
-  "Kasa 1 – Model tekli": {
+  "Cesur": {
    "satırlar": [
     {
-     "bahis": "Hull-Tottenham 2,5 Alt",
-     "oran": 1.86,
-     "sonuç": "bekliyor"
-    },
+     "bahis": "Kifisia-OFI Crete MS 2 + Juventus-Monza MS X",
+     "oran": 14.28,
+     "pay": 1000.0,
+     "sonuç": "tutmadı"
+    }
+   ],
+   "net": -1000.0,
+   "kasa": 9000.0,
+   "bekleyen": 0
+  },
+  "Kalibre": {
+   "satırlar": [
     {
-     "bahis": "Sochaux-Montpellier 2,5 Alt",
-     "oran": 1.79,
+     "bahis": "Sochaux-Montpellier MS 1",
+     "oran": 3.48,
+     "pay": 50.0,
      "sonuç": "bekliyor"
     },
     {
      "bahis": "Kifisia-OFI Crete 2,5 Üst",
      "oran": 1.97,
-     "sonuç": "bekliyor"
+     "pay": 50.0,
+     "sonuç": "tuttu"
     },
     {
      "bahis": "Atalanta-Genoa MS 1",
      "oran": 1.79,
+     "pay": 50.0,
      "sonuç": "bekliyor"
     },
     {
-     "bahis": "Juventus-Monza 2,5 Üst",
-     "oran": 1.68,
+     "bahis": "Juventus-Monza 2,5 Alt",
+     "oran": 2.11,
+     "pay": 104.9,
      "sonuç": "bekliyor"
     },
     {
-     "bahis": "Benfica-Sp Braga 2,5 Üst",
-     "oran": 1.55,
+     "bahis": "Benfica-Sp Braga 2,5 Alt",
+     "oran": 2.33,
+     "pay": 70.1,
      "sonuç": "bekliyor"
     },
     {
-     "bahis": "Espanol-Celta 2,5 Alt",
-     "oran": 1.7,
-     "sonuç": "bekliyor"
-    },
-    {
-     "bahis": "Eldense-Andorra 2,5 Alt",
-     "oran": 1.83,
-     "sonuç": "bekliyor"
-    },
-    {
-     "bahis": "Gaziantep-Besiktas 2,5 Alt",
-     "oran": 2.5,
+     "bahis": "Espanol-Celta MS 1",
+     "oran": 2.55,
+     "pay": 50.0,
      "sonuç": "bekliyor"
     }
    ],
-   "net": 0.0,
-   "kasa": 1000.0,
-   "bekleyen": 9
+   "net": 48.5,
+   "kasa": 10048.5,
+   "bekleyen": 5
   },
-  "Kasa 2 – 2,5 Üst tekli": {
+  "Temkinli": {
    "satırlar": [
     {
-     "bahis": "Hull-Tottenham 2,5 Üst",
-     "oran": 1.87,
+     "bahis": "Atalanta-Genoa MS 1",
+     "oran": 1.79,
+     "pay": 200.0,
      "sonuç": "bekliyor"
     },
-    {
-     "bahis": "Sochaux-Montpellier 2,5 Üst",
-     "oran": 1.92,
-     "sonuç": "bekliyor"
-    },
-    {
-     "bahis": "Kifisia-OFI Crete 2,5 Üst",
-     "oran": 1.97,
-     "sonuç": "bekliyor"
-    },
-    {
-     "bahis": "Atalanta-Genoa 2,5 Üst",
-     "oran": 1.65,
-     "sonuç": "bekliyor"
-    },
-    {
-     "bahis": "Juventus-Monza 2,5 Üst",
-     "oran": 1.68,
-     "sonuç": "bekliyor"
-    },
-    {
-     "bahis": "Benfica-Sp Braga 2,5 Üst",
-     "oran": 1.55,
-     "sonuç": "bekliyor"
-    },
-    {
-     "bahis": "Espanol-Celta 2,5 Üst",
-     "oran": 2.07,
-     "sonuç": "bekliyor"
-    },
-    {
-     "bahis": "Eldense-Andorra 2,5 Üst",
-     "oran": 1.88,
-     "sonuç": "bekliyor"
-    },
-    {
-     "bahis": "Gaziantep-Besiktas 2,5 Üst",
-     "oran": 1.48,
-     "sonuç": "bekliyor"
-    }
-   ],
-   "net": 0.0,
-   "kasa": 1000.0,
-   "bekleyen": 9
-  },
-  "Kasa 3 – Sistem kuponları": {
-   "satırlar": [
     {
      "bahis": "Atalanta-Genoa MS 1 + Sochaux-Montpellier MS 2",
      "oran": 3.53,
-     "sonuç": "bekliyor"
-    },
-    {
-     "bahis": "Kifisia-OFI Crete MS 2 + Juventus-Monza MS X",
-     "oran": 14.28,
+     "pay": 200.0,
      "sonuç": "bekliyor"
     }
    ],
    "net": 0.0,
-   "kasa": 1000.0,
+   "kasa": 10000.0,
    "bekleyen": 2
   }
  }
