@@ -183,3 +183,37 @@ Otomatik hata sınıflandırmanın ürettiği adaylar bu yüzden yalnızca sına
 
 ## 13. Toplam gol kalibrasyonu (v5g) — ön kayıtlı onay testi
 v5 λ'larından türetilen toplam gol olasılıkları fazla uçtaydı (%74 dendiğinde %68). λ toplamını önceki sezon lig ortalamasına w=0.5 ile büzmek (w yalnız 2022/23'te seçildi) 2023/24–2024/25'te kalibrasyonu düzeltti. Hipotez bu sezonların gözleminden doğduğu için, hiç kullanılmamış 15 ligin 2025/26 sezonunda (5036 maç) ön kayıtlı tek seferlik test yapıldı: 0,5/1,5/2,5/3,5 üst, İY 1,5 üst, 2Y 1,5 üst lig sıklığından anlamlı iyi ve ECE ≤ 0.03 → bültene alındı. 4,5 üst, KG, İY 0,5, 2Y 0,5 doğrulanmadı → gösterilmiyor. Not: skor dağılımı ve takım golleri doğrulandıkları ham v5 λ'larıyla hesaplanır; toplam gol türleri kalibre λ ile — iki ailenin olasılıkları bu nedenle birebir aynı dağılımdan gelmez.
+
+## 14. Kör test özeti 12–14 Aralık (`research/daily_tests/SUMMARY_2026-12-12_2026-12-14.md`)
+
+Sabitlenmiş tahminler değiştirilmeden yeniden değerlendirildi (SHA-256 eşleşti). Maç önü kayıt ile sonradan üretilmiş kör tahmin ayrı.
+
+| | Maç önü kayıt | Sonradan kör |
+|---|---|---|
+| Model tahminleri (isabet / beklenen) | 623: %69,7 / %68,0 | 918: %66,7 / %67,0 |
+| Oranlı ana liste | 117: %54,7 / %51,1 | 192: %50,0 / %50,7 |
+| 1X2 RPS model / piyasa | 0,2011 / 0,2064 (58 maç; fark −0,0053, %95 [−0,021, +0,010]) | 0,2089 / 0,1964 (87 maç; fark +0,0125, %95 [+0,004, +0,021]) |
+| Maç sonu skoru: ilk skor / ilk üç | %7,6 / %22,7 (beklenen %12,2 / %32,8) | %8,2 / %33,7 (beklenen %12,1 / %32,2) |
+
+- Olasılıklar genel olarak kalibre; ama tek tek dilimlerde sapmalar örneklem gürültüsü düzeyinde.
+- Model piyasadan 7 puandan fazla iyimserken (51 tahmin) model %57,5, piyasa %46,8, gerçekleşen %43,1: H17/H20 ile uyumlu.
+- Skor tahmininde ilk skor isabeti beklentinin altında (164 maçta %7,9 / beklenen %12,1); izlenecek, model değiştirilmedi.
+- Üç günlük veri model değişikliği için yetersiz; hiçbir parametre değiştirilmedi.
+
+## 15. Avrupa kupaları: ligler arası güç modeli (`research/euro_crossleague.py`, ön kayıtlı)
+
+Veri: openfootball (kamu malı) ŞL 2016/17–2025/26, AL/KL 2020/21–2024/25 = 2763 maç; 11 üst ligin 31.914 maçı (mühürlü 2026/27 hariç).
+
+| Model | Geliştirme RPS (2018/19–2022/23, 1386) | Bağımsız test RPS (2023/24–2025/26, 1127) |
+|---|---|---|
+| M0 taban oranlar | 0,2345 | 0,2330 |
+| M1 ülke gücü | 0,2101 | 0,2148 |
+| M2 lig içi güç + ülke gücü | 0,2017 | **0,2066** |
+| M3 M2 + takıma özgü Avrupa düzeltmesi | 0,2003 | 0,2069 |
+
+- **H23 doğrulandı:** lig içi güç Avrupa sonuçlarına yansıyor (M2−M1 −0,0082, %95 [−0,0126, −0,0038], üç sezonda da). Pratik olarak da anlamlı (eşik 0,003).
+- Geliştirme verisinde lig içi 100 Elo puanı fark, beklenen puanı ~0,11 artırıyor (korelasyon 0,22).
+- **H24 belirsiz:** takıma özgü Avrupa düzeltmesi testte fayda göstermedi (geliştirmedeki küçük kazanç aşırı uyumdu).
+- **Kalibrasyon sorunu:** M2 ev sahibi galibiyetini testte düşük tahmin ediyor (ör. %14 verilenler %23, %31 verilenler %38 gerçekleşti). Ev avantajı/beraberlik eşiği geliştirme verisinde ayarlandı; testten sonra değiştirilmedi. Gölge kayıtta izlenecek.
+- Ülke güçleri (M2, Elo puanı, son): İngiltere en güçlü; Türkiye, İskoçya, Yunanistan kıta ortalamasının altında.
+- Piyasa oranı olmadığı için piyasa karşılaştırması yapılamadı. Aktif tahmin üretilmiyor.

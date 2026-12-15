@@ -227,5 +227,20 @@ Eşleştirme: aynı gün + lig içinde iki takımın birlikte ad benzerliği; be
 | Sonuçlar | **kısmen** | Kaynak sonuçları ~1 gün gecikmeli veriyor; kör testte ek kaynak |
 | Puan durumu | **çalışıyor** | 9 yarışma; co.uk ile tutarlılık denetimi (çelişki raporlanır) |
 | Son sonuçlar (geçmiş performans) | **çalışıyor** | Sezon dosyasında olmayan bitmiş maçlar (yalnızca skor/ilk yarı) model geçmişine eklenir |
-| Şampiyonlar Ligi | **yalnızca veri** | Fikstür ve sonuçlar gösterilir; ligler arası doğrulanmış model yok → olasılık üretilmez |
+| Şampiyonlar Ligi | **yalnızca veri** | Fikstür ve sonuçlar gösterilir. Ligler arası model tarihsel bağımsız testte doğrulandı (§16) ama gölge kayıt henüz kurulmadı → olasılık üretilmez |
 | Oranlar | **eksik** | football-data.org ücretsiz pakette oran yok. Oranlı tercih, kupon ve sanal kasa seçimleri hâlâ fixtures.csv'ye bağlı; o dosya eskiyse yalnızca oransız (detay) tahmin üretilir |
+
+## 16. Denetim ve araştırma turu — 15 Aralık 2026
+
+| İş | Durum | Not |
+|---|---|---|
+| 12–14 Aralık kapsamlı kör test raporu | **tamamlandı** | `research/daily_tests/SUMMARY_2026-12-12_2026-12-14.md`; maç önü / sonradan ayrı; `research/blind_test_summary.py` ile tekrar üretilebilir. Model değiştirilmedi |
+| football-data.org sonuç toplayıcısı anahtarı kullanıyor mu | **doğrulandı** | 15 Ara 07:45 UTC: "football-data.org: tamam"; sonuçlar kaynakta ~1 gün gecikmeli |
+| Cloudflare KV günlük yazma sınırı (1000) | **düzeltildi** | Önceki düzen günde ~1150 yazmaya gidiyordu; artık iş yokken yazılmıyor (~400/gün). İşçi sürümü e2d47d2c |
+| Southampton puan çelişkisi | **çözüldü (kaynaklı)** | G-B-M ve goller iki kaynakta aynı; −4 puan silme Wikipedia (BBC kaynaklı) ve football-data.org ile teyitli. `PUAN_DÜZELTMELERİ` kaydı; kayıtsız farklar çelişki olarak kalır |
+| Cloudflare izni 19 Aralık'ta bitince | **doğrulandı** | İşçinin zamanlanmış işleri ve GitHub Actions bu izne bağlı değil. Yalnızca işçi kodunu yeniden yayınlamak için gerekir (`worker-deploy.yml` gizli değişken yoksa adımı atlar) |
+| football-data.co.uk kullanım koşulu | **kullanıcı kararı gerekiyor** | Sayfa: kullanım "bireyler için; ticari ya da otomatik bot/kazıyıcı/yapay zekâ kullanan veri eğitim ürünleri için değil". İndirmeler azaltıldı (geçmiş sezonlar önbellekte, güncel sezon en fazla 6 saatte bir) |
+| The Odds API araştırması | **tamamlandı, kayıt kullanıcıda** | Ücretsiz 500 kredi/ay; tüm hedef ligler (Ligue 2 doğrulanmadı); h2h+totals lig başına 2 kredi. Ayrıntı `research/DATA_SOURCES.md` |
+| Canlı veri alternatifleri | **izinli ücretsiz kaynak yok** | ESPN, LiveScore, OddsPortal koşulları otomatik erişimi yasaklıyor; Sportmonks ücretsiz paket yalnızca Danimarka + İskoçya |
+| Avrupa kupaları ligler arası model | **tarihsel testte doğrulandı, aktif değil** | H23 doğrulandı, H24 belirsiz; ev sahibi kalibrasyonu zayıf (FINDINGS §15). Sonraki adım: ŞL 19 Ocak maçları için gölge kayıt |
+| Canlı model yeniden oynatma | **önceden tamamlandı** | `results/live_replay.json`: son 5/10/15 dk xG, baskı, şut kalitesi ve değişiklikler temel modele ölçülebilir katkı yapmadı; yeni canlı kaynak olmadan ek test yapılmadı |

@@ -47,3 +47,21 @@ istek (2 istek / çalıştırma), 429'da bekleme. Lisans: CC BY-SA 4.0, kaynak g
 | Kullanım | Fikstür (fixtures.csv ile birleşik; fixtures.csv alınamazsa tek kaynak), sezon dosyasında olmayan son sonuçlar, puan durumu karşılaştırması, kör test sonuç kaynağı, Şampiyonlar Ligi fikstür/sonuçları (tahmin üretilmez: ligler arası doğrulanmış model yok) |
 | Çelişki denetimi | Başlama saati farkı > 15 dk ve aynı maç sayısında farklı puan raporlanır. İlk denetim: Premier League 20/20, Bundesliga 18/18 tutarlı; Championship'te Southampton co.uk sonuçlarına göre 36, football-data.org'a göre 32 puan (muhtemelen puan silme cezası; doğrulanmadı) |
 | Ad eşleme | Lig düzeyinde birebir (`results_feed.team_map` + bilinen farklar); PL 20/20, Championship 24/24 eşlendi. Eşlenemeyen takımın maçı kullanılmaz |
+
+## Oran ve canlı veri araştırması — 15 Aralık 2026
+
+Sağlayıcı sayfaları bu ortamdan açılamadı (the-odds-api.com, espn.com ağ izninde yok); bilgiler sağlayıcının kendi alan adındaki arama sonucu alıntılarından. "Doğrulanmadı" işaretlileri yalnızca üçüncü taraflar söylüyor.
+
+| Kaynak | Ne sağlar | Ücret / sınır | Otomatik kullanım | Durum |
+|---|---|---|---|---|
+| The Odds API | Maç öncesi oranlar (h2h, totals); Süper Lig, Yunanistan, Belçika, İskoçya, Eredivisie, Portekiz, Championship, 2. Bundesliga, Serie B, LaLiga 2, ŞL, AL, KL (Ligue 2 doğrulanmadı). `/scores` yalnızca skor | Ücretsiz 500 kredi/ay; `/odds` = bölge × pazar başına 1 kredi (lig başına, maç başına değil). Geçmiş oranlar ücretli | API ürünün amacı; türetilmiş değerlerin gösterilmesi açıkça serbest; veriyi yeniden dağıtmak yasak. Ham oran tablosunu herkese açık sitede göstermek doğrulanmadı | Kayıt kullanıcıda (e-posta; kart istenmediği doğrulanmadı). 15 lig × 2 pazar günde bir = ~900 kredi/ay → sınırı aşar; h2h günde bir (~450) ya da maç günü öncesi h2h+totals sığar |
+| football-data.co.uk | Geçmiş sonuç + oranlar, haftada iki kez fixtures.csv | Ücretsiz | Sayfa: "bireyler için; ticari veya otomatik bot/kazıyıcı/yapay zekâ kullanan veri eğitim ürünleri için değil" (data.php, 15 Ara okundu) | Kullanılıyor; indirme sıklığı azaltıldı. Sürdürmek kullanıcının kararı; sahibinden izin istenebilir |
+| OddsPortal | Oran arşivi | — | Koşullar otomatik isteği ve kazımayı yasaklıyor | Kullanılmaz |
+| Betfair Exchange API | Borsa fiyatları (gecikmeli anahtar ücretsiz) | Betfair hesabı gerekir; Türkiye'de lisanslı değil | Resmî API | Kullanılmaz |
+| ESPN (site.api.espn.com) | Canlı skor, dakika, olaylar | Belgesiz | Disney koşulları otomatik erişimi yasaklıyor | Kullanılmaz |
+| LiveScore | — | API yok | Koşullar veri madenciliğini yasaklıyor | Kullanılmaz |
+| Sportmonks ücretsiz | Canlı skor, olaylar, kadro, istatistik | Yalnızca Danimarka Superliga + İskoçya Premiership | Resmî API, serbest | Kapsam dar; 5 lig seçimi ~29 €/ay (ücretli, kullanıcı kararı) |
+| openfootball | Fikstür ve sonuçlar, Avrupa kupaları dahil | Ücretsiz, kamu malı | Serbest | Avrupa kupası araştırmasında kullanıldı |
+| StatsBomb açık veri | Tarihsel olay verisi, gerçek xG | Ücretsiz, ticari olmayan kullanım + atıf | Serbest | Canlı model yeniden oynatmalarında kullanılıyor |
+
+Sonuç: Süper Lig dahil hedef liglerin çoğu için izinli, ücretsiz ve dakika/olay veren canlı kaynak bulunamadı.
