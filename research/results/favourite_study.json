@@ -1,0 +1,85 @@
+{
+ "maç": 10628,
+ "sezonlar": [
+  "2021/2022",
+  "2022/2023",
+  "2023/2024",
+  "2024/2025",
+  "2025/2026"
+ ],
+ "favori_dilimleri": [
+  {
+   "piyasa_favori_olasılığı": "0.00–0.45",
+   "maç": 3852,
+   "model": 0.412,
+   "piyasa": 0.402,
+   "gerçekleşen": 0.421
+  },
+  {
+   "piyasa_favori_olasılığı": "0.45–0.55",
+   "maç": 2962,
+   "model": 0.501,
+   "piyasa": 0.497,
+   "gerçekleşen": 0.504
+  },
+  {
+   "piyasa_favori_olasılığı": "0.55–0.65",
+   "maç": 1991,
+   "model": 0.589,
+   "piyasa": 0.595,
+   "gerçekleşen": 0.617
+  },
+  {
+   "piyasa_favori_olasılığı": "0.65–0.75",
+   "maç": 1228,
+   "model": 0.679,
+   "piyasa": 0.695,
+   "gerçekleşen": 0.74
+  },
+  {
+   "piyasa_favori_olasılığı": "0.75–1.00",
+   "maç": 595,
+   "model": 0.777,
+   "piyasa": 0.8,
+   "gerçekleşen": 0.822
+  }
+ ],
+ "ev_deplasman_favorisi": {
+  "ev sahibi favori": {
+   "maç": 7016,
+   "model": 0.535,
+   "piyasa": 0.535,
+   "gerçekleşen": 0.55
+  },
+  "deplasman favori": {
+   "maç": 3612,
+   "model": 0.494,
+   "piyasa": 0.492,
+   "gerçekleşen": 0.52
+  }
+ },
+ "güçlü_favori(piyasa≥%60)": {
+  "maç": 2661,
+  "model−gerçekleşen": -0.0475,
+  "piyasa−gerçekleşen": -0.0325
+ },
+ "keskinleştirme": {
+  "a(2021/22–2022/23'te seçildi)": 1.0,
+  "değerlendirme_maçı": 6284,
+  "RPS_farkı": -0.0,
+  "%95": [
+   -0.0,
+   0.0
+  ],
+  "sezonlara_göre": {
+   "2023/2024": -0.0,
+   "2024/2025": -0.0,
+   "2025/2026": 0.0
+  },
+  "karar": "desteklenmedi / belirsiz"
+ },
+ "model_piyasa_RPS": {
+  "model": 0.1994,
+  "piyasa": 0.195
+ }
+}
