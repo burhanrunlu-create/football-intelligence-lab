@@ -98,17 +98,17 @@
   "kaçırılan": 5,
   "kapsama": 0.375,
   "örnekler": [
-   "2026-12-12 FC Koln–RB Leipzig",
    "2026-12-12 Dortmund–Augsburg",
-   "2026-12-12 Paderborn–Elversberg",
+   "2026-12-12 FC Koln–RB Leipzig",
    "2026-12-12 Stuttgart–Union Berlin",
+   "2026-12-12 Paderborn–Elversberg",
    "2026-12-12 M'gladbach–Ein Frankfurt"
   ]
  },
  "günlük_başlangıcı": "2026-12-11T06:56:00+00:00",
  "lig": "Bundesliga",
  "son_çalıştırma": {
-  "run_at": "2026-12-14T23:30:52+00:00",
+  "run_at": "2026-12-15T03:32:49+00:00",
   "data_sha256": "7763be5a4a2b578c",
   "status": "tamam",
   "new_predictions": 0,
