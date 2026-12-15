@@ -34,3 +34,16 @@ Sınırlar: yalnızca maç sonu skoru; tabloda tarih yok (çift devreli ligde ev
 yüzden dışarıda); gönüllüler girer (maç sırasında güncellenebilir) → yalnızca başlamadan 2,5 saat sonrası kullanılır,
 diğer kaynaklarla çapraz denetlenir, çelişki işaretlenir. Erişim: resmî MediaWiki API, açıklayıcı User-Agent, toplu
 istek (2 istek / çalıştırma), 429'da bekleme. Lisans: CC BY-SA 4.0, kaynak gösterilir.
+
+## football-data.org (v4, ücretsiz paket) — 15 Aralık 2026'da bağlandı
+
+| Konu | Doğrulanan durum |
+|---|---|
+| Erişim | Anahtar yalnızca Cloudflare gizli değişkeni `FOOTBALL_DATA_ORG_KEY`; işçi (`worker/src/fdorg.js`) zamanlanmış çalışmada sorgular, sonucu KV'de tutar. Site, GitHub Actions ve ziyaretçiler yalnızca önbellekten okur (`/fd/status`, `/fd/matches`, `/fd/standings`, `/fd/season?comp=`) |
+| Sorgu sınırı | Ücretsiz paket dakikada 10 istek. İşçi 5 dakikada en fazla 6 istek yapar; `X-Requests-Available-Minute` < 2 ise durur; 429'da 15 dk bekler; 401'de kendini kilitler. İlk gün: 19 istek, 0 hata |
+| Kapsam (doğrulandı) | Premier League, Championship, Bundesliga, Serie A, La Liga, Ligue 1, Eredivisie, Primeira Liga, Şampiyonlar Ligi (2026/27 lig aşaması: 108 maç oynandı, 36 maç kaldı; sıradaki 19 Ocak 2027) |
+| Kapsam dışı | Süper Lig, Belçika, Yunanistan, İskoçya, ikinci ligler (Championship hariç), Avrupa Ligi/Konferans Ligi, oranlar, şut/kart/korner, kadro |
+| Güncellik | Fikstür güncel (−3…+6 gün). **Sonuçlar gecikmeli**: 15 Aralık 07:00'de 13 Aralık maçları "bitti", 14 Aralık maçları hâlâ "TIMED" (kaynak güncelleme damgası 14 Aralık 00:21 UTC). Kör testte ek doğrulama kaynağı olarak kullanılır; aynı gün sonuç vermez |
+| Kullanım | Fikstür (fixtures.csv ile birleşik; fixtures.csv alınamazsa tek kaynak), sezon dosyasında olmayan son sonuçlar, puan durumu karşılaştırması, kör test sonuç kaynağı, Şampiyonlar Ligi fikstür/sonuçları (tahmin üretilmez: ligler arası doğrulanmış model yok) |
+| Çelişki denetimi | Başlama saati farkı > 15 dk ve aynı maç sayısında farklı puan raporlanır. İlk denetim: Premier League 20/20, Bundesliga 18/18 tutarlı; Championship'te Southampton co.uk sonuçlarına göre 36, football-data.org'a göre 32 puan (muhtemelen puan silme cezası; doğrulanmadı) |
+| Ad eşleme | Lig düzeyinde birebir (`results_feed.team_map` + bilinen farklar); PL 20/20, Championship 24/24 eşlendi. Eşlenemeyen takımın maçı kullanılmaz |

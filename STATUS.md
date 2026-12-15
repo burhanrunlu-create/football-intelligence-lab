@@ -218,3 +218,14 @@ Eşleştirme: aynı gün + lig içinde iki takımın birlikte ad benzerliği; be
 | 15 ve üzeri kupon | **güncellendi** | Kupon kurucu en fazla 8 ayak kullanabilir (önce 6); bir maç yine yalnızca bir kuponda |
 | Arayüz | **yayında** | Simülasyon Kuponları ekranında kasa bakiyeleri ve gün gün seçimler |
 | Bilinen sınır | — | Oranlar fikstür dosyasındaki piyasa ortalaması (güncel olmayabilir); GitHub zamanlayıcısı bazı çalıştırmaları atlıyor |
+
+## 15. football-data.org entegrasyonu — 15 Aralık 2026
+| Bileşen | Durum | Not |
+|---|---|---|
+| Anahtar ve işçi | **çalışıyor** | `worker/src/fdorg.js`; tick başına ≤ 6 istek, 401 kilidi, 429 beklemesi; anahtar dışarı çıkmaz |
+| Fikstür | **çalışıyor** | fixtures.csv + football-data.org birleşik (bülten ve günlük kör test); fixtures.csv yoksa da çalışır |
+| Sonuçlar | **kısmen** | Kaynak sonuçları ~1 gün gecikmeli veriyor; kör testte ek kaynak |
+| Puan durumu | **çalışıyor** | 9 yarışma; co.uk ile tutarlılık denetimi (çelişki raporlanır) |
+| Son sonuçlar (geçmiş performans) | **çalışıyor** | Sezon dosyasında olmayan bitmiş maçlar (yalnızca skor/ilk yarı) model geçmişine eklenir |
+| Şampiyonlar Ligi | **yalnızca veri** | Fikstür ve sonuçlar gösterilir; ligler arası doğrulanmış model yok → olasılık üretilmez |
+| Oranlar | **eksik** | football-data.org ücretsiz pakette oran yok. Oranlı tercih, kupon ve sanal kasa seçimleri hâlâ fixtures.csv'ye bağlı; o dosya eskiyse yalnızca oransız (detay) tahmin üretilir |

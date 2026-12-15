@@ -458,7 +458,20 @@ def main():
                  "durum": "değerlendirilmedi", "neden": "Bu liglerin geçmiş dosyalarında ilk yarı, şut, korner ve kart verisi yok; modeller bu liglerde doğrulanmadı."}
     except Exception:  # noqa: BLE001
         pass
-    bulletin = {"üretildi": stamp, "kod": os.environ.get("GITHUB_SHA", "yerel")[:12], "veri_özeti": data_sha,
+    cups = None
+    try:
+        cl = fo.get_json("/fd/season?comp=CL")
+        ms_ = sorted(cl.get("maçlar", []), key=lambda m: m.get("başlama") or "")
+        up_ = [m for m in ms_ if m.get("durum") == "başlamadı" and nts <= pd.Timestamp(m["başlama"]) <= nts + pd.Timedelta(days=14)]
+        last_ = [m for m in ms_ if m.get("durum") == "bitti"][-8:]
+        cups = {"Şampiyonlar Ligi": {"kaynak": "football-data.org", "alındı": cl.get("alındı"),
+                "yaklaşan": [{k: m.get(k) for k in ("başlama", "aşama", "ev", "deplasman")} for m in up_],
+                "son_sonuçlar": [{k: m.get(k) for k in ("başlama", "aşama", "ev", "deplasman", "ms", "iy")} for m in last_],
+                "tahmin": "üretilmiyor",
+                "neden": "Ligler arası takım gücünü ölçen doğrulanmış bir model yok; kupa maçları için olasılık uydurulmaz. Maçlar yalnızca fikstür/sonuç olarak gösterilir ve araştırma verisi olarak biriktirilir."}}
+    except Exception:  # noqa: BLE001
+        pass
+    bulletin = {"üretildi": stamp, "avrupa_kupaları": cups, "kod": os.environ.get("GITHUB_SHA", "yerel")[:12], "veri_özeti": data_sha,
                 "kaynak": {"fikstür_ve_oranlar": "football-data.co.uk/fixtures.csv", "fikstür_dosyası_güncelleme": fx_mod,
                            "ek_fikstür_ve_sonuç": "football-data.org v4 ücretsiz paket (Cloudflare işçisi önbelleği; oran içermez)",
                            "football-data.org_alındı": fxs["fd_alındı"], "kaynak_hataları": fxs["hatalar"], "lig_kaynak_raporu": kaynak_rapor,

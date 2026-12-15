@@ -199,7 +199,9 @@ async function renderBulletin() {
       (lw.length ? `<p>Belirli liglerde kalibrasyonu zayıf olduğu için o liglerde gösterilmeyenler: ${lw.map(([k, v]) => `${esc(k)} (${v.map(esc).join(", ")})`).join(" · ")}</p>` : "") +
       (nl.length ? `<p>Değerlendirilemeyen ligler: ${nl.map(esc).join(" · ")}</p>` : "") +
       (b.ek_ligler ? `<p>Ek ligler (${esc(b.ek_ligler.ülkeler.join(", "))}; ${b.ek_ligler.maç} maç): ${esc(b.ek_ligler.durum)} — ${esc(b.ek_ligler.neden)}</p>` : "") +
-      `<p>Başlamış maçlar listeden otomatik çıkarılır.</p>`;
+      `<p>Başlamış maçlar listeden otomatik çıkarılır.</p>` +
+      Object.entries(b.avrupa_kupaları || {}).map(([k, c]) => `<p><b>${esc(k)}</b> (${esc(c.kaynak)}): ${c.yaklaşan.length ? c.yaklaşan.map((m) => `${fmtStamp(m.başlama)} ${esc(m.ev)} – ${esc(m.deplasman)}`).join(" · ") : "önümüzdeki 14 günde maç yok"}. Tahmin üretilmiyor: ${esc(c.neden)}</p>`).join("") +
+      (b.kaynak && b.kaynak.kaynak_hataları && b.kaynak.kaynak_hataları.length ? `<p class="warn">Kaynak hataları: ${b.kaynak.kaynak_hataları.map(esc).join(" · ")}</p>` : "");
   } catch (e) { $("bList").innerHTML = `<p class="warn">${esc(e.message)}</p>`; }
 }
 
