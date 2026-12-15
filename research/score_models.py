@@ -25,7 +25,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, os.path.dirname(__file__))
-from data import load  # noqa: E402
+from data import CACHE, load  # noqa: E402
 from devdata import development  # noqa: E402
 from futbol_lab.schema import normalize  # noqa: E402
 from futbol_lab.versions import VERSIONS  # noqa: E402
@@ -121,6 +121,10 @@ def lambdas() -> pd.DataFrame:
         return pd.read_csv(cache)
     rows = []
     for div in DIVS:
+        part = os.path.join(CACHE, f"score_lambdas_{div}.csv")  # lig başına ara kayıt (git dışı): kesintide kaldığı yerden
+        if os.path.exists(part):
+            rows.append(pd.read_csv(part)); print(div, "önbellekten", flush=True)
+            continue
         df = normalize(development(load(div)))
         pl = df[(df.match_status == "oynandı") & df.season.isin(TRAIN + TEST)]
         try:
@@ -130,8 +134,10 @@ def lambdas() -> pd.DataFrame:
             continue
         x = pl.set_index("match_id").join(f[["lambda_home", "lambda_away"]])
         x = x[np.isfinite(x.lambda_home) & np.isfinite(x.lambda_away)]
-        rows.append(pd.DataFrame({"lig": div, "sezon": x.season, "hafta": x.kickoff.dt.strftime("%G-%V"), "lh": x.lambda_home, "la": x.lambda_away,
-                                  "hg": x.home_goals.astype(int), "ag": x.away_goals.astype(int)}))
+        r = pd.DataFrame({"lig": div, "sezon": x.season, "hafta": x.kickoff.dt.strftime("%G-%V"), "lh": x.lambda_home, "la": x.lambda_away,
+                          "hg": x.home_goals.astype(int), "ag": x.away_goals.astype(int)})
+        r.to_csv(part, index=False)
+        rows.append(r)
         print(div, len(x), flush=True)
     R = pd.concat(rows, ignore_index=True)
     R.to_csv(cache, index=False)
