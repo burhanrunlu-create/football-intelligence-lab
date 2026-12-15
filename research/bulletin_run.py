@@ -16,6 +16,7 @@ import hashlib
 import io
 import json
 import os
+import time
 import sys
 import urllib.request
 from datetime import datetime, timezone
@@ -38,6 +39,7 @@ from futbol_lab.sources import football_data_org as fo  # noqa: E402
 BASE = "https://www.football-data.co.uk/"
 UA = {"User-Agent": "futbol-lab-bulletin (research, non-commercial)"}
 HISTORY_SEASONS = 7
+CURRENT_MAX_AGE_H = 6
 
 
 def get(url: str) -> tuple[str, dict]:
@@ -51,7 +53,9 @@ def history_texts(div: str, now: datetime, cache: str | None) -> list:
     for y in range(last - HISTORY_SEASONS + 1, last + 1):
         code = fd.season_code(y)
         path = os.path.join(cache, f"{div}_{code}.csv") if cache else None
-        if path and os.path.exists(path) and y < last:
+        # Geçmiş sezonlar önbellekten; içinde bulunulan sezon en fazla CURRENT_MAX_AGE_H saatte bir indirilir.
+        # (football-data.co.uk verisi bireysel kullanım için sunuluyor; sunucuya gereksiz yük bindirilmez.)
+        if path and os.path.exists(path) and (y < last or time.time() - os.path.getmtime(path) < CURRENT_MAX_AGE_H * 3600):
             out.append(open(path, encoding="utf-8", errors="replace").read())
             continue
         try:

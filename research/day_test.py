@@ -176,7 +176,7 @@ def results_for(snap: dict, feed: dict | None = None):
     teams, earlier, ctx = {}, set(), {"form": {}, "lig_ort": {}}
     for div in divs:
         try:
-            hist = br.history_texts(div, datetime.now(timezone.utc), None)[-1:]
+            hist = br.history_texts(div, datetime.now(timezone.utc), os.path.join(ROOT, "data", "raw"))[-1:]
             df = normalize(fd.convert_auto(hist))
             teams[div] = sorted(set(df["home_team"]) | set(df["away_team"]))
             played = df[df["home_goals"].notna()]
