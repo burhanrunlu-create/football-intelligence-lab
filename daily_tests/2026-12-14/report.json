@@ -1,18 +1,18 @@
 {
  "gün": "2026-12-14",
  "kesit_utc": "2026-12-14T01:02:16.519833+00:00",
- "değerlendirildi_utc": "2026-12-15T07:18:43+00:00",
+ "değerlendirildi_utc": "2026-12-15T08:04:15+00:00",
  "bütünlük": "SHA-256 eşleşti; sabitlenmiş tahminler değişmedi",
  "maç": 9,
  "sonuçlanan_maç": 9,
  "sonuç_kaynakları": {
   "football-data.co.uk": 9,
-  "işçi_/results+Wikipedia": 11,
+  "işçi_/results+Wikipedia": 8,
   "Wikipedia": 8,
   "işçi_kaynak_durumu": {
    "openligadb": "tamam (0 biten maç)",
-   "thesportsdb": "tamam (3 biten maç)",
-   "football-data.org": "hazır değil: API anahtarı tanımlı değil (FOOTBALL_DATA_ORG_KEY)."
+   "thesportsdb": "hata: 429 HTTP 429",
+   "football-data.org": "tamam (0 biten maç)"
   },
   "işçi_hatası": null
  },
@@ -407,8 +407,250 @@
    ]
   }
  ],
+ "x12_kayıtları": [
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "RPS": 0.23359,
+   "log_loss": 0.91829,
+   "Brier": 0.54274
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "RPS": 0.12852,
+   "log_loss": 1.2235,
+   "Brier": 0.75519
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "RPS": 0.11549,
+   "log_loss": 0.58,
+   "Brier": 0.29195
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "RPS": 0.62167,
+   "log_loss": 2.15762,
+   "Brier": 1.28549
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "RPS": 0.04804,
+   "log_loss": 0.35197,
+   "Brier": 0.13893
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "RPS": 0.13008,
+   "log_loss": 1.26372,
+   "Brier": 0.77482
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "RPS": 0.40285,
+   "log_loss": 1.4397,
+   "Brier": 0.88992
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "RPS": 0.06117,
+   "log_loss": 0.39556,
+   "Brier": 0.16306
+  }
+ ],
+ "x12_piyasa_kayıtları": [
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "model_RPS": 0.23359,
+   "piyasa_RPS": 0.45881,
+   "model_log_loss": 0.91829,
+   "piyasa_log_loss": 1.57166
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "model_RPS": 0.12852,
+   "piyasa_RPS": 0.14041,
+   "model_log_loss": 1.2235,
+   "piyasa_log_loss": 1.28085
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "model_RPS": 0.11549,
+   "piyasa_RPS": 0.13946,
+   "model_log_loss": 0.58,
+   "piyasa_log_loss": 0.64569
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "model_RPS": 0.62167,
+   "piyasa_RPS": 0.59904,
+   "model_log_loss": 2.15762,
+   "piyasa_log_loss": 2.01891
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "model_RPS": 0.04804,
+   "piyasa_RPS": 0.07492,
+   "model_log_loss": 0.35197,
+   "piyasa_log_loss": 0.4413
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "model_RPS": 0.13008,
+   "piyasa_RPS": 0.12361,
+   "model_log_loss": 1.26372,
+   "piyasa_log_loss": 1.212
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "model_RPS": 0.40285,
+   "piyasa_RPS": 0.30478,
+   "model_log_loss": 1.4397,
+   "piyasa_log_loss": 1.12794
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "model_RPS": 0.06117,
+   "piyasa_RPS": 0.08417,
+   "model_log_loss": 0.39556,
+   "piyasa_log_loss": 0.46904
+  }
+ ],
+ "skor_kayıtları": {
+  "maç_sonu": [
+   [
+    false,
+    true,
+    0.128,
+    0.347,
+    "maç önü kayıt (kesit)"
+   ],
+   [
+    false,
+    true,
+    0.195,
+    0.488,
+    "maç önü kayıt (kesit)"
+   ],
+   [
+    false,
+    false,
+    0.115,
+    0.28800000000000003,
+    "maç önü kayıt (kesit)"
+   ],
+   [
+    false,
+    false,
+    0.115,
+    0.328,
+    "maç önü kayıt (kesit)"
+   ],
+   [
+    false,
+    false,
+    0.123,
+    0.334,
+    "maç önü kayıt (kesit)"
+   ],
+   [
+    false,
+    false,
+    0.102,
+    0.297,
+    "maç önü kayıt (kesit)"
+   ],
+   [
+    true,
+    true,
+    0.132,
+    0.363,
+    "maç önü kayıt (kesit)"
+   ],
+   [
+    false,
+    false,
+    0.122,
+    0.308,
+    "maç önü kayıt (kesit)"
+   ],
+   [
+    false,
+    false,
+    0.11,
+    0.315,
+    "maç önü kayıt (kesit)"
+   ]
+  ],
+  "ilk_yarı": [
+   [
+    false,
+    false,
+    0.329,
+    0.6950000000000001,
+    "maç önü kayıt (kesit)"
+   ],
+   [
+    true,
+    true,
+    0.46,
+    0.8170000000000001,
+    "maç önü kayıt (kesit)"
+   ],
+   [
+    false,
+    false,
+    0.273,
+    0.627,
+    "maç önü kayıt (kesit)"
+   ],
+   [
+    false,
+    true,
+    0.299,
+    0.6599999999999999,
+    "maç önü kayıt (kesit)"
+   ],
+   [
+    false,
+    true,
+    0.274,
+    0.659,
+    "maç önü kayıt (kesit)"
+   ],
+   [
+    false,
+    true,
+    0.247,
+    0.599,
+    "maç önü kayıt (kesit)"
+   ],
+   [
+    false,
+    true,
+    0.362,
+    0.73,
+    "maç önü kayıt (kesit)"
+   ],
+   [
+    false,
+    false,
+    0.31,
+    0.674,
+    "maç önü kayıt (kesit)"
+   ],
+   [
+    true,
+    true,
+    0.291,
+    0.651,
+    "maç önü kayıt (kesit)"
+   ]
+  ]
+ },
  "seçim_kayıtları": [
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
    "lig": "Premier League",
    "aile": "Toplam gol",
    "seçenek": "0,5 Üst",
@@ -419,6 +661,8 @@
    "neden": null
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
    "lig": "Premier League",
    "aile": "Takım golleri",
    "seçenek": "Ev 0,5 Üst",
@@ -429,6 +673,8 @@
    "neden": null
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
    "lig": "Premier League",
    "aile": "Toplam gol",
    "seçenek": "1,5 Üst",
@@ -439,6 +685,8 @@
    "neden": null
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
    "lig": "Premier League",
    "aile": "Toplam gol",
    "seçenek": "3,5 Alt",
@@ -449,6 +697,8 @@
    "neden": null
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
    "lig": "Premier League",
    "aile": "Çifte şans",
    "seçenek": "ÇŞ 12",
@@ -459,6 +709,8 @@
    "neden": null
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
    "lig": "Premier League",
    "aile": "Takım golleri",
    "seçenek": "Dep 0,5 Üst",
@@ -469,6 +721,8 @@
    "neden": "bitiricilik / şans"
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": true,
    "lig": "Premier League",
    "aile": "Toplam gol",
    "seçenek": "2,5 Alt",
@@ -479,6 +733,8 @@
    "neden": null
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
    "lig": "Premier League",
    "aile": "İlk yarı sonucu",
    "seçenek": "İY X",
@@ -489,6 +745,8 @@
    "neden": "doğal belirsizlik"
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": true,
    "lig": "Premier League",
    "aile": "Maç sonucu",
    "seçenek": "MS 1",
@@ -499,6 +757,8 @@
    "neden": null
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
    "lig": "Ligue 2",
    "aile": "Toplam gol",
    "seçenek": "0,5 Üst",
@@ -509,6 +769,8 @@
    "neden": "bitiricilik / şans"
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
    "lig": "Ligue 2",
    "aile": "Toplam gol",
    "seçenek": "3,5 Alt",
@@ -519,6 +781,8 @@
    "neden": null
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
    "lig": "Ligue 2",
    "aile": "Çifte şans",
    "seçenek": "ÇŞ X2",
@@ -529,6 +793,8 @@
    "neden": null
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
    "lig": "Ligue 2",
    "aile": "Takım golleri",
    "seçenek": "Dep 0,5 Üst",
@@ -539,6 +805,8 @@
    "neden": "bitiricilik / şans"
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": true,
    "lig": "Ligue 2",
    "aile": "Toplam gol",
    "seçenek": "2,5 Alt",
@@ -549,6 +817,8 @@
    "neden": null
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
    "lig": "Ligue 2",
    "aile": "Toplam gol",
    "seçenek": "1,5 Üst",
@@ -559,6 +829,8 @@
    "neden": "bitiricilik / şans"
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
    "lig": "Ligue 2",
    "aile": "İlk yarı sonucu",
    "seçenek": "İY X",
@@ -569,6 +841,8 @@
    "neden": null
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": true,
    "lig": "Ligue 2",
    "aile": "Maç sonucu",
    "seçenek": "MS 2",
@@ -579,6 +853,8 @@
    "neden": "doğal belirsizlik"
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
    "lig": "Yunanistan Super League",
    "aile": "Toplam gol",
    "seçenek": "0,5 Üst",
@@ -589,6 +865,8 @@
    "neden": null
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
    "lig": "Yunanistan Super League",
    "aile": "Takım golleri",
    "seçenek": "Ev 0,5 Üst",
@@ -599,6 +877,8 @@
    "neden": null
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
    "lig": "Yunanistan Super League",
    "aile": "Toplam gol",
    "seçenek": "1,5 Üst",
@@ -609,6 +889,8 @@
    "neden": null
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
    "lig": "Yunanistan Super League",
    "aile": "Takım golleri",
    "seçenek": "Dep 0,5 Üst",
@@ -619,6 +901,8 @@
    "neden": null
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
    "lig": "Yunanistan Super League",
    "aile": "Toplam gol",
    "seçenek": "3,5 Alt",
@@ -629,6 +913,8 @@
    "neden": "model güç/tempo hatası"
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
    "lig": "Yunanistan Super League",
    "aile": "Çifte şans",
    "seçenek": "ÇŞ 12",
@@ -639,6 +925,8 @@
    "neden": "doğal belirsizlik"
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": true,
    "lig": "Yunanistan Super League",
    "aile": "Toplam gol",
    "seçenek": "2,5 Üst",
@@ -649,6 +937,8 @@
    "neden": null
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
    "lig": "Yunanistan Super League",
    "aile": "İlk yarı sonucu",
    "seçenek": "İY X",
@@ -659,6 +949,8 @@
    "neden": "doğal belirsizlik"
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": true,
    "lig": "Yunanistan Super League",
    "aile": "Maç sonucu",
    "seçenek": "MS 2",
@@ -669,6 +961,8 @@
    "neden": "doğal belirsizlik"
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
    "lig": "Serie A",
    "aile": "Toplam gol",
    "seçenek": "0,5 Üst",
@@ -679,6 +973,8 @@
    "neden": null
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
    "lig": "Serie A",
    "aile": "Takım golleri",
    "seçenek": "Ev 0,5 Üst",
@@ -689,6 +985,8 @@
    "neden": null
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
    "lig": "Serie A",
    "aile": "Çifte şans",
    "seçenek": "ÇŞ 1X",
@@ -699,6 +997,8 @@
    "neden": null
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
    "lig": "Serie A",
    "aile": "Toplam gol",
    "seçenek": "3,5 Alt",
@@ -709,6 +1009,8 @@
    "neden": null
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
    "lig": "Serie A",
    "aile": "Toplam gol",
    "seçenek": "1,5 Üst",
@@ -719,6 +1021,8 @@
    "neden": null
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
    "lig": "Serie A",
    "aile": "Takım golleri",
    "seçenek": "Dep 0,5 Üst",
@@ -729,6 +1033,8 @@
    "neden": "bitiricilik / şans"
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": true,
    "lig": "Serie A",
    "aile": "Maç sonucu",
    "seçenek": "MS 1",
@@ -739,6 +1045,8 @@
    "neden": null
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
    "lig": "Serie A",
    "aile": "Takım golleri",
    "seçenek": "Ev 1,5 Üst",
@@ -749,6 +1057,8 @@
    "neden": null
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": true,
    "lig": "Serie A",
    "aile": "Toplam gol",
    "seçenek": "2,5 Alt",
@@ -759,6 +1069,8 @@
    "neden": "model–piyasa ayrışması"
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
    "lig": "Serie A",
    "aile": "İlk yarı sonucu",
    "seçenek": "İY 1",
@@ -769,6 +1081,8 @@
    "neden": null
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
    "lig": "Serie A",
    "aile": "Toplam gol",
    "seçenek": "0,5 Üst",
@@ -779,6 +1093,8 @@
    "neden": null
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
    "lig": "Serie A",
    "aile": "Takım golleri",
    "seçenek": "Ev 0,5 Üst",
@@ -789,6 +1105,8 @@
    "neden": null
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
    "lig": "Serie A",
    "aile": "Çifte şans",
    "seçenek": "ÇŞ 1X",
@@ -799,6 +1117,8 @@
    "neden": "doğal belirsizlik"
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
    "lig": "Serie A",
    "aile": "Toplam gol",
    "seçenek": "1,5 Üst",
@@ -809,6 +1129,8 @@
    "neden": null
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
    "lig": "Serie A",
    "aile": "Toplam gol",
    "seçenek": "3,5 Alt",
@@ -819,6 +1141,8 @@
    "neden": null
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
    "lig": "Serie A",
    "aile": "Maç sonucu",
    "seçenek": "MS 1",
@@ -829,6 +1153,8 @@
    "neden": "doğal belirsizlik"
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
    "lig": "Serie A",
    "aile": "Takım golleri",
    "seçenek": "Ev 1,5 Üst",
@@ -839,6 +1165,8 @@
    "neden": "model güç/tempo hatası"
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
    "lig": "Serie A",
    "aile": "Takım golleri",
    "seçenek": "Dep 0,5 Üst",
@@ -849,6 +1177,8 @@
    "neden": null
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": true,
    "lig": "Serie A",
    "aile": "Toplam gol",
    "seçenek": "2,5 Üst",
@@ -859,6 +1189,8 @@
    "neden": null
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
    "lig": "Serie A",
    "aile": "İlk yarı sonucu",
    "seçenek": "İY 1",
@@ -869,6 +1201,8 @@
    "neden": null
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
    "lig": "Primeira Liga",
    "aile": "Toplam gol",
    "seçenek": "0,5 Üst",
@@ -879,6 +1213,8 @@
    "neden": null
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
    "lig": "Primeira Liga",
    "aile": "Çifte şans",
    "seçenek": "ÇŞ 1X",
@@ -889,6 +1225,8 @@
    "neden": null
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
    "lig": "Primeira Liga",
    "aile": "Takım golleri",
    "seçenek": "Ev 0,5 Üst",
@@ -899,6 +1237,8 @@
    "neden": null
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
    "lig": "Primeira Liga",
    "aile": "Toplam gol",
    "seçenek": "1,5 Üst",
@@ -909,6 +1249,8 @@
    "neden": null
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
    "lig": "Primeira Liga",
    "aile": "Maç sonucu",
    "seçenek": "MS 1",
@@ -919,6 +1261,8 @@
    "neden": null
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
    "lig": "Primeira Liga",
    "aile": "Toplam gol",
    "seçenek": "3,5 Alt",
@@ -929,6 +1273,8 @@
    "neden": "model güç/tempo hatası"
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
    "lig": "Primeira Liga",
    "aile": "Takım golleri",
    "seçenek": "Dep 0,5 Üst",
@@ -939,6 +1285,8 @@
    "neden": null
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": true,
    "lig": "Primeira Liga",
    "aile": "Toplam gol",
    "seçenek": "2,5 Üst",
@@ -949,6 +1297,8 @@
    "neden": null
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
    "lig": "Primeira Liga",
    "aile": "İlk yarı sonucu",
    "seçenek": "İY 1",
@@ -959,6 +1309,8 @@
    "neden": null
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
    "lig": "La Liga",
    "aile": "Toplam gol",
    "seçenek": "0,5 Üst",
@@ -969,6 +1321,8 @@
    "neden": null
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
    "lig": "La Liga",
    "aile": "Toplam gol",
    "seçenek": "3,5 Alt",
@@ -979,6 +1333,8 @@
    "neden": null
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
    "lig": "La Liga",
    "aile": "Çifte şans",
    "seçenek": "ÇŞ 12",
@@ -989,6 +1345,8 @@
    "neden": "kırmızı kart"
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
    "lig": "La Liga",
    "aile": "Toplam gol",
    "seçenek": "1,5 Üst",
@@ -999,6 +1357,8 @@
    "neden": null
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
    "lig": "La Liga",
    "aile": "Takım golleri",
    "seçenek": "Ev 0,5 Üst",
@@ -1009,6 +1369,8 @@
    "neden": null
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
    "lig": "La Liga",
    "aile": "Takım golleri",
    "seçenek": "Dep 0,5 Üst",
@@ -1019,6 +1381,8 @@
    "neden": null
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": true,
    "lig": "La Liga",
    "aile": "Toplam gol",
    "seçenek": "2,5 Alt",
@@ -1029,6 +1393,8 @@
    "neden": null
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
    "lig": "La Liga",
    "aile": "İlk yarı sonucu",
    "seçenek": "İY X",
@@ -1039,6 +1405,8 @@
    "neden": "kırmızı kart"
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": true,
    "lig": "La Liga",
    "aile": "Maç sonucu",
    "seçenek": "MS 1",
@@ -1049,6 +1417,8 @@
    "neden": "kırmızı kart"
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
    "lig": "La Liga 2",
    "aile": "Toplam gol",
    "seçenek": "0,5 Üst",
@@ -1059,6 +1429,8 @@
    "neden": null
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
    "lig": "La Liga 2",
    "aile": "Takım golleri",
    "seçenek": "Ev 0,5 Üst",
@@ -1069,6 +1441,8 @@
    "neden": null
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
    "lig": "La Liga 2",
    "aile": "Çifte şans",
    "seçenek": "ÇŞ 1X",
@@ -1079,6 +1453,8 @@
    "neden": "bitiricilik / şans"
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
    "lig": "La Liga 2",
    "aile": "Toplam gol",
    "seçenek": "1,5 Üst",
@@ -1089,6 +1465,8 @@
    "neden": null
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
    "lig": "La Liga 2",
    "aile": "Toplam gol",
    "seçenek": "3,5 Alt",
@@ -1099,6 +1477,8 @@
    "neden": null
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": true,
    "lig": "La Liga 2",
    "aile": "Toplam gol",
    "seçenek": "2,5 Alt",
@@ -1109,6 +1489,8 @@
    "neden": "doğal belirsizlik"
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": true,
    "lig": "La Liga 2",
    "aile": "Maç sonucu",
    "seçenek": "MS 1",
@@ -1119,6 +1501,8 @@
    "neden": "bitiricilik / şans"
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
    "lig": "La Liga 2",
    "aile": "İlk yarı sonucu",
    "seçenek": "İY X",
@@ -1129,6 +1513,8 @@
    "neden": null
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
    "lig": "Süper Lig",
    "aile": "Toplam gol",
    "seçenek": "0,5 Üst",
@@ -1139,6 +1525,8 @@
    "neden": null
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
    "lig": "Süper Lig",
    "aile": "Çifte şans",
    "seçenek": "ÇŞ X2",
@@ -1149,6 +1537,8 @@
    "neden": null
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
    "lig": "Süper Lig",
    "aile": "Takım golleri",
    "seçenek": "Dep 0,5 Üst",
@@ -1159,6 +1549,8 @@
    "neden": null
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
    "lig": "Süper Lig",
    "aile": "Toplam gol",
    "seçenek": "1,5 Üst",
@@ -1169,6 +1561,8 @@
    "neden": null
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
    "lig": "Süper Lig",
    "aile": "Toplam gol",
    "seçenek": "3,5 Alt",
@@ -1179,6 +1573,8 @@
    "neden": "doğal belirsizlik"
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
    "lig": "Süper Lig",
    "aile": "Maç sonucu",
    "seçenek": "MS 2",
@@ -1189,6 +1585,8 @@
    "neden": null
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
    "lig": "Süper Lig",
    "aile": "Takım golleri",
    "seçenek": "Ev 0,5 Üst",
@@ -1199,6 +1597,8 @@
    "neden": null
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
    "lig": "Süper Lig",
    "aile": "Takım golleri",
    "seçenek": "Dep 1,5 Üst",
@@ -1209,6 +1609,8 @@
    "neden": null
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
    "lig": "Süper Lig",
    "aile": "Toplam gol",
    "seçenek": "2,5 Üst",
@@ -1219,6 +1621,8 @@
    "neden": null
   },
   {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
    "lig": "Süper Lig",
    "aile": "İlk yarı sonucu",
    "seçenek": "İY X",
@@ -1612,11 +2016,11 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.co.uk",
-     "alındı": "2026-12-15T07:17:30+00:00"
+     "alındı": "2026-12-15T08:04:13+00:00"
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-15T07:18:43+00:00",
+     "alındı": "2026-12-15T08:04:15+00:00",
      "sayfa": "2026–27 Premier League",
      "revizyon": "2026-12-14T22:08:48Z"
     }
@@ -1824,11 +2228,11 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.co.uk",
-     "alındı": "2026-12-15T07:17:30+00:00"
+     "alındı": "2026-12-15T08:04:13+00:00"
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-15T07:18:43+00:00",
+     "alındı": "2026-12-15T08:04:15+00:00",
      "sayfa": "2026–27 Ligue 2",
      "revizyon": "2026-12-14T22:11:06Z"
     }
@@ -2043,11 +2447,11 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.co.uk",
-     "alındı": "2026-12-15T07:17:30+00:00"
+     "alındı": "2026-12-15T08:04:13+00:00"
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-15T07:18:43+00:00",
+     "alındı": "2026-12-15T08:04:15+00:00",
      "sayfa": "2026–27 Super League Greece",
      "revizyon": "2026-12-14T22:13:43Z"
     }
@@ -2211,22 +2615,13 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.co.uk",
-     "alındı": "2026-12-15T07:17:30+00:00"
-    },
-    {
-     "kaynak": "thesportsdb",
-     "alındı": "2026-12-15T06:45:59.771Z",
-     "ms": [
-      3,
-      0
-     ],
-     "iy": null
+     "alındı": "2026-12-15T08:04:13+00:00"
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-15T07:18:43+00:00",
+     "alındı": "2026-12-15T08:04:15+00:00",
      "sayfa": "2026–27 Serie A",
-     "revizyon": "2026-12-15T01:07:18Z"
+     "revizyon": "2026-12-15T07:24:10Z"
     }
    ],
    "durum": "sonuçlandı",
@@ -2432,22 +2827,13 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.co.uk",
-     "alındı": "2026-12-15T07:17:30+00:00"
-    },
-    {
-     "kaynak": "thesportsdb",
-     "alındı": "2026-12-15T06:45:59.771Z",
-     "ms": [
-      1,
-      2
-     ],
-     "iy": null
+     "alındı": "2026-12-15T08:04:13+00:00"
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-15T07:18:43+00:00",
+     "alındı": "2026-12-15T08:04:15+00:00",
      "sayfa": "2026–27 Serie A",
-     "revizyon": "2026-12-15T01:07:18Z"
+     "revizyon": "2026-12-15T07:24:10Z"
     }
    ],
    "durum": "sonuçlandı",
@@ -2660,11 +3046,11 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.co.uk",
-     "alındı": "2026-12-15T07:17:30+00:00"
+     "alındı": "2026-12-15T08:04:13+00:00"
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-15T07:18:43+00:00",
+     "alındı": "2026-12-15T08:04:15+00:00",
      "sayfa": "2026–27 Primeira Liga",
      "revizyon": "2026-12-15T06:30:21Z"
     }
@@ -2848,11 +3234,11 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.co.uk",
-     "alındı": "2026-12-15T07:17:30+00:00"
+     "alındı": "2026-12-15T08:04:13+00:00"
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-15T07:18:43+00:00",
+     "alındı": "2026-12-15T08:04:15+00:00",
      "sayfa": "Template:2026–27 La Liga table",
      "revizyon": "2026-12-14T22:03:19Z"
     }
@@ -3071,11 +3457,11 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.co.uk",
-     "alındı": "2026-12-15T07:17:30+00:00"
+     "alındı": "2026-12-15T08:04:13+00:00"
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-15T07:18:43+00:00",
+     "alındı": "2026-12-15T08:04:15+00:00",
      "sayfa": "2026–27 Segunda División",
      "revizyon": "2026-12-15T06:11:07Z"
     }
@@ -3287,7 +3673,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.co.uk",
-     "alındı": "2026-12-15T07:17:30+00:00"
+     "alındı": "2026-12-15T08:04:13+00:00"
     }
    ],
    "durum": "sonuçlandı",
