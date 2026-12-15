@@ -23,6 +23,7 @@ def test_name_matching_is_conservative():
 def test_evaluate_uses_feed_flags_conflicts_and_keeps_snapshot(tmp_path, monkeypatch):
     d = tmp_path / "2026-12-12"
     shutil.copytree(SNAP, d)
+    (d / "report.json").unlink(missing_ok=True)  # önceki değerlendirmeden korunan sonuçlar bu testte devre dışı
     before = open(d / "snapshot.json", "rb").read()
     snap = json.load(open(d / "snapshot.json"))
     m0, m1 = snap["maçlar"][0], snap["maçlar"][1]
@@ -66,3 +67,20 @@ def test_team_map_one_to_one_with_abbreviations():
                     ["Paris Saint-Germain", "Paris FC", "Sheffield Wednesday", "Atlético Madrid", "Athletic Bilbao", "Kasımpaşa"])
     assert m == {"Paris Saint-Germain": "Paris SG", "Paris FC": "Paris FC", "Sheffield Wednesday": "Sheffield Weds",
                  "Atlético Madrid": "Ath Madrid", "Athletic Bilbao": "Ath Bilbao", "Kasımpaşa": "Kasimpasa"}
+
+
+def test_previously_settled_results_are_kept_when_source_disappears(tmp_path, monkeypatch):
+    d = tmp_path / "2026-12-12"
+    shutil.copytree(SNAP, d)
+    (d / "report.json").unlink(missing_ok=True)
+    snap = json.load(open(d / "snapshot.json"))
+    m0 = snap["maçlar"][0]
+    feed = {"günler": {"2026-12-12": {"maçlar": [{"div": m0["match_id"].split("-")[0], "başlama": m0["başlama_utc"], "ev": m0["ev"], "deplasman": m0["deplasman"],
+                                                  "ms": [3, 0], "iy": [1, 0], "kaynaklar": [{"kaynak": "test"}], "çelişki": False}]}}}
+    monkeypatch.setattr(dt.br, "history_texts", lambda *a, **k: [])
+    monkeypatch.setattr(dt.wr, "all_results", lambda *a, **k: {})
+    assert dt.evaluate_day(str(d), feed)["sonuçlanan_maç"] == 1
+    rep = dt.evaluate_day(str(d), {"günler": {}})  # kaynak artık sonuç vermiyor
+    done = [e for e in rep["maçlar"] if e["durum"] == "sonuçlandı"]
+    assert len(done) == 1 and done[0]["sonuç"] == "3-0 (İY 1-0)"
+    assert done[0]["sonuç_kaynakları"][-1]["kaynak"] == "önceki değerlendirmeden korundu"

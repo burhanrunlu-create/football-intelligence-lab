@@ -42,7 +42,18 @@ HISTORY_SEASONS = 7
 CURRENT_MAX_AGE_H = 6
 
 
+# football-data.co.uk: sitenin koşulları otomatik bot/yapay zekâ kullanımını kapsam dışı tutuyor. Sahibinden izin alınana
+# kadar otomatik indirme KAPALI; yalnızca daha önce indirilmiş önbellek dosyaları okunur. İzin alınırsa FDCO_DOWNLOAD=izinli.
+FDCO_ALLOWED = os.environ.get("FDCO_DOWNLOAD", "") == "izinli"
+
+
+class DownloadPaused(RuntimeError):
+    pass
+
+
 def get(url: str) -> tuple[str, dict]:
+    if "football-data.co.uk" in url and not FDCO_ALLOWED:
+        raise DownloadPaused("football-data.co.uk otomatik indirme izin alınana kadar durduruldu")
     with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
         return r.read().decode("utf-8", errors="replace"), dict(r.headers)
 
@@ -55,7 +66,7 @@ def history_texts(div: str, now: datetime, cache: str | None) -> list:
         path = os.path.join(cache, f"{div}_{code}.csv") if cache else None
         # Geçmiş sezonlar önbellekten; içinde bulunulan sezon en fazla CURRENT_MAX_AGE_H saatte bir indirilir.
         # (football-data.co.uk verisi bireysel kullanım için sunuluyor; sunucuya gereksiz yük bindirilmez.)
-        if path and os.path.exists(path) and (y < last or time.time() - os.path.getmtime(path) < CURRENT_MAX_AGE_H * 3600):
+        if path and os.path.exists(path) and (y < last or not FDCO_ALLOWED or time.time() - os.path.getmtime(path) < CURRENT_MAX_AGE_H * 3600):
             out.append(open(path, encoding="utf-8", errors="replace").read())
             continue
         try:

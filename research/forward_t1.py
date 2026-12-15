@@ -51,6 +51,8 @@ PRED_COLS = ["match_id", "league", "model_status", "season", "kickoff", "home_te
 
 
 def _get(url: str) -> str:
+    if "football-data.co.uk" in url and os.environ.get("FDCO_DOWNLOAD", "") != "izinli":
+        raise RuntimeError("football-data.co.uk otomatik indirme izin alınana kadar durduruldu")
     req = urllib.request.Request(url, headers={"User-Agent": "futbol-lab-forward-log"})
     with urllib.request.urlopen(req, timeout=60) as r:
         return r.read().decode("utf-8", errors="replace")
@@ -66,7 +68,7 @@ def fetch_texts(now: datetime, cache_dir: str | None, div: str = "T1", fixtures:
     for y in range(FIRST_SEASON, last + 1):
         code = fd.season_code(y)
         path = os.path.join(cache_dir, f"{div}_{code}.csv") if cache_dir else None
-        if path and os.path.exists(path) and y < last:
+        if path and os.path.exists(path) and (y < last or os.environ.get("FDCO_DOWNLOAD", "") != "izinli"):
             texts.append(open(path, encoding="utf-8", errors="replace").read())
             continue
         t = _get(f"{BASE}mmz4281/{code}/{div}.csv")
@@ -74,7 +76,12 @@ def fetch_texts(now: datetime, cache_dir: str | None, div: str = "T1", fixtures:
             os.makedirs(cache_dir, exist_ok=True)
             open(path, "w", encoding="utf-8").write(t)
         texts.append(t)
-    texts.append(fixtures if fixtures is not None else _get(BASE + "fixtures.csv"))
+    if fixtures is None:
+        try:
+            fixtures = _get(BASE + "fixtures.csv")
+        except RuntimeError:
+            fixtures = "Div,Date,Time,HomeTeam,AwayTeam\n"
+    texts.append(fixtures)
     return texts
 
 
@@ -172,7 +179,10 @@ def run(log_dir: str, now: datetime | None = None, texts: list | None = None, ca
 def run_all(log_dir: str, divs=None, cache_dir: str | None = None, now: datetime | None = None) -> dict:
     """Bir lig hata verirse diğerleri yine çalışır; hata özete yazılır."""
     now = now or datetime.now(timezone.utc)
-    fixtures = _get(BASE + "fixtures.csv")
+    try:
+        fixtures = _get(BASE + "fixtures.csv")
+    except RuntimeError:  # indirme izni yok: yeni maç önü kayıt üretilmez, mevcut kayıtlar değerlendirilmeye devam eder
+        fixtures = "Div,Date,Time,HomeTeam,AwayTeam\n"
     out, collect = {}, {}
     for div in divs or DEFAULT_DIVS:
         try:

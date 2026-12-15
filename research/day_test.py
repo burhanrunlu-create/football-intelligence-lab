@@ -21,6 +21,7 @@ import io
 import json
 import math
 import os
+import re
 import sys
 from datetime import datetime, timezone
 
@@ -270,7 +271,21 @@ def evaluate_day(day_dir: str, feed: dict | None = None) -> dict:
     digest = hashlib.sha256(open(path, "rb").read()).hexdigest()
     expected = open(os.path.join(day_dir, "snapshot.sha256")).read().split()[0]
     snap = json.load(open(path, encoding="utf-8"))
-    resolve, src_info, ctx = results_for(snap, feed)
+    resolve0, src_info, ctx = results_for(snap, feed)
+    # Daha önce doğrulanmış sonuçlar korunur: bir kaynak sonradan erişilemez olursa (ör. indirme izni durdurulduysa)
+    # sonuçlanmış maç yeniden "bekliyor"a düşmez. Yalnızca sonuç verisi; tahminlere dokunulmaz.
+    prev = {}
+    try:
+        for e in json.load(open(os.path.join(day_dir, "report.json"), encoding="utf-8")).get("maçlar", []):
+            mm = re.match(r"(\d+)-(\d+)(?: \(İY (\d+)-(\d+)\))?", e.get("sonuç") or "") if e.get("durum") == "sonuçlandı" else None
+            if mm:
+                prev[(e["ev"], e["deplasman"])] = {"ms": [int(mm[1]), int(mm[2])], "iy": [int(mm[3]), int(mm[4])] if mm[3] else None, "çelişki": False,
+                                                   "kaynaklar": e.get("sonuç_kaynakları", []) + [{"kaynak": "önceki değerlendirmeden korundu"}], "ist": None}
+    except (OSError, ValueError):
+        pass
+
+    def resolve(div, ev, dep):
+        return resolve0(div, ev, dep) or prev.get((ev, dep))
     conflicts = []
     per_match, all_rows, groups = [], [], {}
     mo_1x2 = {"model": [], "piyasa": []}

@@ -52,6 +52,7 @@ jobs:
       - name: Tahminleri kaydet ve puanla
         env:
           LOG_DIR: log
+          CACHE_DIR: data/raw
         run: python research/forward_t1.py
       - name: Günün bülteni, kayıt ve değerlendirme
         env:
