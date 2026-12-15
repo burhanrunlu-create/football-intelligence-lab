@@ -62,6 +62,9 @@ def current_start_year(now: datetime) -> int:
     return now.year if now.month >= 7 else now.year - 1
 
 
+SKIPPED: list = []  # önbellekte bulunmayan ve indirilemeyen sezon dosyaları (bu çalıştırma)
+
+
 def fetch_texts(now: datetime, cache_dir: str | None, div: str = "T1", fixtures: str | None = None) -> list:
     texts = []
     last = current_start_year(now)
@@ -71,11 +74,17 @@ def fetch_texts(now: datetime, cache_dir: str | None, div: str = "T1", fixtures:
         if path and os.path.exists(path) and (y < last or os.environ.get("FDCO_DOWNLOAD", "") != "izinli"):
             texts.append(open(path, encoding="utf-8", errors="replace").read())
             continue
+        if os.environ.get("FDCO_DOWNLOAD", "") != "izinli":
+            # İndirme izin alınana kadar kapalı: önbellekte olmayan sezon atlanır (veri uydurulmaz), kayda geçer
+            SKIPPED.append(f"{div} {code}")
+            continue
         t = _get(f"{BASE}mmz4281/{code}/{div}.csv")
         if path:
             os.makedirs(cache_dir, exist_ok=True)
             open(path, "w", encoding="utf-8").write(t)
         texts.append(t)
+    if not texts:
+        raise RuntimeError(f"{div}: önbellekte hiç sezon dosyası yok ve indirme kapalı")
     if fixtures is None:
         try:
             fixtures = _get(BASE + "fixtures.csv")
@@ -240,5 +249,7 @@ if __name__ == "__main__":
     divs = [d.strip() for d in os.environ.get("FORWARD_DIVS", ",".join(DEFAULT_DIVS)).split(",") if d.strip()]
     s = run_all(os.environ.get("LOG_DIR", os.path.join(ROOT, "forward_log")), divs, cache_dir=os.environ.get("CACHE_DIR"))
     print(json.dumps(s, ensure_ascii=False, indent=1))
+    if SKIPPED:
+        print("önbellekte olmadığı için atlanan sezon dosyaları (indirme kapalı):", ", ".join(SKIPPED))
     if all("hata" in v for v in s.values()):
         sys.exit(1)
