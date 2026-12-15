@@ -92,17 +92,17 @@
   "kaçırılan": 4,
   "kapsama": 0.6,
   "örnekler": [
-   "2026-12-12 Liverpool–Leeds",
    "2026-12-12 Fulham–Brentford",
    "2026-12-12 Ipswich–Newcastle",
+   "2026-12-12 Liverpool–Leeds",
    "2026-12-12 Man City–Chelsea"
   ]
  },
  "günlük_başlangıcı": "2026-12-11T06:56:00+00:00",
  "lig": "Premier League",
  "son_çalıştırma": {
-  "run_at": "2026-12-15T08:01:02+00:00",
-  "data_sha256": "da3e494e0a48d7c1",
+  "run_at": "2026-12-15T11:58:08+00:00",
+  "data_sha256": "0e5164065de3cad1",
   "status": "tamam",
   "new_predictions": 0,
   "reasons": ""
