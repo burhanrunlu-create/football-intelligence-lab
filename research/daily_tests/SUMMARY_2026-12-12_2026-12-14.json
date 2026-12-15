@@ -1,0 +1,1352 @@
+{
+ "oluşturuldu_utc": "2026-12-15T07:44:02+00:00",
+ "günler": [
+  "2026-12-12",
+  "2026-12-13",
+  "2026-12-14"
+ ],
+ "gün_özeti": [
+  {
+   "gün": "2026-12-12",
+   "maç": 103,
+   "sonuçlanan": 102,
+   "bütünlük": "SHA-256 eşleşti; sabitlenmiş tahminler değişmedi",
+   "maç_önü_bülten": {
+    "n": 135,
+    "başarılı": 90,
+    "başarısız": 45,
+    "isabet": 0.667,
+    "ort_olasılık": 0.707,
+    "Brier": 0.1919,
+    "log_loss": 0.5595
+   },
+   "kuponlar": [
+    {
+     "hedef": 3.0,
+     "toplam_oran": 3.1,
+     "sonuç": "bekliyor",
+     "kaydedildi": "2026-12-12T17:13:52+00:00"
+    },
+    {
+     "hedef": 5.0,
+     "toplam_oran": 5.12,
+     "sonuç": "bekliyor",
+     "kaydedildi": "2026-12-12T17:13:52+00:00"
+    },
+    {
+     "hedef": 15.0,
+     "toplam_oran": 15.34,
+     "sonuç": "tutmadı",
+     "kaydedildi": "2026-12-12T17:13:52+00:00"
+    },
+    {
+     "hedef": 3.0,
+     "toplam_oran": 2.61,
+     "sonuç": "bekliyor",
+     "kaydedildi": "2026-12-12T19:02:13+00:00"
+    },
+    {
+     "hedef": 5.0,
+     "toplam_oran": 4.35,
+     "sonuç": "bekliyor",
+     "kaydedildi": "2026-12-12T19:02:13+00:00"
+    },
+    {
+     "hedef": 15.0,
+     "toplam_oran": 12.66,
+     "sonuç": "bekliyor",
+     "kaydedildi": "2026-12-12T19:02:13+00:00"
+    }
+   ],
+   "maç önü kayıt": 4,
+   "sonradan kör": 98
+  },
+  {
+   "gün": "2026-12-13",
+   "maç": 54,
+   "sonuçlanan": 54,
+   "bütünlük": "SHA-256 eşleşti; sabitlenmiş tahminler değişmedi",
+   "maç_önü_bülten": {
+    "n": 701,
+    "başarılı": 438,
+    "başarısız": 263,
+    "isabet": 0.625,
+    "ort_olasılık": 0.612,
+    "Brier": 0.1848,
+    "log_loss": 0.5468
+   },
+   "kuponlar": [
+    {
+     "hedef": 3.0,
+     "toplam_oran": 2.61,
+     "sonuç": "tutmadı",
+     "kaydedildi": "2026-12-13T07:39:07+00:00"
+    },
+    {
+     "hedef": 5.0,
+     "toplam_oran": 4.35,
+     "sonuç": "tutmadı",
+     "kaydedildi": "2026-12-13T07:39:07+00:00"
+    },
+    {
+     "hedef": 15.0,
+     "toplam_oran": 12.66,
+     "sonuç": "tutmadı",
+     "kaydedildi": "2026-12-13T07:39:07+00:00"
+    }
+   ],
+   "maç önü kayıt": 54,
+   "sonradan kör": 0
+  },
+  {
+   "gün": "2026-12-14",
+   "maç": 9,
+   "sonuçlanan": 8,
+   "bütünlük": "SHA-256 eşleşti; sabitlenmiş tahminler değişmedi",
+   "maç_önü_bülten": {
+    "n": 101,
+    "başarılı": 64,
+    "başarısız": 37,
+    "isabet": 0.634,
+    "ort_olasılık": 0.612,
+    "Brier": 0.182,
+    "log_loss": 0.5444
+   },
+   "kuponlar": [
+    {
+     "hedef": 3.0,
+     "toplam_oran": 3.53,
+     "sonuç": "tutmadı",
+     "kaydedildi": "2026-12-14T01:01:28+00:00"
+    },
+    {
+     "hedef": 15.0,
+     "toplam_oran": 14.28,
+     "sonuç": "tutmadı",
+     "kaydedildi": "2026-12-14T01:01:28+00:00"
+    }
+   ],
+   "maç önü kayıt": 8,
+   "sonradan kör": 0
+  }
+ ],
+ "birleşik": {
+  "maç önü kayıt": {
+   "tahminler": {
+    "n": 623,
+    "başarılı": 434,
+    "başarısız": 189,
+    "isabet": 0.697,
+    "ort_olasılık": 0.68,
+    "Brier": 0.1846,
+    "log_loss": 0.5443
+   },
+   "oranlı_ana_liste": {
+    "n": 117,
+    "başarılı": 64,
+    "başarısız": 53,
+    "isabet": 0.547,
+    "ort_olasılık": 0.511,
+    "Brier": 0.2323,
+    "log_loss": 0.656
+   },
+   "sonuç_türüne_göre": {
+    "Maç sonucu": {
+     "n": 66,
+     "başarılı": 32,
+     "başarısız": 34,
+     "isabet": 0.485,
+     "ort_olasılık": 0.5,
+     "Brier": 0.2192,
+     "log_loss": 0.6258
+    },
+    "Çifte şans": {
+     "n": 66,
+     "başarılı": 50,
+     "başarısız": 16,
+     "isabet": 0.758,
+     "ort_olasılık": 0.785,
+     "Brier": 0.172,
+     "log_loss": 0.5155
+    },
+    "İlk yarı sonucu": {
+     "n": 66,
+     "başarılı": 29,
+     "başarısız": 37,
+     "isabet": 0.439,
+     "ort_olasılık": 0.456,
+     "Brier": 0.2411,
+     "log_loss": 0.6749
+    },
+    "Toplam gol": {
+     "n": 277,
+     "başarılı": 207,
+     "başarısız": 70,
+     "isabet": 0.747,
+     "ort_olasılık": 0.73,
+     "Brier": 0.173,
+     "log_loss": 0.5159
+    },
+    "İlk/ikinci yarı gol": {
+     "n": 2,
+     "başarılı": 2,
+     "başarısız": 0,
+     "isabet": 1.0,
+     "ort_olasılık": 0.505,
+     "Brier": 0.2448,
+     "log_loss": 0.6827
+    },
+    "Takım golleri": {
+     "n": 146,
+     "başarılı": 114,
+     "başarısız": 32,
+     "isabet": 0.781,
+     "ort_olasılık": 0.722,
+     "Brier": 0.1701,
+     "log_loss": 0.5135
+    }
+   },
+   "lige_göre": {
+    "2. Bundesliga": {
+     "n": 30,
+     "başarılı": 19,
+     "başarısız": 11,
+     "isabet": 0.633,
+     "ort_olasılık": 0.661,
+     "Brier": 0.2523,
+     "log_loss": 0.7093
+    },
+    "Belçika Pro League": {
+     "n": 40,
+     "başarılı": 31,
+     "başarısız": 9,
+     "isabet": 0.775,
+     "ort_olasılık": 0.682,
+     "Brier": 0.1546,
+     "log_loss": 0.4676
+    },
+    "Bundesliga": {
+     "n": 32,
+     "başarılı": 24,
+     "başarısız": 8,
+     "isabet": 0.75,
+     "ort_olasılık": 0.693,
+     "Brier": 0.1865,
+     "log_loss": 0.5472
+    },
+    "Championship": {
+     "n": 10,
+     "başarılı": 6,
+     "başarısız": 4,
+     "isabet": 0.6,
+     "ort_olasılık": 0.648,
+     "Brier": 0.1987,
+     "log_loss": 0.573
+    },
+    "Eredivisie": {
+     "n": 66,
+     "başarılı": 39,
+     "başarısız": 27,
+     "isabet": 0.591,
+     "ort_olasılık": 0.698,
+     "Brier": 0.2163,
+     "log_loss": 0.6269
+    },
+    "La Liga": {
+     "n": 57,
+     "başarılı": 40,
+     "başarısız": 17,
+     "isabet": 0.702,
+     "ort_olasılık": 0.697,
+     "Brier": 0.1652,
+     "log_loss": 0.4937
+    },
+    "La Liga 2": {
+     "n": 49,
+     "başarılı": 32,
+     "başarısız": 17,
+     "isabet": 0.653,
+     "ort_olasılık": 0.67,
+     "Brier": 0.2298,
+     "log_loss": 0.6618
+    },
+    "Ligue 1": {
+     "n": 30,
+     "başarılı": 23,
+     "başarısız": 7,
+     "isabet": 0.767,
+     "ort_olasılık": 0.661,
+     "Brier": 0.1529,
+     "log_loss": 0.4712
+    },
+    "Ligue 2": {
+     "n": 8,
+     "başarılı": 4,
+     "başarısız": 4,
+     "isabet": 0.5,
+     "ort_olasılık": 0.664,
+     "Brier": 0.2859,
+     "log_loss": 0.807
+    },
+    "Premier League": {
+     "n": 56,
+     "başarılı": 42,
+     "başarısız": 14,
+     "isabet": 0.75,
+     "ort_olasılık": 0.668,
+     "Brier": 0.1646,
+     "log_loss": 0.4981
+    },
+    "Primeira Liga": {
+     "n": 54,
+     "başarılı": 38,
+     "başarısız": 16,
+     "isabet": 0.704,
+     "ort_olasılık": 0.695,
+     "Brier": 0.1607,
+     "log_loss": 0.4818
+    },
+    "Serie A": {
+     "n": 57,
+     "başarılı": 40,
+     "başarısız": 17,
+     "isabet": 0.702,
+     "ort_olasılık": 0.684,
+     "Brier": 0.1922,
+     "log_loss": 0.5607
+    },
+    "Serie B": {
+     "n": 42,
+     "başarılı": 26,
+     "başarısız": 16,
+     "isabet": 0.619,
+     "ort_olasılık": 0.656,
+     "Brier": 0.2062,
+     "log_loss": 0.5891
+    },
+    "Süper Lig": {
+     "n": 48,
+     "başarılı": 35,
+     "başarısız": 13,
+     "isabet": 0.729,
+     "ort_olasılık": 0.678,
+     "Brier": 0.1613,
+     "log_loss": 0.4911
+    },
+    "Yunanistan Super League": {
+     "n": 35,
+     "başarılı": 27,
+     "başarısız": 8,
+     "isabet": 0.771,
+     "ort_olasılık": 0.679,
+     "Brier": 0.1409,
+     "log_loss": 0.4367
+    },
+    "İskoçya Premiership": {
+     "n": 9,
+     "başarılı": 8,
+     "başarısız": 1,
+     "isabet": 0.889,
+     "ort_olasılık": 0.709,
+     "Brier": 0.1392,
+     "log_loss": 0.4327
+    }
+   },
+   "güne_göre": {
+    "2026-12-12": {
+     "n": 40,
+     "başarılı": 23,
+     "başarısız": 17,
+     "isabet": 0.575,
+     "ort_olasılık": 0.702,
+     "Brier": 0.1868,
+     "log_loss": 0.5376
+    },
+    "2026-12-13": {
+     "n": 509,
+     "başarılı": 357,
+     "başarısız": 152,
+     "isabet": 0.701,
+     "ort_olasılık": 0.679,
+     "Brier": 0.1841,
+     "log_loss": 0.5438
+    },
+    "2026-12-14": {
+     "n": 74,
+     "başarılı": 54,
+     "başarısız": 20,
+     "isabet": 0.73,
+     "ort_olasılık": 0.677,
+     "Brier": 0.1866,
+     "log_loss": 0.5515
+    }
+   },
+   "olasılık_aralığı": [
+    {
+     "aralık": "0–0.5",
+     "n": 93,
+     "ort_olasılık": 0.417,
+     "gerçekleşme": 0.387
+    },
+    {
+     "aralık": "0.5–0.6",
+     "n": 120,
+     "ort_olasılık": 0.545,
+     "gerçekleşme": 0.658
+    },
+    {
+     "aralık": "0.6–0.7",
+     "n": 89,
+     "ort_olasılık": 0.654,
+     "gerçekleşme": 0.607
+    },
+    {
+     "aralık": "0.7–0.8",
+     "n": 172,
+     "ort_olasılık": 0.745,
+     "gerçekleşme": 0.744
+    },
+    {
+     "aralık": "0.8–0.9",
+     "n": 68,
+     "ort_olasılık": 0.844,
+     "gerçekleşme": 0.882
+    },
+    {
+     "aralık": "0.9–1.01",
+     "n": 81,
+     "ort_olasılık": 0.937,
+     "gerçekleşme": 0.951
+    }
+   ],
+   "oran_aralığı": [
+    {
+     "oran": "1–1.3",
+     "n": 11,
+     "ort_olasılık": 0.736,
+     "gerçekleşme": 0.818
+    },
+    {
+     "oran": "1.3–1.5",
+     "n": 20,
+     "ort_olasılık": 0.614,
+     "gerçekleşme": 0.7
+    },
+    {
+     "oran": "1.5–1.8",
+     "n": 45,
+     "ort_olasılık": 0.554,
+     "gerçekleşme": 0.733
+    },
+    {
+     "oran": "1.8–2.2",
+     "n": 36,
+     "ort_olasılık": 0.486,
+     "gerçekleşme": 0.417
+    },
+    {
+     "oran": "2.2–3",
+     "n": 14,
+     "ort_olasılık": 0.417,
+     "gerçekleşme": 0.214
+    },
+    {
+     "oran": "3–5",
+     "n": 5,
+     "ort_olasılık": 0.331,
+     "gerçekleşme": 0.4
+    },
+    {
+     "oran": "5+",
+     "n": 1,
+     "ort_olasılık": 0.096,
+     "gerçekleşme": 0.0
+    }
+   ],
+   "maç_sonucu_1x2": {
+    "n": 58,
+    "RPS": 0.2011,
+    "log_loss": 0.9968,
+    "Brier(3 sınıf)": 0.5977
+   },
+   "piyasa_referansı": {
+    "n": 58,
+    "model_RPS": 0.2011,
+    "piyasa_RPS": 0.2064,
+    "model_log_loss": 0.9968,
+    "piyasa_log_loss": 1.0123,
+    "fark_RPS(model−piyasa)": -0.0053,
+    "fark_%95_aralık": [
+     -0.0213,
+     0.0103
+    ]
+   },
+   "skor_maç_sonu": {
+    "n": 66,
+    "birinci_skor_isabeti": 0.0758,
+    "birinci_skor_ort_olasılık": 0.1225,
+    "ilk_üç_kapsama": 0.2273,
+    "ilk_üç_ort_olasılık": 0.3276
+   },
+   "skor_ilk_yarı": {
+    "n": 66,
+    "birinci_skor_isabeti": 0.2121,
+    "birinci_skor_ort_olasılık": 0.2996,
+    "ilk_üç_kapsama": 0.5758,
+    "ilk_üç_ort_olasılık": 0.6556
+   }
+  },
+  "sonradan kör": {
+   "tahminler": {
+    "n": 918,
+    "başarılı": 612,
+    "başarısız": 306,
+    "isabet": 0.667,
+    "ort_olasılık": 0.67,
+    "Brier": 0.1891,
+    "log_loss": 0.5564
+   },
+   "oranlı_ana_liste": {
+    "n": 192,
+    "başarılı": 96,
+    "başarısız": 96,
+    "isabet": 0.5,
+    "ort_olasılık": 0.507,
+    "Brier": 0.2405,
+    "log_loss": 0.6745
+   },
+   "sonuç_türüne_göre": {
+    "Maç sonucu": {
+     "n": 98,
+     "başarılı": 48,
+     "başarısız": 50,
+     "isabet": 0.49,
+     "ort_olasılık": 0.472,
+     "Brier": 0.2352,
+     "log_loss": 0.663
+    },
+    "Çifte şans": {
+     "n": 98,
+     "başarılı": 78,
+     "başarısız": 20,
+     "isabet": 0.796,
+     "ort_olasılık": 0.769,
+     "Brier": 0.1608,
+     "log_loss": 0.4991
+    },
+    "İlk yarı sonucu": {
+     "n": 98,
+     "başarılı": 37,
+     "başarısız": 61,
+     "isabet": 0.378,
+     "ort_olasılık": 0.435,
+     "Brier": 0.2334,
+     "log_loss": 0.6597
+    },
+    "Toplam gol": {
+     "n": 404,
+     "başarılı": 294,
+     "başarısız": 110,
+     "isabet": 0.728,
+     "ort_olasılık": 0.73,
+     "Brier": 0.1724,
+     "log_loss": 0.5142
+    },
+    "Takım golleri": {
+     "n": 220,
+     "başarılı": 155,
+     "başarısız": 65,
+     "isabet": 0.705,
+     "ort_olasılık": 0.709,
+     "Brier": 0.192,
+     "log_loss": 0.5661
+    }
+   },
+   "lige_göre": {
+    "2. Bundesliga": {
+     "n": 40,
+     "başarılı": 28,
+     "başarısız": 12,
+     "isabet": 0.7,
+     "ort_olasılık": 0.673,
+     "Brier": 0.1699,
+     "log_loss": 0.505
+    },
+    "Belçika Pro League": {
+     "n": 36,
+     "başarılı": 23,
+     "başarısız": 13,
+     "isabet": 0.639,
+     "ort_olasılık": 0.652,
+     "Brier": 0.187,
+     "log_loss": 0.5522
+    },
+    "Bundesliga": {
+     "n": 56,
+     "başarılı": 44,
+     "başarısız": 12,
+     "isabet": 0.786,
+     "ort_olasılık": 0.679,
+     "Brier": 0.1461,
+     "log_loss": 0.4513
+    },
+    "Championship": {
+     "n": 93,
+     "başarılı": 60,
+     "başarısız": 33,
+     "isabet": 0.645,
+     "ort_olasılık": 0.669,
+     "Brier": 0.1785,
+     "log_loss": 0.529
+    },
+    "Eredivisie": {
+     "n": 22,
+     "başarılı": 15,
+     "başarısız": 7,
+     "isabet": 0.682,
+     "ort_olasılık": 0.672,
+     "Brier": 0.2114,
+     "log_loss": 0.6006
+    },
+    "La Liga": {
+     "n": 30,
+     "başarılı": 21,
+     "başarısız": 9,
+     "isabet": 0.7,
+     "ort_olasılık": 0.711,
+     "Brier": 0.1419,
+     "log_loss": 0.4352
+    },
+    "La Liga 2": {
+     "n": 25,
+     "başarılı": 17,
+     "başarısız": 8,
+     "isabet": 0.68,
+     "ort_olasılık": 0.666,
+     "Brier": 0.2042,
+     "log_loss": 0.587
+    },
+    "League One": {
+     "n": 102,
+     "başarılı": 61,
+     "başarısız": 41,
+     "isabet": 0.598,
+     "ort_olasılık": 0.672,
+     "Brier": 0.2171,
+     "log_loss": 0.6269
+    },
+    "League Two": {
+     "n": 108,
+     "başarılı": 74,
+     "başarısız": 34,
+     "isabet": 0.685,
+     "ort_olasılık": 0.662,
+     "Brier": 0.193,
+     "log_loss": 0.5624
+    },
+    "Ligue 1": {
+     "n": 48,
+     "başarılı": 27,
+     "başarısız": 21,
+     "isabet": 0.562,
+     "ort_olasılık": 0.677,
+     "Brier": 0.2216,
+     "log_loss": 0.6342
+    },
+    "Ligue 2": {
+     "n": 25,
+     "başarılı": 20,
+     "başarısız": 5,
+     "isabet": 0.8,
+     "ort_olasılık": 0.659,
+     "Brier": 0.1721,
+     "log_loss": 0.5106
+    },
+    "Premier League": {
+     "n": 39,
+     "başarılı": 23,
+     "başarısız": 16,
+     "isabet": 0.59,
+     "ort_olasılık": 0.683,
+     "Brier": 0.2126,
+     "log_loss": 0.6246
+    },
+    "Primeira Liga": {
+     "n": 18,
+     "başarılı": 12,
+     "başarısız": 6,
+     "isabet": 0.667,
+     "ort_olasılık": 0.67,
+     "Brier": 0.1673,
+     "log_loss": 0.5107
+    },
+    "Serie A": {
+     "n": 27,
+     "başarılı": 16,
+     "başarısız": 11,
+     "isabet": 0.593,
+     "ort_olasılık": 0.663,
+     "Brier": 0.2125,
+     "log_loss": 0.6207
+    },
+    "Serie B": {
+     "n": 41,
+     "başarılı": 34,
+     "başarısız": 7,
+     "isabet": 0.829,
+     "ort_olasılık": 0.661,
+     "Brier": 0.1621,
+     "log_loss": 0.4896
+    },
+    "Süper Lig": {
+     "n": 28,
+     "başarılı": 20,
+     "başarısız": 8,
+     "isabet": 0.714,
+     "ort_olasılık": 0.687,
+     "Brier": 0.1518,
+     "log_loss": 0.4639
+    },
+    "Yunanistan Super League": {
+     "n": 29,
+     "başarılı": 24,
+     "başarısız": 5,
+     "isabet": 0.828,
+     "ort_olasılık": 0.644,
+     "Brier": 0.136,
+     "log_loss": 0.4374
+    },
+    "İskoçya Championship": {
+     "n": 38,
+     "başarılı": 22,
+     "başarısız": 16,
+     "isabet": 0.579,
+     "ort_olasılık": 0.665,
+     "Brier": 0.2087,
+     "log_loss": 0.6009
+    },
+    "İskoçya League One": {
+     "n": 50,
+     "başarılı": 32,
+     "başarısız": 18,
+     "isabet": 0.64,
+     "ort_olasılık": 0.683,
+     "Brier": 0.1968,
+     "log_loss": 0.5814
+    },
+    "İskoçya League Two": {
+     "n": 36,
+     "başarılı": 25,
+     "başarısız": 11,
+     "isabet": 0.694,
+     "ort_olasılık": 0.639,
+     "Brier": 0.1812,
+     "log_loss": 0.5316
+    },
+    "İskoçya Premiership": {
+     "n": 27,
+     "başarılı": 14,
+     "başarısız": 13,
+     "isabet": 0.519,
+     "ort_olasılık": 0.681,
+     "Brier": 0.2664,
+     "log_loss": 0.7525
+    }
+   },
+   "güne_göre": {
+    "2026-12-12": {
+     "n": 918,
+     "başarılı": 612,
+     "başarısız": 306,
+     "isabet": 0.667,
+     "ort_olasılık": 0.67,
+     "Brier": 0.1891,
+     "log_loss": 0.5564
+    }
+   },
+   "olasılık_aralığı": [
+    {
+     "aralık": "0–0.5",
+     "n": 152,
+     "ort_olasılık": 0.416,
+     "gerçekleşme": 0.375
+    },
+    {
+     "aralık": "0.5–0.6",
+     "n": 172,
+     "ort_olasılık": 0.543,
+     "gerçekleşme": 0.517
+    },
+    {
+     "aralık": "0.6–0.7",
+     "n": 131,
+     "ort_olasılık": 0.653,
+     "gerçekleşme": 0.672
+    },
+    {
+     "aralık": "0.7–0.8",
+     "n": 270,
+     "ort_olasılık": 0.746,
+     "gerçekleşme": 0.759
+    },
+    {
+     "aralık": "0.8–0.9",
+     "n": 93,
+     "ort_olasılık": 0.84,
+     "gerçekleşme": 0.828
+    },
+    {
+     "aralık": "0.9–1.01",
+     "n": 100,
+     "ort_olasılık": 0.935,
+     "gerçekleşme": 0.96
+    }
+   ],
+   "oran_aralığı": [
+    {
+     "oran": "1–1.3",
+     "n": 4,
+     "ort_olasılık": 0.754,
+     "gerçekleşme": 1.0
+    },
+    {
+     "oran": "1.3–1.5",
+     "n": 31,
+     "ort_olasılık": 0.589,
+     "gerçekleşme": 0.71
+    },
+    {
+     "oran": "1.5–1.8",
+     "n": 60,
+     "ort_olasılık": 0.538,
+     "gerçekleşme": 0.55
+    },
+    {
+     "oran": "1.8–2.2",
+     "n": 63,
+     "ort_olasılık": 0.503,
+     "gerçekleşme": 0.476
+    },
+    {
+     "oran": "2.2–3",
+     "n": 32,
+     "ort_olasılık": 0.42,
+     "gerçekleşme": 0.281
+    },
+    {
+     "oran": "3–5",
+     "n": 6,
+     "ort_olasılık": 0.268,
+     "gerçekleşme": 0.333
+    }
+   ],
+   "maç_sonucu_1x2": {
+    "n": 87,
+    "RPS": 0.2089,
+    "log_loss": 0.9939,
+    "Brier(3 sınıf)": 0.594
+   },
+   "piyasa_referansı": {
+    "n": 87,
+    "model_RPS": 0.2089,
+    "piyasa_RPS": 0.1964,
+    "model_log_loss": 0.9939,
+    "piyasa_log_loss": 0.9571,
+    "fark_RPS(model−piyasa)": 0.0125,
+    "fark_%95_aralık": [
+     0.004,
+     0.0211
+    ]
+   },
+   "skor_maç_sonu": {
+    "n": 98,
+    "birinci_skor_isabeti": 0.0816,
+    "birinci_skor_ort_olasılık": 0.1206,
+    "ilk_üç_kapsama": 0.3367,
+    "ilk_üç_ort_olasılık": 0.3222
+   },
+   "skor_ilk_yarı": {
+    "n": 98,
+    "birinci_skor_isabeti": 0.2347,
+    "birinci_skor_ort_olasılık": 0.2973,
+    "ilk_üç_kapsama": 0.6633,
+    "ilk_üç_ort_olasılık": 0.6547
+   }
+  },
+  "hepsi": {
+   "tahminler": {
+    "n": 1541,
+    "başarılı": 1046,
+    "başarısız": 495,
+    "isabet": 0.679,
+    "ort_olasılık": 0.674,
+    "Brier": 0.1873,
+    "log_loss": 0.5515
+   },
+   "oranlı_ana_liste": {
+    "n": 309,
+    "başarılı": 160,
+    "başarısız": 149,
+    "isabet": 0.518,
+    "ort_olasılık": 0.508,
+    "Brier": 0.2374,
+    "log_loss": 0.6675
+   },
+   "sonuç_türüne_göre": {
+    "Maç sonucu": {
+     "n": 164,
+     "başarılı": 80,
+     "başarısız": 84,
+     "isabet": 0.488,
+     "ort_olasılık": 0.483,
+     "Brier": 0.2288,
+     "log_loss": 0.648
+    },
+    "Çifte şans": {
+     "n": 164,
+     "başarılı": 128,
+     "başarısız": 36,
+     "isabet": 0.78,
+     "ort_olasılık": 0.776,
+     "Brier": 0.1653,
+     "log_loss": 0.5057
+    },
+    "İlk yarı sonucu": {
+     "n": 164,
+     "başarılı": 66,
+     "başarısız": 98,
+     "isabet": 0.402,
+     "ort_olasılık": 0.443,
+     "Brier": 0.2365,
+     "log_loss": 0.6658
+    },
+    "Toplam gol": {
+     "n": 681,
+     "başarılı": 501,
+     "başarısız": 180,
+     "isabet": 0.736,
+     "ort_olasılık": 0.73,
+     "Brier": 0.1727,
+     "log_loss": 0.5149
+    },
+    "İlk/ikinci yarı gol": {
+     "n": 2,
+     "başarılı": 2,
+     "başarısız": 0,
+     "isabet": 1.0,
+     "ort_olasılık": 0.505,
+     "Brier": 0.2448,
+     "log_loss": 0.6827
+    },
+    "Takım golleri": {
+     "n": 366,
+     "başarılı": 269,
+     "başarısız": 97,
+     "isabet": 0.735,
+     "ort_olasılık": 0.714,
+     "Brier": 0.1833,
+     "log_loss": 0.5451
+    }
+   },
+   "lige_göre": {
+    "2. Bundesliga": {
+     "n": 70,
+     "başarılı": 47,
+     "başarısız": 23,
+     "isabet": 0.671,
+     "ort_olasılık": 0.668,
+     "Brier": 0.2052,
+     "log_loss": 0.5925
+    },
+    "Belçika Pro League": {
+     "n": 76,
+     "başarılı": 54,
+     "başarısız": 22,
+     "isabet": 0.711,
+     "ort_olasılık": 0.668,
+     "Brier": 0.1699,
+     "log_loss": 0.5076
+    },
+    "Bundesliga": {
+     "n": 88,
+     "başarılı": 68,
+     "başarısız": 20,
+     "isabet": 0.773,
+     "ort_olasılık": 0.684,
+     "Brier": 0.1608,
+     "log_loss": 0.4862
+    },
+    "Championship": {
+     "n": 103,
+     "başarılı": 66,
+     "başarısız": 37,
+     "isabet": 0.641,
+     "ort_olasılık": 0.667,
+     "Brier": 0.1804,
+     "log_loss": 0.5332
+    },
+    "Eredivisie": {
+     "n": 88,
+     "başarılı": 54,
+     "başarısız": 34,
+     "isabet": 0.614,
+     "ort_olasılık": 0.691,
+     "Brier": 0.2151,
+     "log_loss": 0.6203
+    },
+    "La Liga": {
+     "n": 87,
+     "başarılı": 61,
+     "başarısız": 26,
+     "isabet": 0.701,
+     "ort_olasılık": 0.702,
+     "Brier": 0.1572,
+     "log_loss": 0.4736
+    },
+    "La Liga 2": {
+     "n": 74,
+     "başarılı": 49,
+     "başarısız": 25,
+     "isabet": 0.662,
+     "ort_olasılık": 0.669,
+     "Brier": 0.2212,
+     "log_loss": 0.6365
+    },
+    "League One": {
+     "n": 102,
+     "başarılı": 61,
+     "başarısız": 41,
+     "isabet": 0.598,
+     "ort_olasılık": 0.672,
+     "Brier": 0.2171,
+     "log_loss": 0.6269
+    },
+    "League Two": {
+     "n": 108,
+     "başarılı": 74,
+     "başarısız": 34,
+     "isabet": 0.685,
+     "ort_olasılık": 0.662,
+     "Brier": 0.193,
+     "log_loss": 0.5624
+    },
+    "Ligue 1": {
+     "n": 78,
+     "başarılı": 50,
+     "başarısız": 28,
+     "isabet": 0.641,
+     "ort_olasılık": 0.671,
+     "Brier": 0.1952,
+     "log_loss": 0.5715
+    },
+    "Ligue 2": {
+     "n": 33,
+     "başarılı": 24,
+     "başarısız": 9,
+     "isabet": 0.727,
+     "ort_olasılık": 0.66,
+     "Brier": 0.1997,
+     "log_loss": 0.5825
+    },
+    "Premier League": {
+     "n": 95,
+     "başarılı": 65,
+     "başarısız": 30,
+     "isabet": 0.684,
+     "ort_olasılık": 0.674,
+     "Brier": 0.1843,
+     "log_loss": 0.5501
+    },
+    "Primeira Liga": {
+     "n": 72,
+     "başarılı": 50,
+     "başarısız": 22,
+     "isabet": 0.694,
+     "ort_olasılık": 0.689,
+     "Brier": 0.1623,
+     "log_loss": 0.489
+    },
+    "Serie A": {
+     "n": 84,
+     "başarılı": 56,
+     "başarısız": 28,
+     "isabet": 0.667,
+     "ort_olasılık": 0.677,
+     "Brier": 0.1987,
+     "log_loss": 0.58
+    },
+    "Serie B": {
+     "n": 83,
+     "başarılı": 60,
+     "başarısız": 23,
+     "isabet": 0.723,
+     "ort_olasılık": 0.658,
+     "Brier": 0.1845,
+     "log_loss": 0.54
+    },
+    "Süper Lig": {
+     "n": 76,
+     "başarılı": 55,
+     "başarısız": 21,
+     "isabet": 0.724,
+     "ort_olasılık": 0.681,
+     "Brier": 0.1578,
+     "log_loss": 0.4811
+    },
+    "Yunanistan Super League": {
+     "n": 64,
+     "başarılı": 51,
+     "başarısız": 13,
+     "isabet": 0.797,
+     "ort_olasılık": 0.663,
+     "Brier": 0.1386,
+     "log_loss": 0.437
+    },
+    "İskoçya Championship": {
+     "n": 38,
+     "başarılı": 22,
+     "başarısız": 16,
+     "isabet": 0.579,
+     "ort_olasılık": 0.665,
+     "Brier": 0.2087,
+     "log_loss": 0.6009
+    },
+    "İskoçya League One": {
+     "n": 50,
+     "başarılı": 32,
+     "başarısız": 18,
+     "isabet": 0.64,
+     "ort_olasılık": 0.683,
+     "Brier": 0.1968,
+     "log_loss": 0.5814
+    },
+    "İskoçya League Two": {
+     "n": 36,
+     "başarılı": 25,
+     "başarısız": 11,
+     "isabet": 0.694,
+     "ort_olasılık": 0.639,
+     "Brier": 0.1812,
+     "log_loss": 0.5316
+    },
+    "İskoçya Premiership": {
+     "n": 36,
+     "başarılı": 22,
+     "başarısız": 14,
+     "isabet": 0.611,
+     "ort_olasılık": 0.688,
+     "Brier": 0.2346,
+     "log_loss": 0.6725
+    }
+   },
+   "güne_göre": {
+    "2026-12-12": {
+     "n": 958,
+     "başarılı": 635,
+     "başarısız": 323,
+     "isabet": 0.663,
+     "ort_olasılık": 0.671,
+     "Brier": 0.189,
+     "log_loss": 0.5556
+    },
+    "2026-12-13": {
+     "n": 509,
+     "başarılı": 357,
+     "başarısız": 152,
+     "isabet": 0.701,
+     "ort_olasılık": 0.679,
+     "Brier": 0.1841,
+     "log_loss": 0.5438
+    },
+    "2026-12-14": {
+     "n": 74,
+     "başarılı": 54,
+     "başarısız": 20,
+     "isabet": 0.73,
+     "ort_olasılık": 0.677,
+     "Brier": 0.1866,
+     "log_loss": 0.5515
+    }
+   },
+   "olasılık_aralığı": [
+    {
+     "aralık": "0–0.5",
+     "n": 245,
+     "ort_olasılık": 0.416,
+     "gerçekleşme": 0.38
+    },
+    {
+     "aralık": "0.5–0.6",
+     "n": 292,
+     "ort_olasılık": 0.543,
+     "gerçekleşme": 0.575
+    },
+    {
+     "aralık": "0.6–0.7",
+     "n": 220,
+     "ort_olasılık": 0.653,
+     "gerçekleşme": 0.645
+    },
+    {
+     "aralık": "0.7–0.8",
+     "n": 442,
+     "ort_olasılık": 0.746,
+     "gerçekleşme": 0.753
+    },
+    {
+     "aralık": "0.8–0.9",
+     "n": 161,
+     "ort_olasılık": 0.842,
+     "gerçekleşme": 0.851
+    },
+    {
+     "aralık": "0.9–1.01",
+     "n": 181,
+     "ort_olasılık": 0.936,
+     "gerçekleşme": 0.956
+    }
+   ],
+   "oran_aralığı": [
+    {
+     "oran": "1–1.3",
+     "n": 15,
+     "ort_olasılık": 0.74,
+     "gerçekleşme": 0.867
+    },
+    {
+     "oran": "1.3–1.5",
+     "n": 51,
+     "ort_olasılık": 0.598,
+     "gerçekleşme": 0.706
+    },
+    {
+     "oran": "1.5–1.8",
+     "n": 105,
+     "ort_olasılık": 0.545,
+     "gerçekleşme": 0.629
+    },
+    {
+     "oran": "1.8–2.2",
+     "n": 99,
+     "ort_olasılık": 0.497,
+     "gerçekleşme": 0.455
+    },
+    {
+     "oran": "2.2–3",
+     "n": 46,
+     "ort_olasılık": 0.419,
+     "gerçekleşme": 0.261
+    },
+    {
+     "oran": "3–5",
+     "n": 11,
+     "ort_olasılık": 0.297,
+     "gerçekleşme": 0.364
+    },
+    {
+     "oran": "5+",
+     "n": 1,
+     "ort_olasılık": 0.096,
+     "gerçekleşme": 0.0
+    }
+   ],
+   "maç_sonucu_1x2": {
+    "n": 145,
+    "RPS": 0.2058,
+    "log_loss": 0.9951,
+    "Brier(3 sınıf)": 0.5955
+   },
+   "piyasa_referansı": {
+    "n": 145,
+    "model_RPS": 0.2058,
+    "piyasa_RPS": 0.2004,
+    "model_log_loss": 0.9951,
+    "piyasa_log_loss": 0.9792,
+    "fark_RPS(model−piyasa)": 0.0054,
+    "fark_%95_aralık": [
+     -0.003,
+     0.0137
+    ]
+   },
+   "skor_maç_sonu": {
+    "n": 164,
+    "birinci_skor_isabeti": 0.0793,
+    "birinci_skor_ort_olasılık": 0.1213,
+    "ilk_üç_kapsama": 0.2927,
+    "ilk_üç_ort_olasılık": 0.3244
+   },
+   "skor_ilk_yarı": {
+    "n": 164,
+    "birinci_skor_isabeti": 0.2256,
+    "birinci_skor_ort_olasılık": 0.2982,
+    "ilk_üç_kapsama": 0.628,
+    "ilk_üç_ort_olasılık": 0.6551
+   }
+  },
+  "model_piyasa_farkına_göre": [
+   {
+    "dilim": "model piyasadan düşük",
+    "n": 170,
+    "model_ort": 0.5716,
+    "piyasa_ort": 0.6346,
+    "gerçekleşme": 0.6588
+   },
+   {
+    "dilim": "uyumlu (±2 puan)",
+    "n": 156,
+    "model_ort": 0.6369,
+    "piyasa_ort": 0.6378,
+    "gerçekleşme": 0.6346
+   },
+   {
+    "dilim": "model +2…+7 puan",
+    "n": 115,
+    "model_ort": 0.6263,
+    "piyasa_ort": 0.5852,
+    "gerçekleşme": 0.6174
+   },
+   {
+    "dilim": "model +7 puandan fazla",
+    "n": 51,
+    "model_ort": 0.5751,
+    "piyasa_ort": 0.4675,
+    "gerçekleşme": 0.4314
+   }
+  ],
+  "hata_nedenleri": {
+   "doğal belirsizlik": 192,
+   "bitiricilik / şans": 99,
+   "kırmızı kart": 70,
+   "model güç/tempo hatası": 112,
+   "model–piyasa ayrışması": 13,
+   "form değişimi": 7,
+   "geç bilgi / piyasa hareketi": 2
+  }
+ },
+ "kasalar": {
+  "bakiyeler": {
+   "Cesur": {
+    "bakiye": 9000.0,
+    "tuttu": 0,
+    "tutmadı": 1,
+    "yatırılan": 1000.0,
+    "net": -1000.0
+   },
+   "Kalibre": {
+    "bakiye": 9813.0,
+    "tuttu": 2,
+    "tutmadı": 4,
+    "yatırılan": 375.0,
+    "net": -187.0
+   },
+   "Temkinli": {
+    "bakiye": 9958.0,
+    "tuttu": 1,
+    "tutmadı": 1,
+    "yatırılan": 400.0,
+    "net": -42.0
+   }
+  },
+  "not": "Kasalar 14 Aralık'ta başladı (12–13 Aralık için kasa kaydı yok)."
+ }
+}

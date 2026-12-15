@@ -334,7 +334,7 @@ def evaluate_day(day_dir: str, feed: dict | None = None) -> dict:
             mo_1x2["model"].append((rps, float(-np.log(max(P @ Y, 1e-9))), float(((P - Y) ** 2).sum()), m["tahmin_türü"]))
             if all(pv[k].get("piyasa_olasılığı") is not None for k in ("MS 1", "MS X", "MS 2")):
                 Q = np.array([pv[k]["piyasa_olasılığı"] for k in ("MS 1", "MS X", "MS 2")])
-                mo_1x2["piyasa"].append((rps, float(((np.cumsum(Q)[:2] - np.cumsum(Y)[:2]) ** 2).sum() / 2), float(-np.log(max(P @ Y, 1e-9))), float(-np.log(max(Q @ Y, 1e-9)))))
+                mo_1x2["piyasa"].append((rps, float(((np.cumsum(Q)[:2] - np.cumsum(Y)[:2]) ** 2).sum() / 2), float(-np.log(max(P @ Y, 1e-9))), float(-np.log(max(Q @ Y, 1e-9))), m["tahmin_türü"]))
             entry["model_1x2"] = {k: round(pv[k]["olasılık"], 3) for k in ("MS 1", "MS X", "MS 2")}
             entry["piyasa_1x2_oranları"] = [pv[k].get("piyasa_oranı") for k in ("MS 1", "MS X", "MS 2")]
             best = max(("MS 1", "MS X", "MS 2"), key=lambda k: pv[k]["olasılık"])
@@ -347,12 +347,12 @@ def evaluate_day(day_dir: str, feed: dict | None = None) -> dict:
         if sk.get("maç_sonu_ilk3"):
             real = f"{hg}-{ag}"
             t3 = [x["skor"] for x in sk["maç_sonu_ilk3"]]
-            score["maç_sonu"].append((real == t3[0], real in t3, sk["maç_sonu_ilk3"][0]["olasılık"], sum(x["olasılık"] for x in sk["maç_sonu_ilk3"])))
+            score["maç_sonu"].append((real == t3[0], real in t3, sk["maç_sonu_ilk3"][0]["olasılık"], sum(x["olasılık"] for x in sk["maç_sonu_ilk3"]), m["tahmin_türü"]))
             entry["skor_ilk3"] = t3
             if ht and sk.get("ilk_yarı_ilk3"):
                 rh = f"{ht[0]}-{ht[1]}"
                 h3 = [x["skor"] for x in sk["ilk_yarı_ilk3"]]
-                score["ilk_yarı"].append((rh == h3[0], rh in h3, sk["ilk_yarı_ilk3"][0]["olasılık"], sum(x["olasılık"] for x in sk["ilk_yarı_ilk3"])))
+                score["ilk_yarı"].append((rh == h3[0], rh in h3, sk["ilk_yarı_ilk3"][0]["olasılık"], sum(x["olasılık"] for x in sk["ilk_yarı_ilk3"]), m["tahmin_türü"]))
         entry["türler"] = {f: summarize([e for e in evals if e["aile"] == f]) for f in sorted({e["aile"] for e in evals})}
         # maç önü kayıtlı (bülten / ileriye dönük) tahminlerin ayrı değerlendirmesi
         pre = m.get("maç_önü_kayıtlar") or {}
@@ -364,7 +364,7 @@ def evaluate_day(day_dir: str, feed: dict | None = None) -> dict:
     def sc(lst):
         if not lst:
             return {"n": 0}
-        a = np.array(lst, float)
+        a = np.array([x[:4] for x in lst], float)
         return {"n": len(lst), "birinci_skor_isabeti": round(float(a[:, 0].mean()), 3), "birinci_skor_ort_olasılık": round(float(a[:, 2].mean()), 3),
                 "ilk_üç_kapsama": round(float(a[:, 1].mean()), 3), "ilk_üç_ort_olasılık": round(float(a[:, 3].mean()), 3)}
     pre_rows = [{"olasılık": x["olasılık"], "y": x["y"]} for e in per_match for x in e.get("maç_önü_bülten", []) if x["y"] is not None]
@@ -404,7 +404,10 @@ def evaluate_day(day_dir: str, feed: dict | None = None) -> dict:
            "skor": {"maç_sonu": sc(score["maç_sonu"]), "ilk_yarı": sc(score["ilk_yarı"])},
            "maç_önü_kayıtlı_bülten_tahminleri": summarize(pre_rows),
            "kayıtlı_kuponlar": coup,
-           "seçim_kayıtları": [{"lig": r["lig"], "aile": r["aile"], "seçenek": r["seçenek"], "p": round(r["olasılık"], 4),
+           "x12_kayıtları": [{"tür": x[3], "RPS": round(x[0], 5), "log_loss": round(x[1], 5), "Brier": round(x[2], 5)} for x in m1],
+           "x12_piyasa_kayıtları": [{"tür": x[4], "model_RPS": round(x[0], 5), "piyasa_RPS": round(x[1], 5), "model_log_loss": round(x[2], 5), "piyasa_log_loss": round(x[3], 5)} for x in mo_1x2["piyasa"]],
+           "skor_kayıtları": score,
+           "seçim_kayıtları": [{"tür": r["tahmin_türü"], "ana_liste": bool(r.get("ana_liste")), "lig": r["lig"], "aile": r["aile"], "seçenek": r["seçenek"], "p": round(r["olasılık"], 4),
                                 "q": None if r.get("piyasa_olasılığı") is None else round(r["piyasa_olasılığı"], 4), "oran": r.get("piyasa_oranı"), "y": r["y"],
                                 "neden": r.get("olası_neden")} for r in picks],
            "hata_incelemeleri": [{"maç": f'{r["ev"]} – {r["deplasman"]}', "lig": r["lig"], "tahmin": r["seçenek"], "olasılık": round(r["olasılık"], 3),
@@ -480,7 +483,8 @@ def evaluate_all(log_dir: str | None) -> list:
         slim = [{k: v for k, v in r.items() if k != "maçlar"} | {"maçlar": [e for e in r["maçlar"] if e["durum"] == "sonuçlandı"],
                 "bekleyen_maç": sum(e["durum"] != "sonuçlandı" for e in r["maçlar"])} for r in reps]
         for x in slim:
-            x.pop("seçim_kayıtları", None)
+            for k_ in ("seçim_kayıtları", "x12_kayıtları", "x12_piyasa_kayıtları", "skor_kayıtları"):
+                x.pop(k_, None)
         json.dump(slim, open(os.path.join(log_dir, "bulletin", "daily_tests.json"), "w", encoding="utf-8"), ensure_ascii=False, default=str)
         json.dump(systematic_scan(reps), open(os.path.join(log_dir, "bulletin", "error_scan.json"), "w", encoding="utf-8"), ensure_ascii=False, default=str)
     return reps
