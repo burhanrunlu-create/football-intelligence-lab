@@ -86,9 +86,20 @@ def fetch_changes():
 
 def main():
     sys.path.insert(0, HERE)
-    from data import CACHE
-    T = pd.read_csv(os.path.join(CACHE, "weekly_table.csv"), parse_dates=["date"])
-    T = T[T["div"].isin(LEAGUES)]
+    from data import CACHE, load
+    from devdata import development
+    from futbol_lab.schema import normalize
+    T = pd.read_csv(os.path.join(CACHE, "weekly_table.csv"))  # research/weekly_table.py (yalnızca ≤ 2024/25)
+    T = T[T["div"].isin(LEAGUES)].copy()
+    names = pd.concat([normalize(development(load(d)))[["match_id", "home_team", "away_team"]] for d in LEAGUES])
+    T = T.merge(names, on="match_id", how="inner")
+    T["date"] = pd.to_datetime(T["tarih"])
+    T["season"] = T["sezon"]
+    T["result"] = np.where(T.hg > T.ag, "H", np.where(T.hg == T.ag, "D", "A"))
+    T["p_home"], T["p_draw"], T["p_away"] = T.p1, T.px, T.p2
+    inv = 1 / T[["oh", "od", "oa"]]
+    inv = inv.div(inv.sum(axis=1), axis=0)
+    T["q_home"], T["q_draw"], T["q_away"] = inv.oh, inv.od, inv.oa
     changes = fetch_changes()
     unmatched, events = [], []
     for (div, y), rows in changes.items():
@@ -175,6 +186,7 @@ def main():
     lo, hi = res["model_ek_bilgi"]["yüzde95"]
     res["karar"] = ("DOĞRULANDI (geliştirmede): ek bilgi var" if hi < 0 and d.mean() <= -0.0005 else
                     "REDDEDİLDİ: ek bilgi yok ya da kötüleştiriyor" if lo >= 0 else
+                    "PRATİK FAYDA YOK: güven aralığının tamamı ±0,0005 log-loss içinde (eşdeğerlik sınırı)" if -0.0005 < lo and hi < 0.0005 else
                     "BELİRSİZ: güven aralığı 0'ı içeriyor; kötüleşme olmadığı da kanıtlanmadı")
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     json.dump(res, open(OUT, "w"), ensure_ascii=False, indent=1, default=str)

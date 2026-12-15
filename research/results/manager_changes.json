@@ -1,0 +1,73 @@
+{
+ "kaynak": "Wikipedia sezon sayfaları 'Managerial changes' (CC BY-SA 4.0), resmî MediaWiki API",
+ "ligler": [
+  "E0",
+  "SP1",
+  "I1",
+  "D1",
+  "F1",
+  "T1"
+ ],
+ "sezonlar": [
+  "2021/2022",
+  "2022/2023",
+  "2023/2024",
+  "2024/2025"
+ ],
+ "pencere_maç": 5,
+ "sezon_içi_değişiklik": 268,
+ "geçici_hoca_oranı": 0.25,
+ "eşleşmeyen_takım_adları": [
+  "E0 2021/2022 Michael Carrick",
+  "E0 2022/2023 Brighton & Hove Albion",
+  "E0 2022/2023 Wolverhampton Wanderers",
+  "E0 2022/2023 Aaron Danks",
+  "E0 2022/2023 Wolverhampton Wanderers",
+  "E0 2022/2023 Paddy McCarthy",
+  "E0 2022/2023 Bruno Saltor",
+  "E0 2024/2025 Ruud van Nistelrooy",
+  "E0 2024/2025 Ben Dawson",
+  "E0 2024/2025 Wolverhampton Wanderers",
+  "E0 2024/2025 Simon Rusk",
+  "E0 2024/2025 Leighton Baines",
+  "SP1 2022/2023 Voro",
+  "SP1 2023/2024 Miguel Ángel Tena",
+  "SP1 2024/2025 Luis Carrión",
+  "I1 2022/2023 Luca Vigiani",
+  "I1 2022/2023 Salvatore Bocchetti",
+  "I1 2022/2023 Fabrizio Lorieri",
+  "I1 2023/2024 Emiliano Bigica",
+  "I1 2023/2024 Giovanni Martusciello",
+  "D1 2021/2022 Mark van Bommel",
+  "D1 2021/2022 Achim Beierlorzer (interim)",
+  "D1 2022/2023 Heiko Butscher (interim)",
+  "D1 2022/2023 Matthias Kreutzer (interim)",
+  "D1 2023/2024 Marco Grote",
+  "D1 2024/2025 Markus Feldhoff",
+  "D1 2024/2025 Mike Tullberg (interim)",
+  "T1 2021/2022 İstanbul Başakşehir",
+  "T1 2021/2022 Mert Nobre"
+ ],
+ "yeni_hoca_maçı": 1138,
+ "toplam_maç": 8570,
+ "puan_maç_başı": {
+  "gerçekleşen": 1.166,
+  "model_beklentisi": 1.182,
+  "piyasa_beklentisi": 1.201
+ },
+ "model_ek_bilgi": {
+  "katsayı_b_(sezon_dışarıda)": {
+   "2021/2022": -0.04,
+   "2022/2023": -0.02,
+   "2023/2024": -0.04,
+   "2024/2025": -0.02
+  },
+  "log_loss_farkı_tüm_maçlar": 1e-06,
+  "yüzde95": [
+   -9.5e-05,
+   9.4e-05
+  ],
+  "log_loss_farkı_yeni_hoca_maçlarında": 1e-05
+ },
+ "karar": "PRATİK FAYDA YOK: güven aralığının tamamı ±0,0005 log-loss içinde (eşdeğerlik sınırı)"
+}

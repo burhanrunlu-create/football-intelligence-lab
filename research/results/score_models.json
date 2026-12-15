@@ -1,0 +1,243 @@
+{
+ "eğitim_maçı": 27325,
+ "test_maçı": 13920,
+ "parametreler(eğitim)": {
+  "P": null,
+  "DC": -0.038787196708597274,
+  "BP": 0.013699342120966622,
+  "NB": 199.9828660431005,
+  "DI": 0.08828644160893423,
+  "DCs": [
+   -0.038787196708597274,
+   0.9970789268744397
+  ]
+ },
+ "modeller": {
+  "P": {
+   "tam_skor_log_loss": 2.9188,
+   "en_olası_skor_isabeti": 0.1253,
+   "en_olası_skor_ort_olasılık": 0.1251,
+   "ilk3_kapsama": 0.3265,
+   "ilk3_ort_olasılık": 0.3354,
+   "beraberlik(beklenen/gerçek)": [
+    0.2447,
+    0.2618
+   ],
+   "0-0(beklenen/gerçek)": [
+    0.0752,
+    0.0716
+   ],
+   "en_fazla_1_gol(beklenen/gerçek)": [
+    0.2627,
+    0.2448
+   ],
+   "5+_gol(beklenen/gerçek)": [
+    0.143,
+    0.144
+   ],
+   "ev_galibiyeti(beklenen/gerçek)": [
+    0.4382,
+    0.4342
+   ],
+   "skor_hücresi_ECE": 0.00083
+  },
+  "DC": {
+   "tam_skor_log_loss": 2.9182,
+   "en_olası_skor_isabeti": 0.1271,
+   "en_olası_skor_ort_olasılık": 0.1267,
+   "ilk3_kapsama": 0.324,
+   "ilk3_ort_olasılık": 0.3359,
+   "beraberlik(beklenen/gerçek)": [
+    0.2534,
+    0.2618
+   ],
+   "0-0(beklenen/gerçek)": [
+    0.0795,
+    0.0716
+   ],
+   "en_fazla_1_gol(beklenen/gerçek)": [
+    0.2583,
+    0.2448
+   ],
+   "5+_gol(beklenen/gerçek)": [
+    0.143,
+    0.144
+   ],
+   "ev_galibiyeti(beklenen/gerçek)": [
+    0.4339,
+    0.4342
+   ],
+   "skor_hücresi_ECE": 0.00084,
+   "Poisson'a_göre_log_loss_farkı": -0.0006,
+   "%95": [
+    -0.0011,
+    -0.0001
+   ],
+   "karar": "belirsiz / fark yok"
+  },
+  "BP": {
+   "tam_skor_log_loss": 2.9187,
+   "en_olası_skor_isabeti": 0.1251,
+   "en_olası_skor_ort_olasılık": 0.1254,
+   "ilk3_kapsama": 0.3274,
+   "ilk3_ort_olasılık": 0.3361,
+   "beraberlik(beklenen/gerçek)": [
+    0.2461,
+    0.2618
+   ],
+   "0-0(beklenen/gerçek)": [
+    0.0762,
+    0.0716
+   ],
+   "en_fazla_1_gol(beklenen/gerçek)": [
+    0.2642,
+    0.2448
+   ],
+   "5+_gol(beklenen/gerçek)": [
+    0.1439,
+    0.144
+   ],
+   "ev_galibiyeti(beklenen/gerçek)": [
+    0.4378,
+    0.4342
+   ],
+   "skor_hücresi_ECE": 0.00088,
+   "Poisson'a_göre_log_loss_farkı": -0.0001,
+   "%95": [
+    -0.0003,
+    0.0001
+   ],
+   "karar": "belirsiz / fark yok"
+  },
+  "NB": {
+   "tam_skor_log_loss": 2.919,
+   "en_olası_skor_isabeti": 0.125,
+   "en_olası_skor_ort_olasılık": 0.1248,
+   "ilk3_kapsama": 0.3273,
+   "ilk3_ort_olasılık": 0.3348,
+   "beraberlik(beklenen/gerçek)": [
+    0.2446,
+    0.2618
+   ],
+   "0-0(beklenen/gerçek)": [
+    0.0758,
+    0.0716
+   ],
+   "en_fazla_1_gol(beklenen/gerçek)": [
+    0.2637,
+    0.2448
+   ],
+   "5+_gol(beklenen/gerçek)": [
+    0.1436,
+    0.144
+   ],
+   "ev_galibiyeti(beklenen/gerçek)": [
+    0.4381,
+    0.4342
+   ],
+   "skor_hücresi_ECE": 0.00087,
+   "Poisson'a_göre_log_loss_farkı": 0.0002,
+   "%95": [
+    0.0,
+    0.0003
+   ],
+   "karar": "belirsiz / fark yok"
+  },
+  "DI": {
+   "tam_skor_log_loss": 2.918,
+   "en_olası_skor_isabeti": 0.1279,
+   "en_olası_skor_ort_olasılık": 0.1287,
+   "ilk3_kapsama": 0.3251,
+   "ilk3_ort_olasılık": 0.3394,
+   "beraberlik(beklenen/gerçek)": [
+    0.2605,
+    0.2618
+   ],
+   "0-0(beklenen/gerçek)": [
+    0.08,
+    0.0716
+   ],
+   "en_fazla_1_gol(beklenen/gerçek)": [
+    0.2634,
+    0.2448
+   ],
+   "5+_gol(beklenen/gerçek)": [
+    0.1411,
+    0.144
+   ],
+   "ev_galibiyeti(beklenen/gerçek)": [
+    0.4292,
+    0.4342
+   ],
+   "skor_hücresi_ECE": 0.0011,
+   "Poisson'a_göre_log_loss_farkı": -0.0008,
+   "%95": [
+    -0.0014,
+    -0.0002
+   ],
+   "karar": "belirsiz / fark yok"
+  },
+  "DCs": {
+   "tam_skor_log_loss": 2.9183,
+   "en_olası_skor_isabeti": 0.1268,
+   "en_olası_skor_ort_olasılık": 0.127,
+   "ilk3_kapsama": 0.325,
+   "ilk3_ort_olasılık": 0.3368,
+   "beraberlik(beklenen/gerçek)": [
+    0.2539,
+    0.2618
+   ],
+   "0-0(beklenen/gerçek)": [
+    0.0801,
+    0.0716
+   ],
+   "en_fazla_1_gol(beklenen/gerçek)": [
+    0.2597,
+    0.2448
+   ],
+   "5+_gol(beklenen/gerçek)": [
+    0.1418,
+    0.144
+   ],
+   "ev_galibiyeti(beklenen/gerçek)": [
+    0.4335,
+    0.4342
+   ],
+   "skor_hücresi_ECE": 0.00089,
+   "Poisson'a_göre_log_loss_farkı": -0.0005,
+   "%95": [
+    -0.001,
+    0.0
+   ],
+   "karar": "belirsiz / fark yok"
+  }
+ },
+ "lige_göre_DC_eksi_P": {
+  "E0": 0.0,
+  "E1": 0.0008,
+  "E2": 0.0,
+  "E3": 0.0001,
+  "SC1": -0.0009,
+  "SC2": -0.0003,
+  "SC3": -0.0007,
+  "D1": -0.0025,
+  "D2": -0.0014,
+  "I1": -0.0014,
+  "I2": -0.0026,
+  "SP1": 0.0,
+  "SP2": -0.0001,
+  "F1": -0.0015,
+  "F2": 0.0012,
+  "N1": -0.0015,
+  "B1": -0.0016,
+  "P1": 0.0006,
+  "T1": -0.0022,
+  "G1": -0.0005
+ },
+ "ev_avantajı": {
+  "beklenen_ev_golü": 1.49,
+  "gerçek_ev_golü": 1.505,
+  "beklenen_dep_golü": 1.201,
+  "gerçek_dep_golü": 1.226
+ }
+}

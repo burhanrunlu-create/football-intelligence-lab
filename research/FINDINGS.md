@@ -281,3 +281,81 @@ bülten ve günlük kesitlerde `gölge` alanında kaydediliyor; aktif model değ
 çok güçlü biçimde doğrulandı: model piyasadan >5 puan ayrıştığında gerçekleşme piyasaya, hatta biraz altına düşüyor. Model
 mevcut haliyle kapanış öncesi piyasaya hiçbir bilgi eklemiyor; oranlı listede piyasadan iyimser olmak bir "değer" işareti değil,
 modelin hata işaretidir.
+
+## 17. Model performansı araştırması — 15 Aralık 2026 (12–14 Ara kör testinden hipotezler; sınama geliştirme verisinde)
+
+Kural: üç günlük sonuçla hiçbir parametre değiştirilmedi. Kör testten çıkan her gözlem hipotez olarak yazıldı ve
+yalnızca geliştirme verisinde (mühürlü C/F'ye dokunmadan) sınandı.
+
+### 17.1 Kör testin maç düzeyi analizi (`results/blind_test_analysis_2026-12-12_14.json`)
+- **Bağımsız örneklem maçtır, seçenek değil:** 145 maçta model−piyasa RPS +0,0054 [−0,0029; +0,0133]. ~1.500 seçenek aynı
+  maçlardan türediği için bağımsız değil; 145 maçla ±0,01 RPS farkı ayırt edilemez.
+- **Lig bazında:** 4–12 maçlık hücreler; işaretler karışık (PL −0,019, Championship +0,024). Hiçbiri yorumlanabilir büyüklükte değil.
+- **Favoriler:** güçlü favori (piyasa ≥ %60, 33 maç): model 0,643, piyasa 0,682, gerçekleşen 0,727 → H25.
+- **Ev/deplasman:** ev galibiyeti model 0,434, piyasa 0,444, gerçekleşen 0,483 (%95 [0,40; 0,57]) — aralık geniş, sapma kanıtlanmadı.
+- **Model–piyasa ayrışması:** ayrışma büyüdükçe model kötüleşiyor (<4 puan +0,0005, 4–8 puan +0,008, ≥8 puan +0,010 RPS);
+  büyük ayrışmalar neredeyse hep ev/deplasman tarafında, beraberlikte değil. H20 ile aynı yön (model piyasaya bilgi eklemiyor).
+- **Güvenilirlik zaman içinde:** gün bazında model RPS 0,209 / 0,203 / 0,191; piyasa 0,197 / 0,202 / 0,232 (14 Ara 7 maç). Eğilim
+  çıkarmak için çok az gün.
+- **Skor:** en olası skor 13/164 tuttu, beklenen 19,8 (tek yönlü p = 0,058). Maç başı 3,07 gol, maçların %60'ında 3+ gol.
+  Modelin en olası skoru 87 maçta 1-1 — Poisson/DC'nin doğal davranışı (H26).
+
+### 17.2 H25 — favoriler düşük tahmin ediliyor mu? (`results/favourite_study.json`, 10.628 maç, 2021/22–2025/26 geliştirme)
+- Piyasa favori olasılığı dilimlerinde gerçekleşme hem modelin hem piyasanın üstünde: 0,65–0,75 diliminde model 0,679, piyasa
+  0,695, gerçekleşen 0,740; 0,75+ diliminde 0,777 / 0,800 / 0,822. Güçlü favorilerde (piyasa ≥ %60) model −4,8 puan, piyasa −3,3 puan.
+- Piyasadaki sapmanın bir kısmı marjın orantılı silinmesinden (favori–sürpriz yanlılığı bilinen etkisi) olabilir; model sapması daha büyük.
+- **Düzeltme sınandı:** tüm 1X2 olasılıklarına tek üslü keskinleştirme (2021/22–2022/23'te seçildi) → seçilen üs 1,0, yani düzeltme yok;
+  2023/24–2025/26'da fark 0. **Karar: sapma var ama basit keskinleştirme fayda sağlamıyor.** Aday sonraki adım: yalnızca
+  favori olasılığına (beraberlik payını koruyarak) uygulanan düzeltme — ayrı ön kayıtla.
+- Not: 2023/24–2025/26 daha önce açılmış kilitli setlerdir (A, B, D, E); bu sınama bağımsız test sayılmaz.
+
+### 17.3 H26 — skor dağılımı modelleri (`results/score_models.json`)
+Eğitim 2019/20–2022/23 (27.325 maç), değerlendirme 2023/24–2024/25 (13.920 maç, 20 lig; SC0'da sayısal taşma → dışarıda).
+Aynı v5 λ'ları üzerinde altı dağılım karşılaştırıldı; karar kuralı (önceden): %95 üst sınır < 0 **ve** fark ≤ −0,002.
+
+| Model | Tam skor log-loss | En olası skor isabeti | İlk 3 kapsama | Beraberlik (bekl./gerç.) | 0-0 | ≤1 gol | 5+ gol |
+|---|---|---|---|---|---|---|---|
+| Poisson | 2,9188 | 12,5% | 32,7% | 0,245 / 0,262 | 0,075 / 0,072 | 0,263 / 0,245 | 0,143 / 0,144 |
+| Dixon-Coles (ρ −0,039) | 2,9182 | 12,7% | 32,4% | 0,253 / 0,262 | 0,080 / 0,072 | 0,258 / 0,245 | 0,143 / 0,144 |
+| Bivariate Poisson | 2,9187 | 12,5% | 32,7% | 0,246 / 0,262 | 0,076 / 0,072 | 0,264 / 0,245 | 0,144 / 0,144 |
+| Negative Binomial | 2,9190 | 12,5% | 32,7% | 0,245 / 0,262 | 0,076 / 0,072 | 0,264 / 0,245 | 0,144 / 0,144 |
+| Diagonal-inflated | 2,9180 | 12,8% | 32,5% | 0,261 / 0,262 | 0,080 / 0,072 | 0,263 / 0,245 | 0,141 / 0,144 |
+
+- **Hiçbir alternatif karar kuralını geçmedi:** en iyi fark (diagonal) −0,0008 [−0,0014; −0,0002] — anlamlı ama pratik eşiğin altında.
+- **Skor isabeti zaten kalibre:** en olası skorun ortalama olasılığı %12,5, isabeti %12,5. Kör testteki %7,9 bu kalibrasyonla uyumsuz değil
+  (p = 0,058) ve gollü bir haftadan beklenen yönde. **Düşük skor isabeti modelden değil, futbolun doğasından:** en iyi skor tahmini bile
+  maçların ~%87'sinde tutmaz.
+- **Ayrı bölgeler:** beraberlik tüm modellerde 1–2 puan düşük (diagonal hariç); düşük gollü maçlar (≤1 gol) ~2 puan fazla tahmin ediliyor;
+  aşırı gol (5+) kalibre; ev ve deplasman golleri beklentiye çok yakın (1,49/1,51 ve 1,20/1,23) — ev avantajında sistematik sapma yok.
+- Lig bazında DC−P farkı −0,0026 ile +0,0012 arasında; tutarlı bir lig örüntüsü yok. **Aktif skor modeli değişmedi.**
+
+### 17.4 H27 — teknik direktör değişikliği (`results/manager_changes.json`)
+Veri: Wikipedia sezon sayfalarındaki "Managerial changes" tabloları (CC BY-SA 4.0, resmî API, 48 sayfa tek seferde), 6 lig,
+2021/22–2024/25 geliştirme sezonları. Sezon öncesi değişiklikler dışlandı; yeni hocanın ilk 5 maçı "yeni hoca maçı" sayıldı.
+- 1.138 yeni hoca maçında puan/maç: gerçekleşen 1,166, model 1,182, piyasa 1,201 → **"yeni hoca etkisi" modelin ve piyasanın
+  beklediğinin üstünde değil.**
+- Modele etki eklenince log-loss farkı +0,000001 (%95 ±0,0001), sezon dışarıda bırakılarak seçilen katsayı her sezonda ≈ 0.
+  **Karar: pratik fayda yok** (aralığın tamamı eşdeğerlik sınırı ±0,0005 içinde). Modele eklenmedi.
+- Sınır: aynı takımın sezon içindeki ikinci değişikliği tabloda birleşik hücrede olduğundan bir kısmı eşleşmedi (liste raporda);
+  uydurulmadı.
+
+### 17.5 Avrupa kupaları tanısı (`results/euro_diagnostics.json`, yalnızca geliştirme 2018/19–2022/23)
+- Geliştirme sezonlarında ev galibiyeti tahmini dengeli: 0,451 tahmin / 0,449 gerçek (CL 0,453/0,447, EL 0,450/0,452, ECL 0,448/0,450;
+  grup 0,452/0,452, eleme 0,448/0,442).
+- Ev avantajını (H) geliştirmenin ilk yarısında yeniden seçmek ikinci yarıda fayda sağlamadı (+0,0007 [−0,0006; +0,0020]).
+- Eleme rövanşlarında deplasman beklenenden sık kazanıyor (0,298 tahmin / 0,348 gerçek, 181 maç) ve beraberlik daha az — küçük örneklem.
+- **Yorum:** bağımsız testte (2023/24–2025/26) görülen ev galibiyeti açığı geliştirmede yok → model yapısından değil, test döneminden
+  (2024/25'te başlayan "lig aşaması" formatı olabilir) kaynaklanıyor olabilir. Test verisinde yeniden ayar yapılmadı (H28: ileriye dönük
+  gölge kayıtla sınanacak).
+
+### 17.6 Yeni değişkenlerin ek bilgi durumu (madde 6)
+| Değişken | Durum | Kaynak |
+|---|---|---|
+| Son 3/5/10/20 form, rakibe göre düzeltilmiş form, iç saha/dış saha formu | Ek bilgi yok (1X2) | §6 |
+| Gol için mekân ortalaması ve son 5 maç golü | Anlamlı, pratik eşiğin altında | §16 (H22) |
+| Dinlenme süresi, fikstür yoğunluğu | Belirsiz (H16) | §12 |
+| Sezon dönemi, puan durumu/motivasyon | Ek bilgi yok | §6–7 |
+| İlk/ikinci yarı eğilimi, skor durumuna göre davranış | Ek bilgi yok / takım karakteri tahmini kötüleştirdi | §7, §9 |
+| Benzer tarihsel maçlar (k-en yakın) | Temel modelden kötü | §8 |
+| Gol atma/yeme eğilimi (sezon içi lig ortalaması) | Gölge model H21 | §16 |
+| Teknik direktör değişikliği | Pratik fayda yok | §17.4 |

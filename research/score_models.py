@@ -116,7 +116,7 @@ def cell_ll(M, hg, ag):
 
 
 def lambdas() -> pd.DataFrame:
-    cache = os.path.join(HERE, "results", "score_models_lambdas.csv")
+    cache = os.path.join(CACHE, "score_models_lambdas.csv")  # git dışı ara kayıt
     if os.path.exists(cache):
         return pd.read_csv(cache)
     rows = []

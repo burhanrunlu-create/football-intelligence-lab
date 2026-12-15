@@ -260,3 +260,17 @@ Eşleştirme: aynı gün + lig içinde iki takımın birlikte ad benzerliği; be
 ana listedeki piyasadan >5 puan iyimser seçeneklerin sayısını izle (fark bakılmadan); (3) Yunanistan "fazla temkinli" işaretinin sürüp sürmediğine bak
 (henüz hipotez değil); (4) kupon ayaklarında piyasadan iyimser seçenekleri dışlama önerisini kullanıcıya sun (ürün kararı).
 (5) `performance.json` değerlendirmesini kör testin sonuç kaynaklarıyla (Wikipedia/OpenLigaDB, çapraz denetimli) besle; böylece Geçmiş Performans bölümleri football-data gecikmesini beklemez.
+
+## 18. Araştırma turu — 15 Aralık 2026 (kullanıcı maddeleri 1–7)
+| İş | Durum | Not |
+|---|---|---|
+| 14 Ara haftalık araştırmanın kaydı | **tamamlandı** | Oturum kendi içinde onay beklediği için commit etmemişti; değişiklikler oturum kayıtlarından aynı sırayla yeniden uygulandı, sonuç dosyası aynı betiklerle yeniden üretildi (`cdc4596`). Mühürlü setler değişmedi |
+| football-data.co.uk otomatik indirme | **durduruldu** | `FDCO_DOWNLOAD` ≠ `izinli` olduğu sürece hiçbir indirme yok; önbellekteki dosyalar ve doğrulanmış sonuçlar korunuyor. İzin e-postası taslağı ve saklama değerlendirmesi `research/FOOTBALL_DATA_CO_UK.md` |
+| Oranlı tercih, kupon, sanal kasa | **veri nedeniyle beklemede** | Yeni oran yok (co.uk durduruldu, The Odds API anahtarı yok). Kasalar son bakiyelerde bekliyor |
+| The Odds API | **beklemede** | Kullanıcı anahtar almadı; entegrasyon yapılmadı |
+| API-Football | **kapalı** | Sorgu yok |
+| Model performansı araştırması (madde 3) | **tamamlandı** | FINDINGS §17.1–17.2; H25 (favori sapması doğrulandı, keskinleştirme işe yaramadı) |
+| Skor modelleri (madde 4) | **tamamlandı** | Poisson, DC, Bivariate, NB, diagonal, DC+ölçek; hiçbiri karar kuralını geçmedi; aktif model değişmedi (H26) |
+| Avrupa kupaları (madde 5) | **kısmen** | Turnuva/aşama/sezon/güç/rövanş kırılımları geliştirmede; ev açığı geliştirmede yok (H28 ileriye dönük); aktif değil |
+| Yeni değişkenler (madde 6) | **tamamlandı (mevcut veriyle)** | Teknik direktör değişikliği (H27) eklendi; diğerleri önceki bölümlerde sınanmıştı (FINDINGS §17.6). Kadro/sakatlık: veri yok |
+| Mühürlü setler | **değişmedi** | C ve F mühürlü |
