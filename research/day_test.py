@@ -491,7 +491,7 @@ if __name__ == "__main__":
         if not any(os.path.basename(d) == today for d in test_dirs(log)):
             try:
                 print("sabitlendi", freeze(today, datetime.now(timezone.utc).isoformat(), log, os.path.join(log, "daily_tests")))
-            except Exception as e:  # noqa: BLE001 — fikstürde o gün maç yoksa vb.
+            except (Exception, SystemExit) as e:  # noqa: BLE001 — fikstürde o gün maç yoksa vb. (maçsız gün iş akışını durdurmamalı)
                 print("sabitlenemedi:", e)
         for r in evaluate_all(log):
             print(r["gün"], r["sonuçlanan_maç"], "/", r["maç"], r["tahminler"])
