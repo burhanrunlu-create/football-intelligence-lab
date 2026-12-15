@@ -69,14 +69,14 @@
    "2026-12-12 Paris SG–Paris FC",
    "2026-12-12 Angers–Strasbourg",
    "2026-12-12 Le Havre–Le Mans",
-   "2026-12-12 Brest–Troyes",
-   "2026-12-12 Nice–Lens"
+   "2026-12-12 Nice–Lens",
+   "2026-12-12 Brest–Troyes"
   ]
  },
  "günlük_başlangıcı": "2026-12-11T06:56:00+00:00",
  "lig": "Ligue 1",
  "son_çalıştırma": {
-  "run_at": "2026-12-15T15:27:45+00:00",
+  "run_at": "2026-12-15T23:49:50+00:00",
   "data_sha256": "7c80ac800bf22146",
   "status": "tamam",
   "new_predictions": 0,
