@@ -1,6 +1,9 @@
 """Günün bülteni — otomatik üretim, kayıt ve değerlendirme (GitHub Actions'ta çalışır; kullanıcı girdisi yok).
 
-1. football-data.co.uk fixtures.csv'den yaklaşan maçları alır (dosyanın Last-Modified zamanı oran zamanı olarak kaydedilir).
+1. Yaklaşan maçlar iki kaynaktan birleştirilir: football-data.co.uk fixtures.csv (oranları taşır; Last-Modified zamanı oran zamanıdır)
+   ve football-data.org (Cloudflare işçisinin önbelleği; 8 lig, oran yok). Aynı maç iki kaynakta varsa co.uk satırı kullanılır,
+   başlama saati farkı çelişki olarak raporlanır. fixtures.csv alınamazsa veya eskiyse fikstür football-data.org'dan gelir.
+   Sezon dosyasında henüz olmayan son sonuçlar football-data.org'dan eklenir (yalnızca skor ve ilk yarı).
 2. Geçmiş sonuç dosyası olan her lig için futbol_lab.bulletin ile analiz eder; kritik veri hatası olan lig engellenir.
 3. LOG_DIR/bulletin/latest.json (site bunu okur) ve zaman damgalı kopyasını yazar.
 4. Tekil seçenekleri, simülasyon kombinasyonlarını ve skor tahminlerini İLK üretildikleri hâliyle günlüğe ekler (sonradan değişmez).
@@ -30,6 +33,7 @@ from futbol_lab.bulletin import (COUPON_CATEGORIES, build_selections, coupons, l
 from futbol_lab.forward_eval import pair_key  # noqa: E402
 from futbol_lab.schema import normalize  # noqa: E402
 from futbol_lab.sources import football_data as fd  # noqa: E402
+from futbol_lab.sources import football_data_org as fo  # noqa: E402
 
 BASE = "https://www.football-data.co.uk/"
 UA = {"User-Agent": "futbol-lab-bulletin (research, non-commercial)"}
@@ -59,6 +63,61 @@ def history_texts(div: str, now: datetime, cache: str | None) -> list:
             open(path, "w", encoding="utf-8").write(t)
         out.append(t)
     return out
+
+
+FX_HEADER = "Div,Date,Time,HomeTeam,AwayTeam\n"
+
+
+def load_fixtures() -> dict:
+    """İki kaynaklı fikstür girdisi. Bir kaynak alınamazsa diğeriyle devam edilir (hata raporlanır)."""
+    out = {"fx_text": FX_HEADER, "fx_mod": None, "fd": [], "fd_alındı": None, "hatalar": []}
+    try:
+        t, hdr = get(BASE + "fixtures.csv")
+        out["fx_text"], out["fx_mod"] = t.lstrip("\ufeff"), hdr.get("Last-Modified")
+    except Exception as e:  # noqa: BLE001
+        out["hatalar"].append(f"football-data.co.uk fixtures.csv alınamadı: {e}")
+    try:
+        m = fo.get_json("/fd/matches")
+        out["fd"], out["fd_alındı"] = m.get("maçlar", []), m.get("alındı")
+    except Exception as e:  # noqa: BLE001
+        out["hatalar"].append(f"football-data.org (işçi önbelleği) alınamadı: {e}")
+    return out
+
+
+def div_inputs(div: str, hist: list, fx: dict, start: pd.Timestamp, end: pd.Timestamp, season_fd: list | None = None) -> tuple[list, str, dict]:
+    """Bir lig için model girdisi: geçmiş metinleri (+ football-data.org'dan eksik son sonuçlar) ve birleşik fikstür metni."""
+    rep = {}
+    base = fd.convert_auto(hist) if hist else None
+    ref = sorted(set(base.home_team) | set(base.away_team)) if base is not None and len(base) else []
+    sub = fd._filter_div(fx["fx_text"], div)
+    sub_df = fo.read_csv_text(sub)
+    existing = set(zip(sub_df.get("HomeTeam", []), sub_df.get("AwayTeam", [])))
+    rows, r = fo.fixture_rows(div, ref, fx["fd"], start, end, existing)
+    rep["fikstür_football-data.org"] = r
+    # başlama saati çelişkisi (aynı maç iki kaynakta)
+    if len(sub_df) and fx["fd"]:
+        nm = fo.name_map(div, ref, fx["fd"])
+        fdt = {(nm.get(m["ev"]), nm.get(m["deplasman"])): m["başlama"] for m in fx["fd"] if m.get("div") == div and m.get("durum") == "başlamadı"}
+        conf = []
+        for x in sub_df.itertuples():
+            k = (x.HomeTeam, x.AwayTeam)
+            if k in fdt:
+                ut = uk_to_utc(pd.to_datetime(f"{x.Date} {x.Time}", dayfirst=True))
+                if ut and abs((pd.Timestamp(ut) - pd.Timestamp(fdt[k])).total_seconds()) > 15 * 60:
+                    conf.append({"maç": f"{k[0]} - {k[1]}", "fixtures.csv_utc": ut, "football-data.org_utc": fdt[k]})
+        rep["başlama_saati_çelişkisi"] = conf
+    if len(rows):
+        sub = sub.rstrip("\n") + "\n" + fo.to_csv_text(list(sub_df.columns) or fo.CO_UK_COLS, rows).split("\n", 1)[1]
+        if not len(sub_df):
+            sub = fo.to_csv_text(fo.CO_UK_COLS, rows)
+    extra = []
+    if season_fd and base is not None and len(base):
+        last = pd.to_datetime(base.loc[base.home_goals.notna(), "kickoff"], utc=True).max()
+        rec = fo.recent_results(div, ref, season_fd, last)
+        rep["sezon_dosyasında_olmayan_son_sonuç"] = int(len(rec))
+        if len(rec):
+            extra = [rec.to_csv(index=False)]
+    return hist + extra, sub, rep
 
 
 def _keys(df: pd.DataFrame, key: list) -> pd.Series:
@@ -325,10 +384,18 @@ def main():
     nts = pd.Timestamp(now)
     stamp = now.isoformat(timespec="seconds")
     validation = load_validation()
-    fx_text, hdr = get(BASE + "fixtures.csv")
-    fx = pd.read_csv(io.StringIO(fx_text.lstrip("﻿")))
-    fx_mod = hdr.get("Last-Modified")
-    divs = sorted(set(fx["Div"].dropna()))
+    fxs = load_fixtures()
+    fx_text, fx_mod = fxs["fx_text"], fxs["fx_mod"]
+    fx = pd.read_csv(io.StringIO(fx_text))
+    horizon = (nts - pd.Timedelta(hours=3), nts + pd.Timedelta(days=7))
+    fd_divs = {m["div"] for m in fxs["fd"] if m.get("div") in fo.COMP_OF and m.get("durum") == "başlamadı"
+               and horizon[0] <= pd.Timestamp(m["başlama"]) <= horizon[1]}
+    divs = sorted(set(fx["Div"].dropna()) | fd_divs)
+    kaynak_rapor = {}
+    try:
+        fd_tables = fo.get_json("/fd/standings").get("tablolar", {})
+    except Exception:  # noqa: BLE001
+        fd_tables = {}
     if os.environ.get("BULLETIN_DIVS"):
         divs = [d for d in divs if d in os.environ["BULLETIN_DIVS"].split(",")]
     matches, leagues, results = [], {}, []
@@ -343,11 +410,20 @@ def main():
             if not hist:
                 leagues[name] = {"durum": "atlandı", "neden": "Geçmiş sonuç dosyası alınamadı"}
                 continue
-            sub = fd._filter_div(fx_text, div)
+            season_fd = None
+            if div in fo.COMP_OF:
+                try:
+                    season_fd = fo.get_json(f"/fd/season?comp={fo.COMP_OF[div]}").get("maçlar")
+                except Exception:  # noqa: BLE001
+                    season_fd = None
+            hist, sub, kaynak_rapor[name] = div_inputs(div, hist, fxs, horizon[0], horizon[1], season_fd)
             df = fd.convert_auto(hist + [sub])
             c = pipeline.check(df, as_of=nts)
             played = normalize(df)
             results.append(played[played["home_goals"].notna()])
+            if div in fo.COMP_OF and fo.COMP_OF[div] in fd_tables:
+                cur = played[played["home_goals"].notna() & (played["season"] == played["season"].max())]
+                kaynak_rapor[name]["puan_durumu_karşılaştırması"] = fo.standings_check(div, cur, fd_tables[fo.COMP_OF[div]])
             if not c["gate"].allowed:
                 leagues[name] = {"durum": "engellendi", "neden": " | ".join(c["gate"].reasons)}
                 continue
@@ -373,7 +449,7 @@ def main():
         pass
     cps = coupons(sels, history=prev_perf, fixed=todays_coupons(log_dir, now))
     scores = score_picks(matches)
-    data_sha = hashlib.sha256(fx_text.encode()).hexdigest()[:16]
+    data_sha = hashlib.sha256((fx_text + json.dumps(sorted((m.get("id"), m.get("başlama")) for m in fxs["fd"]), default=str)).encode()).hexdigest()[:16]
     extra = None
     try:
         nl, _ = get(BASE + "new_league_fixtures.csv")
@@ -384,6 +460,8 @@ def main():
         pass
     bulletin = {"üretildi": stamp, "kod": os.environ.get("GITHUB_SHA", "yerel")[:12], "veri_özeti": data_sha,
                 "kaynak": {"fikstür_ve_oranlar": "football-data.co.uk/fixtures.csv", "fikstür_dosyası_güncelleme": fx_mod,
+                           "ek_fikstür_ve_sonuç": "football-data.org v4 ücretsiz paket (Cloudflare işçisi önbelleği; oran içermez)",
+                           "football-data.org_alındı": fxs["fd_alındı"], "kaynak_hataları": fxs["hatalar"], "lig_kaynak_raporu": kaynak_rapor,
                            "oran_zamanı": odds_time,
                            "oran_notu": "Oranlar dosyanın güncellendiği andaki piyasa ortalamasıdır (canlı değildir); başlama saatine kadar değişebilir.",
                            "saat_notu": "Başlama saatleri kaynakta Birleşik Krallık saatiyle verilir."},

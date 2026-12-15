@@ -35,6 +35,7 @@ import bulletin_run as br  # noqa: E402
 from futbol_lab.bulletin import RESULT_TYPES, build_selections, league_matches, market_odds_from_fixtures, settle  # noqa: E402
 from futbol_lab.schema import normalize  # noqa: E402
 from futbol_lab.sources import football_data as fd  # noqa: E402
+from futbol_lab.sources import football_data_org as fo  # noqa: E402
 from futbol_lab import results_feed as rf  # noqa: E402
 from futbol_lab.sources import wikipedia_results as wr  # noqa: E402
 from futbol_lab import postmortem as pm  # noqa: E402
@@ -74,20 +75,25 @@ def freeze(day: str, cutoff: str, log_dir: str | None = None, base_dir: str = TE
     cut = pd.Timestamp(cutoff).tz_convert("UTC") if pd.Timestamp(cutoff).tzinfo else pd.Timestamp(cutoff, tz="UTC")
     d0 = pd.Timestamp(day, tz="UTC")
     validation = br.load_validation()
-    fx_text, hdr = br.get(br.BASE + "fixtures.csv")
-    fx_time = pd.Timestamp(hdr.get("Last-Modified")).tz_convert("UTC")
-    fx = pd.read_csv(io.StringIO(fx_text.lstrip("﻿")))
+    fxs = br.load_fixtures()  # football-data.co.uk fixtures.csv (oranlar) + football-data.org (işçi önbelleği)
+    fx_text = fxs["fx_text"]
+    fx_time = pd.Timestamp(fxs["fx_mod"]).tz_convert("UTC") if fxs["fx_mod"] else None
+    fx = pd.read_csv(io.StringIO(fx_text))
     fx["_d"] = pd.to_datetime(fx["Date"], dayfirst=True, errors="coerce")
     fx_day = fx[fx["_d"].dt.strftime("%Y-%m-%d") == day]
-    matches, ids_by_key, cov = [], {}, {}
+    d1 = d0 + pd.Timedelta(days=1)
+    fd_divs = {m["div"] for m in fxs["fd"] if m.get("div") in fo.COMP_OF and m.get("durum") == "başlamadı"
+               and d0 <= pd.Timestamp(m["başlama"]) < d1}
+    matches, ids_by_key, cov, src_rep = [], {}, {}, {}
     leak_rows = 0
-    for div in sorted(set(fx_day["Div"].dropna())):
+    for div in sorted(set(fx_day["Div"].dropna()) | fd_divs):
         name = fd.LEAGUE_NAMES.get(div)
         if not name:
             cov[div] = "kapsam dışı (lig tanımı yok)"
             continue
         hist = br.history_texts(div, datetime.now(timezone.utc), os.path.join(ROOT, "data", "raw"))
-        df = fd.convert_auto(hist + [fd._filter_div(fx_text, div)])
+        hist, sub, src_rep[name] = br.div_inputs(div, hist, fxs, d0, d1)  # sızıntı yok: yalnızca o günün başlamamış maçları eklenir
+        df = fd.convert_auto(hist + [sub])
         dt = pd.to_datetime(df["kickoff"], utc=True, errors="coerce")
         # Sızıntı koruması: test gününe ait ya da sonrası hiçbir sonuç/maç içi istatistik girdi olamaz.
         leak = (dt >= d0) & df["home_goals"].notna()
@@ -104,7 +110,7 @@ def freeze(day: str, cutoff: str, log_dir: str | None = None, base_dir: str = TE
         raise SystemExit(f"{day}: kapsamdaki liglerde değerlendirilebilir maç yok; sabitleme yapılmadı.")
     for m in matches:
         m["başlama_utc"] = br.uk_to_utc(m["başlama"])
-    odds = market_odds_from_fixtures(fx, ids_by_key, fx_time.isoformat())
+    odds = market_odds_from_fixtures(fx, ids_by_key, fx_time.isoformat() if fx_time is not None else None)
     sels, hidden = build_selections(matches, validation, odds, cut.isoformat())
     by_match = {}
     for s in sels:
@@ -146,8 +152,9 @@ def freeze(day: str, cutoff: str, log_dir: str | None = None, base_dir: str = TE
                      "maç_önü_kayıtlar": pre.get(m["match_id"], {})})
     snap = {"gün": day, "kesit_utc": cut.isoformat(), "oluşturuldu_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "kod": os.popen(f"git -C {ROOT} rev-parse --short=12 HEAD").read().strip(),
-            "girdi": {"fixtures_csv_zamanı": fx_time.isoformat(), "fixtures_sha256": hashlib.sha256(fx_text.encode()).hexdigest()[:16],
-                      "geçmiş_sonuçlar": "football-data.co.uk sezon dosyaları; test günü ve sonrasına ait sonuç girdiden silindi",
+            "girdi": {"fixtures_csv_zamanı": fx_time.isoformat() if fx_time is not None else None, "fixtures_sha256": hashlib.sha256(fx_text.encode()).hexdigest()[:16],
+                      "football-data.org_alındı": fxs["fd_alındı"], "kaynak_hataları": fxs["hatalar"], "lig_kaynak_raporu": src_rep,
+                      "geçmiş_sonuçlar": "football-data.co.uk sezon dosyaları + sezon dosyasında henüz olmayan son sonuçlar (football-data.org, yalnızca skor/ilk yarı); test günü ve sonrasına ait sonuç girdiden silindi",
                       "silinen_test_günü_sonucu": leak_rows},
             "kapsam": cov, "doğrulanmayan_türler": hidden["doğrulanmayan_türler"], "maçlar": rows, "kayıtlı_kuponlar": coupons,
             "not": "Tahminler bu dosyada sabittir. 'sonradan üretilmiş kör tahmin'ler maç sırasında/sonrasında, yalnızca maç önü verilerle üretilmiştir; gerçek maç önü kayıtlarla ayrı raporlanır."}

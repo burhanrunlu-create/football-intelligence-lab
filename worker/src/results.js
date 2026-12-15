@@ -20,7 +20,15 @@ export const RESULT_PROVIDERS = {
     etiket: "football-data.org (ücretsiz paket)",
     hazır: (env) => (env.FOOTBALL_DATA_ORG_KEY ? { ok: true } : { ok: false, neden: "API anahtarı tanımlı değil (FOOTBALL_DATA_ORG_KEY)." }),
     async sonuçlar(get, date, env) {
-      const r = await get(`https://api.football-data.org/v4/matches?dateFrom=${date}&dateTo=${date}`, { "X-Auth-Token": env.FOOTBALL_DATA_ORG_KEY });
+      // Önce fdorg.js'in önbelleği (son 90 dk içinde alınmış maç listesi bu günü kapsıyorsa): ek sorgu yapılmaz.
+      const c = env.KV ? JSON.parse((await env.KV.get("fd:matches")) || "null") : null;
+      const fresh = c && Date.now() - Date.parse(c.alındı) < 90 * 60e3 && (c.aralık || "").includes("dateFrom=") &&
+        c.aralık.split("dateFrom=")[1].slice(0, 10) <= date && c.aralık.split("dateTo=")[1].slice(0, 10) >= date;
+      const r = fresh ? { matches: null, _cache: c.maçlar.filter((m) => (m.başlama || "").slice(0, 10) === date) }
+        : await get(`https://api.football-data.org/v4/matches?dateFrom=${date}&dateTo=${date}`, { "X-Auth-Token": env.FOOTBALL_DATA_ORG_KEY });
+      if (r._cache) return r._cache.map((m) => ({ div: m.div === "CL" ? null : m.div, lig: m.lig, başlama: m.başlama, ev: m.ev, deplasman: m.deplasman,
+        ev_tam: m.ev_tam, deplasman_tam: m.deplasman_tam, durum: m.durum, ms: m.durum === "bitti" ? m.ms : null, iy: m.durum === "bitti" ? m.iy : null,
+        süre: m.süre, kaynak_id: String(m.id) }));
       return (r.matches || []).map((m) => ({
         div: FDORG_DIV[m.competition?.code] || null, lig: m.competition?.name, başlama: m.utcDate,
         ev: m.homeTeam?.shortName || m.homeTeam?.name, deplasman: m.awayTeam?.shortName || m.awayTeam?.name,
