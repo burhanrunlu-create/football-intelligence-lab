@@ -1,0 +1,229 @@
+{
+ "model": "M2 (dondurulmuş)",
+ "kapsam": "yalnızca geliştirme sezonları 2018-19, 2019-20, 2020-21, 2021-22, 2022-23",
+ "genel": {
+  "n": 1386,
+  "ev_tahmin": 0.451,
+  "ev_gerçek": 0.449,
+  "beraberlik_tahmin": 0.236,
+  "beraberlik_gerçek": 0.219,
+  "dep_tahmin": 0.313,
+  "dep_gerçek": 0.331
+ },
+ "turnuva": {
+  "cl": {
+   "n": 619,
+   "ev_tahmin": 0.453,
+   "ev_gerçek": 0.447,
+   "beraberlik_tahmin": 0.228,
+   "beraberlik_gerçek": 0.204,
+   "dep_tahmin": 0.318,
+   "dep_gerçek": 0.349
+  },
+  "el": {
+   "n": 485,
+   "ev_tahmin": 0.45,
+   "ev_gerçek": 0.452,
+   "beraberlik_tahmin": 0.236,
+   "beraberlik_gerçek": 0.227,
+   "dep_tahmin": 0.314,
+   "dep_gerçek": 0.322
+  },
+  "conf": {
+   "n": 282,
+   "ev_tahmin": 0.448,
+   "ev_gerçek": 0.45,
+   "beraberlik_tahmin": 0.251,
+   "beraberlik_gerçek": 0.241,
+   "dep_tahmin": 0.3,
+   "dep_gerçek": 0.309
+  }
+ },
+ "aşama": {
+  "grup/lig": {
+   "n": 1008,
+   "ev_tahmin": 0.452,
+   "ev_gerçek": 0.452,
+   "beraberlik_tahmin": 0.234,
+   "beraberlik_gerçek": 0.221,
+   "dep_tahmin": 0.314,
+   "dep_gerçek": 0.326
+  },
+  "eleme": {
+   "n": 378,
+   "ev_tahmin": 0.448,
+   "ev_gerçek": 0.442,
+   "beraberlik_tahmin": 0.241,
+   "beraberlik_gerçek": 0.214,
+   "dep_tahmin": 0.311,
+   "dep_gerçek": 0.344
+  }
+ },
+ "sezon": {
+  "2018-19": {
+   "n": 125,
+   "ev_tahmin": 0.453,
+   "ev_gerçek": 0.456,
+   "beraberlik_tahmin": 0.232,
+   "beraberlik_gerçek": 0.216,
+   "dep_tahmin": 0.315,
+   "dep_gerçek": 0.328
+  },
+  "2019-20": {
+   "n": 119,
+   "ev_tahmin": 0.451,
+   "ev_gerçek": 0.437,
+   "beraberlik_tahmin": 0.23,
+   "beraberlik_gerçek": 0.193,
+   "dep_tahmin": 0.319,
+   "dep_gerçek": 0.37
+  },
+  "2020-21": {
+   "n": 330,
+   "ev_tahmin": 0.454,
+   "ev_gerçek": 0.436,
+   "beraberlik_tahmin": 0.229,
+   "beraberlik_gerçek": 0.191,
+   "dep_tahmin": 0.316,
+   "dep_gerçek": 0.373
+  },
+  "2021-22": {
+   "n": 405,
+   "ev_tahmin": 0.45,
+   "ev_gerçek": 0.447,
+   "beraberlik_tahmin": 0.241,
+   "beraberlik_gerçek": 0.242,
+   "dep_tahmin": 0.31,
+   "dep_gerçek": 0.311
+  },
+  "2022-23": {
+   "n": 407,
+   "ev_tahmin": 0.449,
+   "ev_gerçek": 0.464,
+   "beraberlik_tahmin": 0.239,
+   "beraberlik_gerçek": 0.229,
+   "dep_tahmin": 0.312,
+   "dep_gerçek": 0.307
+  }
+ },
+ "tarafsız_final": {
+  "n": 10,
+  "ev_tahmin": 0.367,
+  "ev_gerçek": 0.2,
+  "beraberlik_tahmin": 0.252,
+  "beraberlik_gerçek": 0.3,
+  "dep_tahmin": 0.381,
+  "dep_gerçek": 0.5
+ },
+ "iki_takımın_ligi_kapsanıyor": {
+  "evet": {
+   "n": 672,
+   "ev_tahmin": 0.448,
+   "ev_gerçek": 0.429,
+   "beraberlik_tahmin": 0.244,
+   "beraberlik_gerçek": 0.234,
+   "dep_tahmin": 0.308,
+   "dep_gerçek": 0.338
+  },
+  "hayır": {
+   "n": 714,
+   "ev_tahmin": 0.454,
+   "ev_gerçek": 0.469,
+   "beraberlik_tahmin": 0.228,
+   "beraberlik_gerçek": 0.206,
+   "dep_tahmin": 0.318,
+   "dep_gerçek": 0.325
+  }
+ },
+ "ev_olasılığı_aralığı": {
+  "0.00-0.20": {
+   "n": 148,
+   "ev_tahmin": 0.153,
+   "ev_gerçek": 0.155,
+   "beraberlik_tahmin": 0.208,
+   "beraberlik_gerçek": 0.223,
+   "dep_tahmin": 0.64,
+   "dep_gerçek": 0.622
+  },
+  "0.20-0.35": {
+   "n": 317,
+   "ev_tahmin": 0.275,
+   "ev_gerçek": 0.278,
+   "beraberlik_tahmin": 0.267,
+   "beraberlik_gerçek": 0.24,
+   "dep_tahmin": 0.458,
+   "dep_gerçek": 0.483
+  },
+  "0.35-0.50": {
+   "n": 361,
+   "ev_tahmin": 0.422,
+   "ev_gerçek": 0.418,
+   "beraberlik_tahmin": 0.274,
+   "beraberlik_gerçek": 0.219,
+   "dep_tahmin": 0.304,
+   "dep_gerçek": 0.363
+  },
+  "0.50-0.65": {
+   "n": 291,
+   "ev_tahmin": 0.567,
+   "ev_gerçek": 0.536,
+   "beraberlik_tahmin": 0.237,
+   "beraberlik_gerçek": 0.271,
+   "dep_tahmin": 0.196,
+   "dep_gerçek": 0.192
+  },
+  "0.65-1.01": {
+   "n": 269,
+   "ev_tahmin": 0.736,
+   "ev_gerçek": 0.762,
+   "beraberlik_tahmin": 0.161,
+   "beraberlik_gerçek": 0.138,
+   "dep_tahmin": 0.103,
+   "dep_gerçek": 0.1
+  }
+ },
+ "eleme_ayak": {
+  "ilk_maç": {
+   "n": 187,
+   "ev_tahmin": 0.437,
+   "ev_gerçek": 0.433,
+   "beraberlik_tahmin": 0.243,
+   "beraberlik_gerçek": 0.235,
+   "dep_tahmin": 0.32,
+   "dep_gerçek": 0.332
+  },
+  "rövanş": {
+   "n": 181,
+   "ev_tahmin": 0.463,
+   "ev_gerçek": 0.464,
+   "beraberlik_tahmin": 0.238,
+   "beraberlik_gerçek": 0.188,
+   "dep_tahmin": 0.298,
+   "dep_gerçek": 0.348
+  }
+ },
+ "ev_avantajı_yeniden_ayar": {
+  "ilk_yarıda_seçilen_H": 40,
+  "ilk_yarı_RPS": {
+   "40": 0.19528,
+   "60": 0.19602,
+   "80": 0.19783,
+   "100": 0.20065,
+   "120": 0.20439
+  },
+  "ikinci_yarı_RPS_farkı(yeni−M2)": 0.00072,
+  "yüzde95": [
+   -0.00063,
+   0.00203
+  ],
+  "ikinci_yarı_ev_tahmin_gerçek": {
+   "n": 812,
+   "ev_tahmin": 0.424,
+   "ev_gerçek": 0.456,
+   "beraberlik_tahmin": 0.243,
+   "beraberlik_gerçek": 0.235,
+   "dep_tahmin": 0.333,
+   "dep_gerçek": 0.309
+  }
+ }
+}

@@ -1,0 +1,218 @@
+{
+ "maç": 164,
+ "günler": [
+  "2026-12-12",
+  "2026-12-13",
+  "2026-12-14"
+ ],
+ "1x2_olasılığı_olan": 145,
+ "piyasa_oranı_olan": 145,
+ "örneklem": {
+  "bağımsız_birim": "maç",
+  "n": 145,
+  "model−piyasa_RPS": 0.0054,
+  "%95(maç önyükleme)": [
+   -0.0029,
+   0.0133
+  ],
+  "not": "Seçenek sayısı (~1500) değil maç sayısı bağımsız örneklemdir; 145 maçla ±0,01 RPS farkı ayırt edilemez."
+ },
+ "lige_göre": {
+  "2. Bundesliga": {
+   "maç": 7,
+   "model−piyasa_RPS": 0.0093
+  },
+  "Bundesliga": {
+   "maç": 8,
+   "model−piyasa_RPS": 0.0211
+  },
+  "Championship": {
+   "maç": 11,
+   "model−piyasa_RPS": 0.0242
+  },
+  "Eredivisie": {
+   "maç": 8,
+   "model−piyasa_RPS": 0.0052
+  },
+  "La Liga": {
+   "maç": 9,
+   "model−piyasa_RPS": 0.0022
+  },
+  "La Liga 2": {
+   "maç": 9,
+   "model−piyasa_RPS": 0.0113
+  },
+  "League One": {
+   "maç": 11,
+   "model−piyasa_RPS": 0.0201
+  },
+  "League Two": {
+   "maç": 12,
+   "model−piyasa_RPS": 0.014
+  },
+  "Ligue 1": {
+   "maç": 8,
+   "model−piyasa_RPS": 0.007
+  },
+  "Ligue 2": {
+   "maç": 4,
+   "model−piyasa_RPS": -0.001
+  },
+  "Premier League": {
+   "maç": 10,
+   "model−piyasa_RPS": -0.0187
+  },
+  "Primeira Liga": {
+   "maç": 8,
+   "model−piyasa_RPS": 0.0107
+  },
+  "Serie A": {
+   "maç": 9,
+   "model−piyasa_RPS": -0.0129
+  },
+  "Serie B": {
+   "maç": 10,
+   "model−piyasa_RPS": -0.0224
+  },
+  "Süper Lig": {
+   "maç": 8,
+   "model−piyasa_RPS": -0.0017
+  },
+  "İskoçya Championship": {
+   "maç": 4,
+   "model−piyasa_RPS": -0.0037
+  },
+  "İskoçya League One": {
+   "maç": 5,
+   "model−piyasa_RPS": 0.0125
+  },
+  "İskoçya Premiership": {
+   "maç": 4,
+   "model−piyasa_RPS": 0.0217
+  }
+ },
+ "favori_kazanma": {
+  "güçlü favori (≥%60)": {
+   "maç": 33,
+   "piyasa": 0.682,
+   "model": 0.643,
+   "gerçekleşen": 0.727
+  },
+  "orta favori (%45–60)": {
+   "maç": 65,
+   "piyasa": 0.517,
+   "model": 0.488,
+   "gerçekleşen": 0.554
+  },
+  "denk (<%45)": {
+   "maç": 47,
+   "piyasa": 0.4,
+   "model": 0.401,
+   "gerçekleşen": 0.234
+  }
+ },
+ "ev_deplasman": {
+  "model(1/X/2)": [
+   0.434,
+   0.255,
+   0.311
+  ],
+  "piyasa(1/X/2)": [
+   0.444,
+   0.243,
+   0.313
+  ],
+  "gerçekleşen(1/X/2)": [
+   0.483,
+   0.248,
+   0.269
+  ],
+  "ev_galibiyeti_%95(maç önyükleme)": [
+   0.4,
+   0.5655
+  ]
+ },
+ "model_piyasa_ayrışması": [
+  {
+   "en_büyük_fark": "<4 puan",
+   "maç": 60,
+   "model−piyasa_RPS": 0.0005,
+   "farkın_olduğu_sonuç(1/X/2 sayısı)": [
+    18,
+    17,
+    25
+   ],
+   "modelin_daha_iyimser_olduğu": 33
+  },
+  {
+   "en_büyük_fark": "4–8 puan",
+   "maç": 54,
+   "model−piyasa_RPS": 0.008,
+   "farkın_olduğu_sonuç(1/X/2 sayısı)": [
+    33,
+    2,
+    19
+   ],
+   "modelin_daha_iyimser_olduğu": 17
+  },
+  {
+   "en_büyük_fark": "≥8 puan",
+   "maç": 31,
+   "model−piyasa_RPS": 0.0104,
+   "farkın_olduğu_sonuç(1/X/2 sayısı)": [
+    17,
+    0,
+    14
+   ],
+   "modelin_daha_iyimser_olduğu": 6
+  }
+ ],
+ "skor": {
+  "maç": 164,
+  "en_olası_skor_tuttu": 13,
+  "beklenen": 19.8,
+  "tek_yönlü_p(bu kadar az ya da daha az)": 0.058,
+  "maç_başı_gol": 3.07,
+  "3+_gol_oranı": 0.598,
+  "en_olası_skor_dağılımı": {
+   "0-0": 1,
+   "0-1": 12,
+   "0-2": 1,
+   "0-3": 2,
+   "1-0": 32,
+   "1-1": 87,
+   "1-2": 5,
+   "2-0": 11,
+   "2-1": 11,
+   "3-0": 1,
+   "3-1": 1
+  },
+  "gerçek_skor_dağılımı(ilk 8)": {
+   "1-1": 15,
+   "2-1": 15,
+   "2-2": 13,
+   "1-0": 13,
+   "0-1": 11,
+   "2-0": 11,
+   "0-0": 10,
+   "1-2": 10
+  }
+ },
+ "güne_göre": {
+  "2026-12-12": {
+   "maç": 91,
+   "model_RPS": 0.2085,
+   "piyasa_RPS": 0.197
+  },
+  "2026-12-13": {
+   "maç": 47,
+   "model_RPS": 0.2028,
+   "piyasa_RPS": 0.2024
+  },
+  "2026-12-14": {
+   "maç": 7,
+   "model_RPS": 0.1912,
+   "piyasa_RPS": 0.2315
+  }
+ }
+}
