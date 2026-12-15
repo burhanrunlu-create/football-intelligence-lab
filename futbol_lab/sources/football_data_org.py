@@ -122,6 +122,16 @@ def read_csv_text(t: str) -> pd.DataFrame:
     return pd.read_csv(io.StringIO(t.lstrip("﻿")))
 
 
+# Kaynakla doğrulanmış puan düzeltmeleri (ceza). Yalnızca iki bağımsız kaynakla teyit edilenler girilir;
+# varsayım ya da tek kaynak yeterli değildir. Anahtar: (div, sezon başlangıç yılı, takım adı football-data.co.uk yazımıyla).
+PUAN_DÜZELTMELERİ = {
+    ("E1", 2026, "Southampton"): {"puan": -4, "neden": "EFL kuralları ihlali (izinsiz antrenman çekimi)",
+                                  "kaynaklar": ["football-data.org puan durumu (G-B-M ve goller co.uk ile aynı, puan 4 eksik)",
+                                                "Wikipedia: 2026–27 EFL Championship, puan silme notu (BBC Sport kaynaklı)"],
+                                  "doğrulandı": "2026-12-15"},
+}
+
+
 def standings_check(div: str, played: pd.DataFrame, standings: dict) -> dict:
     """football-data.co.uk sonuçlarından hesaplanan puan tablosu ile football-data.org puan durumunu karşılaştırır.
 
@@ -141,7 +151,7 @@ def standings_check(div: str, played: pd.DataFrame, standings: dict) -> dict:
         for t, s in ((x.home_team, 3 if h > a else 1 if h == a else 0), (x.away_team, 3 if a > h else 1 if h == a else 0)):
             pts[t] = pts.get(t, 0) + s
             gp[t] = gp.get(t, 0) + 1
-    same, diff, newer = 0, [], 0
+    same, diff, newer, adjusted = 0, [], 0, []
     for r in rows:
         t = nm.get(r["takım"])
         if t is None or t not in gp:
@@ -151,7 +161,12 @@ def standings_check(div: str, played: pd.DataFrame, standings: dict) -> dict:
             continue
         if pts[t] == r["p"]:
             same += 1
+            continue
+        adj = PUAN_DÜZELTMELERİ.get((div, int(standings.get("sezon") or 0), t))
+        if adj and pts[t] + adj["puan"] == r["p"]:
+            adjusted.append({"takım": t, "sonuçlardan_puan": pts[t], "düzeltme": adj["puan"], "football-data.org_puan": r["p"], "neden": adj["neden"], "kaynaklar": adj["kaynaklar"]})
         else:
-            diff.append({"takım": t, "co.uk_puan": pts[t], "football-data.org_puan": r["p"], "maç": r["o"]})
+            diff.append({"takım": t, "co.uk_puan": pts[t], "football-data.org_puan": r["p"], "maç": r["o"],
+                         "not": "Doğrulanmış bir düzeltme kaydı yok; olası puan silme varsayılmaz, çelişki olarak kalır."})
     return {"durum": "çelişki var" if diff else "tutarlı", "aynı_maç_sayısında_eşleşen": same, "çelişkiler": diff,
-            "maç_sayısı_farklı(biri_daha_güncel)": newer}
+            "doğrulanmış_puan_düzeltmeleri": adjusted, "maç_sayısı_farklı(biri_daha_güncel)": newer}

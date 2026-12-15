@@ -32,3 +32,13 @@ def test_standings_check_flags_conflict_only_with_equal_games():
     r = fo.standings_check("E0", played, st)
     assert r["durum"] == "çelişki var" and r["çelişkiler"][0]["takım"] == "Chelsea"
     assert r["aynı_maç_sayısında_eşleşen"] == 1 and r["maç_sayısı_farklı(biri_daha_güncel)"] == 1
+
+
+def test_standings_check_verified_deduction_not_conflict():
+    played = pd.DataFrame({"home_team": ["Southampton"], "away_team": ["Stoke"], "home_goals": [2], "away_goals": [0]})
+    st = {"sezon": 2026, "tablolar": [{"sıra": [{"takım": "Southampton", "o": 1, "p": -1}, {"takım": "Stoke", "o": 1, "p": 0}]}]}
+    r = fo.standings_check("E1", played, st)
+    assert r["durum"] == "tutarlı" and r["doğrulanmış_puan_düzeltmeleri"][0]["düzeltme"] == -4
+    # Kayıt olmayan sezonda aynı fark çelişki olarak kalır (varsayım yapılmaz)
+    st["sezon"] = 2025
+    assert fo.standings_check("E1", played, st)["durum"] == "çelişki var"

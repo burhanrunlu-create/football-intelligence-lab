@@ -66,10 +66,13 @@ export async function fdTick(env, nowDate = new Date(), fetchImpl = fetch) {
   const now = nowDate.getTime();
   const plan = await kvGet(env, "fd:plan", {});
   if (plan.bekle && now < plan.bekle) return { durum: "429 sonrası bekleme" };
+  const due = duePlan(plan, now);
+  // KV ücretsiz pakette günde 1000 yazma: yapılacak iş yoksa hiçbir şey yazılmaz.
+  if (!due.length) return { durum: "iş yok" };
   const usageKey = "fd:usage:" + iso(nowDate);
   const usage = await kvGet(env, usageKey, { istek: 0, hata: 0 });
   const done = [];
-  for (const job of duePlan(plan, now).slice(0, FD_MAX_PER_TICK)) {
+  for (const job of due.slice(0, FD_MAX_PER_TICK)) {
     let url;
     if (job.tür === "maçlar") {
       const from = iso(new Date(now - 3 * 86400e3)), to = iso(new Date(now + 6 * 86400e3)); // en fazla 10 gün

@@ -45,3 +45,12 @@ test("normMatch durumları", () => {
   assert.equal(normMatch({ status: "TIMED", score: {} }).durum, "başlamadı");
   assert.equal(normMatch({ status: "POSTPONED", score: {} }).durum, "ertelendi");
 });
+
+test("fdTick: vadesi gelmiş iş yoksa KV'ye hiç yazmaz (günlük 1000 yazma sınırı)", async () => {
+  const env = { KV: kv(), FOOTBALL_DATA_ORG_KEY: "x" }; const t0 = Date.parse("2026-12-15T07:00:00Z");
+  const ok = async (url) => resp(200, url.includes("standings") ? { standings: [] } : { matches: [] });
+  for (let i = 0; i < 4; i++) await fdTick(env, new Date(t0 + i * 60e3), ok); // bütün işler bitsin
+  let puts = 0; const put = env.KV.put; env.KV.put = async (k, v, o) => { puts++; return put(k, v, o); };
+  const r = await fdTick(env, new Date(t0 + 10 * 60e3), ok);
+  assert.equal(r.durum, "iş yok"); assert.equal(puts, 0);
+});

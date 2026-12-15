@@ -120,8 +120,11 @@ async function refreshStatic(env) {
 export async function tick(env, now = new Date()) {
   const sel = select(env);
   if (sel.durum !== "etkin") {
-    // Duraklatılmış / hazır olmayan kaynak: dış sorgu YOK; yalnızca durum yazılır.
-    await kvPut(env, "live", { matches: [], durum: sel.durum, neden: sel.neden, güncellendi: now.toISOString() });
+    // Duraklatılmış / hazır olmayan kaynak: dış sorgu YOK; yalnızca durum yazılır. KV ücretsiz pakette günde 1000 yazma sınırı
+    // olduğundan durum değişmedikçe en fazla saatte bir yazılır ("güncellendi" = durumun son doğrulandığı an).
+    const prev = await kvGet(env, "live");
+    if (!prev || prev.durum !== sel.durum || prev.neden !== sel.neden || now - Date.parse(prev.güncellendi || 0) >= 60 * 60e3)
+      await kvPut(env, "live", { matches: [], durum: sel.durum, neden: sel.neden, güncellendi: now.toISOString() });
     return { t: now.toISOString(), adımlar: [sel.durum] };
   }
   const prov = sel.sağlayıcı;
