@@ -49,6 +49,11 @@ jobs:
             (cd log && git checkout --orphan prospective-log && git rm -rf -q . && \
               printf '# İleriye dönük tahmin günlüğü\n\nBu dal otomatik yazılır. Her tahmin maçtan önce `predicted_at` anında kaydedilmiştir ve sonradan değiştirilmez.\n' > README.md)
           fi
+      - name: football-data.co.uk haftalık indirme (en fazla 2/hafta; depo değişkeni FDCO_DOWNLOAD=izinli değilse kapalı)
+        env:
+          CACHE_DIR: data/raw
+          FDCO_DOWNLOAD: ${{ vars.FDCO_DOWNLOAD }}
+        run: python research/fdco_fetch.py
       - name: Tahminleri kaydet ve puanla
         env:
           LOG_DIR: log

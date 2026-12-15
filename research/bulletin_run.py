@@ -86,11 +86,20 @@ FX_HEADER = "Div,Date,Time,HomeTeam,AwayTeam\n"
 def load_fixtures() -> dict:
     """İki kaynaklı fikstür girdisi. Bir kaynak alınamazsa diğeriyle devam edilir (hata raporlanır)."""
     out = {"fx_text": FX_HEADER, "fx_mod": None, "fd": [], "fd_alındı": None, "hatalar": []}
+    cache = os.environ.get("CACHE_DIR", os.path.join(ROOT, "data", "raw"))
+    cpath = os.path.join(cache, "fixtures.csv")
     try:
-        t, hdr = get(BASE + "fixtures.csv")
-        out["fx_text"], out["fx_mod"] = t.lstrip("\ufeff"), hdr.get("Last-Modified")
-    except Exception as e:  # noqa: BLE001
-        out["hatalar"].append(f"football-data.co.uk fixtures.csv alınamadı: {e}")
+        if FDCO_ALLOWED or not os.path.exists(cpath):
+            raise FileNotFoundError
+        # Haftada en fazla iki kez indirilen önbellek kopyası (research/fdco_fetch.py); tarihi Last-Modified ile bildirilir.
+        meta = json.load(open(os.path.join(cache, "fixtures.meta.json"))) if os.path.exists(os.path.join(cache, "fixtures.meta.json")) else {}
+        out["fx_text"], out["fx_mod"] = open(cpath, encoding="utf-8").read().lstrip("\ufeff"), meta.get("Last-Modified")
+    except FileNotFoundError:
+        try:
+            t, hdr = get(BASE + "fixtures.csv")
+            out["fx_text"], out["fx_mod"] = t.lstrip("\ufeff"), hdr.get("Last-Modified")
+        except Exception as e:  # noqa: BLE001
+            out["hatalar"].append(f"football-data.co.uk fixtures.csv alınamadı: {e}")
     try:
         m = fo.get_json("/fd/matches")
         out["fd"], out["fd_alındı"] = m.get("maçlar", []), m.get("alındı")

@@ -179,10 +179,11 @@ def run(log_dir: str, now: datetime | None = None, texts: list | None = None, ca
 def run_all(log_dir: str, divs=None, cache_dir: str | None = None, now: datetime | None = None) -> dict:
     """Bir lig hata verirse diğerleri yine çalışır; hata özete yazılır."""
     now = now or datetime.now(timezone.utc)
+    cp = os.path.join(cache_dir, "fixtures.csv") if cache_dir else None
     try:
         fixtures = _get(BASE + "fixtures.csv")
-    except RuntimeError:  # indirme izni yok: yeni maç önü kayıt üretilmez, mevcut kayıtlar değerlendirilmeye devam eder
-        fixtures = "Div,Date,Time,HomeTeam,AwayTeam\n"
+    except RuntimeError:  # indirme izni yok: haftalık önbellek kopyası varsa o, yoksa yeni maç önü kayıt üretilmez
+        fixtures = open(cp, encoding="utf-8").read() if cp and os.path.exists(cp) else "Div,Date,Time,HomeTeam,AwayTeam\n"
     out, collect = {}, {}
     for div in divs or DEFAULT_DIVS:
         try:
