@@ -78,6 +78,9 @@ def _pts(h: pd.DataFrame) -> int:
     return int((3 * (h["attığı"] > h["yediği"]) + (h["attığı"] == h["yediği"])).sum())
 
 
+SHADOW_H21_W, SHADOW_H21_K = 0.5, 100.0  # gölge aday H21 (aktif model değil)
+
+
 def league_matches(df_raw: pd.DataFrame, now: pd.Timestamp, validation: dict, horizon_days: int = 3) -> list:
     """Bir ligin yaklaşan maçları için analiz kayıtları."""
     df = normalize(df_raw)
@@ -115,6 +118,10 @@ def league_matches(df_raw: pd.DataFrame, now: pd.Timestamp, validation: dict, ho
     L_prev = float((prev_done["home_goals"] + prev_done["away_goals"]).mean())
     W_GOAL = float(validation.get("v5g_w", 0.5))
     rho = float(validation.get("skor_modelleri", {}).get("ρ(lig-sezon ortalaması)", 0.0))
+    # GÖLGE (H21, aktif değil): büzme hedefi = sezon içi lig ortalaması ile önceki sezonun n/(n+k) karışımı.
+    # Geliştirmede (21 lig, 2022/23–2024/25) seçildi: w=0.5, k=100 (research/results/weekly_2026_12_14.json);
+    # ileriye dönük ön kayıt: research/preregistration_H21_shadow.md. Seçenekleri, listeyi ve kuponları ETKİLEMEZ.
+    season_goals = (played["home_goals"] + played["away_goals"]).groupby(played["season"]).agg(["size", "mean"])
     out = []
     for i, mid in enumerate(ids):
         r = up[up["match_id"] == mid].iloc[0]
@@ -130,6 +137,12 @@ def league_matches(df_raw: pd.DataFrame, now: pd.Timestamp, validation: dict, ho
         j = joint(lh, la, f_first)
         kg = (W_GOAL * (lh + la) + (1 - W_GOAL) * L_prev) / (lh + la)
         jg = joint(lh * kg, la * kg, f_first)
+        n_cur = int(season_goals.at[r["season"], "size"]) if r["season"] in season_goals.index else 0
+        L_mix = ((n_cur * float(season_goals.at[r["season"], "mean"]) if n_cur else 0.0) + SHADOW_H21_K * L_prev) / (n_cur + SHADOW_H21_K)
+        lam_sh = SHADOW_H21_W * (lh + la) + (1 - SHADOW_H21_W) * L_mix
+        p_sh = float(1 - np.exp(-lam_sh) * (1 + lam_sh + lam_sh ** 2 / 2))
+        shadow = {"H21": {"tanım": "v5g, hedef = sezon içi lig ortalaması (k=100) — gölge, aktif değil", "kalibre_toplam_λ": round(lam_sh, 3),
+                          "hedef_lig_golü": round(L_mix, 3), "sezon_maçı": n_cur, "2,5 Üst": round(p_sh, 4), "2,5 Alt": round(1 - p_sh, 4)}}
         ph, pdw, pa = (float(x) for x in pinc[i])
         P = {"MS 1": ph, "MS X": pdw, "MS 2": pa, "ÇŞ 1X": ph + pdw, "ÇŞ 12": ph + pa, "ÇŞ X2": pdw + pa,
              "KG Var": jg["karşılıklı_gol"], "KG Yok": 1 - jg["karşılıklı_gol"]}
@@ -193,7 +206,7 @@ def league_matches(df_raw: pd.DataFrame, now: pd.Timestamp, validation: dict, ho
         out.append({"match_id": mid, "lig": league, "lig_sürümü": inc, "lig_sürüm_durumu": incumbent_status(league), "sezon": r["season"],
                     "başlama": str(r["kickoff"])[:16], "ev": r["home_team"], "deplasman": r["away_team"],
                     "veri_yeterliliği": suff, "sezon_maçı(ev,dep)": list(season_n), "_suff_score": suff_score,
-                    "olasılıklar": {k: float(v) for k, v in P.items()}, "duyarlılık": sens, "ayrılık": dis, "istatistikler": stats,
+                    "olasılıklar": {k: float(v) for k, v in P.items()}, "gölge": shadow, "duyarlılık": sens, "ayrılık": dis, "istatistikler": stats,
                     "skor": {"model": "Dixon-Coles" if use_dc else "Poisson",
                              "maç_sonu_ilk3": [{"skor": f"{a}-{b}", "olasılık": round(float(sc[a, b]), 3)} for a, b in top],
                              "ilk_yarı_ilk3": [{"skor": f"{a}-{b}", "olasılık": round(float(h1s[a, b]), 3)} for a, b in top1],

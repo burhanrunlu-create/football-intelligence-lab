@@ -149,7 +149,7 @@ def freeze(day: str, cutoff: str, log_dir: str | None = None, base_dir: str = TE
                      "kesitteki_durum": status,
                      "tahmin_türü": "maç önü kayıt (kesit)" if status == "başlamadı" else "sonradan üretilmiş kör tahmin",
                      "veri_yeterliliği": m["veri_yeterliliği"], "model_1x2": m.get("lig_sürümü"),
-                     "seçenekler": by_match.get(m["match_id"], []), "skor": m.get("skor"),
+                     "seçenekler": by_match.get(m["match_id"], []), "skor": m.get("skor"), "gölge": m.get("gölge"),
                      "maç_önü_kayıtlar": pre.get(m["match_id"], {})})
     snap = {"gün": day, "kesit_utc": cut.isoformat(), "oluşturuldu_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "kod": os.popen(f"git -C {ROOT} rev-parse --short=12 HEAD").read().strip(),

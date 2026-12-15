@@ -1,6 +1,6 @@
 # Proje durumu
 
-Son güncelleme: 2026-12-12 (aşama 4: hazır bülten deneyimi) · Dal: `claude/zealous-cori-5okand` → testler + tarayıcı testi geçince `main` → GitHub Pages.
+Son güncelleme: 2026-12-14 (haftalık hata araştırması: H20–H22) · Dal: `claude/zealous-cori-5okand` → testler + tarayıcı testi geçince `main` → GitHub Pages.
 Bu dosya her aşama sonunda güncellenir; oturum kesilirse iş buradan sürdürülür.
 
 Sınıflar: ✅ tamamlandı · 🟡 kısmen · ⬜ geliştirilmedi · ⏳ veri nedeniyle beklemede
@@ -244,3 +244,19 @@ Eşleştirme: aynı gün + lig içinde iki takımın birlikte ad benzerliği; be
 | Canlı veri alternatifleri | **izinli ücretsiz kaynak yok** | ESPN, LiveScore, OddsPortal koşulları otomatik erişimi yasaklıyor; Sportmonks ücretsiz paket yalnızca Danimarka + İskoçya |
 | Avrupa kupaları ligler arası model | **tarihsel testte doğrulandı, aktif değil** | H23 doğrulandı, H24 belirsiz; ev sahibi kalibrasyonu zayıf (FINDINGS §15). Sonraki adım: ŞL 19 Ocak maçları için gölge kayıt |
 | Canlı model yeniden oynatma | **önceden tamamlandı** | `results/live_replay.json`: son 5/10/15 dk xG, baskı, şut kalitesi ve değişiklikler temel modele ölçülebilir katkı yapmadı; yeni canlı kaynak olmadan ek test yapılmadı |
+
+## 17. Haftalık hata araştırması (14 Aralık 2026; 15 Aralık'ta oturum kayıtlarından yeniden kuruldu)
+| Bileşen | Durum | Not |
+|---|---|---|
+| Kör test özeti (12–13 Ara, 120 maç) | **tamamlandı** | Öne çıkan tahminler %70,7 isabet (ort. olasılık ≈ %70), Brier 0,183; oranlı liste %39,7 (beklenen %39,4, n=579); 1X2 RPS model 0,2139 / piyasa 0,2037; sonuçlanan 4 kuponun 4'ü tutmadı. FINDINGS §14 |
+| Hata incelemesi | **kısmen** | Şut/kart/kapanış oranı yayımlanmadı (football-data dosyaları 7–9 Ara) → çoğu hata "açıklanamadı"; uydurulmadı. Örüntü: piyasadan iyimser tercihler ve piyasadan "alt" görülen gollü maçlar |
+| H20 (piyasadan iyimser) | **geliştirmede destekleniyor** | Model ağırlığı 0 seçiliyor: model piyasaya bilgi eklemiyor. Z5 → ileriye dönük denetim (300 seçenek / 28.02.2027) |
+| H21 (sezon içi gol hedefi) | **gölge model** | −0,00113 log-loss, tutarlı; mühürlü set açılmadı; `gölge.H21` bülten + kesitte kaydediliyor; ön kayıt `research/preregistration_H21_shadow.md` (1.500 maç / 31.05.2027) |
+| H22 (mekân, son 5 gol) | **aktif değil** | Anlamlı ama pratik eşik altında |
+| Site: Geçmiş Performans (14.12 kontrol) | **eksik** | "Günlük kör testler" ve sistematik tarama doğru görünüyor (12 Ara 472/677, 13 Ara 255/351). Ancak oranlı liste, tekli tahminler, kupon ve skor bölümleri 0 sonuç gösteriyor ("bekleyen 949"): `performance.json` sonuçları yalnızca football-data.co.uk sezon dosyalarından alıyor (son güncelleme 7–9 Ara), kör testin kullandığı Wikipedia/OpenLigaDB sonuçlarını kullanmıyor |
+| Mühürlü setler | **değişmedi** | C ve F mühürlü; aktif model değişmedi |
+
+**Sonraki hafta için:** (1) football-data dosyaları güncellenince 12–14 Ara hatalarını şut/kart/kapanış oranıyla yeniden incele; (2) H20 denetimi için
+ana listedeki piyasadan >5 puan iyimser seçeneklerin sayısını izle (fark bakılmadan); (3) Yunanistan "fazla temkinli" işaretinin sürüp sürmediğine bak
+(henüz hipotez değil); (4) kupon ayaklarında piyasadan iyimser seçenekleri dışlama önerisini kullanıcıya sun (ürün kararı).
+(5) `performance.json` değerlendirmesini kör testin sonuç kaynaklarıyla (Wikipedia/OpenLigaDB, çapraz denetimli) besle; böylece Geçmiş Performans bölümleri football-data gecikmesini beklemez.

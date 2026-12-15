@@ -1,0 +1,558 @@
+{
+ "H20a_piyasadan_iyimser": {
+  "1X2": {
+   "seçenek": 9314,
+   "model_ort": 0.4275,
+   "piyasa_ort": 0.3441,
+   "gerçekleşme": 0.3369,
+   "model_iyimserliği(p−y)": {
+    "fark": 0.0906,
+    "%90": [
+     0.08382,
+     0.09722
+    ],
+    "p": 0.0002,
+    "n": 9314
+   },
+   "piyasa_sapması(q−y)": 0.0072,
+   "modelin_haklı_çıktığı_pay": -0.087,
+   "sezon(p−y)": {
+    "2022/2023": 0.0786,
+    "2023/2024": 0.0947,
+    "2024/2025": 0.0985
+   },
+   "lig_grubu(p−y)": {
+    "beş büyük lig": 0.0955,
+    "diğer (T1, SC0, B1, N1, P1, G1)": 0.0919,
+    "ikinci/alt ligler": 0.0882
+   }
+  },
+  "2,5 alt/üst": {
+   "seçenek": 6899,
+   "model_ort": 0.5257,
+   "piyasa_ort": 0.4462,
+   "gerçekleşme": 0.426,
+   "model_iyimserliği(p−y)": {
+    "fark": 0.0997,
+    "%90": [
+     0.09138,
+     0.10819
+    ],
+    "p": 0.0002,
+    "n": 6899
+   },
+   "piyasa_sapması(q−y)": 0.0202,
+   "modelin_haklı_çıktığı_pay": -0.253,
+   "sezon(p−y)": {
+    "2022/2023": 0.0895,
+    "2023/2024": 0.1027,
+    "2024/2025": 0.1044
+   },
+   "lig_grubu(p−y)": {
+    "beş büyük lig": 0.0943,
+    "diğer (T1, SC0, B1, N1, P1, G1)": 0.1044,
+    "ikinci/alt ligler": 0.1002
+   }
+  }
+ },
+ "H20b_model_piyasa_karışımı": {
+  "seçilen_model_ağırlığı_1X2": {
+   "2022/2023": 0.0,
+   "2023/2024": 0.0,
+   "2024/2025": 0.0
+  },
+  "seçilen_model_ağırlığı_alt/üst": {
+   "2022/2023": 0.0,
+   "2023/2024": 0.0,
+   "2024/2025": 0.0
+  },
+  "1X2_RPS": {
+   "model": 0.207,
+   "piyasa": 0.20234,
+   "karışım": 0.20234
+  },
+  "1X2_logloss": {
+   "model": 1.01022,
+   "piyasa": 0.9953,
+   "karışım": 0.9953
+  },
+  "alt/üst_logloss": {
+   "model": 0.68378,
+   "piyasa": 0.67515,
+   "karışım": 0.67515
+  },
+  "karışım − model (1X2 RPS)": {
+   "fark": -0.00466,
+   "%90": [
+    -0.0052,
+    -0.00413
+   ],
+   "p": 0.0002,
+   "n": 21623,
+   "sezon": {
+    "2022/2023": -0.00383,
+    "2023/2024": -0.00474,
+    "2024/2025": -0.00543
+   },
+   "lig_grubu": {
+    "beş büyük lig": -0.00435,
+    "diğer (T1, SC0, B1, N1, P1, G1)": -0.00467,
+    "ikinci/alt ligler": -0.00481
+   },
+   "iyileşen_lig": "21/21"
+  },
+  "karışım − model (alt/üst log-loss)": {
+   "fark": -0.00863,
+   "%90": [
+    -0.00969,
+    -0.0076
+   ],
+   "p": 0.0002,
+   "n": 21623,
+   "sezon": {
+    "2022/2023": -0.00646,
+    "2023/2024": -0.01061,
+    "2024/2025": -0.00883
+   },
+   "lig_grubu": {
+    "beş büyük lig": -0.00822,
+    "diğer (T1, SC0, B1, N1, P1, G1)": -0.01115,
+    "ikinci/alt ligler": -0.00765
+   },
+   "iyileşen_lig": "20/21"
+  },
+  "karışım − piyasa (1X2 RPS)": {
+   "fark": -0.0,
+   "%90": [
+    -0.0,
+    -0.0
+   ],
+   "p": 0.0282,
+   "n": 21623,
+   "sezon": {
+    "2022/2023": -0.0,
+    "2023/2024": -0.0,
+    "2024/2025": -0.0
+   },
+   "lig_grubu": {
+    "beş büyük lig": -0.0,
+    "diğer (T1, SC0, B1, N1, P1, G1)": -0.0,
+    "ikinci/alt ligler": -0.0
+   },
+   "iyileşen_lig": "16/21"
+  },
+  "karışım − piyasa (alt/üst log-loss)": {
+   "fark": -0.0,
+   "%90": [
+    -0.0,
+    -0.0
+   ],
+   "p": 0.0075,
+   "n": 21623,
+   "sezon": {
+    "2022/2023": -0.0,
+    "2023/2024": -0.0,
+    "2024/2025": -0.0
+   },
+   "lig_grubu": {
+    "beş büyük lig": -0.0,
+    "diğer (T1, SC0, B1, N1, P1, G1)": 0.0,
+    "ikinci/alt ligler": -0.0
+   },
+   "iyileşen_lig": "16/21"
+  }
+ },
+ "H21_sezon_içi_hedef": {
+  "seçilen(w,k)": {
+   "2022/2023": [
+    0.5,
+    300
+   ],
+   "2023/2024": [
+    0.4,
+    100
+   ],
+   "2024/2025": [
+    0.5,
+    100
+   ]
+  },
+  "aday − v5g (alt/üst log-loss)": {
+   "fark": -0.00113,
+   "%90": [
+    -0.00164,
+    -0.00063
+   ],
+   "p": 0.0002,
+   "n": 21623,
+   "sezon": {
+    "2022/2023": -0.00054,
+    "2023/2024": -0.00196,
+    "2024/2025": -0.00089
+   },
+   "lig_grubu": {
+    "beş büyük lig": -0.00016,
+    "diğer (T1, SC0, B1, N1, P1, G1)": -0.00134,
+    "ikinci/alt ligler": -0.0015
+   },
+   "iyileşen_lig": "12/21"
+  },
+  "aday − piyasa": 0.0075
+ },
+ "H21_ay_eğilimi": {
+  "aylar": {
+   "8": {
+    "n": 2008,
+    "v5g(p−y)": -0.0108,
+    "piyasa(q−y)": -0.0027,
+    "gerçek_üst": 0.51
+   },
+   "9": {
+    "n": 2028,
+    "v5g(p−y)": -0.032,
+    "piyasa(q−y)": -0.0193,
+    "gerçek_üst": 0.53
+   },
+   "10": {
+    "n": 2430,
+    "v5g(p−y)": -0.0136,
+    "piyasa(q−y)": -0.0024,
+    "gerçek_üst": 0.509
+   },
+   "11": {
+    "n": 1773,
+    "v5g(p−y)": 0.0014,
+    "piyasa(q−y)": 0.0102,
+    "gerçek_üst": 0.499
+   },
+   "12": {
+    "n": 2083,
+    "v5g(p−y)": -0.0127,
+    "piyasa(q−y)": -0.0066,
+    "gerçek_üst": 0.511
+   },
+   "1": {
+    "n": 2098,
+    "v5g(p−y)": -0.0014,
+    "piyasa(q−y)": -0.0014,
+    "gerçek_üst": 0.502
+   },
+   "2": {
+    "n": 2446,
+    "v5g(p−y)": 0.0184,
+    "piyasa(q−y)": 0.0123,
+    "gerçek_üst": 0.482
+   },
+   "3": {
+    "n": 2229,
+    "v5g(p−y)": 0.0249,
+    "piyasa(q−y)": 0.0166,
+    "gerçek_üst": 0.472
+   },
+   "4": {
+    "n": 2695,
+    "v5g(p−y)": -0.0298,
+    "piyasa(q−y)": -0.0269,
+    "gerçek_üst": 0.527
+   },
+   "5": {
+    "n": 1630,
+    "v5g(p−y)": -0.0662,
+    "piyasa(q−y)": -0.0288,
+    "gerçek_üst": 0.569
+   }
+  },
+  "Aralık_v5g(p−y)": {
+   "fark": -0.01267,
+   "%90": [
+    -0.02743,
+    0.00408
+   ],
+   "p": 0.1955,
+   "n": 2083
+  },
+  "Aralık_sezon": {
+   "2022/2023": 0.011,
+   "2023/2024": -0.0259,
+   "2024/2025": -0.0105
+  }
+ },
+ "H22_mekân_ve_son5": {
+  "katsayılar(sabit, logit v5g, ...)": {
+   "M0 (yeniden kalibrasyon)": {
+    "2022/2023": [
+     0.0095,
+     0.7776
+    ],
+    "2023/2024": [
+     0.0046,
+     0.8781
+    ],
+    "2024/2025": [
+     0.0516,
+     0.8874
+    ]
+   },
+   "M1 (+mekân)": {
+    "2022/2023": [
+     0.0049,
+     0.7632,
+     0.0997
+    ],
+    "2023/2024": [
+     0.0028,
+     0.8551,
+     0.089
+    ],
+    "2024/2025": [
+     0.0445,
+     0.8527,
+     0.1697
+    ]
+   },
+   "M2 (+son 5)": {
+    "2022/2023": [
+     0.0076,
+     0.7711,
+     0.0272
+    ],
+    "2023/2024": [
+     0.0036,
+     0.8682,
+     0.0244
+    ],
+    "2024/2025": [
+     0.0477,
+     0.8688,
+     0.0552
+    ]
+   },
+   "M3 (+ikisi)": {
+    "2022/2023": [
+     0.0046,
+     0.7623,
+     0.0944,
+     0.0069
+    ],
+    "2023/2024": [
+     0.0026,
+     0.8538,
+     0.0847,
+     0.0058
+    ],
+    "2024/2025": [
+     0.0439,
+     0.85,
+     0.1573,
+     0.0156
+    ]
+   }
+  },
+  "M0 − v5g": {
+   "fark": 0.0001,
+   "%90": [
+    -0.00024,
+    0.00043
+   ],
+   "p": 0.6351,
+   "n": 21623,
+   "sezon": {
+    "2022/2023": 0.00057,
+    "2023/2024": -0.00045,
+    "2024/2025": 0.00018
+   },
+   "lig_grubu": {
+    "beş büyük lig": 0.00076,
+    "diğer (T1, SC0, B1, N1, P1, G1)": 0.00035,
+    "ikinci/alt ligler": -0.00033
+   },
+   "iyileşen_lig": "9/21"
+  },
+  "M1 (+mekân) − M0": {
+   "fark": -0.00067,
+   "%90": [
+    -0.00091,
+    -0.00041
+   ],
+   "p": 0.0002,
+   "n": 21623,
+   "sezon": {
+    "2022/2023": -0.00013,
+    "2023/2024": -0.00071,
+    "2024/2025": -0.00117
+   },
+   "lig_grubu": {
+    "beş büyük lig": -0.00059,
+    "diğer (T1, SC0, B1, N1, P1, G1)": -0.00071,
+    "ikinci/alt ligler": -0.00068
+   },
+   "iyileşen_lig": "14/21",
+   "aday − piyasa": 0.00806
+  },
+  "M2 (+son 5) − M0": {
+   "fark": -0.00017,
+   "%90": [
+    -0.0003,
+    -4e-05
+   ],
+   "p": 0.039,
+   "n": 21623,
+   "sezon": {
+    "2022/2023": -4e-05,
+    "2023/2024": -0.00022,
+    "2024/2025": -0.00024
+   },
+   "lig_grubu": {
+    "beş büyük lig": -0.00016,
+    "diğer (T1, SC0, B1, N1, P1, G1)": -0.00015,
+    "ikinci/alt ligler": -0.00018
+   },
+   "iyileşen_lig": "12/21",
+   "aday − piyasa": 0.00856
+  },
+  "M3 (+ikisi) − M0": {
+   "fark": -0.00066,
+   "%90": [
+    -0.00091,
+    -0.00041
+   ],
+   "p": 0.0002,
+   "n": 21623,
+   "sezon": {
+    "2022/2023": -0.00013,
+    "2023/2024": -0.00072,
+    "2024/2025": -0.00114
+   },
+   "lig_grubu": {
+    "beş büyük lig": -0.00059,
+    "diğer (T1, SC0, B1, N1, P1, G1)": -0.0007,
+    "ikinci/alt ligler": -0.00068
+   },
+   "iyileşen_lig": "14/21",
+   "aday − piyasa": 0.00807
+  }
+ },
+ "birincil_testler_BH": [
+  {
+   "test": "H20a 1X2: >5 puan iyimser seçeneklerde model fazla iyimser",
+   "p": 0.0002,
+   "BH_q": 0.0003,
+   "yön_iyileşme/hipotez_yönünde": true
+  },
+  {
+   "test": "H20a 2,5 alt/üst: >5 puan iyimser seçeneklerde model fazla iyimser",
+   "p": 0.0002,
+   "BH_q": 0.0003,
+   "yön_iyileşme/hipotez_yönünde": true
+  },
+  {
+   "test": "H20b karışım − model (1X2 RPS)",
+   "p": 0.0002,
+   "BH_q": 0.0003,
+   "yön_iyileşme/hipotez_yönünde": true
+  },
+  {
+   "test": "H20b karışım − model (alt/üst log-loss)",
+   "p": 0.0002,
+   "BH_q": 0.0003,
+   "yön_iyileşme/hipotez_yönünde": true
+  },
+  {
+   "test": "H20b karışım − piyasa (1X2 RPS)",
+   "p": 0.0282,
+   "BH_q": 0.0345,
+   "yön_iyileşme/hipotez_yönünde": false
+  },
+  {
+   "test": "H20b karışım − piyasa (alt/üst log-loss)",
+   "p": 0.0075,
+   "BH_q": 0.0103,
+   "yön_iyileşme/hipotez_yönünde": false
+  },
+  {
+   "test": "H21 sezon içi hedef − v5g (log-loss)",
+   "p": 0.0002,
+   "BH_q": 0.0003,
+   "yön_iyileşme/hipotez_yönünde": true
+  },
+  {
+   "test": "H21 Aralık'ta v5g 2,5 üstü düşük tahmin ediyor (p−y<0)",
+   "p": 0.1955,
+   "BH_q": 0.1955,
+   "yön_iyileşme/hipotez_yönünde": true
+  },
+  {
+   "test": "H22 M1 (+mekân) − M0 (log-loss)",
+   "p": 0.0002,
+   "BH_q": 0.0003,
+   "yön_iyileşme/hipotez_yönünde": true
+  },
+  {
+   "test": "H22 M2 (+son 5) − M0 (log-loss)",
+   "p": 0.039,
+   "BH_q": 0.0429,
+   "yön_iyileşme/hipotez_yönünde": true
+  },
+  {
+   "test": "H22 M3 (+ikisi) − M0 (log-loss)",
+   "p": 0.0002,
+   "BH_q": 0.0003,
+   "yön_iyileşme/hipotez_yönünde": true
+  }
+ ],
+ "karar_kuralı_sonuçları": {
+  "H20b karışım (1X2)": {
+   "q<0,05": true,
+   "3/3 sezon": true,
+   "≥2/3 lig grubu": true,
+   "pratik_büyüklük": true,
+   "sonuç": "GELİŞTİRMEDE AÇIK VE TUTARLI İYİLEŞME"
+  },
+  "H20b karışım (alt/üst)": {
+   "q<0,05": true,
+   "3/3 sezon": true,
+   "≥2/3 lig grubu": true,
+   "pratik_büyüklük": true,
+   "sonuç": "GELİŞTİRMEDE AÇIK VE TUTARLI İYİLEŞME"
+  },
+  "H21 sezon içi hedef": {
+   "q<0,05": true,
+   "3/3 sezon": true,
+   "≥2/3 lig grubu": true,
+   "pratik_büyüklük": true,
+   "sonuç": "GELİŞTİRMEDE AÇIK VE TUTARLI İYİLEŞME"
+  },
+  "H22 M1 mekân": {
+   "q<0,05": true,
+   "3/3 sezon": true,
+   "≥2/3 lig grubu": true,
+   "pratik_büyüklük": false,
+   "sonuç": "kural sağlanmadı"
+  },
+  "H22 M2 son 5": {
+   "q<0,05": true,
+   "3/3 sezon": true,
+   "≥2/3 lig grubu": true,
+   "pratik_büyüklük": false,
+   "sonuç": "kural sağlanmadı"
+  },
+  "H22 M3 ikisi": {
+   "q<0,05": true,
+   "3/3 sezon": true,
+   "≥2/3 lig grubu": true,
+   "pratik_büyüklük": false,
+   "sonuç": "kural sağlanmadı"
+  }
+ },
+ "veri": {
+  "maç(değerlendirme)": 21623,
+  "maç(ayar için 2021/22 dahil)": 28938,
+  "lig": 21,
+  "sezonlar": [
+   "2022/2023",
+   "2023/2024",
+   "2024/2025"
+  ],
+  "not": "Haftalık hata araştırması (14.12.2026): kör testteki tekrarlayan yanılgılardan türetilen H20–H22,\nYALNIZCA geliştirme verisinde (21 lig, 2021/22–2024/25; tablo: research/weekly_table.py).\n\nAyar gerektiren her şey (karışım ağırlığı, büzme hedefi, lojistik katsayılar) yalnızca DEĞERLENDİRİLEN SEZONDAN ÖNCEKİ\nsezonlarda seçilir (kayan başlangıç): 2022/23 ← 2021/22; 2023/24 ← 2021/22–2022/23; 2024/25 ← 2021/22–2023/24.\nNormalizasyon (L = önceki sezon lig ortalaması) maç öncesi bilinen değerdir. Değerlendirilen sezonlar: 2022/23–2024/25.\n\nHipotezler\n* H20 (H17'nin geliştirme sınaması): model piyasadan >5 puan iyimser olduğunda fazla iyimserdir; model olasılıklarını\n  piyasaya log-doğrusal karışımla çekmek (ağırlık önceki sezonlarda seçilir) 1X2 RPS'i ve 2,5 alt/üst log-loss'unu iyileştirir.\n* H21 (H18 + H19c): v5g'nin toplam gol büzme hedefi (önceki sezon lig ortalaması) yerine sezon içi lig ortalamasını\n  (önceki sezonla n/(n+k) karışımı) kullanmak 2,5 alt/üst log-loss'unu iyileştirir; v5g'nin Aralık ayında gol eğilimi vardır.\n* H22 (H19a,b): ev sahibinin iç sahadaki / deplasmanın dış sahadaki maç başı toplam golü ve iki takımın son 5 maç toplam golü,\n  yalnızca yeniden kalibre edilmiş v5g'ye (M0) göre 2,5 alt/üst log-loss'una ek bilgi katar.\n\nÖnceden belirlenen karar kuralı (sonuçlardan ÖNCE yazıldı): bir aday \"geliştirmede açık ve tutarlı iyileşme\" sayılır ancak\n(1) BH q < 0,05 (11 testlik birincil aile), (2) üç değerlendirme sezonunun üçünde de yön iyileşme, (3) üç lig grubundan\n(beş büyük, ikinci ligler, diğerleri) en az ikisinde iyileşme ve (4) pratik büyüklük: 1X2 RPS ≥ 0,0005 ya da alt/üst\nlog-loss ≥ 0,001 iyileşme ise. Yalnızca bu durumda ön kayıt yazılıp mühürlü set açılması düşünülür.\nPiyasa oranını girdi olarak kullanan adaylar (H20) Z5 gereği tarihsel kilitli sette doğrulanamaz (tarihsel oranların\nkayıt zamanı yok); bunlar yalnızca ileriye dönük günlükte (odds_known_by kayıtlı) gölge model olarak sınanabilir.\nÇıktı: research/results/weekly_2026_12_14.json"
+ }
+}

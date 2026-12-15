@@ -68,3 +68,28 @@ def test_settle():
     assert settle("İY 2", r) == 1 and settle("2Y 1,5 Üst", r) == 1 and settle("KG Var", r) == 1
     assert settle("Korner 10,5 Üst", r) == 1 and settle("Kart 3,5 Alt", r) == 1 and settle("Dep 1,5 Üst", r) == 0
     assert settle("MS 1", {"home_goals": float("nan"), "away_goals": 1}) is None
+
+
+def test_shadow_h21_is_recorded_but_does_not_change_active_probabilities():
+    """H21 gölge adayı: hedef = (n·sezon içi + k·önceki sezon)/(n+k); aktif v5g olasılıkları değişmez."""
+    import pandas as pd
+
+    from futbol_lab import bulletin, synthetic
+    from futbol_lab.sources.football_data import MATCH_STATS
+
+    df = synthetic.generate(seasons=(2021, 2022, 2023), upcoming=9)
+    for c in MATCH_STATS:
+        df[c] = np.nan
+    for c in ("ht_home_goals", "ht_away_goals"):
+        df[c] = np.where(df["home_goals"].notna(), 1, np.nan)
+    ko = pd.to_datetime(df["kickoff"], utc=True)
+    now = ko[df["home_goals"].isna()].min() - pd.Timedelta(hours=3)
+    ms = [m for m in bulletin.league_matches(df, now, {}, horizon_days=10) if "olasılıklar" in m]
+    assert ms
+    m = ms[0]
+    sh, st = m["gölge"]["H21"], m["istatistikler"]
+    n, cur, prev = sh["sezon_maçı"], st["lig_maç_başı_gol(bu sezon)"], st["önceki_sezon_lig_golü"]
+    assert abs(sh["hedef_lig_golü"] - (n * cur + 100 * prev) / (n + 100)) < 0.01
+    lam = st["kalibre_toplam_λ"]  # aktif v5g: önceki sezon hedefli
+    assert abs(m["olasılıklar"]["2,5 Üst"] - (1 - np.exp(-lam) * (1 + lam + lam ** 2 / 2))) < 0.01
+    assert abs(sh["2,5 Üst"] + sh["2,5 Alt"] - 1) < 1e-3

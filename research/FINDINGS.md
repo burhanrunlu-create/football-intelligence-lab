@@ -217,3 +217,67 @@ Veri: openfootball (kamu malı) ŞL 2016/17–2025/26, AL/KL 2020/21–2024/25 =
 - **Kalibrasyon sorunu:** M2 ev sahibi galibiyetini testte düşük tahmin ediyor (ör. %14 verilenler %23, %31 verilenler %38 gerçekleşti). Ev avantajı/beraberlik eşiği geliştirme verisinde ayarlandı; testten sonra değiştirilmedi. Gölge kayıtta izlenecek.
 - Ülke güçleri (M2, Elo puanı, son): İngiltere en güçlü; Türkiye, İskoçya, Yunanistan kıta ortalamasının altında.
 - Piyasa oranı olmadığı için piyasa karşılaştırması yapılamadı. Aktif tahmin üretilmiyor.
+
+## 16. Haftalık hata araştırması — 14 Aralık 2026 (kör test 12–14 Ara; sınama yalnızca geliştirme verisinde)
+
+### Haftanın kör test sonuçları (`prospective-log`: `bulletin/daily_tests.json`, `error_scan.json`)
+Değerlendirilen günler: 12 Ara (79/103 maç sonuçlandı; 4 maç önü + 75 sonradan üretilmiş kör tahmin) ve 13 Ara (41/54, hepsi maç önü).
+14 Ara'nın 9 maçı henüz oynanmadı. Kayıt bu hafta başladığı için "son 7 gün" fiilen 2 gündür.
+
+| Ölçüt | 12 Ara | 13 Ara | Toplam |
+|---|---|---|---|
+| Öne çıkan tahminler: isabet (ort. olasılık) | %69,7 (69,6) | %72,6 (70,1) | %70,7 (n=1028) |
+| Brier / log-loss | 0,183 / 0,542 | 0,182 / 0,542 | 0,183 / 0,542 |
+| Oranlı tercihler (ana liste, oran ≥1,50): isabet (ort. olasılık) | %40,3 (39,7), n=385 | %38,7 (38,8), n=194 | %39,7 (39,4), n=579 |
+| 1X2 RPS model / piyasa | 0,2138 / 0,2008 (n=72) | 0,2141 / 0,2092 (n=37) | 0,2139 / 0,2037 |
+| 1X2 log-loss model / piyasa | 1,005 / 0,968 | 1,047 / 1,031 | 1,019 / 0,990 |
+| Skor: birinci skor isabeti (beklenen) | %6,3 (12,0) | %9,8 (12,4) | %7,5 (≈12) |
+| Skor: ilk üç kapsama (beklenen) | %34,2 (32,1) | %19,5 (32,9) | %29,2 (≈32) |
+| Kuponlar | 15'lik tutmadı; 3 ve 5'lik bekliyor (Porto–Estrela sonucu yok) | 3/3 tutmadı | sonuçlanan 4/4 tutmadı |
+
+- Kalibrasyon genel olarak iyi (öne çıkan tahminlerde ortalama olasılık ≈ isabet). Oranlı liste ortalamada kalibre ama
+  oran 2,2–3 diliminde model %41 derken gerçekleşme %29 (n=42) — tam olarak piyasadan iyimser seçeneklerin bulunduğu dilim.
+- Model piyasanın 1X2'de ≈0,010 RPS gerisinde (geliştirmedeki ≈0,005'ten büyük; iki günlük veri, yüksek gürültü).
+
+### Hata incelemeleri ve sistematik tarama
+- Sistematik tarama (1028 tahmin, BH q<0,10): **"model piyasadan >5 puan iyimser" (n=64): model %57,6, gerçekleşme %39,1, q=0,066**
+  — ikinci kez işaretlendi (H17). Yunanistan Super League'de model fazla temkinli (n=49, q=0,092; tek lig, küçük örneklem; hipotez yazılmadı).
+- 205 + 96 başarısız tahminin ana nedeni: açıklanamadı (istatistik bekleniyor) 263, model–piyasa ayrışması 21, form değişimi 17.
+  football-data.co.uk sezon dosyaları en son 7–9 Aralık'ta güncellendi; 12–13 Aralık maçlarının şut/kart/kapanış oranı henüz
+  yayımlanmadığı için isabetli şut farkı, kırmızı kart ve kapanış oranı hareketi **incelenemedi; neden uydurulmadı**.
+- Oranlı tercihlerdeki büyük yanılgılar:
+  - "Kazanır" denip ağır yenilen: Luton–Wigan 1-3 (MS 1 %63, oran 1,46; Wigan son 5 maçta 1,8 puan/maç, sezon 1,1),
+    Hoffenheim–Bayern 3-1 (MS 2 %67, piyasa %54: model–piyasa ayrışması), Mainz–Freiburg 1-4 (MS 1 %38; açıklanamadı),
+    Groningen–Feyenoord 6-5 (MS 2 %54; Feyenoord son 5 maçta 0,4 puan/maç).
+  - "2,5 Üst" denip golsüz/tek gollü: Liverpool–Leeds 0-0 (%53), Willem II–Den Haag 0-0 (%60), Utrecht–Sittard 1-0 (%60),
+    Brest–Troyes 0-1 (%56) — hepsi açıklanamadı (istatistik yok).
+  - Tekrarlayan örüntü: ayrıntılı incelenen 80 hatadan model–piyasa ayrışması kanıtı taşıyan 16'sının 10'u, modelin piyasadan
+    belirgin biçimde daha "alt" gördüğü (2,5 Alt) ve 3+ gol çıkan maçlar (Exeter–Rochdale 3-2, QPR–Watford 3-2, Anderlecht–Charleroi 3-0, Lazio–Roma 2-1 …).
+  - "Form değişimi" etiketi (17): kısa dönem form geliştirmede güç farkının üzerine bilgi katmıyor (§6); yeni hipotez yazılmadı.
+
+### Sınanan hipotezler (`research/weekly_table.py`, `research/weekly_hypotheses.py` → `results/weekly_2026_12_14.json`)
+Geliştirme verisi: 21 lig, 2021/22–2024/25 (28.938 maç; değerlendirme 2022/23–2024/25, 21.623 maç). Mühürlü sezonlar indirilmedi.
+Her ayar yalnızca değerlendirilen sezondan önceki sezonlarda seçildi (kayan başlangıç). 11 birincil test, Benjamini–Hochberg.
+Karar kuralı sonuçlardan önce yazıldı: q<0,05 + 3/3 sezon + ≥2/3 lig grubu + pratik büyüklük (RPS ≥0,0005 / log-loss ≥0,001).
+
+| Hipotez | Sonuç (fark = aday − karşılaştırılan; negatif = iyi) | BH q | Sezonlar / gruplar | Pratik | Karar |
+|---|---|---|---|---|---|
+| **H20a** model piyasadan >5 puan iyimserken fazla iyimser | 1X2 (9.314 seçenek): model 0,428, piyasa 0,344, gerçekleşme 0,337 → p−y +0,091 [0,084; 0,097]. Alt/üst (6.899): model 0,526, piyasa 0,446, gerçekleşme 0,426 | <0,001 | 3/3, 3/3 | Modelin "haklı çıktığı pay" negatif (−0,09 / −0,25): bu durumlarda piyasa haklı | **Destekleniyor** |
+| **H20b** model + piyasa log-doğrusal karışımı | Önceki sezonlarda seçilen model ağırlığı **her sezonda 0** (ağırlık arttıkça tekdüze kötüleşiyor). Karışım = piyasa: 1X2 RPS 0,2070 → 0,2023 (−0,0047), alt/üst log-loss 0,6838 → 0,6752 (−0,0086) | <0,001 | 3/3, 3/3 (21/21 lig) | Büyük ama kazanım tamamen piyasadan; model piyasaya bilgi eklemiyor | Z5: tarihsel kilitli sette sınanamaz → ileriye dönük denetim |
+| **H21** v5g büzme hedefi: sezon içi lig ortalaması (k=100) | 2,5 alt/üst log-loss −0,00113 [−0,00164; −0,00063]; piyasaya hâlâ +0,0075 | <0,001 | 3/3 sezon; 3/3 grup (beş büyük −0,00016, ikinci ligler −0,0015, diğer −0,0013); 12/21 lig | Eşikte (0,001) | Kuralı sağladı → **gölge model** (mühürlü set açılmadı, aşağıya bkz.) |
+| H21 (H18) Aralık'ta v5g golü düşük tahmin ediyor | Aralık p−y −0,013 [−0,027; +0,004]; sezonlar +0,011 / −0,026 / −0,011 | 0,196 | tutarsız | — | **Desteklenmedi** (en büyük sapma Mayıs: −0,066) |
+| H22 M1 mekâna özel toplam gol | −0,00067 [−0,00091; −0,00041] (yeniden kalibre v5g'ye göre) | <0,001 | 3/3, 3/3; 14/21 lig | < 0,001 eşiği | Anlamlı ama pratik eşiğin altında → aktif değil |
+| H22 M2 son 5 maç toplam golü | −0,00017 [−0,00030; −0,00004] | 0,043 | 3/3, 3/3 | çok küçük | Aktif değil |
+| H22 M3 ikisi birlikte | −0,00066 (bilgi neredeyse tamamen mekândan) | <0,001 | 3/3, 3/3 | < 0,001 | Aktif değil |
+| (kontrol) M0 yalnız yeniden kalibrasyon − v5g | +0,00010 [−0,00024; +0,00043] | — | 1/3 | — | v5g kalibrasyonu zaten yeterli |
+
+**Mühürlü setler açılmadı.** H21'in etkisi beş büyük ligde ≈0 olduğundan F (beş lig, 657 maç) ve C (Süper Lig, 126 maç)
+bu adayı ayırt edemez; etkinin olduğu liglerde kalan tek kullanılmamış veri 2026/27'dir ve H18/H19c bu sezonun gollü
+görünümünden türetildiği için o veriyle doğrulama yanlı olur. H20 piyasa girdisi kullandığından (Z5) tarihsel sette sınanamaz.
+Her ikisi için ileriye dönük ön kayıt: `research/preregistration_H21_shadow.md`. H21 gölge olasılıkları 15 Aralık'tan itibaren
+bülten ve günlük kesitlerde `gölge` alanında kaydediliyor; aktif model değişmedi.
+
+**Ders:** Kör testteki en büyük ve tekrarlayan hata türü ("değer" görünen, piyasadan iyimser tercihler) geliştirme verisinde
+çok güçlü biçimde doğrulandı: model piyasadan >5 puan ayrıştığında gerçekleşme piyasaya, hatta biraz altına düşüyor. Model
+mevcut haliyle kapanış öncesi piyasaya hiçbir bilgi eklemiyor; oranlı listede piyasadan iyimser olmak bir "değer" işareti değil,
+modelin hata işaretidir.

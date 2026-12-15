@@ -148,6 +148,22 @@ def hypotheses():
         add("H-DRAW-LIG", "Ligler arası farklar", "Lige özgü taban sonuç dağılımı (özellikle Bundesliga beraberlikleri) v1s'yi iyileştirir (model teşhisinin otomatik ürettiği aday).",
             "football-data, 6 lig", f"genel {lb['genel']['fark']:+.5f} {lb['genel']['aralık']}; Bundesliga {lb['lig']['Bundesliga']['fark']:+.5f} {lb['lig']['Bundesliga']['aralık']}",
             "geliştirmede desteklenmedi (yoğunlaşma büyük olasılıkla çoklu karşılaştırma etkisi)")
+    wk = j("weekly_2026_12_14.json")
+    if wk:
+        a20, b20 = wk["H20a_piyasadan_iyimser"]["1X2"], wk["H20b_model_piyasa_karışımı"]
+        add("H20", "Model–piyasa ayrışması (kör test H17)", "Model piyasadan >5 puan iyimser olduğunda fazla iyimserdir; model piyasaya çekilirse isabet artar.",
+            "football-data, 21 lig, 2022/23–2024/25 (kayan ayar)",
+            f"1X2 >5 puan iyimser {a20['seçenek']} seçenek: model {a20['model_ort']:.3f}, piyasa {a20['piyasa_ort']:.3f}, gerçekleşme {a20['gerçekleşme']:.3f}; "
+            f"en iyi model ağırlığı her sezon 0 (RPS model {b20['1X2_RPS']['model']}, piyasa {b20['1X2_RPS']['piyasa']})",
+            "geliştirmede destekleniyor; piyasa girdisi (Z5) → yalnızca ileriye dönük gölge sınama")
+        h21 = wk["H21_sezon_içi_hedef"]["aday − v5g (alt/üst log-loss)"]
+        add("H21", "Toplam gol (kör test H18/H19c)", "v5g'nin büzme hedefi olarak sezon içi lig ortalaması (önceki sezonla n/(n+100) karışımı) 2,5 alt/üst tahminini iyileştirir.",
+            "football-data, 21 lig, 2022/23–2024/25 (kayan ayar)", f"log-loss {h21['fark']:+.5f} [%90: {h21['%90'][0]:+.5f}; {h21['%90'][1]:+.5f}], 3/3 sezon; beş büyük ligde ≈0",
+            "geliştirmede destekleniyor → gölge model (ön kayıt: preregistration_H21_shadow.md)")
+        h22 = wk["H22_mekân_ve_son5"]["M3 (+ikisi) − M0"]
+        add("H22", "Toplam gol (kullanıcı listesi H19a,b)", "Mekâna özel toplam gol ve son 5 maç golü, yeniden kalibre edilmiş v5g'ye ek bilgi katar.",
+            "football-data, 21 lig, 2022/23–2024/25 (kayan ayar)", f"log-loss {h22['fark']:+.5f} [%90: {h22['%90'][0]:+.5f}; {h22['%90'][1]:+.5f}] (büyük kısmı mekân)",
+            "istatistiksel olarak anlamlı, pratik eşiğin (0,001) altında; aktif modele alınmadı")
     add("H-EURO", "Avrupa kupaları, ligler arası güç", "Avrupa maçlarından ligler arası güç farkı ölçülebilir.", "—", "Kupa maçı verisi erişilebilir kaynakta yok", "veri nedeniyle beklemede")
     for name, hid, hyp in [("lockbox_t1_A.json", "H9", "v3 (Elo ayarları + yükselen takım önseli) v1'den iyidir."),
                            ("lockbox_t1_B.json", "H11", "Zaman ağırlıklı Poisson (v4) v1'den iyidir."),
