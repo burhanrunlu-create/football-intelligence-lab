@@ -109,7 +109,7 @@
   "günlük_başlangıcı": "2026-12-11T06:38:16+00:00",
   "lig": "Süper Lig",
   "son_çalıştırma": {
-   "run_at": "2026-12-15T03:32:49+00:00",
+   "run_at": "2026-12-15T07:09:40+00:00",
    "data_sha256": "f50d63f68e0a967d",
    "status": "tamam",
    "new_predictions": 0,
@@ -222,7 +222,7 @@
   "günlük_başlangıcı": "2026-12-11T06:56:00+00:00",
   "lig": "Premier League",
   "son_çalıştırma": {
-   "run_at": "2026-12-15T03:32:49+00:00",
+   "run_at": "2026-12-15T07:09:40+00:00",
    "data_sha256": "da3e494e0a48d7c1",
    "status": "tamam",
    "new_predictions": 0,
@@ -340,7 +340,7 @@
   "günlük_başlangıcı": "2026-12-11T06:56:00+00:00",
   "lig": "La Liga",
   "son_çalıştırma": {
-   "run_at": "2026-12-15T03:32:49+00:00",
+   "run_at": "2026-12-15T07:09:40+00:00",
    "data_sha256": "40ede68965f44be9",
    "status": "tamam",
    "new_predictions": 0,
@@ -457,7 +457,7 @@
   "günlük_başlangıcı": "2026-12-11T06:56:00+00:00",
   "lig": "Serie A",
   "son_çalıştırma": {
-   "run_at": "2026-12-15T03:32:49+00:00",
+   "run_at": "2026-12-15T07:09:40+00:00",
    "data_sha256": "a0c055461d9347e8",
    "status": "tamam",
    "new_predictions": 0,
@@ -576,7 +576,7 @@
   "günlük_başlangıcı": "2026-12-11T06:56:00+00:00",
   "lig": "Bundesliga",
   "son_çalıştırma": {
-   "run_at": "2026-12-15T03:32:49+00:00",
+   "run_at": "2026-12-15T07:09:40+00:00",
    "data_sha256": "7763be5a4a2b578c",
    "status": "tamam",
    "new_predictions": 0,
@@ -663,7 +663,7 @@
   "günlük_başlangıcı": "2026-12-11T06:56:00+00:00",
   "lig": "Ligue 1",
   "son_çalıştırma": {
-   "run_at": "2026-12-15T03:32:49+00:00",
+   "run_at": "2026-12-15T07:09:40+00:00",
    "data_sha256": "484f714cbe62dbb5",
    "status": "tamam",
    "new_predictions": 0,
@@ -752,7 +752,7 @@
   "günlük_başlangıcı": "2026-12-12T08:45:42+00:00",
   "lig": "Championship",
   "son_çalıştırma": {
-   "run_at": "2026-12-15T03:32:49+00:00",
+   "run_at": "2026-12-15T07:09:40+00:00",
    "data_sha256": "b75a957b62e86fb8",
    "status": "tamam",
    "new_predictions": 0,
@@ -861,7 +861,7 @@
   "günlük_başlangıcı": "2026-12-12T08:45:42+00:00",
   "lig": "La Liga 2",
   "son_çalıştırma": {
-   "run_at": "2026-12-15T03:32:49+00:00",
+   "run_at": "2026-12-15T07:09:40+00:00",
    "data_sha256": "eceae1e23b8c91f5",
    "status": "tamam",
    "new_predictions": 0,
@@ -970,7 +970,7 @@
   "günlük_başlangıcı": "2026-12-12T08:45:42+00:00",
   "lig": "Serie B",
   "son_çalıştırma": {
-   "run_at": "2026-12-15T03:32:49+00:00",
+   "run_at": "2026-12-15T07:09:40+00:00",
    "data_sha256": "cd451492f398895e",
    "status": "tamam",
    "new_predictions": 0,
@@ -1067,7 +1067,7 @@
   "günlük_başlangıcı": "2026-12-12T08:45:42+00:00",
   "lig": "2. Bundesliga",
   "son_çalıştırma": {
-   "run_at": "2026-12-15T03:32:49+00:00",
+   "run_at": "2026-12-15T07:09:40+00:00",
    "data_sha256": "1d0705de0e0ba4cb",
    "status": "tamam",
    "new_predictions": 0,
@@ -1157,7 +1157,7 @@
   "günlük_başlangıcı": "2026-12-12T08:45:42+00:00",
   "lig": "Ligue 2",
   "son_çalıştırma": {
-   "run_at": "2026-12-15T03:32:49+00:00",
+   "run_at": "2026-12-15T07:09:40+00:00",
    "data_sha256": "dc3273c7a73ff79d",
    "status": "tamam",
    "new_predictions": 0,
