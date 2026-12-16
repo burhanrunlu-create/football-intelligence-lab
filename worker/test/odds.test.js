@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { oddsTick, oddsRoute, normEvent, ODDS_SPORTS, ODDS_DAILY, ODDS_COST } from "../src/odds.js";
+import { oddsTick, oddsRoute, normEvent, dailyCap, ODDS_SPORTS, ODDS_DAILY, ODDS_DAILY_MAX, ODDS_MONTHLY, ODDS_COST } from "../src/odds.js";
 
 const kv = () => { const m = new Map(); return { get: async (k) => m.get(k) ?? null, put: async (k, v) => m.set(k, v), _m: m }; };
 const resp = (status, body, rem = 400) => ({ status, ok: status < 300, json: async () => body,
@@ -43,9 +43,29 @@ test("günlük kredi sınırı aşılmaz; 401 kilitler", async () => {
   await env.KV.put("odds:state", JSON.stringify(st));
   let n = 0;
   await oddsTick(env, T0, async () => { n++; return resp(200, []); });
-  assert.equal(n, Math.floor(ODDS_DAILY / ODDS_COST));
+  assert.equal(n, Math.floor(dailyCap(0, T0) / ODDS_COST));
   const env2 = { KV: kv(), ODDS_API_KEY: "k" };
   await oddsTick(env2, T0, async () => resp(401, {}));
   assert.ok(await env2.KV.get("odds:block"));
   n = 0; await oddsTick(env2, T0, async () => { n++; return resp(200, []); }); assert.equal(n, 0);
+});
+
+test("esnek günlük sınır: ay toplamı aşılmaz, en az/en çok sınırları", () => {
+  assert.equal(dailyCap(0, new Date("2026-12-01T00:00:00Z")), ODDS_DAILY_MAX === 30 ? Math.max(ODDS_DAILY, Math.min(30, Math.floor(1.5 * 450 / 31))) : null);
+  assert.equal(dailyCap(ODDS_MONTHLY, new Date("2026-12-20T00:00:00Z")), ODDS_DAILY); // tavan ayrıca ODDS_MONTHLY ile korunur
+  assert.equal(dailyCap(0, new Date("2026-12-31T00:00:00Z")), ODDS_DAILY_MAX);
+});
+
+test("kapanış: açılıştan sonra, maça 3 saatten az kala aynı başlama için bir kez alınır; geçmişe yazılır", async () => {
+  const env = { KV: kv(), ODDS_API_KEY: "k" };
+  const t = "2026-12-18T19:30:00Z";
+  const st = { events_t: Date.parse("2026-12-18T17:00:00Z"), lig: { soccer_germany_bundesliga: { yakın: 1, ilk: t, başlamalar: [t], oran_gün: "2026-12-18" } } };
+  await env.KV.put("odds:state", JSON.stringify(st));
+  let n = 0;
+  const f = async () => { n++; return resp(200, [ev("Bayern Munich", "Werder Bremen", t)]); };
+  await oddsTick(env, new Date("2026-12-18T15:00:00Z"), f); assert.equal(n, 0); // 4,5 saat var
+  await oddsTick(env, new Date("2026-12-18T17:00:00Z"), f); assert.equal(n, 1);
+  await oddsTick(env, new Date("2026-12-18T18:00:00Z"), f); assert.equal(n, 1); // aynı başlama için tekrar yok
+  const h = JSON.parse(await env.KV.get("odds:hist:2026-12-18"));
+  assert.equal(h.length, 1); assert.equal(h[0].tür, "kapanış"); assert.equal(h[0].maçlar[0].AvgH, 1.55);
 });
