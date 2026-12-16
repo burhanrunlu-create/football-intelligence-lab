@@ -28,10 +28,10 @@ def won(sel, hg, ag):
 
 
 TEMKİNLİ = dict(oran=(1.50, 2.10), en_fark=0.04, en_az_olasılık=0.55)
-KALİBRE = dict(oran=(1.50, 3.50), fark=(0.02, 0.07), kelly=0.25, tavan=0.03, taban=50.0)
+KALİBRE = dict(oran=(1.50, 3.50), fark=(0.02, 0.05), kelly=0.25, tavan=0.03, taban=50.0)
 TANIM = {
     "Cesur": "Risk alan kasa; amaç bakiyeyi kısa sürede 5 katına (50.000) çıkarmak. Sistemin 15 ve üzeri kuponu (en fazla 8 maç); kupon başına güncel bakiyenin %10'u.",
-    "Kalibre": "Orta halli kasa. Sistemin ~5 kuponu (bakiyenin %2'si) + modelin piyasadan 2–7 puan yüksek olasılık verdiği tekliler (oran 1,50–3,50). Daha büyük farklar "
+    "Kalibre": "Orta halli kasa. Sistemin ~5 kuponu (bakiyenin %2'si) + modelin piyasadan 2–5 puan yüksek olasılık verdiği tekliler (oran 1,50–3,50). Daha büyük farklar "
                "geçmişte yanıltıcı çıktığı için (H20) alınmaz. Pay: çeyrek Kelly, bakiyenin en fazla %3'ü, en az 50 birim.",
     "Temkinli": "Kazanma odaklı kasa. Model ve piyasanın uyuştuğu (fark ≤ 4 puan), olasılığı ≥ %55 ve oranı 1,50–2,10 olan tekliler + sistemin ~3 kuponu. Bahis başına bakiyenin %2'si.",
 }

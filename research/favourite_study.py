@@ -35,7 +35,8 @@ def sharpen(p, a):
     return q / q.sum(1, keepdims=True)
 
 
-def main():
+def build():
+    """Geliştirme çerçevesi: (te, P=v8 benzeri model olasılıkları, Q=piyasa, y)."""
     data = frame()
     data["y"] = outcome(data["home_goals"], data["away_goals"])
     data["week"] = data["kickoff"].astype(str).str[:10]
@@ -49,7 +50,11 @@ def main():
     keep = np.isfinite(p5).all(1) & te[["odds_home", "odds_draw", "odds_away"]].notna().all(1).to_numpy()
     te, P = te[keep], (P1[keep] + p5[keep]) / 2
     Q = market_probs(te, ("odds_home", "odds_draw", "odds_away"))
-    y = te["y"].to_numpy()
+    return te, P, Q, te["y"].to_numpy()
+
+
+def main():
+    te, P, Q, y = build()
     Y = np.eye(3)[y]
     fav = np.where(Q[:, 0] >= Q[:, 2], 0, 2)
     i = np.arange(len(te))

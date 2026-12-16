@@ -71,6 +71,11 @@ jobs:
         run: python research/day_test.py auto log
       - name: Sanal kasalar (parasız simülasyon)
         run: python research/virtual_bankroll.py auto log
+      - name: Oran geçmişi ve kapanış oranı karşılaştırması (H29)
+        continue-on-error: true
+        run: |
+          python research/clv.py archive log
+          python research/clv.py eval log
       - name: Günlüğü gönder
         run: |
           set -euo pipefail

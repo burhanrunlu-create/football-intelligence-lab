@@ -254,7 +254,7 @@ def reasons_for(sel: str, m: dict, p: float, market_p: float | None) -> tuple[li
             risk.append(f"Takımlardan biri son 10 maçta maç başı {lo} gol attı.")
         if "Alt" in sel and hi > 1.8:
             risk.append(f"Takımlardan biri son 10 maçta maç başı {hi} gol attı.")
-    if market_p is not None and abs(market_p - p) >= 0.07:
+    if market_p is not None and abs(market_p - p) >= MAX_OPTIMISM:
         risk.append(f"Piyasa (marjı arındırılmış) %{100 * market_p:.0f} veriyor; model %{100 * p:.0f}. Piyasa geçmişte modelden isabetliydi.")
     if m["veri_yeterliliği"] != "yüksek":
         risk.append(f"Bu sezon az maç verisi: {ev} {m['sezon_maçı(ev,dep)'][0]}, {dep} {m['sezon_maçı(ev,dep)'][1]} maç.")
@@ -288,6 +288,7 @@ def model_label(sel: str, m: dict) -> str:
     return "son 10 maç ortalaması + negatif binom"
 
 
+MAX_OPTIMISM = 0.05  # H20: model piyasadan >5 puan iyimserken geçmiş 3 sezonun üçünde de fazla iyimserdi (≈9 puan); ana listeye ve kuponlara alınmaz
 MIN_ODDS = 1.50  # makul oran: ana listede bundan düşük oranlı seçenek gösterilmez (yüksek isabet görüntüsünü yapay biçimde şişirir)
 
 
@@ -335,9 +336,11 @@ def build_selections(matches: list, validation: dict, odds: dict, now_iso: str) 
             why, risk = reasons_for(sel, m, p, mp)
             u, ul = uncertainty(sel, m, v)
             rel = reliability(sel, m, v, lig_ece, ul)
-            main = bool(mo) and mo >= MIN_ODDS
+            optimistic = mp is not None and p - mp > MAX_OPTIMISM
+            main = bool(mo) and mo >= MIN_ODDS and not optimistic
             rows.append({"match_id": m["match_id"], "lig": m["lig"], "başlama": m["başlama"], "başlama_utc": m.get("başlama_utc"), "ev": m["ev"], "deplasman": m["deplasman"],
-                         "ana_liste": main, "ana_liste_dışı_nedeni": None if main else ("piyasa oranı yok" if not mo else f"oran {mo:.2f} < {MIN_ODDS:.2f} (çok düşük)"),
+                         "ana_liste": main, "ana_liste_dışı_nedeni": None if main else ("piyasa oranı yok" if not mo else f"oran {mo:.2f} < {MIN_ODDS:.2f} (çok düşük)" if mo < MIN_ODDS
+                                                                       else f"model piyasadan {100 * (p - mp):.0f} puan iyimser (H20: bu durumda genellikle piyasa haklı)"),
                          "model_güvenilirliği": rel, "oran_zamanı": o.get("_zaman") if mo else None,
                          "seçenek": sel, "tür": category(sel), "olasılık": round(p, 4), "piyasa_oranı": mo, "piyasa_olasılığı": None if mp is None else round(mp, 4),
                          "oran_kaynağı": o.get("_kaynak") if mo else None, "gerekçeler": why, "riskler": risk,
@@ -375,7 +378,7 @@ def _dep_range(a: dict, b: dict, which: int) -> float:
     return DEPENDENCE[same][kind][which]
 
 
-def coupons(selections: list, categories=COUPON_CATEGORIES, pool: int = 80, max_legs: int = 8, max_gap: float = 0.07,
+def coupons(selections: list, categories=COUPON_CATEGORIES, pool: int = 80, max_legs: int = 8, max_gap: float = MAX_OPTIMISM,
             min_odds: float = MIN_ODDS, max_per_league: int = 2, min_legs: int = 2, history: dict | None = None, fixed: dict | None = None) -> list:
     """Parasız simülasyon kombinasyonları.
     * Yalnızca GERÇEK piyasa oranı olan, oranı ≥ min_odds, doğrulanmış, verisi yeterli, belirsizliği yüksek olmayan ve
