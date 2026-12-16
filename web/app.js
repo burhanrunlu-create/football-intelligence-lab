@@ -2,7 +2,7 @@
 const params = new URLSearchParams(location.search);
 const PYODIDE_BASE = params.get("pyodide") || "https://cdn.jsdelivr.net/pyodide/v0.27.2/full/";
 const MODULES = ["__init__", "schema", "validation", "gate", "features", "dynamics", "inplay", "similarity", "results_feed", "postmortem", "forward_eval", "scenario", "markets", "bulletin", "model", "evaluation",
-                 "anomaly", "synthetic", "pipeline", "poisson", "versions", "web_api", "sources/__init__", "sources/football_data", "sources/wikipedia_results", "sources/football_data_org"];
+                 "anomaly", "synthetic", "pipeline", "poisson", "versions", "web_api", "sources/__init__", "sources/football_data", "sources/wikipedia_results", "sources/football_data_org", "sources/odds_api"];
 const REG_KEY = "futbol_lab_lockbox_registry";
 const $ = (id) => document.getElementById(id);
 let py = null, csvText = null;

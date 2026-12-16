@@ -6,6 +6,7 @@ import { predict } from "./model.js";
 import { select } from "./providers/index.js";
 import { collect, enabledResultSources, RESULT_PROVIDERS } from "./results.js";
 import { fdTick, fdRoute } from "./fdorg.js";
+import { oddsTick, oddsRoute } from "./odds.js";
 
 const BULLETIN = "https://raw.githubusercontent.com/burhanrunlu-create/football-intelligence-lab/prospective-log/bulletin/latest.json";
 const PARAMS = "https://burhanrunlu-create.github.io/football-intelligence-lab/results/inplay_study.json";
@@ -229,6 +230,7 @@ export default {
   async scheduled(event, env, ctx) {
     ctx.waitUntil(tick(env).catch(async (e) => kvPut(env, "lasterror", { t: new Date().toISOString(), e: String(e) }, 3)));
     ctx.waitUntil(fdTick(env).catch(async (e) => kvPut(env, "fd:error", { t: new Date().toISOString(), e: String(e) }, 3)));
+    ctx.waitUntil(oddsTick(env).catch(async (e) => kvPut(env, "odds:error", { t: new Date().toISOString(), e: String(e) }, 3)));
     ctx.waitUntil(resultsTick(env).catch(async (e) => kvPut(env, "results_error", { t: new Date().toISOString(), e: String(e) }, 3)));
   },
   async fetch(req, env) {
@@ -263,10 +265,13 @@ export default {
       }
       return new Response(J(out), { headers: CORS });
     }
+    if (u.pathname === "/odds") {
+      return new Response(J(await oddsRoute(env, now)), { headers: { ...CORS, "cache-control": "public, max-age=120" } });
+    }
     if (u.pathname.startsWith("/fd/")) {
       const r = await fdRoute(u, env, now);
       if (r) return new Response(J(r), { headers: { ...CORS, "cache-control": "public, max-age=120" } });
     }
-    return new Response(J({ ad: "futbol-lab-canli", uçlar: ["/live", "/log?days=14", "/results?days=3", "/fd/status", "/fd/matches", "/fd/standings", "/fd/season?comp=CL"] }), { headers: CORS });
+    return new Response(J({ ad: "futbol-lab-canli", uçlar: ["/live", "/log?days=14", "/results?days=3", "/fd/status", "/fd/matches", "/fd/standings", "/fd/season?comp=CL", "/odds"] }), { headers: CORS });
   },
 };

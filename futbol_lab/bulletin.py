@@ -515,7 +515,11 @@ def market_odds_from_fixtures(fx: pd.DataFrame, ids_by_key: dict, odds_time: str
         mid = ids_by_key.get(key)
         if mid is None:
             continue
-        o = {"_kaynak": "football-data.co.uk fixtures.csv, piyasa ortalaması (Avg)", "_p": {}, "_zaman": odds_time}
+        src, t = r.get("_OddsSource"), r.get("_OddsTime")
+        if isinstance(src, str) and src:
+            o = {"_kaynak": src, "_p": {}, "_zaman": t if isinstance(t, str) else None}
+        else:
+            o = {"_kaynak": "football-data.co.uk fixtures.csv, piyasa ortalaması (Avg)", "_p": {}, "_zaman": odds_time}
         h, d, a = (pd.to_numeric(r.get(c), errors="coerce") for c in ("AvgH", "AvgD", "AvgA"))
         if all(np.isfinite([h, d, a])) and min(h, d, a) > 1:
             inv = np.array([1 / h, 1 / d, 1 / a])

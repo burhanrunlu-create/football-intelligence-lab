@@ -35,6 +35,7 @@ from futbol_lab.forward_eval import pair_key  # noqa: E402
 from futbol_lab.schema import normalize  # noqa: E402
 from futbol_lab.sources import football_data as fd  # noqa: E402
 from futbol_lab.sources import football_data_org as fo  # noqa: E402
+from futbol_lab.sources import odds_api as oa  # noqa: E402
 
 BASE = "https://www.football-data.co.uk/"
 UA = {"User-Agent": "futbol-lab-bulletin (research, non-commercial)"}
@@ -414,7 +415,13 @@ def main():
     horizon = (nts - pd.Timedelta(hours=3), nts + pd.Timedelta(days=7))
     fd_divs = {m["div"] for m in fxs["fd"] if m.get("div") in fo.COMP_OF and m.get("durum") == "başlamadı"
                and horizon[0] <= pd.Timestamp(m["başlama"]) <= horizon[1]}
-    divs = sorted(set(fx["Div"].dropna()) | fd_divs)
+    try:
+        odds_api = oa.fetch()
+    except Exception as e:  # noqa: BLE001
+        odds_api, fxs["hatalar"] = None, fxs["hatalar"] + [f"The Odds API (işçi önbelleği) alınamadı: {e}"]
+    odds_divs = {lg.get("div") for lg in (odds_api or {}).get("ligler", {}).values()
+                 if any(horizon[0] <= pd.Timestamp(m["başlama"]) <= horizon[1] for m in lg.get("maçlar", []))}
+    divs = sorted(set(fx["Div"].dropna()) | fd_divs | {d for d in odds_divs if d})
     kaynak_rapor = {}
     try:
         fd_tables = fo.get_json("/fd/standings").get("tablolar", {})
@@ -424,6 +431,7 @@ def main():
         divs = [d for d in divs if d in os.environ["BULLETIN_DIVS"].split(",")]
     matches, leagues, results = [], {}, []
     ids_by_key = {}
+    api_rows = []
     for div in divs:
         name = fd.LEAGUE_NAMES.get(div)
         if name is None:
@@ -441,6 +449,8 @@ def main():
                 except Exception:  # noqa: BLE001
                     season_fd = None
             hist, sub, kaynak_rapor[name] = div_inputs(div, hist, fxs, horizon[0], horizon[1], season_fd)
+            if odds_api:  # The Odds API'de olup fikstürde olmayan maçlar fikstüre eklenir (başlama saati kaynaktan)
+                sub, kaynak_rapor[name]["fikstür_the_odds_api"] = oa.add_fixtures(sub, odds_api, div, hist, horizon[0], horizon[1])
             df = fd.convert_auto(hist + [sub])
             c = pipeline.check(df, as_of=nts)
             played = normalize(df)
@@ -451,6 +461,9 @@ def main():
             if not c["gate"].allowed:
                 leagues[name] = {"durum": "engellendi", "neden": " | ".join(c["gate"].reasons)}
                 continue
+            if odds_api:
+                r_, kaynak_rapor[name]["oran_the_odds_api"] = oa.rows_for_div(odds_api, div, sorted(set(played.home_team) | set(played.away_team)))
+                api_rows.append(r_)
             ms = league_matches(df, nts, validation)
             up = played[played["home_goals"].isna()]
             for r in up.itertuples():
@@ -464,7 +477,8 @@ def main():
     odds_time = pd.Timestamp(fx_mod).tz_convert("UTC").isoformat() if fx_mod else None
     for m in matches:
         m["başlama_utc"] = uk_to_utc(m["başlama"])
-    odds = market_odds_from_fixtures(fx, ids_by_key, odds_time)
+    api_df = pd.concat(api_rows, ignore_index=True) if api_rows else None
+    odds = market_odds_from_fixtures(oa.merge(fx, api_df), ids_by_key, odds_time)
     sels, hidden = build_selections(matches, validation, odds, stamp)
     prev_perf = {}
     try:
@@ -500,6 +514,8 @@ def main():
                            "ek_fikstür_ve_sonuç": "football-data.org v4 ücretsiz paket (Cloudflare işçisi önbelleği; oran içermez)",
                            "football-data.org_alındı": fxs["fd_alındı"], "kaynak_hataları": fxs["hatalar"], "lig_kaynak_raporu": kaynak_rapor,
                            "oran_zamanı": odds_time,
+                           "ek_oran_kaynağı": {"kaynak": oa.SOURCE, "güncellendi": (odds_api or {}).get("güncellendi"),
+                                               "bütçe": (odds_api or {}).get("bütçe"), "maç": int(len(api_df)) if api_df is not None else 0},
                            "oran_notu": "Oranlar dosyanın güncellendiği andaki piyasa ortalamasıdır (canlı değildir); başlama saatine kadar değişebilir.",
                            "saat_notu": "Başlama saatleri kaynakta Birleşik Krallık saatiyle verilir."},
                 "ligler": leagues, "ek_ligler": extra, "maç_sayısı": len(matches),
