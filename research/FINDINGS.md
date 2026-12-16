@@ -359,3 +359,19 @@ Veri: Wikipedia sezon sayfalarındaki "Managerial changes" tabloları (CC BY-SA 
 | Benzer tarihsel maçlar (k-en yakın) | Temel modelden kötü | §8 |
 | Gol atma/yeme eğilimi (sezon içi lig ortalaması) | Gölge model H21 | §16 |
 | Teknik direktör değişikliği | Pratik fayda yok | §17.4 |
+
+## 18. İyileştirme turu — 16 Aralık 2026
+
+- **Kapanış oranı ölçümü (H29) kuruldu.** Cloudflare işçisi her lig için maç gününden önce bir "açılış", ilk maçtan ≤3 saat önce bir
+  "kapanış" görüntüsü alır (The Odds API ücretsiz paketi; aylık en fazla 450 kredi, günlük sınır kalan krediye göre 14–30).
+  Görüntüler günlüğe (`odds_history/`) arşivlenir; `research/clv.py eval` ilk kaydedilen oranı kapanışla karşılaştırır.
+  Bu, kısa sürede ölçülebilen en güvenilir beceri göstergesidir: model piyasadan önce doğru tarafı görüyorsa piyasa
+  kapanışa doğru modelin yönüne kayar. Karar eşiği önceden yazıldı (≥300 hareket eden seçenek, yön uyumu alt sınırı > %50).
+- **Seçicilik (H30).** H20a geliştirme bulgusuna dayanarak model piyasadan 5 puandan fazla iyimserse seçenek ana listeye ve
+  kuponlara alınmıyor (önceden kuponlarda 7 puan, ana listede filtre yoktu). Olasılıklar değişmedi; yalnızca gösterim/seçim kuralı.
+- **H25b favori düzeltmesi:** tutarlı ama çok küçük (RPS −0,00007; eşik −0,0005). Favorilerin düşük tahmini gerçek ama
+  modelin kendi favorisini düzeltmek pratik fayda sağlamıyor; açığın çoğu piyasanın bildiği bilgiden (kadro, motivasyon) geliyor olabilir.
+- **Skor sapmaları:** beraberlik/düşük skor düzeltmesi H26'da (çapraz şişirilmiş model) zaten sınandı; pratik fayda yok. Yeni deneme yapılmadı.
+- **Lig odağı:** H21 (sezon içi gol hedefi) yalnızca ikinci liglerde fayda gösterdi; gölge kaydı sürüyor, karar ileriye dönük veriyle.
+- **Kadro/sakatlık:** izinli kaynak yok; beklemede.
+

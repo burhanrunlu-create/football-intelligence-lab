@@ -1,0 +1,24 @@
+{
+ "ön_kayıt": "research/favourite_shift.py başındaki açıklama",
+ "δ": 0.05,
+ "eşik_t": 0.6,
+ "değerlendirme_maçı": 6284,
+ "RPS_farkı": -7e-05,
+ "%95": [
+  -0.00013,
+  -2e-05
+ ],
+ "sezonlara_göre": {
+  "2023/2024": -0.0001,
+  "2024/2025": -5e-05,
+  "2025/2026": -7e-05
+ },
+ "güçlü_model_favorisi(≥%60)": {
+  "maç": 1645,
+  "önce_model": 0.69,
+  "sonra_model": 0.7,
+  "gerçekleşen": 0.715,
+  "piyasa": 0.682
+ },
+ "karar": "desteklenmedi / belirsiz"
+}

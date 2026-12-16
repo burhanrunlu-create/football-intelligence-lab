@@ -274,3 +274,18 @@ ana listedeki piyasadan >5 puan iyimser seçeneklerin sayısını izle (fark bak
 | Avrupa kupaları (madde 5) | **kısmen** | Turnuva/aşama/sezon/güç/rövanş kırılımları geliştirmede; ev açığı geliştirmede yok (H28 ileriye dönük); aktif değil |
 | Yeni değişkenler (madde 6) | **tamamlandı (mevcut veriyle)** | Teknik direktör değişikliği (H27) eklendi; diğerleri önceki bölümlerde sınanmıştı (FINDINGS §17.6). Kadro/sakatlık: veri yok |
 | Mühürlü setler | **değişmedi** | C ve F mühürlü |
+
+## 19. İyileştirme turu — 16 Aralık 2026
+
+| İş | Durum |
+|---|---|
+| The Odds API anahtarı (ODDS_API_KEY) | **Çalışıyor** — Yunanistan ve League Two oranları geldi; aylık 450 kredi tavanı, günlük dinamik sınır |
+| Kapanış oranı görüntüsü + oran geçmişi (işçi `/odds/history`) | **Tamamlandı**, yayında |
+| Oran geçmişi arşivi + CLV değerlendirmesi (`research/clv.py`, forward.yml) | **Tamamlandı**; sonuç **veri bekliyor** (≥300 seçenek) |
+| Seçicilik: >5 puan iyimser seçenek ana liste/kupon dışı (H30) | **Tamamlandı** |
+| Kalibre kasası fark aralığı 2–7 → 2–5 puan | **Tamamlandı** (H20 bölgesinden çıkarıldı) |
+| H25b favoriye özel düzeltme | **Sınandı, pratik fayda yok** |
+| Skor sapması düzeltmesi | H26'da sınanmıştı; yeni iş yok |
+| Kadro/sakatlık verisi | **Beklemede** (izinli kaynak yok) |
+| football-data.co.uk otomatik indirme | **Durduruldu** (kullanıcı kararı; izin e-postası taslağı hazır) |
+
