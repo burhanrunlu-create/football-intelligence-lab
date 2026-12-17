@@ -1,6 +1,6 @@
 {
  "açıklama": "Model–ilk piyasa farkının yönü, piyasanın kapanışa kadarki hareketini öngörüyor mu (H29). Parasız araştırma; küçük örneklemde karar verilmez.",
- "anlık_görüntü": 1,
+ "anlık_görüntü": 10,
  "karşılaştırılan": 55,
  "maç": 11,
  "hareket_eden": 51,
