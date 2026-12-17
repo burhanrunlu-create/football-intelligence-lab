@@ -5,30 +5,30 @@
   "Cesur": {
    "tanım": "Risk alan kasa; amaç bakiyeyi kısa sürede 5 katına (50.000) çıkarmak. Sistemin 15 ve üzeri kuponu (en fazla 8 maç); kupon başına güncel bakiyenin %10'u.",
    "başlangıç": 10000.0,
-   "bakiye": 9000.0,
+   "bakiye": 8100.0,
    "bahis": 2,
    "tuttu": 0,
-   "tutmadı": 1,
-   "bekleyen": 1,
-   "yatırılan": 1000.0,
-   "net": -1000.0,
+   "tutmadı": 2,
+   "bekleyen": 0,
+   "yatırılan": 1900.0,
+   "net": -1900.0,
    "hedef_bakiye": 50000.0,
-   "hedefe_ilerleme": -0.025,
+   "hedefe_ilerleme": -0.048,
    "isabet": 0.0,
    "getiri_oranı": -1.0
   },
   "Kalibre": {
    "tanım": "Orta halli kasa. Sistemin ~5 kuponu (bakiyenin %2'si) + modelin piyasadan 2–7 puan yüksek olasılık verdiği tekliler (oran 1,50–3,50). Daha büyük farklar geçmişte yanıltıcı çıktığı için (H20) alınmaz. Pay: çeyrek Kelly, bakiyenin en fazla %3'ü, en az 50 birim.",
    "başlangıç": 10000.0,
-   "bakiye": 9813.0,
+   "bakiye": 9746.3,
    "bahis": 8,
    "tuttu": 2,
-   "tutmadı": 4,
-   "bekleyen": 2,
-   "yatırılan": 375.0,
-   "net": -187.0,
-   "isabet": 0.333,
-   "getiri_oranı": -0.499
+   "tutmadı": 5,
+   "bekleyen": 1,
+   "yatırılan": 441.7,
+   "net": -253.7,
+   "isabet": 0.286,
+   "getiri_oranı": -0.574
   },
   "Temkinli": {
    "tanım": "Kazanma odaklı kasa. Model ve piyasanın uyuştuğu (fark ≤ 4 puan), olasılığı ≥ %55 ve oranı 1,50–2,10 olan tekliler + sistemin ~3 kuponu. Bahis başına bakiyenin %2'si.",
@@ -83,12 +83,12 @@
        "bahis": "Crewe-Salford MS 1 + Port Vale-Rotherham MS 2",
        "oran": 14.94,
        "pay": 900.0,
-       "sonuç": "bekliyor"
+       "sonuç": "tutmadı"
       }
      ],
-     "net": 0.0,
-     "bekleyen": 1,
-     "gün_sonu_bakiye": 9000.0,
+     "net": -900.0,
+     "bekleyen": 0,
+     "gün_sonu_bakiye": 8100.0,
      "model_beklenen_net": 171.65
     },
     "Kalibre": {
@@ -137,7 +137,7 @@
        "bahis": "Crewe-Salford MS 1",
        "oran": 3.12,
        "pay": 66.7,
-       "sonuç": "bekliyor"
+       "sonuç": "tutmadı"
       },
       {
        "bahis": "Grimsby-Barnet MS 1 + Volos NFC-Levadeiakos MS X",
@@ -146,9 +146,9 @@
        "sonuç": "bekliyor"
       }
      ],
-     "net": 0.0,
-     "bekleyen": 2,
-     "gün_sonu_bakiye": 9813.0,
+     "net": -66.7,
+     "bekleyen": 1,
+     "gün_sonu_bakiye": 9746.3,
      "model_beklenen_net": -47.5
     },
     "Temkinli": {
