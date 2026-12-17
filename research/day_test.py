@@ -37,6 +37,7 @@ from futbol_lab.bulletin import RESULT_TYPES, build_selections, league_matches, 
 from futbol_lab.schema import normalize  # noqa: E402
 from futbol_lab.sources import football_data as fd  # noqa: E402
 from futbol_lab.sources import football_data_org as fo  # noqa: E402
+from futbol_lab.sources import odds_api as oa  # noqa: E402
 from futbol_lab import results_feed as rf  # noqa: E402
 from futbol_lab.sources import wikipedia_results as wr  # noqa: E402
 from futbol_lab import postmortem as pm  # noqa: E402
@@ -85,15 +86,23 @@ def freeze(day: str, cutoff: str, log_dir: str | None = None, base_dir: str = TE
     d1 = d0 + pd.Timedelta(days=1)
     fd_divs = {m["div"] for m in fxs["fd"] if m.get("div") in fo.COMP_OF and m.get("durum") == "başlamadı"
                and d0 <= pd.Timestamp(m["başlama"]) < d1}
-    matches, ids_by_key, cov, src_rep = [], {}, {}, {}
+    try:  # The Odds API (işçi önbelleği): fikstürde olmayan maçlar ve daha yeni oranlar
+        odds_api = oa.fetch()
+    except Exception:  # noqa: BLE001
+        odds_api = None
+    odds_divs = {lg.get("div") for lg in (odds_api or {}).get("ligler", {}).values()
+                 if any(d0 <= pd.Timestamp(m["başlama"]) < d1 for m in lg.get("maçlar", []))}
+    matches, ids_by_key, cov, src_rep, api_rows = [], {}, {}, {}, []
     leak_rows = 0
-    for div in sorted(set(fx_day["Div"].dropna()) | fd_divs):
+    for div in sorted(set(fx_day["Div"].dropna()) | fd_divs | {d for d in odds_divs if d}):
         name = fd.LEAGUE_NAMES.get(div)
         if not name:
             cov[div] = "kapsam dışı (lig tanımı yok)"
             continue
         hist = br.history_texts(div, datetime.now(timezone.utc), os.path.join(ROOT, "data", "raw"))
         hist, sub, src_rep[name] = br.div_inputs(div, hist, fxs, d0, d1)  # sızıntı yok: yalnızca o günün başlamamış maçları eklenir
+        if odds_api:
+            sub, src_rep[name]["fikstür_the_odds_api"] = oa.add_fixtures(sub, odds_api, div, hist, d0, d1)
         df = fd.convert_auto(hist + [sub])
         dt = pd.to_datetime(df["kickoff"], utc=True, errors="coerce")
         # Sızıntı koruması: test gününe ait ya da sonrası hiçbir sonuç/maç içi istatistik girdi olamaz.
@@ -103,6 +112,8 @@ def freeze(day: str, cutoff: str, log_dir: str | None = None, base_dir: str = TE
         df.loc[leak, stat] = np.nan
         ms = [m for m in league_matches(df, d0, validation, horizon_days=1) if str(m["başlama"]).startswith(day)]
         played = normalize(df)
+        if odds_api:
+            api_rows.append(oa.rows_for_div(odds_api, div, sorted(set(played.home_team) | set(played.away_team)))[0])
         for r in played[played["home_goals"].isna()].itertuples():
             ids_by_key[(div, r.home_team, r.away_team)] = r.match_id
         matches += ms
@@ -111,7 +122,8 @@ def freeze(day: str, cutoff: str, log_dir: str | None = None, base_dir: str = TE
         raise SystemExit(f"{day}: kapsamdaki liglerde değerlendirilebilir maç yok; sabitleme yapılmadı.")
     for m in matches:
         m["başlama_utc"] = br.uk_to_utc(m["başlama"])
-    odds = market_odds_from_fixtures(fx, ids_by_key, fx_time.isoformat() if fx_time is not None else None)
+    api_df = pd.concat(api_rows, ignore_index=True) if api_rows else None
+    odds = market_odds_from_fixtures(oa.merge(fx, api_df), ids_by_key, fx_time.isoformat() if fx_time is not None else None)
     sels, hidden = build_selections(matches, validation, odds, cut.isoformat())
     by_match = {}
     for s in sels:
