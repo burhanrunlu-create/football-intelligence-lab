@@ -1,0 +1,51 @@
+{
+ "gün": "2026-12-17",
+ "değerlendirildi_utc": "2026-12-17T06:47:34+00:00",
+ "kasalar": {
+  "Cesur": {
+   "satırlar": [
+    {
+     "bahis": "Crewe-Salford MS 1 + Port Vale-Rotherham MS 2",
+     "oran": 14.94,
+     "pay": 900.0,
+     "sonuç": "bekliyor"
+    }
+   ],
+   "net": 0.0,
+   "kasa": 10000.0,
+   "bekleyen": 1
+  },
+  "Kalibre": {
+   "satırlar": [
+    {
+     "bahis": "Crewe-Salford MS 1",
+     "oran": 3.12,
+     "pay": 66.7,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Grimsby-Barnet MS 1 + Volos NFC-Levadeiakos MS X",
+     "oran": 6.5,
+     "pay": 196.3,
+     "sonuç": "bekliyor"
+    }
+   ],
+   "net": 0.0,
+   "kasa": 10000.0,
+   "bekleyen": 2
+  },
+  "Temkinli": {
+   "satırlar": [
+    {
+     "bahis": "Aris-AEK MS 2 + Newport County-Oldham MS 1",
+     "oran": 3.6,
+     "pay": 199.2,
+     "sonuç": "bekliyor"
+    }
+   ],
+   "net": 0.0,
+   "kasa": 10000.0,
+   "bekleyen": 1
+  }
+ }
+}

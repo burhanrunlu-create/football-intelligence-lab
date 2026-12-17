@@ -1,0 +1,124 @@
+{
+ "gün": "2026-12-17",
+ "sabitlendi_utc": "2026-12-17T06:47:34+00:00",
+ "kural": "Her kasa 10.000 sanal birimle başladı ve bakiyesiyle devam eder. Gerçek para yok.",
+ "kasa_başlangıç": 10000.0,
+ "oran_kaynağı": null,
+ "oran_notu": "Oranlar fikstür dosyasının son güncellendiği andaki piyasa ortalamasıdır; güncel değildir.",
+ "kasalar": {
+  "Cesur": {
+   "tanım": "Risk alan kasa; amaç bakiyeyi kısa sürede 5 katına (50.000) çıkarmak. Sistemin 15 ve üzeri kuponu (en fazla 8 maç); kupon başına güncel bakiyenin %10'u.",
+   "bahisler": [
+    {
+     "kategori": "15 oran ve üzeri",
+     "toplam_oran": 14.94,
+     "olasılık": 0.0797,
+     "pay": 900.0,
+     "ayaklar": [
+      {
+       "match_id": "E3-20262027-20261217-Crewe-Salford",
+       "ev": "Crewe",
+       "deplasman": "Salford",
+       "başlama_utc": "2026-12-17T20:00:00+00:00",
+       "seçenek": "MS 1",
+       "olasılık": 0.339,
+       "piyasa_oranı": 3.12
+      },
+      {
+       "match_id": "E3-20262027-20261219-Port_Vale-Rotherham",
+       "ev": "Port Vale",
+       "deplasman": "Rotherham",
+       "başlama_utc": "2026-12-19T15:00:00+00:00",
+       "seçenek": "MS 2",
+       "olasılık": 0.2352,
+       "piyasa_oranı": 4.79
+      }
+     ]
+    }
+   ],
+   "bahis": 1,
+   "yatırılan": 900.0,
+   "model_beklenen_net": 171.65
+  },
+  "Kalibre": {
+   "tanım": "Orta halli kasa. Sistemin ~5 kuponu (bakiyenin %2'si) + modelin piyasadan 2–5 puan yüksek olasılık verdiği tekliler (oran 1,50–3,50). Daha büyük farklar geçmişte yanıltıcı çıktığı için (H20) alınmaz. Pay: çeyrek Kelly, bakiyenin en fazla %3'ü, en az 50 birim.",
+   "bahisler": [
+    {
+     "match_id": "E3-20262027-20261217-Crewe-Salford",
+     "lig": "League Two",
+     "ev": "Crewe",
+     "deplasman": "Salford",
+     "başlama_utc": "2026-12-17T20:00:00+00:00",
+     "seçenek": "MS 1",
+     "olasılık": 0.339,
+     "oran": 3.12,
+     "piyasa_olasılığı": 0.2981,
+     "pay": 66.7
+    },
+    {
+     "kategori": "5 oran civarı",
+     "toplam_oran": 6.5,
+     "olasılık": 0.1136,
+     "pay": 196.3,
+     "ayaklar": [
+      {
+       "match_id": "E3-20262027-20261219-Grimsby-Barnet",
+       "ev": "Grimsby",
+       "deplasman": "Barnet",
+       "başlama_utc": "2026-12-19T15:00:00+00:00",
+       "seçenek": "MS 1",
+       "olasılık": 0.3921,
+       "piyasa_oranı": 2.11
+      },
+      {
+       "match_id": "G1-20262027-20261219-Volos_NFC-Levadeiakos",
+       "ev": "Volos NFC",
+       "deplasman": "Levadeiakos",
+       "başlama_utc": "2026-12-19T15:00:00+00:00",
+       "seçenek": "MS X",
+       "olasılık": 0.2897,
+       "piyasa_oranı": 3.08
+      }
+     ]
+    }
+   ],
+   "bahis": 2,
+   "yatırılan": 263.0,
+   "model_beklenen_net": -47.5
+  },
+  "Temkinli": {
+   "tanım": "Kazanma odaklı kasa. Model ve piyasanın uyuştuğu (fark ≤ 4 puan), olasılığı ≥ %55 ve oranı 1,50–2,10 olan tekliler + sistemin ~3 kuponu. Bahis başına bakiyenin %2'si.",
+   "bahisler": [
+    {
+     "kategori": "3 oran civarı",
+     "toplam_oran": 3.6,
+     "olasılık": 0.2237,
+     "pay": 199.2,
+     "ayaklar": [
+      {
+       "match_id": "G1-20262027-20261220-Aris-AEK",
+       "ev": "Aris",
+       "deplasman": "AEK",
+       "başlama_utc": "2026-12-20T17:30:00+00:00",
+       "seçenek": "MS 2",
+       "olasılık": 0.561,
+       "piyasa_oranı": 1.66
+      },
+      {
+       "match_id": "E3-20262027-20261219-Newport_County-Oldham",
+       "ev": "Newport County",
+       "deplasman": "Oldham",
+       "başlama_utc": "2026-12-19T15:00:00+00:00",
+       "seçenek": "MS 1",
+       "olasılık": 0.3987,
+       "piyasa_oranı": 2.17
+      }
+     ]
+    }
+   ],
+   "bahis": 1,
+   "yatırılan": 199.2,
+   "model_beklenen_net": -38.78
+  }
+ }
+}

@@ -1,0 +1,510 @@
+{
+ "gün": "2026-12-17",
+ "kesit_utc": "2026-12-17T06:47:19.845763+00:00",
+ "oluşturuldu_utc": "2026-12-17T06:47:25+00:00",
+ "kod": "d522aeae6f1e",
+ "girdi": {
+  "fixtures_csv_zamanı": null,
+  "fixtures_sha256": "be115a9fbd0428e1",
+  "football-data.org_alındı": "2026-12-17T06:20:55.556Z",
+  "kaynak_hataları": [
+   "football-data.co.uk fixtures.csv alınamadı: football-data.co.uk otomatik indirme izin alınana kadar durduruldu"
+  ],
+  "lig_kaynak_raporu": {
+   "League Two": {
+    "fikstür_football-data.org": {
+     "eklenen": 0,
+     "fixtures.csv_ile_aynı": 0,
+     "eşlenemeyen_takımlar": []
+    },
+    "fikstür_the_odds_api": {
+     "eklenen": 1,
+     "eşlenemeyen_takımlar": []
+    }
+   }
+  },
+  "geçmiş_sonuçlar": "football-data.co.uk sezon dosyaları + sezon dosyasında henüz olmayan son sonuçlar (football-data.org, yalnızca skor/ilk yarı); test günü ve sonrasına ait sonuç girdiden silindi",
+  "silinen_test_günü_sonucu": 0
+ },
+ "kapsam": {
+  "League Two": "1 maç"
+ },
+ "doğrulanmayan_türler": [
+  "2Y 0,5 Üst",
+  "4,5 Alt",
+  "4,5 Üst",
+  "KG Var",
+  "KG Yok",
+  "Kart 2,5 Alt",
+  "Kart 2,5 Üst",
+  "Kart 3,5 Alt",
+  "Kart 3,5 Üst",
+  "Kart 4,5 Alt",
+  "Kart 4,5 Üst",
+  "Kart 5,5 Alt",
+  "Kart 5,5 Üst",
+  "Korner 10,5 Alt",
+  "Korner 10,5 Üst",
+  "Korner 11,5 Alt",
+  "Korner 11,5 Üst",
+  "Korner 8,5 Alt",
+  "Korner 8,5 Üst",
+  "Korner 9,5 Alt",
+  "Korner 9,5 Üst",
+  "İY 0,5 Üst"
+ ],
+ "maçlar": [
+  {
+   "match_id": "E3-20262027-20261217-Crewe-Salford",
+   "lig": "League Two",
+   "sezon": "2026/2027",
+   "ev": "Crewe",
+   "deplasman": "Salford",
+   "başlama_utc": "2026-12-17T20:00:00+00:00",
+   "kesitteki_durum": "başlamadı",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "veri_yeterliliği": "yüksek",
+   "model_1x2": "v1",
+   "seçenekler": [
+    {
+     "seçenek": "0,5 Üst",
+     "olasılık": 0.9267,
+     "piyasa_oranı": null,
+     "piyasa_olasılığı": null,
+     "ana_liste": false,
+     "model": "v5g (lig ortalamasına kalibre toplam gol)",
+     "belirsizlik_düzeyi": "düşük",
+     "veri_yeterliliği": "yüksek"
+    },
+    {
+     "seçenek": "Ev 0,5 Üst",
+     "olasılık": 0.7424,
+     "piyasa_oranı": null,
+     "piyasa_olasılığı": null,
+     "ana_liste": false,
+     "model": "v5 + ortak skor dağılımı",
+     "belirsizlik_düzeyi": "düşük",
+     "veri_yeterliliği": "yüksek"
+    },
+    {
+     "seçenek": "1,5 Üst",
+     "olasılık": 0.7352,
+     "piyasa_oranı": null,
+     "piyasa_olasılığı": null,
+     "ana_liste": false,
+     "model": "v5g (lig ortalamasına kalibre toplam gol)",
+     "belirsizlik_düzeyi": "orta",
+     "veri_yeterliliği": "yüksek"
+    },
+    {
+     "seçenek": "3,5 Alt",
+     "olasılık": 0.7331,
+     "piyasa_oranı": null,
+     "piyasa_olasılığı": null,
+     "ana_liste": false,
+     "model": "v5g (lig ortalamasına kalibre toplam gol)",
+     "belirsizlik_düzeyi": "orta",
+     "veri_yeterliliği": "yüksek"
+    },
+    {
+     "seçenek": "ÇŞ 12",
+     "olasılık": 0.7264,
+     "piyasa_oranı": null,
+     "piyasa_olasılığı": 0.7452,
+     "ana_liste": false,
+     "model": "v1",
+     "belirsizlik_düzeyi": "düşük",
+     "veri_yeterliliği": "yüksek"
+    },
+    {
+     "seçenek": "Dep 0,5 Üst",
+     "olasılık": 0.7254,
+     "piyasa_oranı": null,
+     "piyasa_olasılığı": null,
+     "ana_liste": false,
+     "model": "v5 + ortak skor dağılımı",
+     "belirsizlik_düzeyi": "düşük",
+     "veri_yeterliliği": "yüksek"
+    },
+    {
+     "seçenek": "ÇŞ X2",
+     "olasılık": 0.661,
+     "piyasa_oranı": null,
+     "piyasa_olasılığı": 0.7019,
+     "ana_liste": false,
+     "model": "v1",
+     "belirsizlik_düzeyi": "düşük",
+     "veri_yeterliliği": "yüksek"
+    },
+    {
+     "seçenek": "ÇŞ 1X",
+     "olasılık": 0.6126,
+     "piyasa_oranı": null,
+     "piyasa_olasılığı": 0.5529,
+     "ana_liste": false,
+     "model": "v1",
+     "belirsizlik_düzeyi": "orta",
+     "veri_yeterliliği": "yüksek"
+    },
+    {
+     "seçenek": "2,5 Alt",
+     "olasılık": 0.5151,
+     "piyasa_oranı": 2.09,
+     "piyasa_olasılığı": 0.4441,
+     "ana_liste": false,
+     "model": "v5g (lig ortalamasına kalibre toplam gol)",
+     "belirsizlik_düzeyi": "yüksek",
+     "veri_yeterliliği": "yüksek"
+    },
+    {
+     "seçenek": "2,5 Üst",
+     "olasılık": 0.4849,
+     "piyasa_oranı": 1.67,
+     "piyasa_olasılığı": 0.5559,
+     "ana_liste": true,
+     "model": "v5g (lig ortalamasına kalibre toplam gol)",
+     "belirsizlik_düzeyi": "yüksek",
+     "veri_yeterliliği": "yüksek"
+    },
+    {
+     "seçenek": "İY X",
+     "olasılık": 0.4206,
+     "piyasa_oranı": null,
+     "piyasa_olasılığı": null,
+     "ana_liste": false,
+     "model": "v5 + ortak skor dağılımı",
+     "belirsizlik_düzeyi": "düşük",
+     "veri_yeterliliği": "yüksek"
+    },
+    {
+     "seçenek": "2Y 1,5 Üst",
+     "olasılık": 0.4197,
+     "piyasa_oranı": null,
+     "piyasa_olasılığı": null,
+     "ana_liste": false,
+     "model": "v5g (lig ortalamasına kalibre toplam gol)",
+     "belirsizlik_düzeyi": "düşük",
+     "veri_yeterliliği": "yüksek"
+    },
+    {
+     "seçenek": "Ev 1,5 Üst",
+     "olasılık": 0.393,
+     "piyasa_oranı": null,
+     "piyasa_olasılığı": null,
+     "ana_liste": false,
+     "model": "v5 + ortak skor dağılımı",
+     "belirsizlik_düzeyi": "düşük",
+     "veri_yeterliliği": "yüksek"
+    },
+    {
+     "seçenek": "MS 2",
+     "olasılık": 0.3874,
+     "piyasa_oranı": 2.08,
+     "piyasa_olasılığı": 0.4471,
+     "ana_liste": true,
+     "model": "v1",
+     "belirsizlik_düzeyi": "düşük",
+     "veri_yeterliliği": "yüksek"
+    },
+    {
+     "seçenek": "Dep 1,5 Üst",
+     "olasılık": 0.3705,
+     "piyasa_oranı": null,
+     "piyasa_olasılığı": null,
+     "ana_liste": false,
+     "model": "v5 + ortak skor dağılımı",
+     "belirsizlik_düzeyi": "düşük",
+     "veri_yeterliliği": "yüksek"
+    },
+    {
+     "seçenek": "MS 1",
+     "olasılık": 0.339,
+     "piyasa_oranı": 3.12,
+     "piyasa_olasılığı": 0.2981,
+     "ana_liste": true,
+     "model": "v1",
+     "belirsizlik_düzeyi": "düşük",
+     "veri_yeterliliği": "yüksek"
+    },
+    {
+     "seçenek": "İY 1,5 Üst",
+     "olasılık": 0.33,
+     "piyasa_oranı": null,
+     "piyasa_olasılığı": null,
+     "ana_liste": false,
+     "model": "v5g (lig ortalamasına kalibre toplam gol)",
+     "belirsizlik_düzeyi": "düşük",
+     "veri_yeterliliği": "yüksek"
+    },
+    {
+     "seçenek": "İY 1",
+     "olasılık": 0.2989,
+     "piyasa_oranı": null,
+     "piyasa_olasılığı": null,
+     "ana_liste": false,
+     "model": "v5 + ortak skor dağılımı",
+     "belirsizlik_düzeyi": "düşük",
+     "veri_yeterliliği": "yüksek"
+    },
+    {
+     "seçenek": "İY 2",
+     "olasılık": 0.2805,
+     "piyasa_oranı": null,
+     "piyasa_olasılığı": null,
+     "ana_liste": false,
+     "model": "v5 + ortak skor dağılımı",
+     "belirsizlik_düzeyi": "düşük",
+     "veri_yeterliliği": "yüksek"
+    },
+    {
+     "seçenek": "MS X",
+     "olasılık": 0.2736,
+     "piyasa_oranı": 3.65,
+     "piyasa_olasılığı": 0.2548,
+     "ana_liste": true,
+     "model": "v1",
+     "belirsizlik_düzeyi": "düşük",
+     "veri_yeterliliği": "yüksek"
+    },
+    {
+     "seçenek": "3,5 Üst",
+     "olasılık": 0.2669,
+     "piyasa_oranı": null,
+     "piyasa_olasılığı": null,
+     "ana_liste": false,
+     "model": "v5g (lig ortalamasına kalibre toplam gol)",
+     "belirsizlik_düzeyi": "orta",
+     "veri_yeterliliği": "yüksek"
+    },
+    {
+     "seçenek": "1,5 Alt",
+     "olasılık": 0.2648,
+     "piyasa_oranı": null,
+     "piyasa_olasılığı": null,
+     "ana_liste": false,
+     "model": "v5g (lig ortalamasına kalibre toplam gol)",
+     "belirsizlik_düzeyi": "orta",
+     "veri_yeterliliği": "yüksek"
+    },
+    {
+     "seçenek": "0,5 Alt",
+     "olasılık": 0.0733,
+     "piyasa_oranı": null,
+     "piyasa_olasılığı": null,
+     "ana_liste": false,
+     "model": "v5g (lig ortalamasına kalibre toplam gol)",
+     "belirsizlik_düzeyi": "düşük",
+     "veri_yeterliliği": "yüksek"
+    }
+   ],
+   "skor": {
+    "model": "Poisson",
+    "maç_sonu_ilk3": [
+     {
+      "skor": "1-1",
+      "olasılık": 0.124
+     },
+     {
+      "skor": "1-0",
+      "olasılık": 0.096
+     },
+     {
+      "skor": "0-1",
+      "olasılık": 0.092
+     }
+    ],
+    "ilk_yarı_ilk3": [
+     {
+      "skor": "0-0",
+      "olasılık": 0.303
+     },
+     {
+      "skor": "1-0",
+      "olasılık": 0.185
+     },
+     {
+      "skor": "0-1",
+      "olasılık": 0.177
+     }
+    ],
+    "en_olası_skor_olasılığı": 0.124
+   },
+   "gölge": {
+    "H21": {
+     "tanım": "v5g, hedef = sezon içi lig ortalaması (k=100) — gölge, aktif değil",
+     "kalibre_toplam_λ": 2.659,
+     "hedef_lig_golü": 2.67,
+     "sezon_maçı": 225,
+     "2,5 Üst": 0.4964,
+     "2,5 Alt": 0.5036
+    }
+   },
+   "maç_önü_kayıtlar": {
+    "bülten": [
+     {
+      "seçenek": "0,5 Üst",
+      "olasılık": 0.9267,
+      "piyasa_oranı": null,
+      "kaydedildi": "2026-12-16T18:26:44+00:00"
+     },
+     {
+      "seçenek": "Ev 0,5 Üst",
+      "olasılık": 0.7424,
+      "piyasa_oranı": null,
+      "kaydedildi": "2026-12-16T18:26:44+00:00"
+     },
+     {
+      "seçenek": "1,5 Üst",
+      "olasılık": 0.7352,
+      "piyasa_oranı": null,
+      "kaydedildi": "2026-12-16T18:26:44+00:00"
+     },
+     {
+      "seçenek": "3,5 Alt",
+      "olasılık": 0.7331,
+      "piyasa_oranı": null,
+      "kaydedildi": "2026-12-16T18:26:44+00:00"
+     },
+     {
+      "seçenek": "ÇŞ 12",
+      "olasılık": 0.7264,
+      "piyasa_oranı": null,
+      "kaydedildi": "2026-12-16T18:26:44+00:00"
+     },
+     {
+      "seçenek": "Dep 0,5 Üst",
+      "olasılık": 0.7254,
+      "piyasa_oranı": null,
+      "kaydedildi": "2026-12-16T18:26:44+00:00"
+     },
+     {
+      "seçenek": "ÇŞ X2",
+      "olasılık": 0.661,
+      "piyasa_oranı": null,
+      "kaydedildi": "2026-12-16T18:26:44+00:00"
+     },
+     {
+      "seçenek": "ÇŞ 1X",
+      "olasılık": 0.6126,
+      "piyasa_oranı": null,
+      "kaydedildi": "2026-12-16T18:26:44+00:00"
+     },
+     {
+      "seçenek": "2,5 Alt",
+      "olasılık": 0.5151,
+      "piyasa_oranı": 2.1,
+      "kaydedildi": "2026-12-16T18:26:44+00:00"
+     },
+     {
+      "seçenek": "2,5 Üst",
+      "olasılık": 0.4849,
+      "piyasa_oranı": 1.67,
+      "kaydedildi": "2026-12-16T18:26:44+00:00"
+     },
+     {
+      "seçenek": "MS 2",
+      "olasılık": 0.3874,
+      "piyasa_oranı": 2.08,
+      "kaydedildi": "2026-12-16T18:26:44+00:00"
+     },
+     {
+      "seçenek": "MS 1",
+      "olasılık": 0.339,
+      "piyasa_oranı": 3.1,
+      "kaydedildi": "2026-12-16T18:26:44+00:00"
+     },
+     {
+      "seçenek": "MS X",
+      "olasılık": 0.2736,
+      "piyasa_oranı": 3.66,
+      "kaydedildi": "2026-12-16T18:26:44+00:00"
+     }
+    ]
+   }
+  }
+ ],
+ "kayıtlı_kuponlar": [
+  {
+   "kaydedildi": "2026-12-17T01:08:04+00:00",
+   "hedef": 3.0,
+   "toplam_oran": 3.6,
+   "birleşik_olasılık": 0.2237,
+   "ayaklar": [
+    {
+     "match_id": "G1-20262027-20261220-Aris-AEK",
+     "ev": "Aris",
+     "deplasman": "AEK",
+     "başlama": "2026-12-20 17:30",
+     "seçenek": "MS 2",
+     "olasılık": 0.561,
+     "piyasa_oranı": 1.66
+    },
+    {
+     "match_id": "E3-20262027-20261219-Newport_County-Oldham",
+     "ev": "Newport County",
+     "deplasman": "Oldham",
+     "başlama": "2026-12-19 15:00",
+     "seçenek": "MS 1",
+     "olasılık": 0.3987,
+     "piyasa_oranı": 2.17
+    }
+   ],
+   "maç_önü": true
+  },
+  {
+   "kaydedildi": "2026-12-17T01:08:04+00:00",
+   "hedef": 5.0,
+   "toplam_oran": 6.5,
+   "birleşik_olasılık": 0.1136,
+   "ayaklar": [
+    {
+     "match_id": "E3-20262027-20261219-Grimsby-Barnet",
+     "ev": "Grimsby",
+     "deplasman": "Barnet",
+     "başlama": "2026-12-19 15:00",
+     "seçenek": "MS 1",
+     "olasılık": 0.3921,
+     "piyasa_oranı": 2.11
+    },
+    {
+     "match_id": "G1-20262027-20261219-Volos_NFC-Levadeiakos",
+     "ev": "Volos NFC",
+     "deplasman": "Levadeiakos",
+     "başlama": "2026-12-19 15:00",
+     "seçenek": "MS X",
+     "olasılık": 0.2897,
+     "piyasa_oranı": 3.08
+    }
+   ],
+   "maç_önü": true
+  },
+  {
+   "kaydedildi": "2026-12-17T01:08:04+00:00",
+   "hedef": 15.0,
+   "toplam_oran": 14.94,
+   "birleşik_olasılık": 0.0797,
+   "ayaklar": [
+    {
+     "match_id": "E3-20262027-20261217-Crewe-Salford",
+     "ev": "Crewe",
+     "deplasman": "Salford",
+     "başlama": "2026-12-17 20:00",
+     "seçenek": "MS 1",
+     "olasılık": 0.339,
+     "piyasa_oranı": 3.12
+    },
+    {
+     "match_id": "E3-20262027-20261219-Port_Vale-Rotherham",
+     "ev": "Port Vale",
+     "deplasman": "Rotherham",
+     "başlama": "2026-12-19 15:00",
+     "seçenek": "MS 2",
+     "olasılık": 0.2352,
+     "piyasa_oranı": 4.79
+    }
+   ],
+   "maç_önü": true
+  }
+ ],
+ "not": "Tahminler bu dosyada sabittir. 'sonradan üretilmiş kör tahmin'ler maç sırasında/sonrasında, yalnızca maç önü verilerle üretilmiştir; gerçek maç önü kayıtlarla ayrı raporlanır."
+}
