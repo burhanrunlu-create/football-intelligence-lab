@@ -1,17 +1,17 @@
 {
  "gün": "2026-12-17",
  "kesit_utc": "2026-12-17T06:47:19.845763+00:00",
- "değerlendirildi_utc": "2026-12-18T20:52:35+00:00",
+ "değerlendirildi_utc": "2026-12-18T23:50:58+00:00",
  "bütünlük": "SHA-256 eşleşti; sabitlenmiş tahminler değişmedi",
  "maç": 1,
  "sonuçlanan_maç": 1,
  "sonuç_kaynakları": {
   "football-data.co.uk": 0,
-  "işçi_/results+Wikipedia": 1,
+  "işçi_/results+Wikipedia": 4,
   "Wikipedia": 1,
   "işçi_kaynak_durumu": {
    "openligadb": "tamam (0 biten maç)",
-   "thesportsdb": "hata: 429 HTTP 429",
+   "thesportsdb": "tamam (3 biten maç)",
    "football-data.org": "tamam (0 biten maç)"
   },
   "işçi_hatası": null
@@ -490,7 +490,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-18T20:52:35+00:00",
+     "alındı": "2026-12-18T23:50:58+00:00",
      "sayfa": "2026–27 EFL League Two",
      "revizyon": "2026-12-17T21:58:03Z"
     }

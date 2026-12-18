@@ -20,28 +20,28 @@
   "Kalibre": {
    "tanım": "Orta halli kasa. Sistemin ~5 kuponu (bakiyenin %2'si) + modelin piyasadan 2–7 puan yüksek olasılık verdiği tekliler (oran 1,50–3,50). Daha büyük farklar geçmişte yanıltıcı çıktığı için (H20) alınmaz. Pay: çeyrek Kelly, bakiyenin en fazla %3'ü, en az 50 birim.",
    "başlangıç": 10000.0,
-   "bakiye": 9746.3,
+   "bakiye": 9778.3,
    "bahis": 14,
-   "tuttu": 2,
+   "tuttu": 3,
    "tutmadı": 5,
-   "bekleyen": 7,
-   "yatırılan": 441.7,
-   "net": -253.7,
-   "isabet": 0.286,
-   "getiri_oranı": -0.574
+   "bekleyen": 6,
+   "yatırılan": 491.7,
+   "net": -221.7,
+   "isabet": 0.375,
+   "getiri_oranı": -0.451
   },
   "Temkinli": {
    "tanım": "Kazanma odaklı kasa. Model ve piyasanın uyuştuğu (fark ≤ 4 puan), olasılığı ≥ %55 ve oranı 1,50–2,10 olan tekliler + sistemin ~3 kuponu. Bahis başına bakiyenin %2'si.",
    "başlangıç": 10000.0,
-   "bakiye": 9958.0,
+   "bakiye": 9886.29,
    "bahis": 6,
-   "tuttu": 1,
-   "tutmadı": 1,
-   "bekleyen": 4,
-   "yatırılan": 400.0,
-   "net": -42.0,
+   "tuttu": 2,
+   "tutmadı": 2,
+   "bekleyen": 2,
+   "yatırılan": 798.4,
+   "net": -113.71,
    "isabet": 0.5,
-   "getiri_oranı": -0.105
+   "getiri_oranı": -0.142
   }
  },
  "günler": [
@@ -191,7 +191,7 @@
        "bahis": "Cambridge-Stevenage 2,5 Alt",
        "oran": 1.64,
        "pay": 50.0,
-       "sonuç": "bekliyor"
+       "sonuç": "tuttu"
       },
       {
        "bahis": "Verona-Cremonese 2,5 Alt",
@@ -218,9 +218,9 @@
        "sonuç": "bekliyor"
       }
      ],
-     "net": 0.0,
-     "bekleyen": 6,
-     "gün_sonu_bakiye": 9746.3,
+     "net": 32.0,
+     "bekleyen": 5,
+     "gün_sonu_bakiye": 9778.3,
      "model_beklenen_net": -6.22
     },
     "Temkinli": {
@@ -281,13 +281,13 @@
        "bahis": "Cambridge-Stevenage 2,5 Alt",
        "oran": 1.64,
        "pay": 199.2,
-       "sonuç": "bekliyor"
+       "sonuç": "tuttu"
       },
       {
        "bahis": "Telstar-Willem II 2,5 Üst",
        "oran": 1.6,
        "pay": 199.2,
-       "sonuç": "bekliyor"
+       "sonuç": "tutmadı"
       },
       {
        "bahis": "Go Ahead Eagles-Ajax MS 2 + Aris-AEK MS 2",
@@ -296,9 +296,9 @@
        "sonuç": "bekliyor"
       }
      ],
-     "net": 0.0,
-     "bekleyen": 3,
-     "gün_sonu_bakiye": 9958.0,
+     "net": -71.71,
+     "bekleyen": 1,
+     "gün_sonu_bakiye": 9886.29,
      "model_beklenen_net": -39.4
     }
    }

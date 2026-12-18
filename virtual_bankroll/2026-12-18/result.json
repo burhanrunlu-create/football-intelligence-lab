@@ -1,6 +1,6 @@
 {
  "gün": "2026-12-18",
- "değerlendirildi_utc": "2026-12-18T20:52:37+00:00",
+ "değerlendirildi_utc": "2026-12-18T23:51:00+00:00",
  "kasalar": {
   "Cesur": {
    "satırlar": [
@@ -27,7 +27,7 @@
      "bahis": "Cambridge-Stevenage 2,5 Alt",
      "oran": 1.64,
      "pay": 50.0,
-     "sonuç": "bekliyor"
+     "sonuç": "tuttu"
     },
     {
      "bahis": "Verona-Cremonese 2,5 Alt",
@@ -54,9 +54,9 @@
      "sonuç": "bekliyor"
     }
    ],
-   "net": 0.0,
-   "kasa": 10000.0,
-   "bekleyen": 6
+   "net": 32.0,
+   "kasa": 10032.0,
+   "bekleyen": 5
   },
   "Temkinli": {
    "satırlar": [
@@ -64,13 +64,13 @@
      "bahis": "Cambridge-Stevenage 2,5 Alt",
      "oran": 1.64,
      "pay": 199.2,
-     "sonuç": "bekliyor"
+     "sonuç": "tuttu"
     },
     {
      "bahis": "Telstar-Willem II 2,5 Üst",
      "oran": 1.6,
      "pay": 199.2,
-     "sonuç": "bekliyor"
+     "sonuç": "tutmadı"
     },
     {
      "bahis": "Go Ahead Eagles-Ajax MS 2 + Aris-AEK MS 2",
@@ -79,9 +79,9 @@
      "sonuç": "bekliyor"
     }
    ],
-   "net": 0.0,
-   "kasa": 10000.0,
-   "bekleyen": 3
+   "net": -71.71,
+   "kasa": 9928.29,
+   "bekleyen": 1
   }
  }
 }
