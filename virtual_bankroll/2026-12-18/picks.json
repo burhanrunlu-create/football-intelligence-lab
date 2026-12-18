@@ -1,0 +1,196 @@
+{
+ "gün": "2026-12-18",
+ "sabitlendi_utc": "2026-12-18T05:29:08+00:00",
+ "kural": "Her kasa 10.000 sanal birimle başladı ve bakiyesiyle devam eder. Gerçek para yok.",
+ "kasa_başlangıç": 10000.0,
+ "oran_kaynağı": null,
+ "oran_notu": "Oranlar fikstür dosyasının son güncellendiği andaki piyasa ortalamasıdır; güncel değildir.",
+ "kasalar": {
+  "Cesur": {
+   "tanım": "Risk alan kasa; amaç bakiyeyi kısa sürede 5 katına (50.000) çıkarmak. Sistemin 15 ve üzeri kuponu (en fazla 8 maç); kupon başına güncel bakiyenin %10'u.",
+   "bahisler": [
+    {
+     "kategori": "15 oran ve üzeri",
+     "toplam_oran": 12.81,
+     "olasılık": 0.0904,
+     "pay": 810.0,
+     "ayaklar": [
+      {
+       "match_id": "E2-20262027-20261219-Blackpool-Burton",
+       "ev": "Blackpool",
+       "deplasman": "Burton",
+       "başlama_utc": "2026-12-19T15:00:00+00:00",
+       "seçenek": "MS 2",
+       "olasılık": 0.3089,
+       "piyasa_oranı": 3.49
+      },
+      {
+       "match_id": "SP2-20262027-20261219-Sociedad_B-Cordoba",
+       "ev": "Sociedad B",
+       "deplasman": "Cordoba",
+       "başlama_utc": "2026-12-19T17:30:00+00:00",
+       "seçenek": "MS X",
+       "olasılık": 0.2927,
+       "piyasa_oranı": 3.67
+      }
+     ]
+    }
+   ],
+   "bahis": 1,
+   "yatırılan": 810.0,
+   "model_beklenen_net": 128.0
+  },
+  "Kalibre": {
+   "tanım": "Orta halli kasa. Sistemin ~5 kuponu (bakiyenin %2'si) + modelin piyasadan 2–5 puan yüksek olasılık verdiği tekliler (oran 1,50–3,50). Daha büyük farklar geçmişte yanıltıcı çıktığı için (H20) alınmaz. Pay: çeyrek Kelly, bakiyenin en fazla %3'ü, en az 50 birim.",
+   "bahisler": [
+    {
+     "match_id": "D2-20262027-20261218-Nurnberg-Osnabruck",
+     "lig": "2. Bundesliga",
+     "ev": "Nurnberg",
+     "deplasman": "Osnabruck",
+     "başlama_utc": "2026-12-18T17:30:00+00:00",
+     "seçenek": "MS 1",
+     "olasılık": 0.5455,
+     "oran": 1.78,
+     "piyasa_olasılığı": 0.5199,
+     "pay": 50.0
+    },
+    {
+     "match_id": "E2-20262027-20261218-Cambridge-Stevenage",
+     "lig": "League One",
+     "ev": "Cambridge",
+     "deplasman": "Stevenage",
+     "başlama_utc": "2026-12-18T19:45:00+00:00",
+     "seçenek": "2,5 Alt",
+     "olasılık": 0.5908,
+     "oran": 1.64,
+     "piyasa_olasılığı": 0.5684,
+     "pay": 50.0
+    },
+    {
+     "match_id": "I2-20262027-20261218-Verona-Cremonese",
+     "lig": "Serie B",
+     "ev": "Verona",
+     "deplasman": "Cremonese",
+     "başlama_utc": "2026-12-18T19:30:00+00:00",
+     "seçenek": "2,5 Alt",
+     "olasılık": 0.5219,
+     "oran": 1.88,
+     "piyasa_olasılığı": 0.496,
+     "pay": 50.0
+    },
+    {
+     "match_id": "T1-20262027-20261218-Amedspor-Goztep",
+     "lig": "Süper Lig",
+     "ev": "Amedspor",
+     "deplasman": "Goztep",
+     "başlama_utc": "2026-12-18T17:00:00+00:00",
+     "seçenek": "MS 2",
+     "olasılık": 0.3301,
+     "oran": 3.02,
+     "piyasa_olasılığı": 0.3073,
+     "pay": 50.0
+    },
+    {
+     "match_id": "T1-20262027-20261218-Kasimpasa-Fenerbahce",
+     "lig": "Süper Lig",
+     "ev": "Kasimpasa",
+     "deplasman": "Fenerbahce",
+     "başlama_utc": "2026-12-18T17:00:00+00:00",
+     "seçenek": "2,5 Alt",
+     "olasılık": 0.4166,
+     "oran": 2.37,
+     "piyasa_olasılığı": 0.386,
+     "pay": 50.0
+    },
+    {
+     "kategori": "5 oran civarı",
+     "toplam_oran": 4.25,
+     "olasılık": 0.2335,
+     "pay": 194.9,
+     "ayaklar": [
+      {
+       "match_id": "E2-20262027-20261219-AFC_Wimbledon-Oxford",
+       "ev": "AFC Wimbledon",
+       "deplasman": "Oxford",
+       "başlama_utc": "2026-12-19T15:00:00+00:00",
+       "seçenek": "MS 2",
+       "olasılık": 0.5228,
+       "piyasa_oranı": 1.88
+      },
+      {
+       "match_id": "I1-20262027-20261220-Genoa-Udinese",
+       "ev": "Genoa",
+       "deplasman": "Udinese",
+       "başlama_utc": "2026-12-20T17:00:00+00:00",
+       "seçenek": "MS 1",
+       "olasılık": 0.4466,
+       "piyasa_oranı": 2.26
+      }
+     ]
+    }
+   ],
+   "bahis": 6,
+   "yatırılan": 444.9,
+   "model_beklenen_net": -6.22
+  },
+  "Temkinli": {
+   "tanım": "Kazanma odaklı kasa. Model ve piyasanın uyuştuğu (fark ≤ 4 puan), olasılığı ≥ %55 ve oranı 1,50–2,10 olan tekliler + sistemin ~3 kuponu. Bahis başına bakiyenin %2'si.",
+   "bahisler": [
+    {
+     "match_id": "E2-20262027-20261218-Cambridge-Stevenage",
+     "lig": "League One",
+     "ev": "Cambridge",
+     "deplasman": "Stevenage",
+     "başlama_utc": "2026-12-18T19:45:00+00:00",
+     "seçenek": "2,5 Alt",
+     "olasılık": 0.5908,
+     "oran": 1.64,
+     "piyasa_olasılığı": 0.5684,
+     "pay": 199.2
+    },
+    {
+     "match_id": "N1-20262027-20261218-Telstar-Willem_II",
+     "lig": "Eredivisie",
+     "ev": "Telstar",
+     "deplasman": "Willem II",
+     "başlama_utc": "2026-12-18T19:00:00+00:00",
+     "seçenek": "2,5 Üst",
+     "olasılık": 0.5912,
+     "oran": 1.6,
+     "piyasa_olasılığı": 0.5833,
+     "pay": 199.2
+    },
+    {
+     "kategori": "3 oran civarı",
+     "toplam_oran": 2.61,
+     "olasılık": 0.34,
+     "pay": 199.2,
+     "ayaklar": [
+      {
+       "match_id": "N1-20262027-20261220-Go_Ahead_Eagles-Ajax",
+       "ev": "Go Ahead Eagles",
+       "deplasman": "Ajax",
+       "başlama_utc": "2026-12-20T15:45:00+00:00",
+       "seçenek": "MS 2",
+       "olasılık": 0.606,
+       "piyasa_oranı": 1.57
+      },
+      {
+       "match_id": "G1-20262027-20261220-Aris-AEK",
+       "ev": "Aris",
+       "deplasman": "AEK",
+       "başlama_utc": "2026-12-20T17:30:00+00:00",
+       "seçenek": "MS 2",
+       "olasılık": 0.561,
+       "piyasa_oranı": 1.66
+      }
+     ]
+    }
+   ],
+   "bahis": 3,
+   "yatırılan": 597.6,
+   "model_beklenen_net": -39.4
+  }
+ }
+}

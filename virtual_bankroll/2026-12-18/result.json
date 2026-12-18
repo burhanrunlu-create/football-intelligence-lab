@@ -1,0 +1,87 @@
+{
+ "gün": "2026-12-18",
+ "değerlendirildi_utc": "2026-12-18T05:29:08+00:00",
+ "kasalar": {
+  "Cesur": {
+   "satırlar": [
+    {
+     "bahis": "Blackpool-Burton MS 2 + Sociedad B-Cordoba MS X",
+     "oran": 12.81,
+     "pay": 810.0,
+     "sonuç": "bekliyor"
+    }
+   ],
+   "net": 0.0,
+   "kasa": 10000.0,
+   "bekleyen": 1
+  },
+  "Kalibre": {
+   "satırlar": [
+    {
+     "bahis": "Nurnberg-Osnabruck MS 1",
+     "oran": 1.78,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Cambridge-Stevenage 2,5 Alt",
+     "oran": 1.64,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Verona-Cremonese 2,5 Alt",
+     "oran": 1.88,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Amedspor-Goztep MS 2",
+     "oran": 3.02,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Kasimpasa-Fenerbahce 2,5 Alt",
+     "oran": 2.37,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "AFC Wimbledon-Oxford MS 2 + Genoa-Udinese MS 1",
+     "oran": 4.25,
+     "pay": 194.9,
+     "sonuç": "bekliyor"
+    }
+   ],
+   "net": 0.0,
+   "kasa": 10000.0,
+   "bekleyen": 6
+  },
+  "Temkinli": {
+   "satırlar": [
+    {
+     "bahis": "Cambridge-Stevenage 2,5 Alt",
+     "oran": 1.64,
+     "pay": 199.2,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Telstar-Willem II 2,5 Üst",
+     "oran": 1.6,
+     "pay": 199.2,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Go Ahead Eagles-Ajax MS 2 + Aris-AEK MS 2",
+     "oran": 2.61,
+     "pay": 199.2,
+     "sonuç": "bekliyor"
+    }
+   ],
+   "net": 0.0,
+   "kasa": 10000.0,
+   "bekleyen": 3
+  }
+ }
+}
