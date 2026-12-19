@@ -33,15 +33,15 @@
   "Temkinli": {
    "tanım": "Kazanma odaklı kasa. Model ve piyasanın uyuştuğu (fark ≤ 4 puan), olasılığı ≥ %55 ve oranı 1,50–2,10 olan tekliler + sistemin ~3 kuponu. Bahis başına bakiyenin %2'si.",
    "başlangıç": 10000.0,
-   "bakiye": 9704.41,
+   "bakiye": 9817.1,
    "bahis": 23,
-   "tuttu": 7,
+   "tuttu": 8,
    "tutmadı": 6,
-   "bekleyen": 10,
-   "yatırılan": 2577.7,
-   "net": -295.59,
-   "isabet": 0.538,
-   "getiri_oranı": -0.115
+   "bekleyen": 9,
+   "yatırılan": 2775.4,
+   "net": -182.9,
+   "isabet": 0.571,
+   "getiri_oranı": -0.066
   }
  },
  "günler": [
@@ -947,7 +947,7 @@
        "bahis": "Excelsior-AZ Alkmaar 2,5 Üst",
        "oran": 1.57,
        "pay": 197.7,
-       "sonuç": "bekliyor"
+       "sonuç": "tuttu"
       },
       {
        "bahis": "For Sittard-Sparta Rotterdam 2,5 Üst",
@@ -980,9 +980,9 @@
        "sonuç": "bekliyor"
       }
      ],
-     "net": -181.88,
-     "bekleyen": 8,
-     "gün_sonu_bakiye": 9704.41,
+     "net": -69.19,
+     "bekleyen": 7,
+     "gün_sonu_bakiye": 9817.1,
      "model_beklenen_net": -233.58
     }
    }

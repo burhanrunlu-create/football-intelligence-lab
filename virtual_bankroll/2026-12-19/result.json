@@ -1,6 +1,6 @@
 {
  "gün": "2026-12-19",
- "değerlendirildi_utc": "2026-12-19T17:57:50+00:00",
+ "değerlendirildi_utc": "2026-12-19T19:09:23+00:00",
  "kasalar": {
   "Cesur": {
    "satırlar": [
@@ -274,7 +274,7 @@
      "bahis": "Excelsior-AZ Alkmaar 2,5 Üst",
      "oran": 1.57,
      "pay": 197.7,
-     "sonuç": "bekliyor"
+     "sonuç": "tuttu"
     },
     {
      "bahis": "For Sittard-Sparta Rotterdam 2,5 Üst",
@@ -307,9 +307,9 @@
      "sonuç": "bekliyor"
     }
    ],
-   "net": -181.88,
-   "kasa": 9818.12,
-   "bekleyen": 8
+   "net": -69.19,
+   "kasa": 9930.81,
+   "bekleyen": 7
   }
  }
 }
