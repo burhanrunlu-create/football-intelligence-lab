@@ -71,10 +71,18 @@ def freeze(day, snap_p, bull_p, root=ROOT):
             kal.append(row(o, round(max(KALİBRE["taban"], min(f, KALİBRE["tavan"]) * bal), 1)))
     HEDEF = {"3 oran civarı": "Temkinli", "5 oran civarı": "Kalibre", "15 oran ve üzeri": "Cesur"}
     ces, cps = [], {"Cesur": [], "Kalibre": [], "Temkinli": []}
+    used = {"Cesur": set(), "Kalibre": set(), "Temkinli": set()}  # önceki günlerde kupona girmiş maçlar: aynı maç ikinci kez oynanmaz
+    for pp in sorted(Path(root).glob("*/picks.json")):
+        if pp.parent.name >= day:
+            continue
+        for kn, kk in json.loads(pp.read_text()).get("kasalar", {}).items():
+            for x in kk.get("bahisler", []):
+                used.setdefault(kn, set()).update(a["match_id"] for a in x.get("ayaklar", []))
     for c in b["kombinasyonlar"]:
         if c.get("durum") != "üretildi": continue
         if any(dt.datetime.fromisoformat(a["başlama_utc"]) <= now for a in c["ayaklar"]): continue
         kn = HEDEF.get(c["kategori"], "Cesur")
+        if any(a["match_id"] in used[kn] for a in c["ayaklar"]): continue
         cps[kn].append({"kategori": c["kategori"], "toplam_oran": c["toplam_oran"], "olasılık": c["birleşik_olasılık"], "pay": stake[kn],
                     "ayaklar": [{k: a[k] for k in ("match_id", "ev", "deplasman", "başlama_utc", "seçenek",
                                                    "olasılık", "piyasa_oranı")} for a in c["ayaklar"]]})
