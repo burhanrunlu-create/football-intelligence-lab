@@ -1,6 +1,6 @@
 {
  "gün": "2026-12-18",
- "değerlendirildi_utc": "2026-12-19T01:44:54+00:00",
+ "değerlendirildi_utc": "2026-12-19T07:02:45+00:00",
  "kasalar": {
   "Cesur": {
    "satırlar": [
@@ -21,7 +21,7 @@
      "bahis": "Nurnberg-Osnabruck MS 1",
      "oran": 1.78,
      "pay": 50.0,
-     "sonuç": "bekliyor"
+     "sonuç": "tutmadı"
     },
     {
      "bahis": "Cambridge-Stevenage 2,5 Alt",
@@ -54,9 +54,9 @@
      "sonuç": "bekliyor"
     }
    ],
-   "net": 32.0,
-   "kasa": 10032.0,
-   "bekleyen": 5
+   "net": -18.0,
+   "kasa": 9982.0,
+   "bekleyen": 4
   },
   "Temkinli": {
    "satırlar": [

@@ -20,15 +20,15 @@
   "Kalibre": {
    "tanım": "Orta halli kasa. Sistemin ~5 kuponu (bakiyenin %2'si) + modelin piyasadan 2–7 puan yüksek olasılık verdiği tekliler (oran 1,50–3,50). Daha büyük farklar geçmişte yanıltıcı çıktığı için (H20) alınmaz. Pay: çeyrek Kelly, bakiyenin en fazla %3'ü, en az 50 birim.",
    "başlangıç": 10000.0,
-   "bakiye": 9778.3,
+   "bakiye": 9728.3,
    "bahis": 44,
    "tuttu": 3,
-   "tutmadı": 5,
-   "bekleyen": 36,
-   "yatırılan": 491.7,
-   "net": -221.7,
-   "isabet": 0.375,
-   "getiri_oranı": -0.451
+   "tutmadı": 6,
+   "bekleyen": 35,
+   "yatırılan": 541.7,
+   "net": -271.7,
+   "isabet": 0.333,
+   "getiri_oranı": -0.502
   },
   "Temkinli": {
    "tanım": "Kazanma odaklı kasa. Model ve piyasanın uyuştuğu (fark ≤ 4 puan), olasılığı ≥ %55 ve oranı 1,50–2,10 olan tekliler + sistemin ~3 kuponu. Bahis başına bakiyenin %2'si.",
@@ -652,7 +652,7 @@
      ],
      "net": 0.0,
      "bekleyen": 30,
-     "gün_sonu_bakiye": 9778.3,
+     "gün_sonu_bakiye": 9728.3,
      "model_beklenen_net": 36.25
     },
     "Temkinli": {
@@ -1127,7 +1127,7 @@
        "bahis": "Nurnberg-Osnabruck MS 1",
        "oran": 1.78,
        "pay": 50.0,
-       "sonuç": "bekliyor"
+       "sonuç": "tutmadı"
       },
       {
        "bahis": "Cambridge-Stevenage 2,5 Alt",
@@ -1160,9 +1160,9 @@
        "sonuç": "bekliyor"
       }
      ],
-     "net": 32.0,
-     "bekleyen": 5,
-     "gün_sonu_bakiye": 9778.3,
+     "net": -18.0,
+     "bekleyen": 4,
+     "gün_sonu_bakiye": 9728.3,
      "model_beklenen_net": -6.22
     },
     "Temkinli": {
