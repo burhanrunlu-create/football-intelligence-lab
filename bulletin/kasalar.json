@@ -20,28 +20,28 @@
   "Kalibre": {
    "tanım": "Orta halli kasa. Sistemin ~5 kuponu (bakiyenin %2'si) + modelin piyasadan 2–7 puan yüksek olasılık verdiği tekliler (oran 1,50–3,50). Daha büyük farklar geçmişte yanıltıcı çıktığı için (H20) alınmaz. Pay: çeyrek Kelly, bakiyenin en fazla %3'ü, en az 50 birim.",
    "başlangıç": 10000.0,
-   "bakiye": 9734.5,
+   "bakiye": 9430.91,
    "bahis": 44,
-   "tuttu": 4,
-   "tutmadı": 7,
-   "bekleyen": 33,
-   "yatırılan": 649.5,
-   "net": -265.5,
-   "isabet": 0.364,
-   "getiri_oranı": -0.409
+   "tuttu": 10,
+   "tutmadı": 16,
+   "bekleyen": 18,
+   "yatırılan": 1629.1000000000001,
+   "net": -569.09,
+   "isabet": 0.385,
+   "getiri_oranı": -0.349
   },
   "Temkinli": {
    "tanım": "Kazanma odaklı kasa. Model ve piyasanın uyuştuğu (fark ≤ 4 puan), olasılığı ≥ %55 ve oranı 1,50–2,10 olan tekliler + sistemin ~3 kuponu. Bahis başına bakiyenin %2'si.",
    "başlangıç": 10000.0,
-   "bakiye": 9789.42,
+   "bakiye": 9704.41,
    "bahis": 23,
-   "tuttu": 3,
-   "tutmadı": 3,
-   "bekleyen": 17,
-   "yatırılan": 1193.8,
-   "net": -210.58,
-   "isabet": 0.5,
-   "getiri_oranı": -0.176
+   "tuttu": 7,
+   "tutmadı": 6,
+   "bekleyen": 10,
+   "yatırılan": 2577.7,
+   "net": -295.59,
+   "isabet": 0.538,
+   "getiri_oranı": -0.115
   }
  },
  "günler": [
@@ -473,13 +473,13 @@
        "bahis": "Beveren-Mechelen 2,5 Alt",
        "oran": 2.17,
        "pay": 50.0,
-       "sonuç": "bekliyor"
+       "sonuç": "tuttu"
       },
       {
        "bahis": "Elversberg-Hamburg MS 1",
        "oran": 1.73,
        "pay": 50.0,
-       "sonuç": "bekliyor"
+       "sonuç": "tutmadı"
       },
       {
        "bahis": "St Pauli-Hertha MS 2",
@@ -509,49 +509,49 @@
        "bahis": "Derby-Lincoln MS 1",
        "oran": 2.35,
        "pay": 73.9,
-       "sonuç": "bekliyor"
+       "sonuç": "tutmadı"
       },
       {
        "bahis": "Wrexham-QPR 2,5 Üst",
        "oran": 2.09,
        "pay": 68.1,
-       "sonuç": "bekliyor"
+       "sonuç": "tuttu"
       },
       {
        "bahis": "Norwich-Wolves 2,5 Alt",
        "oran": 2.06,
        "pay": 50.0,
-       "sonuç": "bekliyor"
+       "sonuç": "tutmadı"
       },
       {
        "bahis": "AFC Wimbledon-Oxford 2,5 Alt",
        "oran": 2.04,
        "pay": 50.0,
-       "sonuç": "bekliyor"
+       "sonuç": "tuttu"
       },
       {
        "bahis": "Stockport-Milton Keynes Dons 2,5 Alt",
        "oran": 2.25,
        "pay": 50.0,
-       "sonuç": "bekliyor"
+       "sonuç": "tuttu"
       },
       {
        "bahis": "Grimsby-Barnet MS 2",
        "oran": 3.05,
        "pay": 50.0,
-       "sonuç": "bekliyor"
+       "sonuç": "tutmadı"
       },
       {
        "bahis": "Newport County-Oldham MS 2",
        "oran": 3.19,
        "pay": 50.0,
-       "sonuç": "bekliyor"
+       "sonuç": "tutmadı"
       },
       {
        "bahis": "Volos NFC-Levadeiakos 2,5 Üst",
        "oran": 2.13,
        "pay": 50.0,
-       "sonuç": "bekliyor"
+       "sonuç": "tuttu"
       },
       {
        "bahis": "Kifisia-Atromitos 2,5 Üst",
@@ -611,13 +611,13 @@
        "bahis": "Sevilla-Santander 2,5 Alt",
        "oran": 2.88,
        "pay": 88.3,
-       "sonuç": "bekliyor"
+       "sonuç": "tutmadı"
       },
       {
        "bahis": "Valencia-Espanol MS 1",
        "oran": 2.15,
        "pay": 50.0,
-       "sonuç": "bekliyor"
+       "sonuç": "tutmadı"
       },
       {
        "bahis": "Osasuna-Villarreal MS 2",
@@ -629,13 +629,13 @@
        "bahis": "Sabadell-Las Palmas MS X",
        "oran": 3.4,
        "pay": 50.0,
-       "sonuç": "bekliyor"
+       "sonuç": "tutmadı"
       },
       {
        "bahis": "Ceuta-Eibar 2,5 Alt",
        "oran": 1.94,
        "pay": 53.7,
-       "sonuç": "bekliyor"
+       "sonuç": "tuttu"
       },
       {
        "bahis": "Burgos-Girona 2,5 Alt",
@@ -647,12 +647,12 @@
        "bahis": "Wycombe-Doncaster MS 1 + Derby-Lincoln MS 1",
        "oran": 4.3,
        "pay": 195.6,
-       "sonuç": "bekliyor"
+       "sonuç": "tutmadı"
       }
      ],
-     "net": 6.2,
-     "bekleyen": 28,
-     "gün_sonu_bakiye": 9734.5,
+     "net": -297.39,
+     "bekleyen": 13,
+     "gün_sonu_bakiye": 9430.91,
      "model_beklenen_net": 36.25
     },
     "Temkinli": {
@@ -887,13 +887,13 @@
        "bahis": "Mainz-FC Koln 2,5 Üst",
        "oran": 1.57,
        "pay": 197.7,
-       "sonuç": "bekliyor"
+       "sonuç": "tuttu"
       },
       {
        "bahis": "Elversberg-Hamburg MS 1",
        "oran": 1.73,
        "pay": 197.7,
-       "sonuç": "bekliyor"
+       "sonuç": "tutmadı"
       },
       {
        "bahis": "Karlsruhe-Dresden 2,5 Üst",
@@ -911,7 +911,7 @@
        "bahis": "Bournemouth-Coventry 2,5 Üst",
        "oran": 1.55,
        "pay": 197.7,
-       "sonuç": "bekliyor"
+       "sonuç": "tutmadı"
       },
       {
        "bahis": "Liverpool-Tottenham 2,5 Üst",
@@ -929,19 +929,19 @@
        "bahis": "Southampton-Blackburn MS 1",
        "oran": 1.58,
        "pay": 197.7,
-       "sonuç": "bekliyor"
+       "sonuç": "tuttu"
       },
       {
        "bahis": "Barnsley-Huddersfield MS 2",
        "oran": 1.68,
        "pay": 197.7,
-       "sonuç": "bekliyor"
+       "sonuç": "tuttu"
       },
       {
        "bahis": "Stockport-Milton Keynes Dons 2,5 Üst",
        "oran": 1.57,
        "pay": 197.7,
-       "sonuç": "bekliyor"
+       "sonuç": "tutmadı"
       },
       {
        "bahis": "Excelsior-AZ Alkmaar 2,5 Üst",
@@ -959,7 +959,7 @@
        "bahis": "Valencia-Espanol 2,5 Alt",
        "oran": 1.74,
        "pay": 197.7,
-       "sonuç": "bekliyor"
+       "sonuç": "tuttu"
       },
       {
        "bahis": "Burgos-Girona 2,5 Alt",
@@ -980,9 +980,9 @@
        "sonuç": "bekliyor"
       }
      ],
-     "net": -96.87,
-     "bekleyen": 15,
-     "gün_sonu_bakiye": 9789.42,
+     "net": -181.88,
+     "bekleyen": 8,
+     "gün_sonu_bakiye": 9704.41,
      "model_beklenen_net": -233.58
     }
    }
