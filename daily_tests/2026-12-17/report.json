@@ -1,7 +1,7 @@
 {
  "gün": "2026-12-17",
  "kesit_utc": "2026-12-17T06:47:19.845763+00:00",
- "değerlendirildi_utc": "2026-12-19T09:17:26+00:00",
+ "değerlendirildi_utc": "2026-12-19T13:39:12+00:00",
  "bütünlük": "SHA-256 eşleşti; sabitlenmiş tahminler değişmedi",
  "maç": 1,
  "sonuçlanan_maç": 1,
@@ -490,7 +490,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-19T09:17:26+00:00",
+     "alındı": "2026-12-19T13:39:12+00:00",
      "sayfa": "2026–27 EFL League Two",
      "revizyon": "2026-12-17T21:58:03Z"
     }
