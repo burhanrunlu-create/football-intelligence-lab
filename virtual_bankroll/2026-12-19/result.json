@@ -1,6 +1,6 @@
 {
  "gün": "2026-12-19",
- "değerlendirildi_utc": "2026-12-19T13:39:14+00:00",
+ "değerlendirildi_utc": "2026-12-19T15:04:46+00:00",
  "kasalar": {
   "Cesur": {
    "satırlar": [
@@ -33,7 +33,7 @@
      "bahis": "St Pauli-Hertha MS 2",
      "oran": 2.28,
      "pay": 50.0,
-     "sonuç": "bekliyor"
+     "sonuç": "tuttu"
     },
     {
      "bahis": "Bochum-Magdeburg 2,5 Alt",
@@ -45,7 +45,7 @@
      "bahis": "Brentford-Newcastle 2,5 Alt",
      "oran": 2.31,
      "pay": 57.8,
-     "sonuç": "bekliyor"
+     "sonuç": "tutmadı"
     },
     {
      "bahis": "Liverpool-Tottenham 2,5 Alt",
@@ -198,9 +198,9 @@
      "sonuç": "bekliyor"
     }
    ],
-   "net": 0.0,
-   "kasa": 10000.0,
-   "bekleyen": 30
+   "net": 6.2,
+   "kasa": 10006.2,
+   "bekleyen": 28
   },
   "Temkinli": {
    "satırlar": [
@@ -226,7 +226,7 @@
      "bahis": "Karlsruhe-Dresden 2,5 Üst",
      "oran": 1.51,
      "pay": 197.7,
-     "sonuç": "bekliyor"
+     "sonuç": "tuttu"
     },
     {
      "bahis": "Bochum-Magdeburg 2,5 Üst",
@@ -250,7 +250,7 @@
      "bahis": "Swansea-Preston MS 1",
      "oran": 1.53,
      "pay": 197.7,
-     "sonuç": "bekliyor"
+     "sonuç": "tutmadı"
     },
     {
      "bahis": "Southampton-Blackburn MS 1",
@@ -307,9 +307,9 @@
      "sonuç": "bekliyor"
     }
    ],
-   "net": 0.0,
-   "kasa": 10000.0,
-   "bekleyen": 17
+   "net": -96.87,
+   "kasa": 9903.13,
+   "bekleyen": 15
   }
  }
 }

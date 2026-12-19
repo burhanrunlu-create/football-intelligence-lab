@@ -20,28 +20,28 @@
   "Kalibre": {
    "tanım": "Orta halli kasa. Sistemin ~5 kuponu (bakiyenin %2'si) + modelin piyasadan 2–7 puan yüksek olasılık verdiği tekliler (oran 1,50–3,50). Daha büyük farklar geçmişte yanıltıcı çıktığı için (H20) alınmaz. Pay: çeyrek Kelly, bakiyenin en fazla %3'ü, en az 50 birim.",
    "başlangıç": 10000.0,
-   "bakiye": 9728.3,
+   "bakiye": 9734.5,
    "bahis": 44,
-   "tuttu": 3,
-   "tutmadı": 6,
-   "bekleyen": 35,
-   "yatırılan": 541.7,
-   "net": -271.7,
-   "isabet": 0.333,
-   "getiri_oranı": -0.502
+   "tuttu": 4,
+   "tutmadı": 7,
+   "bekleyen": 33,
+   "yatırılan": 649.5,
+   "net": -265.5,
+   "isabet": 0.364,
+   "getiri_oranı": -0.409
   },
   "Temkinli": {
    "tanım": "Kazanma odaklı kasa. Model ve piyasanın uyuştuğu (fark ≤ 4 puan), olasılığı ≥ %55 ve oranı 1,50–2,10 olan tekliler + sistemin ~3 kuponu. Bahis başına bakiyenin %2'si.",
    "başlangıç": 10000.0,
-   "bakiye": 9886.29,
+   "bakiye": 9789.42,
    "bahis": 23,
-   "tuttu": 2,
-   "tutmadı": 2,
-   "bekleyen": 19,
-   "yatırılan": 798.4,
-   "net": -113.71,
+   "tuttu": 3,
+   "tutmadı": 3,
+   "bekleyen": 17,
+   "yatırılan": 1193.8,
+   "net": -210.58,
    "isabet": 0.5,
-   "getiri_oranı": -0.142
+   "getiri_oranı": -0.176
   }
  },
  "günler": [
@@ -485,7 +485,7 @@
        "bahis": "St Pauli-Hertha MS 2",
        "oran": 2.28,
        "pay": 50.0,
-       "sonuç": "bekliyor"
+       "sonuç": "tuttu"
       },
       {
        "bahis": "Bochum-Magdeburg 2,5 Alt",
@@ -497,7 +497,7 @@
        "bahis": "Brentford-Newcastle 2,5 Alt",
        "oran": 2.31,
        "pay": 57.8,
-       "sonuç": "bekliyor"
+       "sonuç": "tutmadı"
       },
       {
        "bahis": "Liverpool-Tottenham 2,5 Alt",
@@ -650,9 +650,9 @@
        "sonuç": "bekliyor"
       }
      ],
-     "net": 0.0,
-     "bekleyen": 30,
-     "gün_sonu_bakiye": 9728.3,
+     "net": 6.2,
+     "bekleyen": 28,
+     "gün_sonu_bakiye": 9734.5,
      "model_beklenen_net": 36.25
     },
     "Temkinli": {
@@ -899,7 +899,7 @@
        "bahis": "Karlsruhe-Dresden 2,5 Üst",
        "oran": 1.51,
        "pay": 197.7,
-       "sonuç": "bekliyor"
+       "sonuç": "tuttu"
       },
       {
        "bahis": "Bochum-Magdeburg 2,5 Üst",
@@ -923,7 +923,7 @@
        "bahis": "Swansea-Preston MS 1",
        "oran": 1.53,
        "pay": 197.7,
-       "sonuç": "bekliyor"
+       "sonuç": "tutmadı"
       },
       {
        "bahis": "Southampton-Blackburn MS 1",
@@ -980,9 +980,9 @@
        "sonuç": "bekliyor"
       }
      ],
-     "net": 0.0,
-     "bekleyen": 17,
-     "gün_sonu_bakiye": 9886.29,
+     "net": -96.87,
+     "bekleyen": 15,
+     "gün_sonu_bakiye": 9789.42,
      "model_beklenen_net": -233.58
     }
    }
