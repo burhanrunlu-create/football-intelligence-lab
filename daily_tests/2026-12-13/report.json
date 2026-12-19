@@ -1,7 +1,7 @@
 {
  "gün": "2026-12-13",
  "kesit_utc": "2026-12-13T07:40:14.543809+00:00",
- "değerlendirildi_utc": "2026-12-19T19:09:16+00:00",
+ "değerlendirildi_utc": "2026-12-19T22:37:20+00:00",
  "bütünlük": "SHA-256 eşleşti; sabitlenmiş tahminler değişmedi",
  "maç": 54,
  "sonuçlanan_maç": 54,
@@ -8700,13 +8700,13 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.co.uk",
-     "alındı": "2026-12-19T19:09:14+00:00"
+     "alındı": "2026-12-19T22:37:18+00:00"
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-19T19:09:16+00:00",
+     "alındı": "2026-12-19T22:37:20+00:00",
      "sayfa": "2026–27 Belgian Pro League",
-     "revizyon": "2026-12-19T17:15:19Z"
+     "revizyon": "2026-12-19T22:27:17Z"
     }
    ],
    "durum": "sonuçlandı",
@@ -8868,7 +8868,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.co.uk",
-     "alındı": "2026-12-19T19:09:14+00:00"
+     "alındı": "2026-12-19T22:37:18+00:00"
     }
    ],
    "durum": "sonuçlandı",
@@ -9044,7 +9044,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.co.uk",
-     "alındı": "2026-12-19T19:09:14+00:00"
+     "alındı": "2026-12-19T22:37:18+00:00"
     }
    ],
    "durum": "sonuçlandı",
@@ -9213,7 +9213,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.co.uk",
-     "alındı": "2026-12-19T19:09:14+00:00"
+     "alındı": "2026-12-19T22:37:18+00:00"
     }
    ],
    "durum": "sonuçlandı",
@@ -9382,7 +9382,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.co.uk",
-     "alındı": "2026-12-19T19:09:14+00:00"
+     "alındı": "2026-12-19T22:37:18+00:00"
     },
     {
      "kaynak": "openligadb",
@@ -9398,9 +9398,9 @@
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-19T19:09:16+00:00",
+     "alındı": "2026-12-19T22:37:20+00:00",
      "sayfa": "Template:2026–27 Bundesliga table",
-     "revizyon": "2026-12-19T16:24:57Z"
+     "revizyon": "2026-12-19T19:25:54Z"
     }
    ],
    "durum": "sonuçlandı",
@@ -9613,13 +9613,13 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.co.uk",
-     "alındı": "2026-12-19T19:09:14+00:00"
+     "alındı": "2026-12-19T22:37:18+00:00"
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-19T19:09:16+00:00",
+     "alındı": "2026-12-19T22:37:20+00:00",
      "sayfa": "Template:2026–27 Bundesliga table",
-     "revizyon": "2026-12-19T16:24:57Z"
+     "revizyon": "2026-12-19T19:25:54Z"
     }
    ],
    "durum": "sonuçlandı",
@@ -9857,7 +9857,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.co.uk",
-     "alındı": "2026-12-19T19:09:14+00:00"
+     "alındı": "2026-12-19T22:37:18+00:00"
     },
     {
      "kaynak": "openligadb",
@@ -9873,9 +9873,9 @@
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-19T19:09:16+00:00",
+     "alındı": "2026-12-19T22:37:20+00:00",
      "sayfa": "Template:2026–27 Bundesliga table",
-     "revizyon": "2026-12-19T16:24:57Z"
+     "revizyon": "2026-12-19T19:25:54Z"
     }
    ],
    "durum": "sonuçlandı",
@@ -10095,7 +10095,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.co.uk",
-     "alındı": "2026-12-19T19:09:14+00:00"
+     "alındı": "2026-12-19T22:37:18+00:00"
     },
     {
      "kaynak": "openligadb",
@@ -10111,9 +10111,9 @@
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-19T19:09:16+00:00",
+     "alındı": "2026-12-19T22:37:20+00:00",
      "sayfa": "Template:2026–27 2. Bundesliga table",
-     "revizyon": "2026-12-19T13:54:41Z"
+     "revizyon": "2026-12-19T21:30:12Z"
     }
    ],
    "durum": "sonuçlandı",
@@ -10326,7 +10326,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.co.uk",
-     "alındı": "2026-12-19T19:09:14+00:00"
+     "alındı": "2026-12-19T22:37:18+00:00"
     },
     {
      "kaynak": "openligadb",
@@ -10558,7 +10558,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.co.uk",
-     "alındı": "2026-12-19T19:09:14+00:00"
+     "alındı": "2026-12-19T22:37:18+00:00"
     },
     {
      "kaynak": "openligadb",
@@ -10574,9 +10574,9 @@
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-19T19:09:16+00:00",
+     "alındı": "2026-12-19T22:37:20+00:00",
      "sayfa": "Template:2026–27 2. Bundesliga table",
-     "revizyon": "2026-12-19T13:54:41Z"
+     "revizyon": "2026-12-19T21:30:12Z"
     }
    ],
    "durum": "sonuçlandı",
@@ -10797,13 +10797,13 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.co.uk",
-     "alındı": "2026-12-19T19:09:14+00:00"
+     "alındı": "2026-12-19T22:37:18+00:00"
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-19T19:09:16+00:00",
+     "alındı": "2026-12-19T22:37:20+00:00",
      "sayfa": "2026–27 Premier League",
-     "revizyon": "2026-12-19T17:04:48Z"
+     "revizyon": "2026-12-19T21:29:41Z"
     }
    ],
    "durum": "sonuçlandı",
@@ -11009,13 +11009,13 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.co.uk",
-     "alındı": "2026-12-19T19:09:14+00:00"
+     "alındı": "2026-12-19T22:37:18+00:00"
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-19T19:09:16+00:00",
+     "alındı": "2026-12-19T22:37:20+00:00",
      "sayfa": "2026–27 Premier League",
-     "revizyon": "2026-12-19T17:04:48Z"
+     "revizyon": "2026-12-19T21:29:41Z"
     }
    ],
    "durum": "sonuçlandı",
@@ -11214,13 +11214,13 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.co.uk",
-     "alındı": "2026-12-19T19:09:14+00:00"
+     "alındı": "2026-12-19T22:37:18+00:00"
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-19T19:09:16+00:00",
+     "alındı": "2026-12-19T22:37:20+00:00",
      "sayfa": "2026–27 Premier League",
-     "revizyon": "2026-12-19T17:04:48Z"
+     "revizyon": "2026-12-19T21:29:41Z"
     }
    ],
    "durum": "sonuçlandı",
@@ -11433,13 +11433,13 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.co.uk",
-     "alındı": "2026-12-19T19:09:14+00:00"
+     "alındı": "2026-12-19T22:37:18+00:00"
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-19T19:09:16+00:00",
+     "alındı": "2026-12-19T22:37:20+00:00",
      "sayfa": "2026–27 Premier League",
-     "revizyon": "2026-12-19T17:04:48Z"
+     "revizyon": "2026-12-19T21:29:41Z"
     }
    ],
    "durum": "sonuçlandı",
@@ -11645,13 +11645,13 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.co.uk",
-     "alındı": "2026-12-19T19:09:14+00:00"
+     "alındı": "2026-12-19T22:37:18+00:00"
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-19T19:09:16+00:00",
+     "alındı": "2026-12-19T22:37:20+00:00",
      "sayfa": "2026–27 Premier League",
-     "revizyon": "2026-12-19T17:04:48Z"
+     "revizyon": "2026-12-19T21:29:41Z"
     }
    ],
    "durum": "sonuçlandı",
@@ -11864,11 +11864,11 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.co.uk",
-     "alındı": "2026-12-19T19:09:14+00:00"
+     "alındı": "2026-12-19T22:37:18+00:00"
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-19T19:09:16+00:00",
+     "alındı": "2026-12-19T22:37:20+00:00",
      "sayfa": "2026–27 EFL Championship",
      "revizyon": "2026-12-19T19:04:49Z"
     }
@@ -12090,11 +12090,11 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.co.uk",
-     "alındı": "2026-12-19T19:09:14+00:00"
+     "alındı": "2026-12-19T22:37:18+00:00"
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-19T19:09:16+00:00",
+     "alındı": "2026-12-19T22:37:20+00:00",
      "sayfa": "Template:2026–27 Ligue 1 table",
      "revizyon": "2026-12-18T10:11:05Z"
     }
@@ -12317,11 +12317,11 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.co.uk",
-     "alındı": "2026-12-19T19:09:14+00:00"
+     "alındı": "2026-12-19T22:37:18+00:00"
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-19T19:09:16+00:00",
+     "alındı": "2026-12-19T22:37:20+00:00",
      "sayfa": "Template:2026–27 Ligue 1 table",
      "revizyon": "2026-12-18T10:11:05Z"
     }
@@ -12550,11 +12550,11 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.co.uk",
-     "alındı": "2026-12-19T19:09:14+00:00"
+     "alındı": "2026-12-19T22:37:18+00:00"
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-19T19:09:16+00:00",
+     "alındı": "2026-12-19T22:37:20+00:00",
      "sayfa": "Template:2026–27 Ligue 1 table",
      "revizyon": "2026-12-18T10:11:05Z"
     }
@@ -12769,13 +12769,13 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.co.uk",
-     "alındı": "2026-12-19T19:09:14+00:00"
+     "alındı": "2026-12-19T22:37:18+00:00"
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-19T19:09:16+00:00",
+     "alındı": "2026-12-19T22:37:20+00:00",
      "sayfa": "2026–27 Super League Greece",
-     "revizyon": "2026-12-19T18:37:35Z"
+     "revizyon": "2026-12-19T22:31:49Z"
     }
    ],
    "durum": "sonuçlandı",
@@ -12923,13 +12923,13 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.co.uk",
-     "alındı": "2026-12-19T19:09:14+00:00"
+     "alındı": "2026-12-19T22:37:18+00:00"
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-19T19:09:16+00:00",
+     "alındı": "2026-12-19T22:37:20+00:00",
      "sayfa": "2026–27 Super League Greece",
-     "revizyon": "2026-12-19T18:37:35Z"
+     "revizyon": "2026-12-19T22:31:49Z"
     }
    ],
    "durum": "sonuçlandı",
@@ -13098,13 +13098,13 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.co.uk",
-     "alındı": "2026-12-19T19:09:14+00:00"
+     "alındı": "2026-12-19T22:37:18+00:00"
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-19T19:09:16+00:00",
+     "alındı": "2026-12-19T22:37:20+00:00",
      "sayfa": "2026–27 Super League Greece",
-     "revizyon": "2026-12-19T18:37:35Z"
+     "revizyon": "2026-12-19T22:31:49Z"
     }
    ],
    "durum": "sonuçlandı",
@@ -13266,13 +13266,13 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.co.uk",
-     "alındı": "2026-12-19T19:09:14+00:00"
+     "alındı": "2026-12-19T22:37:18+00:00"
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-19T19:09:16+00:00",
+     "alındı": "2026-12-19T22:37:20+00:00",
      "sayfa": "2026–27 Serie A",
-     "revizyon": "2026-12-19T18:59:32Z"
+     "revizyon": "2026-12-19T22:12:15Z"
     }
    ],
    "durum": "sonuçlandı",
@@ -13485,13 +13485,13 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.co.uk",
-     "alındı": "2026-12-19T19:09:14+00:00"
+     "alındı": "2026-12-19T22:37:18+00:00"
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-19T19:09:16+00:00",
+     "alındı": "2026-12-19T22:37:20+00:00",
      "sayfa": "2026–27 Serie A",
-     "revizyon": "2026-12-19T18:59:32Z"
+     "revizyon": "2026-12-19T22:12:15Z"
     }
    ],
    "durum": "sonuçlandı",
@@ -13719,13 +13719,13 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.co.uk",
-     "alındı": "2026-12-19T19:09:14+00:00"
+     "alındı": "2026-12-19T22:37:18+00:00"
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-19T19:09:16+00:00",
+     "alındı": "2026-12-19T22:37:20+00:00",
      "sayfa": "2026–27 Serie A",
-     "revizyon": "2026-12-19T18:59:32Z"
+     "revizyon": "2026-12-19T22:12:15Z"
     }
    ],
    "durum": "sonuçlandı",
@@ -13938,13 +13938,13 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.co.uk",
-     "alındı": "2026-12-19T19:09:14+00:00"
+     "alındı": "2026-12-19T22:37:18+00:00"
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-19T19:09:16+00:00",
+     "alındı": "2026-12-19T22:37:20+00:00",
      "sayfa": "2026–27 Serie A",
-     "revizyon": "2026-12-19T18:59:32Z"
+     "revizyon": "2026-12-19T22:12:15Z"
     }
    ],
    "durum": "sonuçlandı",
@@ -14157,7 +14157,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.co.uk",
-     "alındı": "2026-12-19T19:09:14+00:00"
+     "alındı": "2026-12-19T22:37:18+00:00"
     }
    ],
    "durum": "sonuçlandı",
@@ -14363,7 +14363,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.co.uk",
-     "alındı": "2026-12-19T19:09:14+00:00"
+     "alındı": "2026-12-19T22:37:18+00:00"
     }
    ],
    "durum": "sonuçlandı",
@@ -14562,7 +14562,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.co.uk",
-     "alındı": "2026-12-19T19:09:14+00:00"
+     "alındı": "2026-12-19T22:37:18+00:00"
     }
    ],
    "durum": "sonuçlandı",
@@ -14768,7 +14768,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.co.uk",
-     "alındı": "2026-12-19T19:09:14+00:00"
+     "alındı": "2026-12-19T22:37:18+00:00"
     }
    ],
    "durum": "sonuçlandı",
@@ -14967,7 +14967,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.co.uk",
-     "alındı": "2026-12-19T19:09:14+00:00"
+     "alındı": "2026-12-19T22:37:18+00:00"
     }
    ],
    "durum": "sonuçlandı",
@@ -15173,13 +15173,13 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.co.uk",
-     "alındı": "2026-12-19T19:09:14+00:00"
+     "alındı": "2026-12-19T22:37:18+00:00"
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-19T19:09:16+00:00",
+     "alındı": "2026-12-19T22:37:20+00:00",
      "sayfa": "2026–27 Eredivisie",
-     "revizyon": "2026-12-19T17:29:03Z"
+     "revizyon": "2026-12-19T22:14:12Z"
     }
    ],
    "durum": "sonuçlandı",
@@ -15389,13 +15389,13 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.co.uk",
-     "alındı": "2026-12-19T19:09:14+00:00"
+     "alındı": "2026-12-19T22:37:18+00:00"
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-19T19:09:16+00:00",
+     "alındı": "2026-12-19T22:37:20+00:00",
      "sayfa": "2026–27 Eredivisie",
-     "revizyon": "2026-12-19T17:29:03Z"
+     "revizyon": "2026-12-19T22:14:12Z"
     }
    ],
    "durum": "sonuçlandı",
@@ -15602,13 +15602,13 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.co.uk",
-     "alındı": "2026-12-19T19:09:14+00:00"
+     "alındı": "2026-12-19T22:37:18+00:00"
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-19T19:09:16+00:00",
+     "alındı": "2026-12-19T22:37:20+00:00",
      "sayfa": "2026–27 Eredivisie",
-     "revizyon": "2026-12-19T17:29:03Z"
+     "revizyon": "2026-12-19T22:14:12Z"
     }
    ],
    "durum": "sonuçlandı",
@@ -15818,13 +15818,13 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.co.uk",
-     "alındı": "2026-12-19T19:09:14+00:00"
+     "alındı": "2026-12-19T22:37:18+00:00"
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-19T19:09:16+00:00",
+     "alındı": "2026-12-19T22:37:20+00:00",
      "sayfa": "2026–27 Eredivisie",
-     "revizyon": "2026-12-19T17:29:03Z"
+     "revizyon": "2026-12-19T22:14:12Z"
     }
    ],
    "durum": "sonuçlandı",
@@ -16034,13 +16034,13 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.co.uk",
-     "alındı": "2026-12-19T19:09:14+00:00"
+     "alındı": "2026-12-19T22:37:18+00:00"
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-19T19:09:16+00:00",
+     "alındı": "2026-12-19T22:37:20+00:00",
      "sayfa": "2026–27 Eredivisie",
-     "revizyon": "2026-12-19T17:29:03Z"
+     "revizyon": "2026-12-19T22:14:12Z"
     }
    ],
    "durum": "sonuçlandı",
@@ -16243,13 +16243,13 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.co.uk",
-     "alındı": "2026-12-19T19:09:14+00:00"
+     "alındı": "2026-12-19T22:37:18+00:00"
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-19T19:09:16+00:00",
+     "alındı": "2026-12-19T22:37:20+00:00",
      "sayfa": "2026–27 Primeira Liga",
-     "revizyon": "2026-12-18T08:31:23Z"
+     "revizyon": "2026-12-19T20:59:03Z"
     }
    ],
    "durum": "sonuçlandı",
@@ -16445,13 +16445,13 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.co.uk",
-     "alındı": "2026-12-19T19:09:14+00:00"
+     "alındı": "2026-12-19T22:37:18+00:00"
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-19T19:09:16+00:00",
+     "alındı": "2026-12-19T22:37:20+00:00",
      "sayfa": "2026–27 Primeira Liga",
-     "revizyon": "2026-12-18T08:31:23Z"
+     "revizyon": "2026-12-19T20:59:03Z"
     }
    ],
    "durum": "sonuçlandı",
@@ -16647,13 +16647,13 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.co.uk",
-     "alındı": "2026-12-19T19:09:14+00:00"
+     "alındı": "2026-12-19T22:37:18+00:00"
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-19T19:09:16+00:00",
+     "alındı": "2026-12-19T22:37:20+00:00",
      "sayfa": "2026–27 Primeira Liga",
-     "revizyon": "2026-12-18T08:31:23Z"
+     "revizyon": "2026-12-19T20:59:03Z"
     }
    ],
    "durum": "sonuçlandı",
@@ -16842,13 +16842,13 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.co.uk",
-     "alındı": "2026-12-19T19:09:14+00:00"
+     "alındı": "2026-12-19T22:37:18+00:00"
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-19T19:09:16+00:00",
+     "alındı": "2026-12-19T22:37:20+00:00",
      "sayfa": "2026–27 Primeira Liga",
-     "revizyon": "2026-12-18T08:31:23Z"
+     "revizyon": "2026-12-19T20:59:03Z"
     }
    ],
    "durum": "sonuçlandı",
@@ -17030,7 +17030,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.co.uk",
-     "alındı": "2026-12-19T19:09:14+00:00"
+     "alındı": "2026-12-19T22:37:18+00:00"
     }
    ],
    "durum": "sonuçlandı",
@@ -17212,13 +17212,13 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.co.uk",
-     "alındı": "2026-12-19T19:09:14+00:00"
+     "alındı": "2026-12-19T22:37:18+00:00"
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-19T19:09:16+00:00",
+     "alındı": "2026-12-19T22:37:20+00:00",
      "sayfa": "Template:2026–27 La Liga table",
-     "revizyon": "2026-12-19T17:11:44Z"
+     "revizyon": "2026-12-19T22:01:10Z"
     }
    ],
    "durum": "sonuçlandı",
@@ -17439,13 +17439,13 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.co.uk",
-     "alındı": "2026-12-19T19:09:14+00:00"
+     "alındı": "2026-12-19T22:37:18+00:00"
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-19T19:09:16+00:00",
+     "alındı": "2026-12-19T22:37:20+00:00",
      "sayfa": "Template:2026–27 La Liga table",
-     "revizyon": "2026-12-19T17:11:44Z"
+     "revizyon": "2026-12-19T22:01:10Z"
     }
    ],
    "durum": "sonuçlandı",
@@ -17658,13 +17658,13 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.co.uk",
-     "alındı": "2026-12-19T19:09:14+00:00"
+     "alındı": "2026-12-19T22:37:18+00:00"
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-19T19:09:16+00:00",
+     "alındı": "2026-12-19T22:37:20+00:00",
      "sayfa": "Template:2026–27 La Liga table",
-     "revizyon": "2026-12-19T17:11:44Z"
+     "revizyon": "2026-12-19T22:01:10Z"
     }
    ],
    "durum": "sonuçlandı",
@@ -17863,13 +17863,13 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.co.uk",
-     "alındı": "2026-12-19T19:09:14+00:00"
+     "alındı": "2026-12-19T22:37:18+00:00"
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-19T19:09:16+00:00",
+     "alındı": "2026-12-19T22:37:20+00:00",
      "sayfa": "Template:2026–27 La Liga table",
-     "revizyon": "2026-12-19T17:11:44Z"
+     "revizyon": "2026-12-19T22:01:10Z"
     }
    ],
    "durum": "sonuçlandı",
@@ -18075,13 +18075,13 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.co.uk",
-     "alındı": "2026-12-19T19:09:14+00:00"
+     "alındı": "2026-12-19T22:37:18+00:00"
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-19T19:09:16+00:00",
+     "alındı": "2026-12-19T22:37:20+00:00",
      "sayfa": "2026–27 Segunda División",
-     "revizyon": "2026-12-19T17:15:02Z"
+     "revizyon": "2026-12-19T19:28:04Z"
     }
    ],
    "durum": "sonuçlandı",
@@ -18288,13 +18288,13 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.co.uk",
-     "alındı": "2026-12-19T19:09:14+00:00"
+     "alındı": "2026-12-19T22:37:18+00:00"
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-19T19:09:16+00:00",
+     "alındı": "2026-12-19T22:37:20+00:00",
      "sayfa": "2026–27 Segunda División",
-     "revizyon": "2026-12-19T17:15:02Z"
+     "revizyon": "2026-12-19T19:28:04Z"
     }
    ],
    "durum": "sonuçlandı",
@@ -18500,13 +18500,13 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.co.uk",
-     "alındı": "2026-12-19T19:09:14+00:00"
+     "alındı": "2026-12-19T22:37:18+00:00"
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-19T19:09:16+00:00",
+     "alındı": "2026-12-19T22:37:20+00:00",
      "sayfa": "2026–27 Segunda División",
-     "revizyon": "2026-12-19T17:15:02Z"
+     "revizyon": "2026-12-19T19:28:04Z"
     }
    ],
    "durum": "sonuçlandı",
@@ -18705,13 +18705,13 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.co.uk",
-     "alındı": "2026-12-19T19:09:14+00:00"
+     "alındı": "2026-12-19T22:37:18+00:00"
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-19T19:09:16+00:00",
+     "alındı": "2026-12-19T22:37:20+00:00",
      "sayfa": "2026–27 Segunda División",
-     "revizyon": "2026-12-19T17:15:02Z"
+     "revizyon": "2026-12-19T19:28:04Z"
     }
    ],
    "durum": "sonuçlandı",
@@ -18917,13 +18917,13 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.co.uk",
-     "alındı": "2026-12-19T19:09:14+00:00"
+     "alındı": "2026-12-19T22:37:18+00:00"
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-19T19:09:16+00:00",
+     "alındı": "2026-12-19T22:37:20+00:00",
      "sayfa": "2026–27 Segunda División",
-     "revizyon": "2026-12-19T17:15:02Z"
+     "revizyon": "2026-12-19T19:28:04Z"
     }
    ],
    "durum": "sonuçlandı",
@@ -19122,11 +19122,11 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.co.uk",
-     "alındı": "2026-12-19T19:09:14+00:00"
+     "alındı": "2026-12-19T22:37:18+00:00"
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-19T19:09:16+00:00",
+     "alındı": "2026-12-19T22:37:20+00:00",
      "sayfa": "2026–27 Süper Lig",
      "revizyon": "2026-12-19T13:51:48Z"
     }
@@ -19327,7 +19327,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.co.uk",
-     "alındı": "2026-12-19T19:09:14+00:00"
+     "alındı": "2026-12-19T22:37:18+00:00"
     }
    ],
    "durum": "sonuçlandı",
@@ -19526,7 +19526,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.co.uk",
-     "alındı": "2026-12-19T19:09:14+00:00"
+     "alındı": "2026-12-19T22:37:18+00:00"
     }
    ],
    "durum": "sonuçlandı",
@@ -19750,7 +19750,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.co.uk",
-     "alındı": "2026-12-19T19:09:14+00:00"
+     "alındı": "2026-12-19T22:37:18+00:00"
     }
    ],
    "durum": "sonuçlandı",
