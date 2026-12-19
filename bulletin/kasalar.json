@@ -5,43 +5,43 @@
   "Cesur": {
    "tanım": "Risk alan kasa; amaç bakiyeyi kısa sürede 5 katına (50.000) çıkarmak. Sistemin 15 ve üzeri kuponu (en fazla 8 maç); kupon başına güncel bakiyenin %10'u.",
    "başlangıç": 10000.0,
-   "bakiye": 17811.9,
+   "bakiye": 27378.0,
    "bahis": 4,
-   "tuttu": 1,
+   "tuttu": 2,
    "tutmadı": 2,
-   "bekleyen": 1,
-   "yatırılan": 2710.0,
-   "net": 7811.9,
+   "bekleyen": 0,
+   "yatırılan": 3520.0,
+   "net": 17378.0,
    "hedef_bakiye": 50000.0,
-   "hedefe_ilerleme": 0.195,
-   "isabet": 0.333,
-   "getiri_oranı": 2.883
+   "hedefe_ilerleme": 0.434,
+   "isabet": 0.5,
+   "getiri_oranı": 4.937
   },
   "Kalibre": {
    "tanım": "Orta halli kasa. Sistemin ~5 kuponu (bakiyenin %2'si) + modelin piyasadan 2–7 puan yüksek olasılık verdiği tekliler (oran 1,50–3,50). Daha büyük farklar geçmişte yanıltıcı çıktığı için (H20) alınmaz. Pay: çeyrek Kelly, bakiyenin en fazla %3'ü, en az 50 birim.",
    "başlangıç": 10000.0,
-   "bakiye": 9478.29,
+   "bakiye": 9281.99,
    "bahis": 44,
    "tuttu": 13,
-   "tutmadı": 19,
-   "bekleyen": 12,
-   "yatırılan": 1946.8,
-   "net": -521.71,
-   "isabet": 0.406,
-   "getiri_oranı": -0.268
+   "tutmadı": 20,
+   "bekleyen": 11,
+   "yatırılan": 2143.1,
+   "net": -718.01,
+   "isabet": 0.394,
+   "getiri_oranı": -0.335
   },
   "Temkinli": {
    "tanım": "Kazanma odaklı kasa. Model ve piyasanın uyuştuğu (fark ≤ 4 puan), olasılığı ≥ %55 ve oranı 1,50–2,10 olan tekliler + sistemin ~3 kuponu. Bahis başına bakiyenin %2'si.",
    "başlangıç": 10000.0,
-   "bakiye": 10240.17,
+   "bakiye": 10040.97,
    "bahis": 23,
    "tuttu": 13,
-   "tutmadı": 7,
-   "bekleyen": 3,
-   "yatırılan": 3961.6,
-   "net": 240.17,
-   "isabet": 0.65,
-   "getiri_oranı": 0.061
+   "tutmadı": 8,
+   "bekleyen": 2,
+   "yatırılan": 4160.8,
+   "net": 40.97,
+   "isabet": 0.619,
+   "getiri_oranı": 0.01
   }
  },
  "günler": [
@@ -88,7 +88,7 @@
      ],
      "net": 9711.9,
      "bekleyen": 0,
-     "gün_sonu_bakiye": 17811.9,
+     "gün_sonu_bakiye": 27378.0,
      "model_beklenen_net": 141.18
     },
     "Kalibre": {
@@ -652,7 +652,7 @@
      ],
      "net": -318.51,
      "bekleyen": 8,
-     "gün_sonu_bakiye": 9478.29,
+     "gün_sonu_bakiye": 9281.99,
      "model_beklenen_net": 36.25
     },
     "Temkinli": {
@@ -982,7 +982,7 @@
      ],
      "net": 353.88,
      "bekleyen": 1,
-     "gün_sonu_bakiye": 10240.17,
+     "gün_sonu_bakiye": 10040.97,
      "model_beklenen_net": -233.58
     }
    }
@@ -1025,12 +1025,12 @@
        "bahis": "Blackpool-Burton MS 2 + Sociedad B-Cordoba MS X",
        "oran": 12.81,
        "pay": 810.0,
-       "sonuç": "bekliyor"
+       "sonuç": "tuttu"
       }
      ],
-     "net": 0.0,
-     "bekleyen": 1,
-     "gün_sonu_bakiye": 8100.0,
+     "net": 9566.1,
+     "bekleyen": 0,
+     "gün_sonu_bakiye": 17666.1,
      "model_beklenen_net": 128.0
     },
     "Kalibre": {
@@ -1162,7 +1162,7 @@
      ],
      "net": 50.5,
      "bekleyen": 3,
-     "gün_sonu_bakiye": 9796.8,
+     "gün_sonu_bakiye": 9600.5,
      "model_beklenen_net": -6.22
     },
     "Temkinli": {
@@ -1240,7 +1240,7 @@
      ],
      "net": -71.71,
      "bekleyen": 1,
-     "gün_sonu_bakiye": 9886.29,
+     "gün_sonu_bakiye": 9687.09,
      "model_beklenen_net": -39.4
     }
    }
@@ -1343,12 +1343,12 @@
        "bahis": "Grimsby-Barnet MS 1 + Volos NFC-Levadeiakos MS X",
        "oran": 6.5,
        "pay": 196.3,
-       "sonuç": "bekliyor"
+       "sonuç": "tutmadı"
       }
      ],
-     "net": -66.7,
-     "bekleyen": 1,
-     "gün_sonu_bakiye": 9746.3,
+     "net": -263.0,
+     "bekleyen": 0,
+     "gün_sonu_bakiye": 9550.0,
      "model_beklenen_net": -47.5
     },
     "Temkinli": {
@@ -1385,12 +1385,12 @@
        "bahis": "Aris-AEK MS 2 + Newport County-Oldham MS 1",
        "oran": 3.6,
        "pay": 199.2,
-       "sonuç": "bekliyor"
+       "sonuç": "tutmadı"
       }
      ],
-     "net": 0.0,
-     "bekleyen": 1,
-     "gün_sonu_bakiye": 9958.0,
+     "net": -199.2,
+     "bekleyen": 0,
+     "gün_sonu_bakiye": 9758.8,
      "model_beklenen_net": -38.78
     }
    }

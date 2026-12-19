@@ -1,6 +1,6 @@
 {
  "gün": "2026-12-18",
- "değerlendirildi_utc": "2026-12-19T23:50:51+00:00",
+ "değerlendirildi_utc": "2026-12-19T23:55:15+00:00",
  "kasalar": {
   "Cesur": {
    "satırlar": [
@@ -8,12 +8,12 @@
      "bahis": "Blackpool-Burton MS 2 + Sociedad B-Cordoba MS X",
      "oran": 12.81,
      "pay": 810.0,
-     "sonuç": "bekliyor"
+     "sonuç": "tuttu"
     }
    ],
-   "net": 0.0,
-   "kasa": 10000.0,
-   "bekleyen": 1
+   "net": 9566.1,
+   "kasa": 19566.1,
+   "bekleyen": 0
   },
   "Kalibre": {
    "satırlar": [
