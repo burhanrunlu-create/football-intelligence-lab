@@ -6,10 +6,10 @@
    "tanım": "Risk alan kasa; amaç bakiyeyi kısa sürede 5 katına (50.000) çıkarmak. Sistemin 15 ve üzeri kuponu (en fazla 8 maç); kupon başına güncel bakiyenin %10'u.",
    "başlangıç": 10000.0,
    "bakiye": 8100.0,
-   "bahis": 3,
+   "bahis": 4,
    "tuttu": 0,
    "tutmadı": 2,
-   "bekleyen": 1,
+   "bekleyen": 2,
    "yatırılan": 1900.0,
    "net": -1900.0,
    "hedef_bakiye": 50000.0,
@@ -21,10 +21,10 @@
    "tanım": "Orta halli kasa. Sistemin ~5 kuponu (bakiyenin %2'si) + modelin piyasadan 2–7 puan yüksek olasılık verdiği tekliler (oran 1,50–3,50). Daha büyük farklar geçmişte yanıltıcı çıktığı için (H20) alınmaz. Pay: çeyrek Kelly, bakiyenin en fazla %3'ü, en az 50 birim.",
    "başlangıç": 10000.0,
    "bakiye": 9778.3,
-   "bahis": 14,
+   "bahis": 44,
    "tuttu": 3,
    "tutmadı": 5,
-   "bekleyen": 6,
+   "bekleyen": 36,
    "yatırılan": 491.7,
    "net": -221.7,
    "isabet": 0.375,
@@ -34,10 +34,10 @@
    "tanım": "Kazanma odaklı kasa. Model ve piyasanın uyuştuğu (fark ≤ 4 puan), olasılığı ≥ %55 ve oranı 1,50–2,10 olan tekliler + sistemin ~3 kuponu. Bahis başına bakiyenin %2'si.",
    "başlangıç": 10000.0,
    "bakiye": 9886.29,
-   "bahis": 6,
+   "bahis": 23,
    "tuttu": 2,
    "tutmadı": 2,
-   "bekleyen": 2,
+   "bekleyen": 19,
    "yatırılan": 798.4,
    "net": -113.71,
    "isabet": 0.5,
@@ -45,6 +45,948 @@
   }
  },
  "günler": [
+  {
+   "gün": "2026-12-19",
+   "sabitlendi_utc": "2026-12-19T00:34:17+00:00",
+   "kasalar": {
+    "Cesur": {
+     "bahisler": [
+      {
+       "kategori": "15 oran ve üzeri",
+       "toplam_oran": 12.99,
+       "olasılık": 0.0904,
+       "pay": 810.0,
+       "ayaklar": [
+        {
+         "match_id": "E2-20262027-20261219-Blackpool-Burton",
+         "ev": "Blackpool",
+         "deplasman": "Burton",
+         "başlama_utc": "2026-12-19T15:00:00+00:00",
+         "seçenek": "MS 2",
+         "olasılık": 0.3089,
+         "piyasa_oranı": 3.52
+        },
+        {
+         "match_id": "SP2-20262027-20261219-Sociedad_B-Cordoba",
+         "ev": "Sociedad B",
+         "deplasman": "Cordoba",
+         "başlama_utc": "2026-12-19T17:30:00+00:00",
+         "seçenek": "MS X",
+         "olasılık": 0.2927,
+         "piyasa_oranı": 3.69
+        }
+       ]
+      }
+     ],
+     "satırlar": [
+      {
+       "bahis": "Blackpool-Burton MS 2 + Sociedad B-Cordoba MS X",
+       "oran": 12.99,
+       "pay": 810.0,
+       "sonuç": "bekliyor"
+      }
+     ],
+     "net": 0.0,
+     "bekleyen": 1,
+     "gün_sonu_bakiye": 8100.0,
+     "model_beklenen_net": 141.18
+    },
+    "Kalibre": {
+     "bahisler": [
+      {
+       "match_id": "B1-20262027-20261219-Beveren-Mechelen",
+       "lig": "Belçika Pro League",
+       "ev": "Beveren",
+       "deplasman": "Mechelen",
+       "başlama_utc": "2026-12-19T15:00:00+00:00",
+       "seçenek": "2,5 Alt",
+       "olasılık": 0.4623,
+       "oran": 2.17,
+       "piyasa_olasılığı": 0.4319,
+       "pay": 50.0
+      },
+      {
+       "match_id": "D1-20262027-20261219-Elversberg-Hamburg",
+       "lig": "Bundesliga",
+       "ev": "Elversberg",
+       "deplasman": "Hamburg",
+       "başlama_utc": "2026-12-19T14:30:00+00:00",
+       "seçenek": "MS 1",
+       "olasılık": 0.5819,
+       "oran": 1.73,
+       "piyasa_olasılığı": 0.5474,
+       "pay": 50.0
+      },
+      {
+       "match_id": "D2-20262027-20261219-St_Pauli-Hertha",
+       "lig": "2. Bundesliga",
+       "ev": "St Pauli",
+       "deplasman": "Hertha",
+       "başlama_utc": "2026-12-19T12:00:00+00:00",
+       "seçenek": "MS 2",
+       "olasılık": 0.4338,
+       "oran": 2.28,
+       "piyasa_olasılığı": 0.4046,
+       "pay": 50.0
+      },
+      {
+       "match_id": "D2-20262027-20261219-Bochum-Magdeburg",
+       "lig": "2. Bundesliga",
+       "ev": "Bochum",
+       "deplasman": "Magdeburg",
+       "başlama_utc": "2026-12-19T19:30:00+00:00",
+       "seçenek": "2,5 Alt",
+       "olasılık": 0.4376,
+       "oran": 2.24,
+       "piyasa_olasılığı": 0.4151,
+       "pay": 50.0
+      },
+      {
+       "match_id": "E0-20262027-20261219-Brentford-Newcastle",
+       "lig": "Premier League",
+       "ev": "Brentford",
+       "deplasman": "Newcastle",
+       "başlama_utc": "2026-12-19T12:30:00+00:00",
+       "seçenek": "2,5 Alt",
+       "olasılık": 0.4463,
+       "oran": 2.31,
+       "piyasa_olasılığı": 0.4062,
+       "pay": 57.8
+      },
+      {
+       "match_id": "E0-20262027-20261219-Liverpool-Tottenham",
+       "lig": "Premier League",
+       "ev": "Liverpool",
+       "deplasman": "Tottenham",
+       "başlama_utc": "2026-12-19T17:30:00+00:00",
+       "seçenek": "2,5 Alt",
+       "olasılık": 0.4355,
+       "oran": 2.33,
+       "piyasa_olasılığı": 0.4041,
+       "pay": 50.0
+      },
+      {
+       "match_id": "E1-20262027-20261219-Derby-Lincoln",
+       "lig": "Championship",
+       "ev": "Derby",
+       "deplasman": "Lincoln",
+       "başlama_utc": "2026-12-19T15:00:00+00:00",
+       "seçenek": "MS 1",
+       "olasılık": 0.4429,
+       "oran": 2.35,
+       "piyasa_olasılığı": 0.3965,
+       "pay": 73.9
+      },
+      {
+       "match_id": "E1-20262027-20261219-Wrexham-QPR",
+       "lig": "Championship",
+       "ev": "Wrexham",
+       "deplasman": "QPR",
+       "başlama_utc": "2026-12-19T15:00:00+00:00",
+       "seçenek": "2,5 Üst",
+       "olasılık": 0.493,
+       "oran": 2.09,
+       "piyasa_olasılığı": 0.4471,
+       "pay": 68.1
+      },
+      {
+       "match_id": "E1-20262027-20261219-Norwich-Wolves",
+       "lig": "Championship",
+       "ev": "Norwich",
+       "deplasman": "Wolves",
+       "başlama_utc": "2026-12-19T15:00:00+00:00",
+       "seçenek": "2,5 Alt",
+       "olasılık": 0.4784,
+       "oran": 2.06,
+       "piyasa_olasılığı": 0.4507,
+       "pay": 50.0
+      },
+      {
+       "match_id": "E2-20262027-20261219-AFC_Wimbledon-Oxford",
+       "lig": "League One",
+       "ev": "AFC Wimbledon",
+       "deplasman": "Oxford",
+       "başlama_utc": "2026-12-19T15:00:00+00:00",
+       "seçenek": "2,5 Alt",
+       "olasılık": 0.4914,
+       "oran": 2.04,
+       "piyasa_olasılığı": 0.4574,
+       "pay": 50.0
+      },
+      {
+       "match_id": "E2-20262027-20261219-Stockport-Milton_Keynes_Dons",
+       "lig": "League One",
+       "ev": "Stockport",
+       "deplasman": "Milton Keynes Dons",
+       "başlama_utc": "2026-12-19T15:00:00+00:00",
+       "seçenek": "2,5 Alt",
+       "olasılık": 0.4427,
+       "oran": 2.25,
+       "piyasa_olasılığı": 0.411,
+       "pay": 50.0
+      },
+      {
+       "match_id": "E3-20262027-20261219-Grimsby-Barnet",
+       "lig": "League Two",
+       "ev": "Grimsby",
+       "deplasman": "Barnet",
+       "başlama_utc": "2026-12-19T15:00:00+00:00",
+       "seçenek": "MS 2",
+       "olasılık": 0.332,
+       "oran": 3.05,
+       "piyasa_olasılığı": 0.304,
+       "pay": 50.0
+      },
+      {
+       "match_id": "E3-20262027-20261219-Newport_County-Oldham",
+       "lig": "League Two",
+       "ev": "Newport County",
+       "deplasman": "Oldham",
+       "başlama_utc": "2026-12-19T15:00:00+00:00",
+       "seçenek": "MS 2",
+       "olasılık": 0.3254,
+       "oran": 3.19,
+       "piyasa_olasılığı": 0.2906,
+       "pay": 50.0
+      },
+      {
+       "match_id": "G1-20262027-20261219-Volos_NFC-Levadeiakos",
+       "lig": "Yunanistan Super League",
+       "ev": "Volos NFC",
+       "deplasman": "Levadeiakos",
+       "başlama_utc": "2026-12-19T15:00:00+00:00",
+       "seçenek": "2,5 Üst",
+       "olasılık": 0.4676,
+       "oran": 2.13,
+       "piyasa_olasılığı": 0.432,
+       "pay": 50.0
+      },
+      {
+       "match_id": "G1-20262027-20261219-Kifisia-Atromitos",
+       "lig": "Yunanistan Super League",
+       "ev": "Kifisia",
+       "deplasman": "Atromitos",
+       "başlama_utc": "2026-12-19T18:00:00+00:00",
+       "seçenek": "2,5 Üst",
+       "olasılık": 0.4903,
+       "oran": 1.98,
+       "piyasa_olasılığı": 0.4677,
+       "pay": 50.0
+      },
+      {
+       "match_id": "I2-20262027-20261219-Carrarese-Avellino",
+       "lig": "Serie B",
+       "ev": "Carrarese",
+       "deplasman": "Avellino",
+       "başlama_utc": "2026-12-19T14:00:00+00:00",
+       "seçenek": "MS X",
+       "olasılık": 0.333,
+       "oran": 3.15,
+       "piyasa_olasılığı": 0.2922,
+       "pay": 55.7
+      },
+      {
+       "match_id": "I2-20262027-20261219-Benevento-Pisa",
+       "lig": "Serie B",
+       "ev": "Benevento",
+       "deplasman": "Pisa",
+       "başlama_utc": "2026-12-19T14:00:00+00:00",
+       "seçenek": "MS X",
+       "olasılık": 0.3311,
+       "oran": 3.24,
+       "piyasa_olasılığı": 0.2831,
+       "pay": 79.4
+      },
+      {
+       "match_id": "I2-20262027-20261219-Padova-Cesena",
+       "lig": "Serie B",
+       "ev": "Padova",
+       "deplasman": "Cesena",
+       "başlama_utc": "2026-12-19T14:00:00+00:00",
+       "seçenek": "MS X",
+       "olasılık": 0.3379,
+       "oran": 3.18,
+       "piyasa_olasılığı": 0.2896,
+       "pay": 83.6
+      },
+      {
+       "match_id": "I2-20262027-20261219-Juve_Stabia-Mantova",
+       "lig": "Serie B",
+       "ev": "Juve Stabia",
+       "deplasman": "Mantova",
+       "başlama_utc": "2026-12-19T14:00:00+00:00",
+       "seçenek": "MS 1",
+       "olasılık": 0.338,
+       "oran": 2.93,
+       "piyasa_olasılığı": 0.3141,
+       "pay": 50.0
+      },
+      {
+       "match_id": "I2-20262027-20261219-Vicenza-Sudtirol",
+       "lig": "Serie B",
+       "ev": "Vicenza",
+       "deplasman": "Sudtirol",
+       "başlama_utc": "2026-12-19T14:00:00+00:00",
+       "seçenek": "MS X",
+       "olasılık": 0.3418,
+       "oran": 3.08,
+       "piyasa_olasılığı": 0.2991,
+       "pay": 62.0
+      },
+      {
+       "match_id": "I2-20262027-20261219-Ascoli-Modena",
+       "lig": "Serie B",
+       "ev": "Ascoli",
+       "deplasman": "Modena",
+       "başlama_utc": "2026-12-19T18:30:00+00:00",
+       "seçenek": "MS 1",
+       "olasılık": 0.332,
+       "oran": 3.19,
+       "piyasa_olasılığı": 0.2883,
+       "pay": 65.9
+      },
+      {
+       "match_id": "SC0-20262027-20261219-Motherwell-Dundee",
+       "lig": "İskoçya Premiership",
+       "ev": "Motherwell",
+       "deplasman": "Dundee",
+       "başlama_utc": "2026-12-19T15:00:00+00:00",
+       "seçenek": "MS 1",
+       "olasılık": 0.5473,
+       "oran": 1.77,
+       "piyasa_olasılığı": 0.5222,
+       "pay": 50.0
+      },
+      {
+       "match_id": "SC0-20262027-20261219-Hibernian-St_Johnstone",
+       "lig": "İskoçya Premiership",
+       "ev": "Hibernian",
+       "deplasman": "St Johnstone",
+       "başlama_utc": "2026-12-19T15:00:00+00:00",
+       "seçenek": "2,5 Alt",
+       "olasılık": 0.4549,
+       "oran": 2.19,
+       "piyasa_olasılığı": 0.4237,
+       "pay": 50.0
+      },
+      {
+       "match_id": "SP1-20262027-20261219-Sevilla-Santander",
+       "lig": "La Liga",
+       "ev": "Sevilla",
+       "deplasman": "Santander",
+       "başlama_utc": "2026-12-19T13:00:00+00:00",
+       "seçenek": "2,5 Alt",
+       "olasılık": 0.3708,
+       "oran": 2.88,
+       "piyasa_olasılığı": 0.3302,
+       "pay": 88.3
+      },
+      {
+       "match_id": "SP1-20262027-20261219-Valencia-Espanol",
+       "lig": "La Liga",
+       "ev": "Valencia",
+       "deplasman": "Espanol",
+       "başlama_utc": "2026-12-19T15:15:00+00:00",
+       "seçenek": "MS 1",
+       "olasılık": 0.4661,
+       "oran": 2.15,
+       "piyasa_olasılığı": 0.44,
+       "pay": 50.0
+      },
+      {
+       "match_id": "SP1-20262027-20261219-Osasuna-Villarreal",
+       "lig": "La Liga",
+       "ev": "Osasuna",
+       "deplasman": "Villarreal",
+       "başlama_utc": "2026-12-19T17:30:00+00:00",
+       "seçenek": "MS 2",
+       "olasılık": 0.4737,
+       "oran": 2.18,
+       "piyasa_olasılığı": 0.4332,
+       "pay": 67.7
+      },
+      {
+       "match_id": "SP2-20262027-20261219-Sabadell-Las_Palmas",
+       "lig": "La Liga 2",
+       "ev": "Sabadell",
+       "deplasman": "Las Palmas",
+       "başlama_utc": "2026-12-19T13:00:00+00:00",
+       "seçenek": "MS X",
+       "olasılık": 0.2978,
+       "oran": 3.4,
+       "piyasa_olasılığı": 0.2721,
+       "pay": 50.0
+      },
+      {
+       "match_id": "SP2-20262027-20261219-Ceuta-Eibar",
+       "lig": "La Liga 2",
+       "ev": "Ceuta",
+       "deplasman": "Eibar",
+       "başlama_utc": "2026-12-19T15:15:00+00:00",
+       "seçenek": "2,5 Alt",
+       "olasılık": 0.5261,
+       "oran": 1.94,
+       "piyasa_olasılığı": 0.4799,
+       "pay": 53.7
+      },
+      {
+       "match_id": "SP2-20262027-20261219-Burgos-Girona",
+       "lig": "La Liga 2",
+       "ev": "Burgos",
+       "deplasman": "Girona",
+       "başlama_utc": "2026-12-19T17:30:00+00:00",
+       "seçenek": "2,5 Alt",
+       "olasılık": 0.5724,
+       "oran": 1.71,
+       "piyasa_olasılığı": 0.5416,
+       "pay": 50.0
+      },
+      {
+       "kategori": "5 oran civarı",
+       "toplam_oran": 4.3,
+       "olasılık": 0.2337,
+       "pay": 195.6,
+       "ayaklar": [
+        {
+         "match_id": "E2-20262027-20261219-Wycombe-Doncaster",
+         "ev": "Wycombe",
+         "deplasman": "Doncaster",
+         "başlama_utc": "2026-12-19T15:00:00+00:00",
+         "seçenek": "MS 1",
+         "olasılık": 0.5276,
+         "piyasa_oranı": 1.83
+        },
+        {
+         "match_id": "E1-20262027-20261219-Derby-Lincoln",
+         "ev": "Derby",
+         "deplasman": "Lincoln",
+         "başlama_utc": "2026-12-19T15:00:00+00:00",
+         "seçenek": "MS 1",
+         "olasılık": 0.4429,
+         "piyasa_oranı": 2.35
+        }
+       ]
+      }
+     ],
+     "satırlar": [
+      {
+       "bahis": "Beveren-Mechelen 2,5 Alt",
+       "oran": 2.17,
+       "pay": 50.0,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "Elversberg-Hamburg MS 1",
+       "oran": 1.73,
+       "pay": 50.0,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "St Pauli-Hertha MS 2",
+       "oran": 2.28,
+       "pay": 50.0,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "Bochum-Magdeburg 2,5 Alt",
+       "oran": 2.24,
+       "pay": 50.0,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "Brentford-Newcastle 2,5 Alt",
+       "oran": 2.31,
+       "pay": 57.8,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "Liverpool-Tottenham 2,5 Alt",
+       "oran": 2.33,
+       "pay": 50.0,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "Derby-Lincoln MS 1",
+       "oran": 2.35,
+       "pay": 73.9,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "Wrexham-QPR 2,5 Üst",
+       "oran": 2.09,
+       "pay": 68.1,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "Norwich-Wolves 2,5 Alt",
+       "oran": 2.06,
+       "pay": 50.0,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "AFC Wimbledon-Oxford 2,5 Alt",
+       "oran": 2.04,
+       "pay": 50.0,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "Stockport-Milton Keynes Dons 2,5 Alt",
+       "oran": 2.25,
+       "pay": 50.0,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "Grimsby-Barnet MS 2",
+       "oran": 3.05,
+       "pay": 50.0,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "Newport County-Oldham MS 2",
+       "oran": 3.19,
+       "pay": 50.0,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "Volos NFC-Levadeiakos 2,5 Üst",
+       "oran": 2.13,
+       "pay": 50.0,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "Kifisia-Atromitos 2,5 Üst",
+       "oran": 1.98,
+       "pay": 50.0,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "Carrarese-Avellino MS X",
+       "oran": 3.15,
+       "pay": 55.7,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "Benevento-Pisa MS X",
+       "oran": 3.24,
+       "pay": 79.4,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "Padova-Cesena MS X",
+       "oran": 3.18,
+       "pay": 83.6,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "Juve Stabia-Mantova MS 1",
+       "oran": 2.93,
+       "pay": 50.0,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "Vicenza-Sudtirol MS X",
+       "oran": 3.08,
+       "pay": 62.0,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "Ascoli-Modena MS 1",
+       "oran": 3.19,
+       "pay": 65.9,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "Motherwell-Dundee MS 1",
+       "oran": 1.77,
+       "pay": 50.0,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "Hibernian-St Johnstone 2,5 Alt",
+       "oran": 2.19,
+       "pay": 50.0,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "Sevilla-Santander 2,5 Alt",
+       "oran": 2.88,
+       "pay": 88.3,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "Valencia-Espanol MS 1",
+       "oran": 2.15,
+       "pay": 50.0,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "Osasuna-Villarreal MS 2",
+       "oran": 2.18,
+       "pay": 67.7,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "Sabadell-Las Palmas MS X",
+       "oran": 3.4,
+       "pay": 50.0,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "Ceuta-Eibar 2,5 Alt",
+       "oran": 1.94,
+       "pay": 53.7,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "Burgos-Girona 2,5 Alt",
+       "oran": 1.71,
+       "pay": 50.0,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "Wycombe-Doncaster MS 1 + Derby-Lincoln MS 1",
+       "oran": 4.3,
+       "pay": 195.6,
+       "sonuç": "bekliyor"
+      }
+     ],
+     "net": 0.0,
+     "bekleyen": 30,
+     "gün_sonu_bakiye": 9778.3,
+     "model_beklenen_net": 36.25
+    },
+    "Temkinli": {
+     "bahisler": [
+      {
+       "match_id": "B1-20262027-20261219-Cercle_Brugge-Waregem",
+       "lig": "Belçika Pro League",
+       "ev": "Cercle Brugge",
+       "deplasman": "Waregem",
+       "başlama_utc": "2026-12-19T17:15:00+00:00",
+       "seçenek": "2,5 Üst",
+       "olasılık": 0.5645,
+       "oran": 1.7,
+       "piyasa_olasılığı": 0.5503,
+       "pay": 197.7
+      },
+      {
+       "match_id": "D1-20262027-20261219-Mainz-FC_Koln",
+       "lig": "Bundesliga",
+       "ev": "Mainz",
+       "deplasman": "FC Koln",
+       "başlama_utc": "2026-12-19T14:30:00+00:00",
+       "seçenek": "2,5 Üst",
+       "olasılık": 0.5952,
+       "oran": 1.57,
+       "piyasa_olasılığı": 0.6045,
+       "pay": 197.7
+      },
+      {
+       "match_id": "D1-20262027-20261219-Elversberg-Hamburg",
+       "lig": "Bundesliga",
+       "ev": "Elversberg",
+       "deplasman": "Hamburg",
+       "başlama_utc": "2026-12-19T14:30:00+00:00",
+       "seçenek": "MS 1",
+       "olasılık": 0.5819,
+       "oran": 1.73,
+       "piyasa_olasılığı": 0.5474,
+       "pay": 197.7
+      },
+      {
+       "match_id": "D2-20262027-20261219-Karlsruhe-Dresden",
+       "lig": "2. Bundesliga",
+       "ev": "Karlsruhe",
+       "deplasman": "Dresden",
+       "başlama_utc": "2026-12-19T12:00:00+00:00",
+       "seçenek": "2,5 Üst",
+       "olasılık": 0.6195,
+       "oran": 1.51,
+       "piyasa_olasılığı": 0.6068,
+       "pay": 197.7
+      },
+      {
+       "match_id": "D2-20262027-20261219-Bochum-Magdeburg",
+       "lig": "2. Bundesliga",
+       "ev": "Bochum",
+       "deplasman": "Magdeburg",
+       "başlama_utc": "2026-12-19T19:30:00+00:00",
+       "seçenek": "2,5 Üst",
+       "olasılık": 0.5624,
+       "oran": 1.59,
+       "piyasa_olasılığı": 0.5849,
+       "pay": 197.7
+      },
+      {
+       "match_id": "E0-20262027-20261219-Bournemouth-Coventry",
+       "lig": "Premier League",
+       "ev": "Bournemouth",
+       "deplasman": "Coventry",
+       "başlama_utc": "2026-12-19T15:00:00+00:00",
+       "seçenek": "2,5 Üst",
+       "olasılık": 0.6018,
+       "oran": 1.55,
+       "piyasa_olasılığı": 0.6182,
+       "pay": 197.7
+      },
+      {
+       "match_id": "E0-20262027-20261219-Liverpool-Tottenham",
+       "lig": "Premier League",
+       "ev": "Liverpool",
+       "deplasman": "Tottenham",
+       "başlama_utc": "2026-12-19T17:30:00+00:00",
+       "seçenek": "2,5 Üst",
+       "olasılık": 0.5645,
+       "oran": 1.58,
+       "piyasa_olasılığı": 0.5959,
+       "pay": 197.7
+      },
+      {
+       "match_id": "E1-20262027-20261219-Swansea-Preston",
+       "lig": "Championship",
+       "ev": "Swansea",
+       "deplasman": "Preston",
+       "başlama_utc": "2026-12-19T12:30:00+00:00",
+       "seçenek": "MS 1",
+       "olasılık": 0.5902,
+       "oran": 1.53,
+       "piyasa_olasılığı": 0.6086,
+       "pay": 197.7
+      },
+      {
+       "match_id": "E1-20262027-20261219-Southampton-Blackburn",
+       "lig": "Championship",
+       "ev": "Southampton",
+       "deplasman": "Blackburn",
+       "başlama_utc": "2026-12-19T15:00:00+00:00",
+       "seçenek": "MS 1",
+       "olasılık": 0.5844,
+       "oran": 1.58,
+       "piyasa_olasılığı": 0.5901,
+       "pay": 197.7
+      },
+      {
+       "match_id": "E2-20262027-20261219-Barnsley-Huddersfield",
+       "lig": "League One",
+       "ev": "Barnsley",
+       "deplasman": "Huddersfield",
+       "başlama_utc": "2026-12-19T12:30:00+00:00",
+       "seçenek": "MS 2",
+       "olasılık": 0.5616,
+       "oran": 1.68,
+       "piyasa_olasılığı": 0.5571,
+       "pay": 197.7
+      },
+      {
+       "match_id": "E2-20262027-20261219-Stockport-Milton_Keynes_Dons",
+       "lig": "League One",
+       "ev": "Stockport",
+       "deplasman": "Milton Keynes Dons",
+       "başlama_utc": "2026-12-19T15:00:00+00:00",
+       "seçenek": "2,5 Üst",
+       "olasılık": 0.5573,
+       "oran": 1.57,
+       "piyasa_olasılığı": 0.589,
+       "pay": 197.7
+      },
+      {
+       "match_id": "N1-20262027-20261219-Excelsior-AZ_Alkmaar",
+       "lig": "Eredivisie",
+       "ev": "Excelsior",
+       "deplasman": "AZ Alkmaar",
+       "başlama_utc": "2026-12-19T15:30:00+00:00",
+       "seçenek": "2,5 Üst",
+       "olasılık": 0.5986,
+       "oran": 1.57,
+       "piyasa_olasılığı": 0.5995,
+       "pay": 197.7
+      },
+      {
+       "match_id": "N1-20262027-20261219-For_Sittard-Sparta_Rotterdam",
+       "lig": "Eredivisie",
+       "ev": "For Sittard",
+       "deplasman": "Sparta Rotterdam",
+       "başlama_utc": "2026-12-19T17:45:00+00:00",
+       "seçenek": "2,5 Üst",
+       "olasılık": 0.5702,
+       "oran": 1.6,
+       "piyasa_olasılığı": 0.5833,
+       "pay": 197.7
+      },
+      {
+       "match_id": "SP1-20262027-20261219-Valencia-Espanol",
+       "lig": "La Liga",
+       "ev": "Valencia",
+       "deplasman": "Espanol",
+       "başlama_utc": "2026-12-19T15:15:00+00:00",
+       "seçenek": "2,5 Alt",
+       "olasılık": 0.5545,
+       "oran": 1.74,
+       "piyasa_olasılığı": 0.5457,
+       "pay": 197.7
+      },
+      {
+       "match_id": "SP2-20262027-20261219-Burgos-Girona",
+       "lig": "La Liga 2",
+       "ev": "Burgos",
+       "deplasman": "Girona",
+       "başlama_utc": "2026-12-19T17:30:00+00:00",
+       "seçenek": "2,5 Alt",
+       "olasılık": 0.5724,
+       "oran": 1.71,
+       "piyasa_olasılığı": 0.5416,
+       "pay": 197.7
+      },
+      {
+       "match_id": "SP2-20262027-20261219-Almeria-Valladolid",
+       "lig": "La Liga 2",
+       "ev": "Almeria",
+       "deplasman": "Valladolid",
+       "başlama_utc": "2026-12-19T20:00:00+00:00",
+       "seçenek": "2,5 Üst",
+       "olasılık": 0.5586,
+       "oran": 1.67,
+       "piyasa_olasılığı": 0.5523,
+       "pay": 197.7
+      },
+      {
+       "kategori": "3 oran civarı",
+       "toplam_oran": 2.64,
+       "olasılık": 0.3371,
+       "pay": 197.7,
+       "ayaklar": [
+        {
+         "match_id": "N1-20262027-20261220-Go_Ahead_Eagles-Ajax",
+         "ev": "Go Ahead Eagles",
+         "deplasman": "Ajax",
+         "başlama_utc": "2026-12-20T15:45:00+00:00",
+         "seçenek": "MS 2",
+         "olasılık": 0.606,
+         "piyasa_oranı": 1.59
+        },
+        {
+         "match_id": "E2-20262027-20261219-Stockport-Milton_Keynes_Dons",
+         "ev": "Stockport",
+         "deplasman": "Milton Keynes Dons",
+         "başlama_utc": "2026-12-19T15:00:00+00:00",
+         "seçenek": "MS 1",
+         "olasılık": 0.5563,
+         "piyasa_oranı": 1.66
+        }
+       ]
+      }
+     ],
+     "satırlar": [
+      {
+       "bahis": "Cercle Brugge-Waregem 2,5 Üst",
+       "oran": 1.7,
+       "pay": 197.7,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "Mainz-FC Koln 2,5 Üst",
+       "oran": 1.57,
+       "pay": 197.7,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "Elversberg-Hamburg MS 1",
+       "oran": 1.73,
+       "pay": 197.7,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "Karlsruhe-Dresden 2,5 Üst",
+       "oran": 1.51,
+       "pay": 197.7,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "Bochum-Magdeburg 2,5 Üst",
+       "oran": 1.59,
+       "pay": 197.7,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "Bournemouth-Coventry 2,5 Üst",
+       "oran": 1.55,
+       "pay": 197.7,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "Liverpool-Tottenham 2,5 Üst",
+       "oran": 1.58,
+       "pay": 197.7,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "Swansea-Preston MS 1",
+       "oran": 1.53,
+       "pay": 197.7,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "Southampton-Blackburn MS 1",
+       "oran": 1.58,
+       "pay": 197.7,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "Barnsley-Huddersfield MS 2",
+       "oran": 1.68,
+       "pay": 197.7,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "Stockport-Milton Keynes Dons 2,5 Üst",
+       "oran": 1.57,
+       "pay": 197.7,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "Excelsior-AZ Alkmaar 2,5 Üst",
+       "oran": 1.57,
+       "pay": 197.7,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "For Sittard-Sparta Rotterdam 2,5 Üst",
+       "oran": 1.6,
+       "pay": 197.7,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "Valencia-Espanol 2,5 Alt",
+       "oran": 1.74,
+       "pay": 197.7,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "Burgos-Girona 2,5 Alt",
+       "oran": 1.71,
+       "pay": 197.7,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "Almeria-Valladolid 2,5 Üst",
+       "oran": 1.67,
+       "pay": 197.7,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "Go Ahead Eagles-Ajax MS 2 + Stockport-Milton Keynes Dons MS 1",
+       "oran": 2.64,
+       "pay": 197.7,
+       "sonuç": "bekliyor"
+      }
+     ],
+     "net": 0.0,
+     "bekleyen": 17,
+     "gün_sonu_bakiye": 9886.29,
+     "model_beklenen_net": -233.58
+    }
+   }
+  },
   {
    "gün": "2026-12-18",
    "sabitlendi_utc": "2026-12-18T05:29:08+00:00",

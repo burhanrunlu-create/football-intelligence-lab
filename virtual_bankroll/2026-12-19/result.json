@@ -1,0 +1,315 @@
+{
+ "gün": "2026-12-19",
+ "değerlendirildi_utc": "2026-12-19T00:34:17+00:00",
+ "kasalar": {
+  "Cesur": {
+   "satırlar": [
+    {
+     "bahis": "Blackpool-Burton MS 2 + Sociedad B-Cordoba MS X",
+     "oran": 12.99,
+     "pay": 810.0,
+     "sonuç": "bekliyor"
+    }
+   ],
+   "net": 0.0,
+   "kasa": 10000.0,
+   "bekleyen": 1
+  },
+  "Kalibre": {
+   "satırlar": [
+    {
+     "bahis": "Beveren-Mechelen 2,5 Alt",
+     "oran": 2.17,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Elversberg-Hamburg MS 1",
+     "oran": 1.73,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "St Pauli-Hertha MS 2",
+     "oran": 2.28,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Bochum-Magdeburg 2,5 Alt",
+     "oran": 2.24,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Brentford-Newcastle 2,5 Alt",
+     "oran": 2.31,
+     "pay": 57.8,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Liverpool-Tottenham 2,5 Alt",
+     "oran": 2.33,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Derby-Lincoln MS 1",
+     "oran": 2.35,
+     "pay": 73.9,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Wrexham-QPR 2,5 Üst",
+     "oran": 2.09,
+     "pay": 68.1,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Norwich-Wolves 2,5 Alt",
+     "oran": 2.06,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "AFC Wimbledon-Oxford 2,5 Alt",
+     "oran": 2.04,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Stockport-Milton Keynes Dons 2,5 Alt",
+     "oran": 2.25,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Grimsby-Barnet MS 2",
+     "oran": 3.05,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Newport County-Oldham MS 2",
+     "oran": 3.19,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Volos NFC-Levadeiakos 2,5 Üst",
+     "oran": 2.13,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Kifisia-Atromitos 2,5 Üst",
+     "oran": 1.98,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Carrarese-Avellino MS X",
+     "oran": 3.15,
+     "pay": 55.7,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Benevento-Pisa MS X",
+     "oran": 3.24,
+     "pay": 79.4,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Padova-Cesena MS X",
+     "oran": 3.18,
+     "pay": 83.6,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Juve Stabia-Mantova MS 1",
+     "oran": 2.93,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Vicenza-Sudtirol MS X",
+     "oran": 3.08,
+     "pay": 62.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Ascoli-Modena MS 1",
+     "oran": 3.19,
+     "pay": 65.9,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Motherwell-Dundee MS 1",
+     "oran": 1.77,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Hibernian-St Johnstone 2,5 Alt",
+     "oran": 2.19,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Sevilla-Santander 2,5 Alt",
+     "oran": 2.88,
+     "pay": 88.3,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Valencia-Espanol MS 1",
+     "oran": 2.15,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Osasuna-Villarreal MS 2",
+     "oran": 2.18,
+     "pay": 67.7,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Sabadell-Las Palmas MS X",
+     "oran": 3.4,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Ceuta-Eibar 2,5 Alt",
+     "oran": 1.94,
+     "pay": 53.7,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Burgos-Girona 2,5 Alt",
+     "oran": 1.71,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Wycombe-Doncaster MS 1 + Derby-Lincoln MS 1",
+     "oran": 4.3,
+     "pay": 195.6,
+     "sonuç": "bekliyor"
+    }
+   ],
+   "net": 0.0,
+   "kasa": 10000.0,
+   "bekleyen": 30
+  },
+  "Temkinli": {
+   "satırlar": [
+    {
+     "bahis": "Cercle Brugge-Waregem 2,5 Üst",
+     "oran": 1.7,
+     "pay": 197.7,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Mainz-FC Koln 2,5 Üst",
+     "oran": 1.57,
+     "pay": 197.7,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Elversberg-Hamburg MS 1",
+     "oran": 1.73,
+     "pay": 197.7,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Karlsruhe-Dresden 2,5 Üst",
+     "oran": 1.51,
+     "pay": 197.7,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Bochum-Magdeburg 2,5 Üst",
+     "oran": 1.59,
+     "pay": 197.7,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Bournemouth-Coventry 2,5 Üst",
+     "oran": 1.55,
+     "pay": 197.7,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Liverpool-Tottenham 2,5 Üst",
+     "oran": 1.58,
+     "pay": 197.7,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Swansea-Preston MS 1",
+     "oran": 1.53,
+     "pay": 197.7,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Southampton-Blackburn MS 1",
+     "oran": 1.58,
+     "pay": 197.7,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Barnsley-Huddersfield MS 2",
+     "oran": 1.68,
+     "pay": 197.7,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Stockport-Milton Keynes Dons 2,5 Üst",
+     "oran": 1.57,
+     "pay": 197.7,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Excelsior-AZ Alkmaar 2,5 Üst",
+     "oran": 1.57,
+     "pay": 197.7,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "For Sittard-Sparta Rotterdam 2,5 Üst",
+     "oran": 1.6,
+     "pay": 197.7,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Valencia-Espanol 2,5 Alt",
+     "oran": 1.74,
+     "pay": 197.7,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Burgos-Girona 2,5 Alt",
+     "oran": 1.71,
+     "pay": 197.7,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Almeria-Valladolid 2,5 Üst",
+     "oran": 1.67,
+     "pay": 197.7,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Go Ahead Eagles-Ajax MS 2 + Stockport-Milton Keynes Dons MS 1",
+     "oran": 2.64,
+     "pay": 197.7,
+     "sonuç": "bekliyor"
+    }
+   ],
+   "net": 0.0,
+   "kasa": 10000.0,
+   "bekleyen": 17
+  }
+ }
+}
