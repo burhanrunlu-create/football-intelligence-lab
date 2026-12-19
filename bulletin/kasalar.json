@@ -20,28 +20,28 @@
   "Kalibre": {
    "tanım": "Orta halli kasa. Sistemin ~5 kuponu (bakiyenin %2'si) + modelin piyasadan 2–7 puan yüksek olasılık verdiği tekliler (oran 1,50–3,50). Daha büyük farklar geçmişte yanıltıcı çıktığı için (H20) alınmaz. Pay: çeyrek Kelly, bakiyenin en fazla %3'ü, en az 50 birim.",
    "başlangıç": 10000.0,
-   "bakiye": 9409.79,
+   "bakiye": 9478.29,
    "bahis": 44,
-   "tuttu": 12,
+   "tuttu": 13,
    "tutmadı": 19,
-   "bekleyen": 13,
-   "yatırılan": 1896.8,
-   "net": -590.21,
-   "isabet": 0.387,
-   "getiri_oranı": -0.311
+   "bekleyen": 12,
+   "yatırılan": 1946.8,
+   "net": -521.71,
+   "isabet": 0.406,
+   "getiri_oranı": -0.268
   },
   "Temkinli": {
    "tanım": "Kazanma odaklı kasa. Model ve piyasanın uyuştuğu (fark ≤ 4 puan), olasılığı ≥ %55 ve oranı 1,50–2,10 olan tekliler + sistemin ~3 kuponu. Bahis başına bakiyenin %2'si.",
    "başlangıç": 10000.0,
-   "bakiye": 10107.71,
+   "bakiye": 10240.17,
    "bahis": 23,
-   "tuttu": 12,
+   "tuttu": 13,
    "tutmadı": 7,
-   "bekleyen": 4,
-   "yatırılan": 3763.9,
-   "net": 107.71,
-   "isabet": 0.632,
-   "getiri_oranı": 0.029
+   "bekleyen": 3,
+   "yatırılan": 3961.6,
+   "net": 240.17,
+   "isabet": 0.65,
+   "getiri_oranı": 0.061
   }
  },
  "günler": [
@@ -652,7 +652,7 @@
      ],
      "net": -318.51,
      "bekleyen": 8,
-     "gün_sonu_bakiye": 9409.79,
+     "gün_sonu_bakiye": 9478.29,
      "model_beklenen_net": 36.25
     },
     "Temkinli": {
@@ -971,7 +971,7 @@
        "bahis": "Almeria-Valladolid 2,5 Üst",
        "oran": 1.67,
        "pay": 197.7,
-       "sonuç": "bekliyor"
+       "sonuç": "tuttu"
       },
       {
        "bahis": "Go Ahead Eagles-Ajax MS 2 + Stockport-Milton Keynes Dons MS 1",
@@ -980,9 +980,9 @@
        "sonuç": "bekliyor"
       }
      ],
-     "net": 221.42,
-     "bekleyen": 2,
-     "gün_sonu_bakiye": 10107.71,
+     "net": 353.88,
+     "bekleyen": 1,
+     "gün_sonu_bakiye": 10240.17,
      "model_beklenen_net": -233.58
     }
    }
@@ -1151,7 +1151,7 @@
        "bahis": "Kasimpasa-Fenerbahce 2,5 Alt",
        "oran": 2.37,
        "pay": 50.0,
-       "sonuç": "bekliyor"
+       "sonuç": "tuttu"
       },
       {
        "bahis": "AFC Wimbledon-Oxford MS 2 + Genoa-Udinese MS 1",
@@ -1160,9 +1160,9 @@
        "sonuç": "bekliyor"
       }
      ],
-     "net": -18.0,
-     "bekleyen": 4,
-     "gün_sonu_bakiye": 9728.3,
+     "net": 50.5,
+     "bekleyen": 3,
+     "gün_sonu_bakiye": 9796.8,
      "model_beklenen_net": -6.22
     },
     "Temkinli": {

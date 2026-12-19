@@ -1,6 +1,6 @@
 {
  "gün": "2026-12-18",
- "değerlendirildi_utc": "2026-12-19T22:37:27+00:00",
+ "değerlendirildi_utc": "2026-12-19T23:50:51+00:00",
  "kasalar": {
   "Cesur": {
    "satırlar": [
@@ -45,7 +45,7 @@
      "bahis": "Kasimpasa-Fenerbahce 2,5 Alt",
      "oran": 2.37,
      "pay": 50.0,
-     "sonuç": "bekliyor"
+     "sonuç": "tuttu"
     },
     {
      "bahis": "AFC Wimbledon-Oxford MS 2 + Genoa-Udinese MS 1",
@@ -54,9 +54,9 @@
      "sonuç": "bekliyor"
     }
    ],
-   "net": -18.0,
-   "kasa": 9982.0,
-   "bekleyen": 4
+   "net": 50.5,
+   "kasa": 10050.5,
+   "bekleyen": 3
   },
   "Temkinli": {
    "satırlar": [

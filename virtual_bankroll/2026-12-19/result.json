@@ -1,6 +1,6 @@
 {
  "gün": "2026-12-19",
- "değerlendirildi_utc": "2026-12-19T22:37:27+00:00",
+ "değerlendirildi_utc": "2026-12-19T23:50:51+00:00",
  "kasalar": {
   "Cesur": {
    "satırlar": [
@@ -298,7 +298,7 @@
      "bahis": "Almeria-Valladolid 2,5 Üst",
      "oran": 1.67,
      "pay": 197.7,
-     "sonuç": "bekliyor"
+     "sonuç": "tuttu"
     },
     {
      "bahis": "Go Ahead Eagles-Ajax MS 2 + Stockport-Milton Keynes Dons MS 1",
@@ -307,9 +307,9 @@
      "sonuç": "bekliyor"
     }
    ],
-   "net": 221.42,
-   "kasa": 10221.42,
-   "bekleyen": 2
+   "net": 353.88,
+   "kasa": 10353.88,
+   "bekleyen": 1
   }
  }
 }
