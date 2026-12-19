@@ -108,11 +108,15 @@ def evaluate(day, report_p, root=ROOT):
     txt = (d / "picks.json").read_text()
     assert hashlib.sha256(txt.encode()).hexdigest() == (d / "picks.sha256").read_text().strip(), "bütünlük"
     p = json.loads(txt)
-    r = json.loads(Path(report_p).read_text())
+    # Kupon ayakları sonraki günlerde oynanabilir: o günün ve sonraki günlerin izinli sonuç raporlarının hepsine bakılır.
+    rp = Path(report_p)
+    reps = [rp] + sorted(q for q in rp.parent.parent.glob("*/report.json") if q.parent.name > day)
     res = {}
-    for e in r["maçlar"]:
-        m = re.match(r"(\d+)-(\d+)", e.get("sonuç") or "")
-        if m: res[(e["ev"], e["deplasman"])] = (int(m.group(1)), int(m.group(2)))
+    for q in reps:
+        if not q.exists(): continue
+        for e in json.loads(q.read_text()).get("maçlar", []):
+            m = re.match(r"(\d+)-(\d+)", e.get("sonuç") or "")
+            if m: res.setdefault((e["ev"], e["deplasman"]), (int(m.group(1)), int(m.group(2))))
     out = {"gün": day, "değerlendirildi_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "kasalar": {}}
     for name, k in p["kasalar"].items():
         rows, net, acik = [], 0.0, 0
