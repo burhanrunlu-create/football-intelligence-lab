@@ -1,6 +1,6 @@
 {
  "gün": "2026-12-19",
- "değerlendirildi_utc": "2026-12-20T01:30:33+00:00",
+ "değerlendirildi_utc": "2026-12-20T05:07:44+00:00",
  "kasalar": {
   "Cesur": {
    "satırlar": [
@@ -111,25 +111,25 @@
      "bahis": "Carrarese-Avellino MS X",
      "oran": 3.15,
      "pay": 55.7,
-     "sonuç": "bekliyor"
+     "sonuç": "tuttu"
     },
     {
      "bahis": "Benevento-Pisa MS X",
      "oran": 3.24,
      "pay": 79.4,
-     "sonuç": "bekliyor"
+     "sonuç": "tutmadı"
     },
     {
      "bahis": "Padova-Cesena MS X",
      "oran": 3.18,
      "pay": 83.6,
-     "sonuç": "bekliyor"
+     "sonuç": "tutmadı"
     },
     {
      "bahis": "Juve Stabia-Mantova MS 1",
      "oran": 2.93,
      "pay": 50.0,
-     "sonuç": "bekliyor"
+     "sonuç": "tutmadı"
     },
     {
      "bahis": "Vicenza-Sudtirol MS X",
@@ -141,7 +141,7 @@
      "bahis": "Ascoli-Modena MS 1",
      "oran": 3.19,
      "pay": 65.9,
-     "sonuç": "bekliyor"
+     "sonuç": "tutmadı"
     },
     {
      "bahis": "Motherwell-Dundee MS 1",
@@ -198,9 +198,9 @@
      "sonuç": "tutmadı"
     }
    ],
-   "net": -318.51,
-   "kasa": 9681.49,
-   "bekleyen": 8
+   "net": -477.65,
+   "kasa": 9522.35,
+   "bekleyen": 3
   },
   "Temkinli": {
    "satırlar": [

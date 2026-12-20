@@ -20,15 +20,15 @@
   "Kalibre": {
    "tanım": "Orta halli kasa. Sistemin ~5 kuponu (bakiyenin %2'si) + modelin piyasadan 2–7 puan yüksek olasılık verdiği tekliler (oran 1,50–3,50). Daha büyük farklar geçmişte yanıltıcı çıktığı için (H20) alınmaz. Pay: çeyrek Kelly, bakiyenin en fazla %3'ü, en az 50 birim.",
    "başlangıç": 10000.0,
-   "bakiye": 9281.99,
+   "bakiye": 9072.85,
    "bahis": 61,
-   "tuttu": 13,
-   "tutmadı": 20,
-   "bekleyen": 28,
-   "yatırılan": 2143.1,
-   "net": -718.01,
-   "isabet": 0.394,
-   "getiri_oranı": -0.335
+   "tuttu": 14,
+   "tutmadı": 25,
+   "bekleyen": 22,
+   "yatırılan": 2527.7,
+   "net": -927.15,
+   "isabet": 0.359,
+   "getiri_oranı": -0.367
   },
   "Temkinli": {
    "tanım": "Kazanma odaklı kasa. Model ve piyasanın uyuştuğu (fark ≤ 4 puan), olasılığı ≥ %55 ve oranı 1,50–2,10 olan tekliler + sistemin ~3 kuponu. Bahis başına bakiyenin %2'si.",
@@ -418,7 +418,7 @@
      ],
      "net": 0.0,
      "bekleyen": 17,
-     "gün_sonu_bakiye": 9281.99,
+     "gün_sonu_bakiye": 9072.85,
      "model_beklenen_net": 18.73
     },
     "Temkinli": {
@@ -1149,25 +1149,25 @@
        "bahis": "Carrarese-Avellino MS X",
        "oran": 3.15,
        "pay": 55.7,
-       "sonuç": "bekliyor"
+       "sonuç": "tuttu"
       },
       {
        "bahis": "Benevento-Pisa MS X",
        "oran": 3.24,
        "pay": 79.4,
-       "sonuç": "bekliyor"
+       "sonuç": "tutmadı"
       },
       {
        "bahis": "Padova-Cesena MS X",
        "oran": 3.18,
        "pay": 83.6,
-       "sonuç": "bekliyor"
+       "sonuç": "tutmadı"
       },
       {
        "bahis": "Juve Stabia-Mantova MS 1",
        "oran": 2.93,
        "pay": 50.0,
-       "sonuç": "bekliyor"
+       "sonuç": "tutmadı"
       },
       {
        "bahis": "Vicenza-Sudtirol MS X",
@@ -1179,7 +1179,7 @@
        "bahis": "Ascoli-Modena MS 1",
        "oran": 3.19,
        "pay": 65.9,
-       "sonuç": "bekliyor"
+       "sonuç": "tutmadı"
       },
       {
        "bahis": "Motherwell-Dundee MS 1",
@@ -1236,9 +1236,9 @@
        "sonuç": "tutmadı"
       }
      ],
-     "net": -318.51,
-     "bekleyen": 8,
-     "gün_sonu_bakiye": 9281.99,
+     "net": -477.65,
+     "bekleyen": 3,
+     "gün_sonu_bakiye": 9072.85,
      "model_beklenen_net": 36.25
     },
     "Temkinli": {
@@ -1725,7 +1725,7 @@
        "bahis": "Verona-Cremonese 2,5 Alt",
        "oran": 1.88,
        "pay": 50.0,
-       "sonuç": "bekliyor"
+       "sonuç": "tutmadı"
       },
       {
        "bahis": "Amedspor-Goztep MS 2",
@@ -1746,9 +1746,9 @@
        "sonuç": "bekliyor"
       }
      ],
-     "net": 50.5,
-     "bekleyen": 3,
-     "gün_sonu_bakiye": 9600.5,
+     "net": 0.5,
+     "bekleyen": 2,
+     "gün_sonu_bakiye": 9550.5,
      "model_beklenen_net": -6.22
     },
     "Temkinli": {

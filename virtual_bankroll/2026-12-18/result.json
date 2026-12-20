@@ -1,6 +1,6 @@
 {
  "gün": "2026-12-18",
- "değerlendirildi_utc": "2026-12-20T01:30:33+00:00",
+ "değerlendirildi_utc": "2026-12-20T05:07:44+00:00",
  "kasalar": {
   "Cesur": {
    "satırlar": [
@@ -33,7 +33,7 @@
      "bahis": "Verona-Cremonese 2,5 Alt",
      "oran": 1.88,
      "pay": 50.0,
-     "sonuç": "bekliyor"
+     "sonuç": "tutmadı"
     },
     {
      "bahis": "Amedspor-Goztep MS 2",
@@ -54,9 +54,9 @@
      "sonuç": "bekliyor"
     }
    ],
-   "net": 50.5,
-   "kasa": 10050.5,
-   "bekleyen": 3
+   "net": 0.5,
+   "kasa": 10000.5,
+   "bekleyen": 2
   },
   "Temkinli": {
    "satırlar": [
