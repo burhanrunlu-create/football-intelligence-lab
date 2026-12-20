@@ -119,7 +119,9 @@ def evaluate(day, report_p, root=ROOT):
             m = re.match(r"(\d+)-(\d+)", e.get("sonuç") or "")
             if m: res.setdefault((e["ev"], e["deplasman"]), (int(m.group(1)), int(m.group(2))))
     out = {"gün": day, "değerlendirildi_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "kasalar": {}}
-    voids = {(v["kasa"], v["bahis"]): v["neden"] for v in (json.loads(VOIDS.read_text()) if VOIDS.exists() else []) if v["gün"] == day}
+    vlist = [v for v in (json.loads(VOIDS.read_text()) if VOIDS.exists() else []) if v["gün"] == day]
+    voids = {(v["kasa"], v["bahis"]): v["neden"] for v in vlist if "pay" not in v}
+    fixes = {(v["kasa"], v["bahis"]): v for v in vlist if "pay" in v}  # pay düzeltmesi (hesap hatasıyla sabitlenmiş pay)
     for name, k in p["kasalar"].items():
         rows, net, acik = [], 0.0, 0
         for x in k["bahisler"]:
@@ -138,9 +140,13 @@ def evaluate(day, report_p, root=ROOT):
                 rows.append({"bahis": label, "oran": o, "pay": pay, "sonuç": "geçersiz", "gerçek_sonuç":
                              {True: "tuttu", False: "tutmadı", None: "bekliyor"}[ok], "neden": voids[(name, label)]})
                 continue
+            fx = fixes.get((name, label))
+            if fx:
+                pay = fx["pay"]
             if ok is None: acik += 1
             else: net += pay * (o - 1) if ok else -pay
-            rows.append({"bahis": label, "oran": o, "pay": pay, "sonuç": {True: "tuttu", False: "tutmadı", None: "bekliyor"}[ok]})
+            rows.append({"bahis": label, "oran": o, "pay": pay, "sonuç": {True: "tuttu", False: "tutmadı", None: "bekliyor"}[ok],
+                         **({"sabitlenen_pay": x.get("pay", PAY), "pay_düzeltme_nedeni": fx["neden"]} if fx else {})})
         out["kasalar"][name] = {"satırlar": rows, "net": round(net, 2), "kasa": round(KASA + net, 2),
                                 "bekleyen": acik}
     (d / "result.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))
@@ -203,12 +209,15 @@ def auto(log_dir, seed=ROOT):
     today = dt.datetime.now(dt.timezone.utc).date().isoformat()
     snap = log / "daily_tests" / today / "snapshot.json"
     bull = log / "bulletin" / "latest.json"
+    def _eval_all():
+        for d in list(root.iterdir()) + list((root / "_deneme").iterdir() if (root / "_deneme").exists() else []):
+            rep = log / "daily_tests" / d.name / "report.json"
+            if (d / "picks.json").exists() and rep.exists():
+                evaluate(d.name, rep, root)
+    _eval_all()  # önce değerlendir: yeni günün payları güncel bakiyeden hesaplanır
     if not (root / today / "picks.json").exists() and snap.exists() and bull.exists():
         freeze(today, snap, bull, root)
-    for d in list(root.iterdir()) + list((root / "_deneme").iterdir() if (root / "_deneme").exists() else []):
-        rep = log / "daily_tests" / d.name / "report.json"
-        if (d / "picks.json").exists() and rep.exists():
-            evaluate(d.name, rep, root)
+        _eval_all()
     out = ledger(root)
     (log / "bulletin" / "kasalar.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))
     return out

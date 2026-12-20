@@ -1,5 +1,17 @@
 [
- {"gün": "2026-12-19", "kasa": "Cesur", "bahis": "Blackpool-Burton MS 2 + Sociedad B-Cordoba MS X",
+ {
+  "gün": "2026-12-19",
+  "kasa": "Cesur",
+  "bahis": "Blackpool-Burton MS 2 + Sociedad B-Cordoba MS X",
   "neden": "Aynı maçlarla 18 Aralık'ta zaten oynanmış kupon; tekrar oynama hatası (8ad949f ile düzeltildi). Kullanıcı kararıyla geçersiz: pay iade, kazanç sayılmaz.",
-  "karar_tarihi": "2026-12-20"}
+  "karar_tarihi": "2026-12-20"
+ },
+ {
+  "gün": "2026-12-20",
+  "kasa": "Cesur",
+  "bahis": "OFI Crete-Kalamata MS X + Estrela-Maritimo MS 2",
+  "pay": 1766.6,
+  "neden": "Pay, geçersiz sayılan 19 Aralık kuponu henüz düşülmemiş bakiyeden (27.378) hesaplanmıştı; doğru bakiye 17.666 → %10 = 1.766,6 (sıralama hatası düzeltildi).",
+  "karar_tarihi": "2026-12-20"
+ }
 ]
