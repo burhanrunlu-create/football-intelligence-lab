@@ -20,28 +20,28 @@
   "Kalibre": {
    "tanım": "Orta halli kasa. Sistemin ~5 kuponu (bakiyenin %2'si) + modelin piyasadan 2–7 puan yüksek olasılık verdiği tekliler (oran 1,50–3,50). Daha büyük farklar geçmişte yanıltıcı çıktığı için (H20) alınmaz. Pay: çeyrek Kelly, bakiyenin en fazla %3'ü, en az 50 birim.",
    "başlangıç": 10000.0,
-   "bakiye": 8410.95,
+   "bakiye": 8082.35,
    "bahis": 61,
    "tuttu": 16,
-   "tutmadı": 35,
-   "bekleyen": 10,
-   "yatırılan": 3370.6000000000004,
-   "net": -1589.05,
-   "isabet": 0.314,
-   "getiri_oranı": -0.471
+   "tutmadı": 38,
+   "bekleyen": 7,
+   "yatırılan": 3699.2000000000003,
+   "net": -1917.65,
+   "isabet": 0.296,
+   "getiri_oranı": -0.518
   },
   "Temkinli": {
    "tanım": "Kazanma odaklı kasa. Model ve piyasanın uyuştuğu (fark ≤ 4 puan), olasılığı ≥ %55 ve oranı 1,50–2,10 olan tekliler + sistemin ~3 kuponu. Bahis başına bakiyenin %2'si.",
    "başlangıç": 10000.0,
-   "bakiye": 9778.61,
+   "bakiye": 9909.13,
    "bahis": 34,
-   "tuttu": 19,
+   "tuttu": 20,
    "tutmadı": 13,
-   "bekleyen": 2,
-   "yatırılan": 6364.9,
-   "net": -221.39,
-   "isabet": 0.594,
-   "getiri_oranı": -0.035
+   "bekleyen": 1,
+   "yatırılan": 6565.7,
+   "net": -90.87,
+   "isabet": 0.606,
+   "getiri_oranı": -0.014
   }
  },
  "günler": [
@@ -319,7 +319,7 @@
        "bahis": "St. Gilloise-Club Brugge MS 1",
        "oran": 2.15,
        "pay": 50.0,
-       "sonuç": "bekliyor"
+       "sonuç": "tutmadı"
       },
       {
        "bahis": "Freiburg-Stuttgart 2,5 Üst",
@@ -337,7 +337,7 @@
        "bahis": "Schalke 04-M'gladbach MS 2",
        "oran": 3.05,
        "pay": 93.0,
-       "sonuç": "bekliyor"
+       "sonuç": "tutmadı"
       },
       {
        "bahis": "Heidenheim-Braunschweig 2,5 Alt",
@@ -415,12 +415,12 @@
        "bahis": "Celta-Ath Madrid MS 2 + St. Gilloise-Club Brugge MS 1",
        "oran": 4.43,
        "pay": 185.6,
-       "sonuç": "bekliyor"
+       "sonuç": "tutmadı"
       }
      ],
-     "net": -467.0,
-     "bekleyen": 6,
-     "gün_sonu_bakiye": 8410.95,
+     "net": -795.6,
+     "bekleyen": 3,
+     "gün_sonu_bakiye": 8082.35,
      "model_beklenen_net": 18.73
     },
     "Temkinli": {
@@ -563,7 +563,7 @@
        "bahis": "Westerlo-Gent 2,5 Üst",
        "oran": 1.65,
        "pay": 200.8,
-       "sonuç": "bekliyor"
+       "sonuç": "tuttu"
       },
       {
        "bahis": "Freiburg-Stuttgart 2,5 Üst",
@@ -626,9 +626,9 @@
        "sonuç": "bekliyor"
       }
      ],
-     "net": 134.54,
-     "bekleyen": 2,
-     "gün_sonu_bakiye": 9778.61,
+     "net": 265.06,
+     "bekleyen": 1,
+     "gün_sonu_bakiye": 9909.13,
      "model_beklenen_net": -105.02
     }
    }

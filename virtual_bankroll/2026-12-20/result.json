@@ -1,6 +1,6 @@
 {
  "gün": "2026-12-20",
- "değerlendirildi_utc": "2026-12-20T20:20:33+00:00",
+ "değerlendirildi_utc": "2026-12-20T23:50:56+00:00",
  "kasalar": {
   "Cesur": {
    "satırlar": [
@@ -23,7 +23,7 @@
      "bahis": "St. Gilloise-Club Brugge MS 1",
      "oran": 2.15,
      "pay": 50.0,
-     "sonuç": "bekliyor"
+     "sonuç": "tutmadı"
     },
     {
      "bahis": "Freiburg-Stuttgart 2,5 Üst",
@@ -41,7 +41,7 @@
      "bahis": "Schalke 04-M'gladbach MS 2",
      "oran": 3.05,
      "pay": 93.0,
-     "sonuç": "bekliyor"
+     "sonuç": "tutmadı"
     },
     {
      "bahis": "Heidenheim-Braunschweig 2,5 Alt",
@@ -119,12 +119,12 @@
      "bahis": "Celta-Ath Madrid MS 2 + St. Gilloise-Club Brugge MS 1",
      "oran": 4.43,
      "pay": 185.6,
-     "sonuç": "bekliyor"
+     "sonuç": "tutmadı"
     }
    ],
-   "net": -467.0,
-   "kasa": 9533.0,
-   "bekleyen": 6
+   "net": -795.6,
+   "kasa": 9204.4,
+   "bekleyen": 3
   },
   "Temkinli": {
    "satırlar": [
@@ -132,7 +132,7 @@
      "bahis": "Westerlo-Gent 2,5 Üst",
      "oran": 1.65,
      "pay": 200.8,
-     "sonuç": "bekliyor"
+     "sonuç": "tuttu"
     },
     {
      "bahis": "Freiburg-Stuttgart 2,5 Üst",
@@ -195,9 +195,9 @@
      "sonuç": "bekliyor"
     }
    ],
-   "net": 134.54,
-   "kasa": 10134.54,
-   "bekleyen": 2
+   "net": 265.06,
+   "kasa": 10265.06,
+   "bekleyen": 1
   }
  }
 }
