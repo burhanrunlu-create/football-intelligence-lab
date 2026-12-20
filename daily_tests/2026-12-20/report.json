@@ -1,0 +1,609 @@
+{
+ "gün": "2026-12-20",
+ "kesit_utc": "2026-12-20T01:29:40.370688+00:00",
+ "değerlendirildi_utc": "2026-12-20T01:30:33+00:00",
+ "bütünlük": "SHA-256 eşleşti; sabitlenmiş tahminler değişmedi",
+ "maç": 48,
+ "sonuçlanan_maç": 0,
+ "sonuç_kaynakları": {
+  "football-data.co.uk": 0,
+  "işçi_/results+Wikipedia": 0,
+  "Wikipedia": 0,
+  "işçi_kaynak_durumu": {
+   "openligadb": "tamam (0 biten maç)",
+   "thesportsdb": "tamam (0 biten maç)",
+   "football-data.org": "tamam (0 biten maç)"
+  },
+  "işçi_hatası": null
+ },
+ "çelişkili_maçlar": [],
+ "gerçek_maç_önü_vs_sonradan": {
+  "maç önü kayıt": 0,
+  "sonradan üretilmiş kör tahmin": 0
+ },
+ "tahminler": {
+  "n": 0
+ },
+ "tüm_seçenekler_olasılık_puanı": {
+  "n": 0
+ },
+ "açıklama": "'tahminler': modelin her pazarda öne çıkardığı taraf (1X2'de en olası sonuç, alt/üstte olasılığı %50'yi aşan taraf). İsabet oranı bunlardan hesaplanır. Brier/log-loss ayrıca bütün seçenek olasılıkları üzerinden verilir.",
+ "tahmin_türüne_göre": {},
+ "oranlı_tercihler(ana liste)": {
+  "n": 0
+ },
+ "sonuç_türüne_göre": {
+  "Maç sonucu": {
+   "n": 0
+  },
+  "Çifte şans": {
+   "n": 0
+  },
+  "İlk yarı sonucu": {
+   "n": 0
+  },
+  "Toplam gol": {
+   "n": 0
+  },
+  "İlk/ikinci yarı gol": {
+   "n": 0
+  },
+  "Takım golleri": {
+   "n": 0
+  },
+  "Karşılıklı gol": {
+   "n": 0
+  }
+ },
+ "lige_göre": {},
+ "olasılık_aralığı": [],
+ "oran_aralığı": [],
+ "kalibrasyon_tüm_seçenekler": [],
+ "maç_sonucu_1x2": {
+  "n": 0,
+  "RPS": null,
+  "log_loss": null,
+  "Brier(3 sınıf)": null
+ },
+ "piyasa_referansı": {
+  "n": 0,
+  "model_RPS": null,
+  "piyasa_RPS": null,
+  "model_log_loss": null,
+  "piyasa_log_loss": null
+ },
+ "skor": {
+  "maç_sonu": {
+   "n": 0
+  },
+  "ilk_yarı": {
+   "n": 0
+  }
+ },
+ "maç_önü_kayıtlı_bülten_tahminleri": {
+  "n": 0
+ },
+ "kayıtlı_kuponlar": [
+  {
+   "kaydedildi": "2026-12-20T01:28:49+00:00",
+   "hedef": 3.0,
+   "toplam_oran": 3.17,
+   "birleşik_olasılık": 0.2951,
+   "maç_önü": true,
+   "sonuç": "bekliyor",
+   "ayaklar": [
+    {
+     "ev": "Go Ahead Eagles",
+     "deplasman": "Ajax",
+     "seçenek": "MS 2",
+     "piyasa_oranı": 1.56,
+     "y": null
+    },
+    {
+     "ev": "Torino",
+     "deplasman": "Cagliari",
+     "seçenek": "MS 1",
+     "piyasa_oranı": 2.03,
+     "y": null
+    }
+   ]
+  },
+  {
+   "kaydedildi": "2026-12-20T01:28:49+00:00",
+   "hedef": 5.0,
+   "toplam_oran": 4.43,
+   "birleşik_olasılık": 0.2172,
+   "maç_önü": true,
+   "sonuç": "bekliyor",
+   "ayaklar": [
+    {
+     "ev": "Celta",
+     "deplasman": "Ath Madrid",
+     "seçenek": "MS 2",
+     "piyasa_oranı": 2.06,
+     "y": null
+    },
+    {
+     "ev": "St. Gilloise",
+     "deplasman": "Club Brugge",
+     "seçenek": "MS 1",
+     "piyasa_oranı": 2.15,
+     "y": null
+    }
+   ]
+  },
+  {
+   "kaydedildi": "2026-12-20T01:28:49+00:00",
+   "hedef": 15.0,
+   "toplam_oran": 12.6,
+   "birleşik_olasılık": 0.0839,
+   "maç_önü": true,
+   "sonuç": "bekliyor",
+   "ayaklar": [
+    {
+     "ev": "OFI Crete",
+     "deplasman": "Kalamata",
+     "seçenek": "MS X",
+     "piyasa_oranı": 3.54,
+     "y": null
+    },
+    {
+     "ev": "Estrela",
+     "deplasman": "Maritimo",
+     "seçenek": "MS 2",
+     "piyasa_oranı": 3.56,
+     "y": null
+    }
+   ]
+  }
+ ],
+ "x12_kayıtları": [],
+ "x12_piyasa_kayıtları": [],
+ "skor_kayıtları": {
+  "maç_sonu": [],
+  "ilk_yarı": []
+ },
+ "seçim_kayıtları": [],
+ "hata_incelemeleri": [],
+ "hata_nedenleri": {},
+ "test_edilemeyenler": [
+  "Karşılıklı gol: doğrulanmış model yok (onay testinde geçmedi); olasılık üretilmedi ve test edilmedi.",
+  "Korner ve kart: doğrulanmış model yok.",
+  "Canlı tahminler: canlı veri kaynağı askıda; kayıt yok."
+ ],
+ "uyarı": "Tek günlük sonuçlar kesin başarı/başarısızlık kanıtı değildir; maçlar ve seçenekler birbirinden bağımsız değildir (aynı maçın birçok seçeneği). Model bu sonuçlara göre değiştirilmez.",
+ "maçlar": [
+  {
+   "lig": "Belçika Pro League",
+   "ev": "Standard",
+   "deplasman": "Anderlecht",
+   "başlama_utc": "2026-12-20T12:30:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2026-12-20T01:29:40.370688+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "Belçika Pro League",
+   "ev": "St Truiden",
+   "deplasman": "Kortrijk",
+   "başlama_utc": "2026-12-20T15:00:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2026-12-20T01:29:40.370688+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "Belçika Pro League",
+   "ev": "St. Gilloise",
+   "deplasman": "Club Brugge",
+   "başlama_utc": "2026-12-20T17:30:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2026-12-20T01:29:40.370688+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "Belçika Pro League",
+   "ev": "Westerlo",
+   "deplasman": "Gent",
+   "başlama_utc": "2026-12-20T18:15:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2026-12-20T01:29:40.370688+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "Bundesliga",
+   "ev": "Freiburg",
+   "deplasman": "Stuttgart",
+   "başlama_utc": "2026-12-20T14:30:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2026-12-20T01:29:40.370688+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "Bundesliga",
+   "ev": "Union Berlin",
+   "deplasman": "Hoffenheim",
+   "başlama_utc": "2026-12-20T16:30:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2026-12-20T01:29:40.370688+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "Bundesliga",
+   "ev": "Schalke 04",
+   "deplasman": "M'gladbach",
+   "başlama_utc": "2026-12-20T18:30:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2026-12-20T01:29:40.370688+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "2. Bundesliga",
+   "ev": "Hannover",
+   "deplasman": "Kaiserslautern",
+   "başlama_utc": "2026-12-20T12:30:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2026-12-20T01:29:40.370688+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "2. Bundesliga",
+   "ev": "Heidenheim",
+   "deplasman": "Braunschweig",
+   "başlama_utc": "2026-12-20T12:30:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2026-12-20T01:29:40.370688+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "2. Bundesliga",
+   "ev": "Darmstadt",
+   "deplasman": "Greuther Furth",
+   "başlama_utc": "2026-12-20T12:30:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2026-12-20T01:29:40.370688+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "Premier League",
+   "ev": "Brighton",
+   "deplasman": "Ipswich",
+   "başlama_utc": "2026-12-20T14:00:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2026-12-20T01:29:40.370688+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "Premier League",
+   "ev": "Nott'm Forest",
+   "deplasman": "Everton",
+   "başlama_utc": "2026-12-20T14:00:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2026-12-20T01:29:40.370688+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "Premier League",
+   "ev": "Sunderland",
+   "deplasman": "Crystal Palace",
+   "başlama_utc": "2026-12-20T14:00:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2026-12-20T01:29:40.370688+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "Premier League",
+   "ev": "Arsenal",
+   "deplasman": "Man United",
+   "başlama_utc": "2026-12-20T16:30:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2026-12-20T01:29:40.370688+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "League Two",
+   "ev": "Colchester",
+   "deplasman": "Fleetwood Town",
+   "başlama_utc": "2026-12-20T13:00:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2026-12-20T01:29:40.370688+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "Yunanistan Super League",
+   "ev": "Panathinaikos",
+   "deplasman": "Iraklis",
+   "başlama_utc": "2026-12-20T15:30:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2026-12-20T01:29:40.370688+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "Yunanistan Super League",
+   "ev": "OFI Crete",
+   "deplasman": "Kalamata",
+   "başlama_utc": "2026-12-20T16:30:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2026-12-20T01:29:40.370688+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "Yunanistan Super League",
+   "ev": "Aris",
+   "deplasman": "AEK",
+   "başlama_utc": "2026-12-20T17:30:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2026-12-20T01:29:40.370688+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "Serie A",
+   "ev": "Fiorentina",
+   "deplasman": "Bologna",
+   "başlama_utc": "2026-12-20T11:30:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2026-12-20T01:29:40.370688+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "Serie A",
+   "ev": "Torino",
+   "deplasman": "Cagliari",
+   "başlama_utc": "2026-12-20T14:00:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2026-12-20T01:29:40.370688+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "Serie A",
+   "ev": "Venezia",
+   "deplasman": "Monza",
+   "başlama_utc": "2026-12-20T14:00:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2026-12-20T01:29:40.370688+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "Serie A",
+   "ev": "Genoa",
+   "deplasman": "Udinese",
+   "başlama_utc": "2026-12-20T17:00:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2026-12-20T01:29:40.370688+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "Serie A",
+   "ev": "Atalanta",
+   "deplasman": "Napoli",
+   "başlama_utc": "2026-12-20T19:45:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2026-12-20T01:29:40.370688+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "Serie B",
+   "ev": "Catanzaro",
+   "deplasman": "Arezzo",
+   "başlama_utc": "2026-12-20T14:00:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2026-12-20T01:29:40.370688+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "Serie B",
+   "ev": "Palermo",
+   "deplasman": "Virtus Entella",
+   "başlama_utc": "2026-12-20T16:15:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2026-12-20T01:29:40.370688+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "Eredivisie",
+   "ev": "Nijmegen",
+   "deplasman": "Den Haag",
+   "başlama_utc": "2026-12-20T11:15:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2026-12-20T01:29:40.370688+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "Eredivisie",
+   "ev": "Cambuur",
+   "deplasman": "Groningen",
+   "başlama_utc": "2026-12-20T13:30:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2026-12-20T01:29:40.370688+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "Eredivisie",
+   "ev": "Feyenoord",
+   "deplasman": "Twente",
+   "başlama_utc": "2026-12-20T13:30:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2026-12-20T01:29:40.370688+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "Eredivisie",
+   "ev": "Go Ahead Eagles",
+   "deplasman": "Ajax",
+   "başlama_utc": "2026-12-20T15:45:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2026-12-20T01:29:40.370688+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "Eredivisie",
+   "ev": "PSV Eindhoven",
+   "deplasman": "Zwolle",
+   "başlama_utc": "2026-12-20T19:00:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2026-12-20T01:29:40.370688+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "Primeira Liga",
+   "ev": "Nacional",
+   "deplasman": "Moreirense",
+   "başlama_utc": "2026-12-20T15:30:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2026-12-20T01:29:40.370688+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "Primeira Liga",
+   "ev": "Estrela",
+   "deplasman": "Maritimo",
+   "başlama_utc": "2026-12-20T18:00:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2026-12-20T01:29:40.370688+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "Primeira Liga",
+   "ev": "Santa Clara",
+   "deplasman": "Guimaraes",
+   "başlama_utc": "2026-12-20T20:30:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2026-12-20T01:29:40.370688+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "İskoçya Premiership",
+   "ev": "Aberdeen",
+   "deplasman": "Celtic",
+   "başlama_utc": "2026-12-20T12:00:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2026-12-20T01:29:40.370688+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "İskoçya Premiership",
+   "ev": "Rangers",
+   "deplasman": "Hearts",
+   "başlama_utc": "2026-12-20T14:30:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2026-12-20T01:29:40.370688+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "La Liga",
+   "ev": "Vallecano",
+   "deplasman": "Malaga",
+   "başlama_utc": "2026-12-20T13:00:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2026-12-20T01:29:40.370688+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "La Liga",
+   "ev": "Celta",
+   "deplasman": "Ath Madrid",
+   "başlama_utc": "2026-12-20T15:15:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2026-12-20T01:29:40.370688+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "La Liga",
+   "ev": "Alaves",
+   "deplasman": "Elche",
+   "başlama_utc": "2026-12-20T17:30:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2026-12-20T01:29:40.370688+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "La Liga",
+   "ev": "Getafe",
+   "deplasman": "Levante",
+   "başlama_utc": "2026-12-20T17:30:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2026-12-20T01:29:40.370688+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "La Liga",
+   "ev": "La Coruna",
+   "deplasman": "Real Madrid",
+   "başlama_utc": "2026-12-20T20:00:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2026-12-20T01:29:40.370688+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "La Liga 2",
+   "ev": "Albacete",
+   "deplasman": "Mallorca",
+   "başlama_utc": "2026-12-20T13:00:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2026-12-20T01:29:40.370688+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "La Liga 2",
+   "ev": "Tenerife",
+   "deplasman": "Oviedo",
+   "başlama_utc": "2026-12-20T15:15:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2026-12-20T01:29:40.370688+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "La Liga 2",
+   "ev": "Sp Gijon",
+   "deplasman": "Leganes",
+   "başlama_utc": "2026-12-20T17:30:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2026-12-20T01:29:40.370688+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "La Liga 2",
+   "ev": "Andorra",
+   "deplasman": "Cadiz",
+   "başlama_utc": "2026-12-20T17:30:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2026-12-20T01:29:40.370688+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "La Liga 2",
+   "ev": "Castellon",
+   "deplasman": "Granada",
+   "başlama_utc": "2026-12-20T20:00:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2026-12-20T01:29:40.370688+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "Süper Lig",
+   "ev": "Genclerbirligi",
+   "deplasman": "Corum",
+   "başlama_utc": "2026-12-20T10:30:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2026-12-20T01:29:40.370688+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "Süper Lig",
+   "ev": "Samsunspor",
+   "deplasman": "Gaziantep",
+   "başlama_utc": "2026-12-20T13:00:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2026-12-20T01:29:40.370688+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "Süper Lig",
+   "ev": "Besiktas",
+   "deplasman": "Rizespor",
+   "başlama_utc": "2026-12-20T16:00:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2026-12-20T01:29:40.370688+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  }
+ ]
+}

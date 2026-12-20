@@ -1,0 +1,201 @@
+{
+ "gün": "2026-12-20",
+ "değerlendirildi_utc": "2026-12-20T01:30:33+00:00",
+ "kasalar": {
+  "Cesur": {
+   "satırlar": [
+    {
+     "bahis": "OFI Crete-Kalamata MS X + Estrela-Maritimo MS 2",
+     "oran": 12.6,
+     "pay": 2737.8,
+     "sonuç": "bekliyor"
+    }
+   ],
+   "net": 0.0,
+   "kasa": 10000.0,
+   "bekleyen": 1
+  },
+  "Kalibre": {
+   "satırlar": [
+    {
+     "bahis": "St. Gilloise-Club Brugge MS 1",
+     "oran": 2.15,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Freiburg-Stuttgart 2,5 Üst",
+     "oran": 1.59,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Union Berlin-Hoffenheim 2,5 Alt",
+     "oran": 2.7,
+     "pay": 105.1,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Schalke 04-M'gladbach MS 2",
+     "oran": 3.05,
+     "pay": 93.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Heidenheim-Braunschweig 2,5 Alt",
+     "oran": 2.58,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Darmstadt-Greuther Furth 2,5 Üst",
+     "oran": 1.75,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Brighton-Ipswich 2,5 Alt",
+     "oran": 2.51,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Fiorentina-Bologna 2,5 Alt",
+     "oran": 1.9,
+     "pay": 72.9,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Torino-Cagliari MS 1",
+     "oran": 2.03,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Genoa-Udinese MS 1",
+     "oran": 2.27,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Catanzaro-Arezzo MS X",
+     "oran": 3.45,
+     "pay": 62.6,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Nijmegen-Den Haag 2,5 Alt",
+     "oran": 3.02,
+     "pay": 70.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Celta-Ath Madrid 2,5 Üst",
+     "oran": 1.98,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Albacete-Mallorca MS 1",
+     "oran": 2.53,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Genclerbirligi-Corum 2,5 Üst",
+     "oran": 1.82,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Samsunspor-Gaziantep 2,5 Alt",
+     "oran": 2.08,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Celta-Ath Madrid MS 2 + St. Gilloise-Club Brugge MS 1",
+     "oran": 4.43,
+     "pay": 185.6,
+     "sonuç": "bekliyor"
+    }
+   ],
+   "net": 0.0,
+   "kasa": 10000.0,
+   "bekleyen": 17
+  },
+  "Temkinli": {
+   "satırlar": [
+    {
+     "bahis": "Westerlo-Gent 2,5 Üst",
+     "oran": 1.65,
+     "pay": 200.8,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Freiburg-Stuttgart 2,5 Üst",
+     "oran": 1.59,
+     "pay": 200.8,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Darmstadt-Greuther Furth 2,5 Üst",
+     "oran": 1.75,
+     "pay": 200.8,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Brighton-Ipswich 2,5 Üst",
+     "oran": 1.55,
+     "pay": 200.8,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Torino-Cagliari 2,5 Alt",
+     "oran": 1.73,
+     "pay": 200.8,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Genoa-Udinese 2,5 Alt",
+     "oran": 1.6,
+     "pay": 200.8,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Go Ahead Eagles-Ajax MS 2",
+     "oran": 1.56,
+     "pay": 200.8,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Getafe-Levante 2,5 Alt",
+     "oran": 1.64,
+     "pay": 200.8,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Tenerife-Oviedo 2,5 Alt",
+     "oran": 1.56,
+     "pay": 200.8,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Sp Gijon-Leganes 2,5 Alt",
+     "oran": 1.72,
+     "pay": 200.8,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Genclerbirligi-Corum 2,5 Üst",
+     "oran": 1.82,
+     "pay": 200.8,
+     "sonuç": "bekliyor"
+    }
+   ],
+   "net": 0.0,
+   "kasa": 10000.0,
+   "bekleyen": 11
+  }
+ }
+}

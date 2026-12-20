@@ -1,0 +1,410 @@
+{
+ "gün": "2026-12-20",
+ "sabitlendi_utc": "2026-12-20T01:30:33+00:00",
+ "kural": "Her kasa 10.000 sanal birimle başladı ve bakiyesiyle devam eder. Gerçek para yok.",
+ "kasa_başlangıç": 10000.0,
+ "oran_kaynağı": null,
+ "oran_notu": "Oranlar fikstür dosyasının son güncellendiği andaki piyasa ortalamasıdır; güncel değildir.",
+ "kasalar": {
+  "Cesur": {
+   "tanım": "Risk alan kasa; amaç bakiyeyi kısa sürede 5 katına (50.000) çıkarmak. Sistemin 15 ve üzeri kuponu (en fazla 8 maç); kupon başına güncel bakiyenin %10'u.",
+   "bahisler": [
+    {
+     "kategori": "15 oran ve üzeri",
+     "toplam_oran": 12.6,
+     "olasılık": 0.0839,
+     "pay": 2737.8,
+     "ayaklar": [
+      {
+       "match_id": "G1-20262027-20261220-OFI_Crete-Kalamata",
+       "ev": "OFI Crete",
+       "deplasman": "Kalamata",
+       "başlama_utc": "2026-12-20T16:30:00+00:00",
+       "seçenek": "MS X",
+       "olasılık": 0.2912,
+       "piyasa_oranı": 3.54
+      },
+      {
+       "match_id": "P1-20262027-20261220-Estrela-Maritimo",
+       "ev": "Estrela",
+       "deplasman": "Maritimo",
+       "başlama_utc": "2026-12-20T18:00:00+00:00",
+       "seçenek": "MS 2",
+       "olasılık": 0.288,
+       "piyasa_oranı": 3.56
+      }
+     ]
+    }
+   ],
+   "bahis": 1,
+   "yatırılan": 2737.8,
+   "model_beklenen_net": 156.44
+  },
+  "Kalibre": {
+   "tanım": "Orta halli kasa. Sistemin ~5 kuponu (bakiyenin %2'si) + modelin piyasadan 2–5 puan yüksek olasılık verdiği tekliler (oran 1,50–3,50). Daha büyük farklar geçmişte yanıltıcı çıktığı için (H20) alınmaz. Pay: çeyrek Kelly, bakiyenin en fazla %3'ü, en az 50 birim.",
+   "bahisler": [
+    {
+     "match_id": "B1-20262027-20261220-St._Gilloise-Club_Brugge",
+     "lig": "Belçika Pro League",
+     "ev": "St. Gilloise",
+     "deplasman": "Club Brugge",
+     "başlama_utc": "2026-12-20T17:30:00+00:00",
+     "seçenek": "MS 1",
+     "olasılık": 0.4602,
+     "oran": 2.15,
+     "piyasa_olasılığı": 0.4296,
+     "pay": 50.0
+    },
+    {
+     "match_id": "D1-20262027-20261220-Freiburg-Stuttgart",
+     "lig": "Bundesliga",
+     "ev": "Freiburg",
+     "deplasman": "Stuttgart",
+     "başlama_utc": "2026-12-20T14:30:00+00:00",
+     "seçenek": "2,5 Üst",
+     "olasılık": 0.6282,
+     "oran": 1.59,
+     "piyasa_olasılığı": 0.6015,
+     "pay": 50.0
+    },
+    {
+     "match_id": "D1-20262027-20261220-Union_Berlin-Hoffenheim",
+     "lig": "Bundesliga",
+     "ev": "Union Berlin",
+     "deplasman": "Hoffenheim",
+     "başlama_utc": "2026-12-20T16:30:00+00:00",
+     "seçenek": "2,5 Alt",
+     "olasılık": 0.3989,
+     "oran": 2.7,
+     "piyasa_olasılığı": 0.3525,
+     "pay": 105.1
+    },
+    {
+     "match_id": "D1-20262027-20261220-Schalke_04-M'gladbach",
+     "lig": "Bundesliga",
+     "ev": "Schalke 04",
+     "deplasman": "M'gladbach",
+     "başlama_utc": "2026-12-20T18:30:00+00:00",
+     "seçenek": "MS 2",
+     "olasılık": 0.3548,
+     "oran": 3.05,
+     "piyasa_olasılığı": 0.3094,
+     "pay": 93.0
+    },
+    {
+     "match_id": "D2-20262027-20261220-Heidenheim-Braunschweig",
+     "lig": "2. Bundesliga",
+     "ev": "Heidenheim",
+     "deplasman": "Braunschweig",
+     "başlama_utc": "2026-12-20T12:30:00+00:00",
+     "seçenek": "2,5 Alt",
+     "olasılık": 0.3812,
+     "oran": 2.58,
+     "piyasa_olasılığı": 0.3598,
+     "pay": 50.0
+    },
+    {
+     "match_id": "D2-20262027-20261220-Darmstadt-Greuther_Furth",
+     "lig": "2. Bundesliga",
+     "ev": "Darmstadt",
+     "deplasman": "Greuther Furth",
+     "başlama_utc": "2026-12-20T12:30:00+00:00",
+     "seçenek": "2,5 Üst",
+     "olasılık": 0.5704,
+     "oran": 1.75,
+     "piyasa_olasılığı": 0.5321,
+     "pay": 50.0
+    },
+    {
+     "match_id": "E0-20262027-20261220-Brighton-Ipswich",
+     "lig": "Premier League",
+     "ev": "Brighton",
+     "deplasman": "Ipswich",
+     "başlama_utc": "2026-12-20T14:00:00+00:00",
+     "seçenek": "2,5 Alt",
+     "olasılık": 0.4053,
+     "oran": 2.51,
+     "piyasa_olasılığı": 0.3818,
+     "pay": 50.0
+    },
+    {
+     "match_id": "I1-20262027-20261220-Fiorentina-Bologna",
+     "lig": "Serie A",
+     "ev": "Fiorentina",
+     "deplasman": "Bologna",
+     "başlama_utc": "2026-12-20T11:30:00+00:00",
+     "seçenek": "2,5 Alt",
+     "olasılık": 0.5412,
+     "oran": 1.9,
+     "piyasa_olasılığı": 0.5,
+     "pay": 72.9
+    },
+    {
+     "match_id": "I1-20262027-20261220-Torino-Cagliari",
+     "lig": "Serie A",
+     "ev": "Torino",
+     "deplasman": "Cagliari",
+     "başlama_utc": "2026-12-20T14:00:00+00:00",
+     "seçenek": "MS 1",
+     "olasılık": 0.4875,
+     "oran": 2.03,
+     "piyasa_olasılığı": 0.4662,
+     "pay": 50.0
+    },
+    {
+     "match_id": "I1-20262027-20261220-Genoa-Udinese",
+     "lig": "Serie A",
+     "ev": "Genoa",
+     "deplasman": "Udinese",
+     "başlama_utc": "2026-12-20T17:00:00+00:00",
+     "seçenek": "MS 1",
+     "olasılık": 0.4466,
+     "oran": 2.27,
+     "piyasa_olasılığı": 0.4168,
+     "pay": 50.0
+    },
+    {
+     "match_id": "I2-20262027-20261220-Catanzaro-Arezzo",
+     "lig": "Serie B",
+     "ev": "Catanzaro",
+     "deplasman": "Arezzo",
+     "başlama_utc": "2026-12-20T14:00:00+00:00",
+     "seçenek": "MS X",
+     "olasılık": 0.309,
+     "oran": 3.45,
+     "piyasa_olasılığı": 0.267,
+     "pay": 62.6
+    },
+    {
+     "match_id": "N1-20262027-20261220-Nijmegen-Den_Haag",
+     "lig": "Eredivisie",
+     "ev": "Nijmegen",
+     "deplasman": "Den Haag",
+     "başlama_utc": "2026-12-20T11:15:00+00:00",
+     "seçenek": "2,5 Alt",
+     "olasılık": 0.3513,
+     "oran": 3.02,
+     "piyasa_olasılığı": 0.3105,
+     "pay": 70.0
+    },
+    {
+     "match_id": "SP1-20262027-20261220-Celta-Ath_Madrid",
+     "lig": "La Liga",
+     "ev": "Celta",
+     "deplasman": "Ath Madrid",
+     "başlama_utc": "2026-12-20T15:15:00+00:00",
+     "seçenek": "2,5 Üst",
+     "olasılık": 0.5075,
+     "oran": 1.98,
+     "piyasa_olasılığı": 0.4803,
+     "pay": 50.0
+    },
+    {
+     "match_id": "SP2-20262027-20261220-Albacete-Mallorca",
+     "lig": "La Liga 2",
+     "ev": "Albacete",
+     "deplasman": "Mallorca",
+     "başlama_utc": "2026-12-20T13:00:00+00:00",
+     "seçenek": "MS 1",
+     "olasılık": 0.3894,
+     "oran": 2.53,
+     "piyasa_olasılığı": 0.3645,
+     "pay": 50.0
+    },
+    {
+     "match_id": "T1-20262027-20261220-Genclerbirligi-Corum",
+     "lig": "Süper Lig",
+     "ev": "Genclerbirligi",
+     "deplasman": "Corum",
+     "başlama_utc": "2026-12-20T10:30:00+00:00",
+     "seçenek": "2,5 Üst",
+     "olasılık": 0.5508,
+     "oran": 1.82,
+     "piyasa_olasılığı": 0.5147,
+     "pay": 50.0
+    },
+    {
+     "match_id": "T1-20262027-20261220-Samsunspor-Gaziantep",
+     "lig": "Süper Lig",
+     "ev": "Samsunspor",
+     "deplasman": "Gaziantep",
+     "başlama_utc": "2026-12-20T13:00:00+00:00",
+     "seçenek": "2,5 Alt",
+     "olasılık": 0.4845,
+     "oran": 2.08,
+     "piyasa_olasılığı": 0.4497,
+     "pay": 50.0
+    },
+    {
+     "kategori": "5 oran civarı",
+     "toplam_oran": 4.43,
+     "olasılık": 0.2172,
+     "pay": 185.6,
+     "ayaklar": [
+      {
+       "match_id": "SP1-20262027-20261220-Celta-Ath_Madrid",
+       "ev": "Celta",
+       "deplasman": "Ath Madrid",
+       "başlama_utc": "2026-12-20T15:15:00+00:00",
+       "seçenek": "MS 2",
+       "olasılık": 0.472,
+       "piyasa_oranı": 2.06
+      },
+      {
+       "match_id": "B1-20262027-20261220-St._Gilloise-Club_Brugge",
+       "ev": "St. Gilloise",
+       "deplasman": "Club Brugge",
+       "başlama_utc": "2026-12-20T17:30:00+00:00",
+       "seçenek": "MS 1",
+       "olasılık": 0.4602,
+       "piyasa_oranı": 2.15
+      }
+     ]
+    }
+   ],
+   "bahis": 17,
+   "yatırılan": 1139.2,
+   "model_beklenen_net": 18.73
+  },
+  "Temkinli": {
+   "tanım": "Kazanma odaklı kasa. Model ve piyasanın uyuştuğu (fark ≤ 4 puan), olasılığı ≥ %55 ve oranı 1,50–2,10 olan tekliler + sistemin ~3 kuponu. Bahis başına bakiyenin %2'si.",
+   "bahisler": [
+    {
+     "match_id": "B1-20262027-20261220-Westerlo-Gent",
+     "lig": "Belçika Pro League",
+     "ev": "Westerlo",
+     "deplasman": "Gent",
+     "başlama_utc": "2026-12-20T18:15:00+00:00",
+     "seçenek": "2,5 Üst",
+     "olasılık": 0.559,
+     "oran": 1.65,
+     "piyasa_olasılığı": 0.5681,
+     "pay": 200.8
+    },
+    {
+     "match_id": "D1-20262027-20261220-Freiburg-Stuttgart",
+     "lig": "Bundesliga",
+     "ev": "Freiburg",
+     "deplasman": "Stuttgart",
+     "başlama_utc": "2026-12-20T14:30:00+00:00",
+     "seçenek": "2,5 Üst",
+     "olasılık": 0.6282,
+     "oran": 1.59,
+     "piyasa_olasılığı": 0.6015,
+     "pay": 200.8
+    },
+    {
+     "match_id": "D2-20262027-20261220-Darmstadt-Greuther_Furth",
+     "lig": "2. Bundesliga",
+     "ev": "Darmstadt",
+     "deplasman": "Greuther Furth",
+     "başlama_utc": "2026-12-20T12:30:00+00:00",
+     "seçenek": "2,5 Üst",
+     "olasılık": 0.5704,
+     "oran": 1.75,
+     "piyasa_olasılığı": 0.5321,
+     "pay": 200.8
+    },
+    {
+     "match_id": "E0-20262027-20261220-Brighton-Ipswich",
+     "lig": "Premier League",
+     "ev": "Brighton",
+     "deplasman": "Ipswich",
+     "başlama_utc": "2026-12-20T14:00:00+00:00",
+     "seçenek": "2,5 Üst",
+     "olasılık": 0.5947,
+     "oran": 1.55,
+     "piyasa_olasılığı": 0.6182,
+     "pay": 200.8
+    },
+    {
+     "match_id": "I1-20262027-20261220-Torino-Cagliari",
+     "lig": "Serie A",
+     "ev": "Torino",
+     "deplasman": "Cagliari",
+     "başlama_utc": "2026-12-20T14:00:00+00:00",
+     "seçenek": "2,5 Alt",
+     "olasılık": 0.5694,
+     "oran": 1.73,
+     "piyasa_olasılığı": 0.5471,
+     "pay": 200.8
+    },
+    {
+     "match_id": "I1-20262027-20261220-Genoa-Udinese",
+     "lig": "Serie A",
+     "ev": "Genoa",
+     "deplasman": "Udinese",
+     "başlama_utc": "2026-12-20T17:00:00+00:00",
+     "seçenek": "2,5 Alt",
+     "olasılık": 0.5681,
+     "oran": 1.6,
+     "piyasa_olasılığı": 0.5918,
+     "pay": 200.8
+    },
+    {
+     "match_id": "N1-20262027-20261220-Go_Ahead_Eagles-Ajax",
+     "lig": "Eredivisie",
+     "ev": "Go Ahead Eagles",
+     "deplasman": "Ajax",
+     "başlama_utc": "2026-12-20T15:45:00+00:00",
+     "seçenek": "MS 2",
+     "olasılık": 0.606,
+     "oran": 1.56,
+     "piyasa_olasılığı": 0.5971,
+     "pay": 200.8
+    },
+    {
+     "match_id": "SP1-20262027-20261220-Getafe-Levante",
+     "lig": "La Liga",
+     "ev": "Getafe",
+     "deplasman": "Levante",
+     "başlama_utc": "2026-12-20T17:30:00+00:00",
+     "seçenek": "2,5 Alt",
+     "olasılık": 0.57,
+     "oran": 1.64,
+     "piyasa_olasılığı": 0.5773,
+     "pay": 200.8
+    },
+    {
+     "match_id": "SP2-20262027-20261220-Tenerife-Oviedo",
+     "lig": "La Liga 2",
+     "ev": "Tenerife",
+     "deplasman": "Oviedo",
+     "başlama_utc": "2026-12-20T15:15:00+00:00",
+     "seçenek": "2,5 Alt",
+     "olasılık": 0.5792,
+     "oran": 1.56,
+     "piyasa_olasılığı": 0.5927,
+     "pay": 200.8
+    },
+    {
+     "match_id": "SP2-20262027-20261220-Sp_Gijon-Leganes",
+     "lig": "La Liga 2",
+     "ev": "Sp Gijon",
+     "deplasman": "Leganes",
+     "başlama_utc": "2026-12-20T17:30:00+00:00",
+     "seçenek": "2,5 Alt",
+     "olasılık": 0.5556,
+     "oran": 1.72,
+     "piyasa_olasılığı": 0.5401,
+     "pay": 200.8
+    },
+    {
+     "match_id": "T1-20262027-20261220-Genclerbirligi-Corum",
+     "lig": "Süper Lig",
+     "ev": "Genclerbirligi",
+     "deplasman": "Corum",
+     "başlama_utc": "2026-12-20T10:30:00+00:00",
+     "seçenek": "2,5 Üst",
+     "olasılık": 0.5508,
+     "oran": 1.82,
+     "piyasa_olasılığı": 0.5147,
+     "pay": 200.8
+    }
+   ],
+   "bahis": 11,
+   "yatırılan": 2208.8,
+   "model_beklenen_net": -105.02
+  }
+ }
+}
