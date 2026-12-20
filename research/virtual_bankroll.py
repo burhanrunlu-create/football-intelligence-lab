@@ -10,6 +10,7 @@ import hashlib, json, re, sys, datetime as dt
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent / "virtual_bankroll"
+VOIDS = Path(__file__).resolve().parent / "virtual_bankroll_voids.json"  # geçersiz sayılan bahisler (sabitlenmiş seçimler değişmez)
 KASA, PAY = 10000.0, 200.0
 PAY_ORANI = {"Temkinli": 0.02, "Kalibre": 0.02, "Cesur": 0.10}  # güncel bakiyenin payı
 HEDEF_KASA = {"Cesur": 5 * KASA}
@@ -118,6 +119,7 @@ def evaluate(day, report_p, root=ROOT):
             m = re.match(r"(\d+)-(\d+)", e.get("sonuç") or "")
             if m: res.setdefault((e["ev"], e["deplasman"]), (int(m.group(1)), int(m.group(2))))
     out = {"gün": day, "değerlendirildi_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "kasalar": {}}
+    voids = {(v["kasa"], v["bahis"]): v["neden"] for v in (json.loads(VOIDS.read_text()) if VOIDS.exists() else []) if v["gün"] == day}
     for name, k in p["kasalar"].items():
         rows, net, acik = [], 0.0, 0
         for x in k["bahisler"]:
@@ -131,10 +133,14 @@ def evaluate(day, report_p, root=ROOT):
             else: ok = True
             o = x.get("toplam_oran") or x["oran"]
             pay = x.get("pay", PAY)
+            label = " + ".join(f'{a["ev"]}-{a["deplasman"]} {a["seçenek"]}' for a in legs)
+            if (name, label) in voids:
+                rows.append({"bahis": label, "oran": o, "pay": pay, "sonuç": "geçersiz", "gerçek_sonuç":
+                             {True: "tuttu", False: "tutmadı", None: "bekliyor"}[ok], "neden": voids[(name, label)]})
+                continue
             if ok is None: acik += 1
             else: net += pay * (o - 1) if ok else -pay
-            rows.append({"bahis": " + ".join(f'{a["ev"]}-{a["deplasman"]} {a["seçenek"]}' for a in legs),
-                         "oran": o, "pay": pay, "sonuç": {True: "tuttu", False: "tutmadı", None: "bekliyor"}[ok]})
+            rows.append({"bahis": label, "oran": o, "pay": pay, "sonuç": {True: "tuttu", False: "tutmadı", None: "bekliyor"}[ok]})
         out["kasalar"][name] = {"satırlar": rows, "net": round(net, 2), "kasa": round(KASA + net, 2),
                                 "bekleyen": acik}
     (d / "result.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))
@@ -157,9 +163,10 @@ def ledger(root):
                                      "tutmadı": 0, "bekleyen": 0, "yatırılan": 0.0, "net": 0.0})
             a["bakiye"] = round(a["bakiye"] + r["net"], 2)
             a["net"] = round(a["net"] + r["net"], 2)
-            a["bahis"] += len(k["bahisler"]); a["tuttu"] += won; a["tutmadı"] += lost
+            a["bahis"] += sum(x["sonuç"] != "geçersiz" for x in r["satırlar"]) if r["satırlar"] else len(k["bahisler"])
+            a["tuttu"] += won; a["tutmadı"] += lost
             a["bekleyen"] += r["bekleyen"]
-            a["yatırılan"] += sum(x.get("pay", PAY) for x in r["satırlar"] if x["sonuç"] != "bekliyor")
+            a["yatırılan"] += sum(x.get("pay", PAY) for x in r["satırlar"] if x["sonuç"] not in ("bekliyor", "geçersiz"))
             row["kasalar"][n] = {"bahisler": k["bahisler"], "satırlar": r["satırlar"], "net": r["net"],
                                  "bekleyen": r["bekleyen"], "gün_sonu_bakiye": a["bakiye"],
                                  "model_beklenen_net": k.get("model_beklenen_net")}
