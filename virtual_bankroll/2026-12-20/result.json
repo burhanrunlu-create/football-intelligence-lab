@@ -1,6 +1,6 @@
 {
  "gün": "2026-12-20",
- "değerlendirildi_utc": "2026-12-20T12:24:31+00:00",
+ "değerlendirildi_utc": "2026-12-20T13:51:27+00:00",
  "kasalar": {
   "Cesur": {
    "satırlar": [
@@ -89,7 +89,7 @@
      "bahis": "Nijmegen-Den Haag 2,5 Alt",
      "oran": 3.02,
      "pay": 70.0,
-     "sonuç": "bekliyor"
+     "sonuç": "tutmadı"
     },
     {
      "bahis": "Celta-Ath Madrid 2,5 Üst",
@@ -122,9 +122,9 @@
      "sonuç": "bekliyor"
     }
    ],
-   "net": 0.0,
-   "kasa": 10000.0,
-   "bekleyen": 17
+   "net": -70.0,
+   "kasa": 9930.0,
+   "bekleyen": 16
   },
   "Temkinli": {
    "satırlar": [

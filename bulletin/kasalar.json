@@ -20,15 +20,15 @@
   "Kalibre": {
    "tanım": "Orta halli kasa. Sistemin ~5 kuponu (bakiyenin %2'si) + modelin piyasadan 2–7 puan yüksek olasılık verdiği tekliler (oran 1,50–3,50). Daha büyük farklar geçmişte yanıltıcı çıktığı için (H20) alınmaz. Pay: çeyrek Kelly, bakiyenin en fazla %3'ü, en az 50 birim.",
    "başlangıç": 10000.0,
-   "bakiye": 9072.85,
+   "bakiye": 9002.85,
    "bahis": 61,
    "tuttu": 14,
-   "tutmadı": 25,
-   "bekleyen": 22,
-   "yatırılan": 2527.7,
-   "net": -927.15,
-   "isabet": 0.359,
-   "getiri_oranı": -0.367
+   "tutmadı": 26,
+   "bekleyen": 21,
+   "yatırılan": 2597.7,
+   "net": -997.15,
+   "isabet": 0.35,
+   "getiri_oranı": -0.384
   },
   "Temkinli": {
    "tanım": "Kazanma odaklı kasa. Model ve piyasanın uyuştuğu (fark ≤ 4 puan), olasılığı ≥ %55 ve oranı 1,50–2,10 olan tekliler + sistemin ~3 kuponu. Bahis başına bakiyenin %2'si.",
@@ -385,7 +385,7 @@
        "bahis": "Nijmegen-Den Haag 2,5 Alt",
        "oran": 3.02,
        "pay": 70.0,
-       "sonuç": "bekliyor"
+       "sonuç": "tutmadı"
       },
       {
        "bahis": "Celta-Ath Madrid 2,5 Üst",
@@ -418,9 +418,9 @@
        "sonuç": "bekliyor"
       }
      ],
-     "net": 0.0,
-     "bekleyen": 17,
-     "gün_sonu_bakiye": 9072.85,
+     "net": -70.0,
+     "bekleyen": 16,
+     "gün_sonu_bakiye": 9002.85,
      "model_beklenen_net": 18.73
     },
     "Temkinli": {
