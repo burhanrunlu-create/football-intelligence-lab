@@ -82,8 +82,10 @@
       {
        "bahis": "OFI Crete-Kalamata MS X + Estrela-Maritimo MS 2",
        "oran": 12.6,
-       "pay": 2737.8,
-       "sonuç": "bekliyor"
+       "pay": 1766.6,
+       "sonuç": "bekliyor",
+       "sabitlenen_pay": 2737.8,
+       "pay_düzeltme_nedeni": "Pay, geçersiz sayılan 19 Aralık kuponu henüz düşülmemiş bakiyeden (27.378) hesaplanmıştı; doğru bakiye 17.666 → %10 = 1.766,6 (sıralama hatası düzeltildi)."
       }
      ],
      "net": 0.0,
