@@ -1,17 +1,17 @@
 {
  "açıklama": "Model–ilk piyasa farkının yönü, piyasanın kapanışa kadarki hareketini öngörüyor mu (H29). Parasız araştırma; küçük örneklemde karar verilmez.",
- "anlık_görüntü": 55,
+ "anlık_görüntü": 56,
  "karşılaştırılan": 550,
  "maç": 143,
- "hareket_eden": 517,
- "yön_uyumu": 0.513,
+ "hareket_eden": 518,
+ "yön_uyumu": 0.514,
  "yön_uyumu_95_aralık": [
-  0.469,
-  0.556
+  0.47,
+  0.557
  ],
- "eğim(hareket~fark)": 0.005,
+ "eğim(hareket~fark)": 0.006,
  "ortalama_hareket_seçilenlerde": -0.0001,
- "oran_kısalan_payı": 0.305,
+ "oran_kısalan_payı": 0.309,
  "karar": "öngörü kanıtlanamadı",
  "örnek": [
   {
@@ -69,14 +69,14 @@
    "ana_liste": true,
    "model": 0.3016,
    "p_ilk": 0.3827,
-   "p_kapanış": 0.3685,
+   "p_kapanış": 0.3707,
    "oran_ilk": 2.4,
-   "oran_kapanış": 2.52,
+   "oran_kapanış": 2.51,
    "ilk_zaman": "2026-12-17 08:25:55.451000+00:00",
-   "kapanış_zaman": "2026-12-20 00:00:55.549000+00:00",
-   "saat_aralığı": 63.6,
+   "kapanış_zaman": "2026-12-20 07:30:55.581000+00:00",
+   "saat_aralığı": 71.1,
    "fark": -0.0811,
-   "hareket": -0.01419999999999999
+   "hareket": -0.01200000000000001
   },
   {
    "match_id": "T1-20262027-20261218-Amedspor-Goztep",
@@ -101,14 +101,14 @@
    "ana_liste": true,
    "model": 0.2734,
    "p_ilk": 0.2783,
-   "p_kapanış": 0.2797,
+   "p_kapanış": 0.2794,
    "oran_ilk": 3.3,
-   "oran_kapanış": 3.32,
+   "oran_kapanış": 3.33,
    "ilk_zaman": "2026-12-17 08:25:55.451000+00:00",
-   "kapanış_zaman": "2026-12-20 00:00:55.549000+00:00",
-   "saat_aralığı": 63.6,
+   "kapanış_zaman": "2026-12-20 07:30:55.581000+00:00",
+   "saat_aralığı": 71.1,
    "fark": -0.0049000000000000155,
-   "hareket": 0.0014000000000000123
+   "hareket": 0.0010999999999999899
   },
   {
    "match_id": "T1-20262027-20261220-Samsunspor-Gaziantep",
@@ -117,14 +117,14 @@
    "ana_liste": true,
    "model": 0.2437,
    "p_ilk": 0.2591,
-   "p_kapanış": 0.2595,
+   "p_kapanış": 0.2626,
    "oran_ilk": 3.55,
-   "oran_kapanış": 3.57,
+   "oran_kapanış": 3.54,
    "ilk_zaman": "2026-12-17 08:25:55.451000+00:00",
-   "kapanış_zaman": "2026-12-20 00:00:55.549000+00:00",
-   "saat_aralığı": 63.6,
+   "kapanış_zaman": "2026-12-20 07:30:55.581000+00:00",
+   "saat_aralığı": 71.1,
    "fark": -0.015399999999999997,
-   "hareket": 0.00040000000000001146
+   "hareket": 0.003500000000000003
   },
   {
    "match_id": "T1-20262027-20261218-Kasimpasa-Fenerbahce",
@@ -181,14 +181,14 @@
    "ana_liste": true,
    "model": 0.1515,
    "p_ilk": 0.2787,
-   "p_kapanış": 0.2701,
+   "p_kapanış": 0.2726,
    "oran_ilk": 3.3,
-   "oran_kapanış": 3.43,
+   "oran_kapanış": 3.41,
    "ilk_zaman": "2026-12-17 08:25:55.451000+00:00",
-   "kapanış_zaman": "2026-12-20 00:00:55.549000+00:00",
-   "saat_aralığı": 63.6,
+   "kapanış_zaman": "2026-12-20 07:30:55.581000+00:00",
+   "saat_aralığı": 71.1,
    "fark": -0.1272,
-   "hareket": -0.008599999999999997
+   "hareket": -0.006099999999999994
   },
   {
    "match_id": "T1-20262027-20261220-Besiktas-Rizespor",
@@ -197,14 +197,14 @@
    "ana_liste": true,
    "model": 0.1391,
    "p_ilk": 0.1393,
-   "p_kapanış": 0.1363,
+   "p_kapanış": 0.134,
    "oran_ilk": 6.6,
-   "oran_kapanış": 6.79,
+   "oran_kapanış": 6.94,
    "ilk_zaman": "2026-12-17 08:25:55.451000+00:00",
-   "kapanış_zaman": "2026-12-20 00:00:55.549000+00:00",
-   "saat_aralığı": 63.6,
+   "kapanış_zaman": "2026-12-20 07:30:55.581000+00:00",
+   "saat_aralığı": 71.1,
    "fark": -0.00020000000000000573,
-   "hareket": -0.0030000000000000027
+   "hareket": -0.005299999999999999
   },
   {
    "match_id": "T1-20262027-20261219-Galatasaray-Alanyaspor",
@@ -261,14 +261,14 @@
    "ana_liste": false,
    "model": 0.6787,
    "p_ilk": 0.6492,
-   "p_kapanış": 0.6461,
+   "p_kapanış": 0.6447,
    "oran_ilk": 1.41,
    "oran_kapanış": 1.43,
    "ilk_zaman": "2026-12-18 00:00:55.588000+00:00",
-   "kapanış_zaman": "2026-12-20 00:00:55.549000+00:00",
-   "saat_aralığı": 48.0,
+   "kapanış_zaman": "2026-12-20 07:30:55.581000+00:00",
+   "saat_aralığı": 55.5,
    "fark": 0.02949999999999997,
-   "hareket": -0.0030999999999999917
+   "hareket": -0.0044999999999999485
   },
   {
    "match_id": "T1-20262027-20261221-Trabzonspor-Kocaelispor",
@@ -277,14 +277,14 @@
    "ana_liste": false,
    "model": 0.565,
    "p_ilk": 0.4052,
-   "p_kapanış": 0.4089,
+   "p_kapanış": 0.4125,
    "oran_ilk": 2.29,
-   "oran_kapanış": 2.27,
+   "oran_kapanış": 2.25,
    "ilk_zaman": "2026-12-18 00:00:55.588000+00:00",
-   "kapanış_zaman": "2026-12-20 00:00:55.549000+00:00",
-   "saat_aralığı": 48.0,
+   "kapanış_zaman": "2026-12-20 07:30:55.581000+00:00",
+   "saat_aralığı": 55.5,
    "fark": 0.15979999999999994,
-   "hareket": 0.003699999999999981
+   "hareket": 0.007299999999999973
   },
   {
    "match_id": "T1-20262027-20261221-Trabzonspor-Kocaelispor",
@@ -293,14 +293,14 @@
    "ana_liste": true,
    "model": 0.435,
    "p_ilk": 0.5948,
-   "p_kapanış": 0.5911,
+   "p_kapanış": 0.5875,
    "oran_ilk": 1.56,
-   "oran_kapanış": 1.57,
+   "oran_kapanış": 1.58,
    "ilk_zaman": "2026-12-18 00:00:55.588000+00:00",
-   "kapanış_zaman": "2026-12-20 00:00:55.549000+00:00",
-   "saat_aralığı": 48.0,
+   "kapanış_zaman": "2026-12-20 07:30:55.581000+00:00",
+   "saat_aralığı": 55.5,
    "fark": -0.1598,
-   "hareket": -0.0037000000000000366
+   "hareket": -0.007299999999999973
   },
   {
    "match_id": "T1-20262027-20261221-Trabzonspor-Kocaelispor",
@@ -309,14 +309,14 @@
    "ana_liste": true,
    "model": 0.2183,
    "p_ilk": 0.203,
-   "p_kapanış": 0.2039,
+   "p_kapanış": 0.2053,
    "oran_ilk": 4.51,
-   "oran_kapanış": 4.53,
+   "oran_kapanış": 4.49,
    "ilk_zaman": "2026-12-18 00:00:55.588000+00:00",
-   "kapanış_zaman": "2026-12-20 00:00:55.549000+00:00",
-   "saat_aralığı": 48.0,
+   "kapanış_zaman": "2026-12-20 07:30:55.581000+00:00",
+   "saat_aralığı": 55.5,
    "fark": 0.01529999999999998,
-   "hareket": 0.0008999999999999841
+   "hareket": 0.0022999999999999965
   },
   {
    "match_id": "T1-20262027-20261221-Trabzonspor-Kocaelispor",
@@ -325,14 +325,14 @@
    "ana_liste": true,
    "model": 0.103,
    "p_ilk": 0.1479,
-   "p_kapanış": 0.15,
+   "p_kapanış": 0.1499,
    "oran_ilk": 6.19,
-   "oran_kapanış": 6.16,
+   "oran_kapanış": 6.15,
    "ilk_zaman": "2026-12-18 00:00:55.588000+00:00",
-   "kapanış_zaman": "2026-12-20 00:00:55.549000+00:00",
-   "saat_aralığı": 48.0,
+   "kapanış_zaman": "2026-12-20 07:30:55.581000+00:00",
+   "saat_aralığı": 55.5,
    "fark": -0.04490000000000001,
-   "hareket": 0.0020999999999999908
+   "hareket": 0.0020000000000000018
   }
  ]
 }

@@ -1910,5 +1910,73 @@
 "oran_güncellendi": "2026-12-20T00:00:51Z"
 }
 ]
+},
+{
+"sport": "soccer_turkey_super_league",
+"div": "T1",
+"tür": "kapanış",
+"alındı": "2026-12-20T07:30:55.581Z",
+"maçlar": [
+{
+"id": "6fdd4538821eefca9fd66cd4626e5a69",
+"div": "T1",
+"başlama": "2026-12-20T10:30:00Z",
+"ev": "Genclerbirligi SK",
+"deplasman": "Çorum FK",
+"AvgH": 2.66,
+"AvgD": 3.33,
+"AvgA": 2.51,
+"Avg>2.5": 1.82,
+"Avg<2.5": 1.93,
+"şirket_1x2": 22,
+"şirket_altüst": 15,
+"oran_güncellendi": "2026-12-20T07:30:55Z"
+},
+{
+"id": "cfdbc40962627b9044756e16a0cc7bb0",
+"div": "T1",
+"başlama": "2026-12-20T13:00:00Z",
+"ev": "Samsunspor",
+"deplasman": "Gazişehir Gaziantep",
+"AvgH": 2,
+"AvgD": 3.54,
+"AvgA": 3.41,
+"Avg>2.5": 1.68,
+"Avg<2.5": 2.1,
+"şirket_1x2": 22,
+"şirket_altüst": 14,
+"oran_güncellendi": "2026-12-20T07:30:55Z"
+},
+{
+"id": "132facbf6ef2a7f8791d6a0b23353b2e",
+"div": "T1",
+"başlama": "2026-12-20T16:00:00Z",
+"ev": "Besiktas JK",
+"deplasman": "Çaykur Rizespor",
+"AvgH": 1.35,
+"AvgD": 5.24,
+"AvgA": 6.94,
+"Avg>2.5": 1.36,
+"Avg<2.5": 2.93,
+"şirket_1x2": 22,
+"şirket_altüst": 2,
+"oran_güncellendi": "2026-12-20T07:30:55Z"
+},
+{
+"id": "a05e3e42e31ae8552773d5590ecb1064",
+"div": "T1",
+"başlama": "2026-12-21T17:00:00Z",
+"ev": "Trabzonspor",
+"deplasman": "Kocaelispor",
+"AvgH": 1.43,
+"AvgD": 4.49,
+"AvgA": 6.15,
+"Avg>2.5": 1.58,
+"Avg<2.5": 2.25,
+"şirket_1x2": 21,
+"şirket_altüst": 11,
+"oran_güncellendi": "2026-12-20T07:30:55Z"
+}
+]
 }
 ]
