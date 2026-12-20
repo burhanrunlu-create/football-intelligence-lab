@@ -20,28 +20,28 @@
   "Kalibre": {
    "tanım": "Orta halli kasa. Sistemin ~5 kuponu (bakiyenin %2'si) + modelin piyasadan 2–7 puan yüksek olasılık verdiği tekliler (oran 1,50–3,50). Daha büyük farklar geçmişte yanıltıcı çıktığı için (H20) alınmaz. Pay: çeyrek Kelly, bakiyenin en fazla %3'ü, en az 50 birim.",
    "başlangıç": 10000.0,
-   "bakiye": 8655.85,
+   "bakiye": 8410.95,
    "bahis": 61,
    "tuttu": 16,
-   "tutmadı": 33,
-   "bekleyen": 12,
-   "yatırılan": 3125.7,
-   "net": -1344.15,
-   "isabet": 0.327,
-   "getiri_oranı": -0.43
+   "tutmadı": 35,
+   "bekleyen": 10,
+   "yatırılan": 3370.6000000000004,
+   "net": -1589.05,
+   "isabet": 0.314,
+   "getiri_oranı": -0.471
   },
   "Temkinli": {
    "tanım": "Kazanma odaklı kasa. Model ve piyasanın uyuştuğu (fark ≤ 4 puan), olasılığı ≥ %55 ve oranı 1,50–2,10 olan tekliler + sistemin ~3 kuponu. Bahis başına bakiyenin %2'si.",
    "başlangıç": 10000.0,
-   "bakiye": 9730.41,
+   "bakiye": 9778.61,
    "bahis": 34,
-   "tuttu": 17,
-   "tutmadı": 12,
-   "bekleyen": 5,
-   "yatırılan": 5762.5,
-   "net": -269.59,
-   "isabet": 0.586,
-   "getiri_oranı": -0.047
+   "tuttu": 19,
+   "tutmadı": 13,
+   "bekleyen": 2,
+   "yatırılan": 6364.9,
+   "net": -221.39,
+   "isabet": 0.594,
+   "getiri_oranı": -0.035
   }
  },
  "günler": [
@@ -373,7 +373,7 @@
        "bahis": "Genoa-Udinese MS 1",
        "oran": 2.27,
        "pay": 50.0,
-       "sonuç": "bekliyor"
+       "sonuç": "tutmadı"
       },
       {
        "bahis": "Catanzaro-Arezzo MS X",
@@ -418,9 +418,9 @@
        "sonuç": "bekliyor"
       }
      ],
-     "net": -417.0,
-     "bekleyen": 7,
-     "gün_sonu_bakiye": 8655.85,
+     "net": -467.0,
+     "bekleyen": 6,
+     "gün_sonu_bakiye": 8410.95,
      "model_beklenen_net": 18.73
     },
     "Temkinli": {
@@ -593,7 +593,7 @@
        "bahis": "Genoa-Udinese 2,5 Alt",
        "oran": 1.6,
        "pay": 200.8,
-       "sonuç": "bekliyor"
+       "sonuç": "tuttu"
       },
       {
        "bahis": "Go Ahead Eagles-Ajax MS 2",
@@ -605,7 +605,7 @@
        "bahis": "Getafe-Levante 2,5 Alt",
        "oran": 1.64,
        "pay": 200.8,
-       "sonuç": "bekliyor"
+       "sonuç": "tuttu"
       },
       {
        "bahis": "Tenerife-Oviedo 2,5 Alt",
@@ -617,7 +617,7 @@
        "bahis": "Sp Gijon-Leganes 2,5 Alt",
        "oran": 1.72,
        "pay": 200.8,
-       "sonuç": "bekliyor"
+       "sonuç": "tutmadı"
       },
       {
        "bahis": "Genclerbirligi-Corum 2,5 Üst",
@@ -626,9 +626,9 @@
        "sonuç": "bekliyor"
       }
      ],
-     "net": 86.34,
-     "bekleyen": 5,
-     "gün_sonu_bakiye": 9730.41,
+     "net": 134.54,
+     "bekleyen": 2,
+     "gün_sonu_bakiye": 9778.61,
      "model_beklenen_net": -105.02
     }
    }
@@ -1242,7 +1242,7 @@
      ],
      "net": -477.65,
      "bekleyen": 3,
-     "gün_sonu_bakiye": 9072.85,
+     "gün_sonu_bakiye": 8877.95,
      "model_beklenen_net": 36.25
     },
     "Temkinli": {
@@ -1747,12 +1747,12 @@
        "bahis": "AFC Wimbledon-Oxford MS 2 + Genoa-Udinese MS 1",
        "oran": 4.25,
        "pay": 194.9,
-       "sonuç": "bekliyor"
+       "sonuç": "tutmadı"
       }
      ],
-     "net": 0.5,
-     "bekleyen": 2,
-     "gün_sonu_bakiye": 9550.5,
+     "net": -194.4,
+     "bekleyen": 1,
+     "gün_sonu_bakiye": 9355.6,
      "model_beklenen_net": -6.22
     },
     "Temkinli": {

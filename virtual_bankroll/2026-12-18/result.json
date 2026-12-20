@@ -1,6 +1,6 @@
 {
  "gün": "2026-12-18",
- "değerlendirildi_utc": "2026-12-20T19:22:37+00:00",
+ "değerlendirildi_utc": "2026-12-20T20:20:33+00:00",
  "kasalar": {
   "Cesur": {
    "satırlar": [
@@ -51,12 +51,12 @@
      "bahis": "AFC Wimbledon-Oxford MS 2 + Genoa-Udinese MS 1",
      "oran": 4.25,
      "pay": 194.9,
-     "sonuç": "bekliyor"
+     "sonuç": "tutmadı"
     }
    ],
-   "net": 0.5,
-   "kasa": 10000.5,
-   "bekleyen": 2
+   "net": -194.4,
+   "kasa": 9805.6,
+   "bekleyen": 1
   },
   "Temkinli": {
    "satırlar": [
