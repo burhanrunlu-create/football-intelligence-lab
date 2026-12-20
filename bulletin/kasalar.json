@@ -5,17 +5,17 @@
   "Cesur": {
    "tanım": "Risk alan kasa; amaç bakiyeyi kısa sürede 5 katına (50.000) çıkarmak. Sistemin 15 ve üzeri kuponu (en fazla 8 maç); kupon başına güncel bakiyenin %10'u.",
    "başlangıç": 10000.0,
-   "bakiye": 27378.0,
-   "bahis": 5,
-   "tuttu": 2,
+   "bakiye": 17666.1,
+   "bahis": 4,
+   "tuttu": 1,
    "tutmadı": 2,
    "bekleyen": 1,
-   "yatırılan": 3520.0,
-   "net": 17378.0,
+   "yatırılan": 2710.0,
+   "net": 7666.1,
    "hedef_bakiye": 50000.0,
-   "hedefe_ilerleme": 0.434,
-   "isabet": 0.5,
-   "getiri_oranı": 4.937
+   "hedefe_ilerleme": 0.192,
+   "isabet": 0.333,
+   "getiri_oranı": 2.829
   },
   "Kalibre": {
    "tanım": "Orta halli kasa. Sistemin ~5 kuponu (bakiyenin %2'si) + modelin piyasadan 2–7 puan yüksek olasılık verdiği tekliler (oran 1,50–3,50). Daha büyük farklar geçmişte yanıltıcı çıktığı için (H20) alınmaz. Pay: çeyrek Kelly, bakiyenin en fazla %3'ü, en az 50 birim.",
@@ -88,7 +88,7 @@
      ],
      "net": 0.0,
      "bekleyen": 1,
-     "gün_sonu_bakiye": 27378.0,
+     "gün_sonu_bakiye": 17666.1,
      "model_beklenen_net": 156.44
     },
     "Kalibre": {
@@ -669,12 +669,14 @@
        "bahis": "Blackpool-Burton MS 2 + Sociedad B-Cordoba MS X",
        "oran": 12.99,
        "pay": 810.0,
-       "sonuç": "tuttu"
+       "sonuç": "geçersiz",
+       "gerçek_sonuç": "tuttu",
+       "neden": "Aynı maçlarla 18 Aralık'ta zaten oynanmış kupon; tekrar oynama hatası (8ad949f ile düzeltildi). Kullanıcı kararıyla geçersiz: pay iade, kazanç sayılmaz."
       }
      ],
-     "net": 9711.9,
+     "net": 0.0,
      "bekleyen": 0,
-     "gün_sonu_bakiye": 27378.0,
+     "gün_sonu_bakiye": 17666.1,
      "model_beklenen_net": 141.18
     },
     "Kalibre": {

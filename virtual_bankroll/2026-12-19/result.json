@@ -1,6 +1,6 @@
 {
  "gün": "2026-12-19",
- "değerlendirildi_utc": "2026-12-20T05:07:44+00:00",
+ "değerlendirildi_utc": "2026-12-20T06:27:19+00:00",
  "kasalar": {
   "Cesur": {
    "satırlar": [
@@ -8,11 +8,13 @@
      "bahis": "Blackpool-Burton MS 2 + Sociedad B-Cordoba MS X",
      "oran": 12.99,
      "pay": 810.0,
-     "sonuç": "tuttu"
+     "sonuç": "geçersiz",
+     "gerçek_sonuç": "tuttu",
+     "neden": "Aynı maçlarla 18 Aralık'ta zaten oynanmış kupon; tekrar oynama hatası (8ad949f ile düzeltildi). Kullanıcı kararıyla geçersiz: pay iade, kazanç sayılmaz."
     }
    ],
-   "net": 9711.9,
-   "kasa": 19711.9,
+   "net": 0.0,
+   "kasa": 10000.0,
    "bekleyen": 0
   },
   "Kalibre": {
