@@ -1,6 +1,6 @@
 {
  "gün": "2026-12-18",
- "değerlendirildi_utc": "2026-12-20T13:51:27+00:00",
+ "değerlendirildi_utc": "2026-12-20T19:22:37+00:00",
  "kasalar": {
   "Cesur": {
    "satırlar": [
@@ -76,12 +76,12 @@
      "bahis": "Go Ahead Eagles-Ajax MS 2 + Aris-AEK MS 2",
      "oran": 2.61,
      "pay": 199.2,
-     "sonuç": "bekliyor"
+     "sonuç": "tutmadı"
     }
    ],
-   "net": -71.71,
-   "kasa": 9928.29,
-   "bekleyen": 1
+   "net": -270.91,
+   "kasa": 9729.09,
+   "bekleyen": 0
   }
  }
 }

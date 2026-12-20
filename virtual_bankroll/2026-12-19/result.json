@@ -1,6 +1,6 @@
 {
  "gün": "2026-12-19",
- "değerlendirildi_utc": "2026-12-20T13:51:27+00:00",
+ "değerlendirildi_utc": "2026-12-20T19:22:37+00:00",
  "kasalar": {
   "Cesur": {
    "satırlar": [
@@ -306,12 +306,12 @@
      "bahis": "Go Ahead Eagles-Ajax MS 2 + Stockport-Milton Keynes Dons MS 1",
      "oran": 2.64,
      "pay": 197.7,
-     "sonuç": "bekliyor"
+     "sonuç": "tutmadı"
     }
    ],
-   "net": 353.88,
-   "kasa": 10353.88,
-   "bekleyen": 1
+   "net": 156.18,
+   "kasa": 10156.18,
+   "bekleyen": 0
   }
  }
 }

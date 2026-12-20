@@ -5,43 +5,43 @@
   "Cesur": {
    "tanım": "Risk alan kasa; amaç bakiyeyi kısa sürede 5 katına (50.000) çıkarmak. Sistemin 15 ve üzeri kuponu (en fazla 8 maç); kupon başına güncel bakiyenin %10'u.",
    "başlangıç": 10000.0,
-   "bakiye": 17666.1,
+   "bakiye": 15899.5,
    "bahis": 4,
    "tuttu": 1,
-   "tutmadı": 2,
-   "bekleyen": 1,
-   "yatırılan": 2710.0,
-   "net": 7666.1,
+   "tutmadı": 3,
+   "bekleyen": 0,
+   "yatırılan": 4476.6,
+   "net": 5899.5,
    "hedef_bakiye": 50000.0,
-   "hedefe_ilerleme": 0.192,
-   "isabet": 0.333,
-   "getiri_oranı": 2.829
+   "hedefe_ilerleme": 0.147,
+   "isabet": 0.25,
+   "getiri_oranı": 1.318
   },
   "Kalibre": {
    "tanım": "Orta halli kasa. Sistemin ~5 kuponu (bakiyenin %2'si) + modelin piyasadan 2–7 puan yüksek olasılık verdiği tekliler (oran 1,50–3,50). Daha büyük farklar geçmişte yanıltıcı çıktığı için (H20) alınmaz. Pay: çeyrek Kelly, bakiyenin en fazla %3'ü, en az 50 birim.",
    "başlangıç": 10000.0,
-   "bakiye": 9002.85,
+   "bakiye": 8655.85,
    "bahis": 61,
-   "tuttu": 14,
-   "tutmadı": 26,
-   "bekleyen": 21,
-   "yatırılan": 2597.7,
-   "net": -997.15,
-   "isabet": 0.35,
-   "getiri_oranı": -0.384
+   "tuttu": 16,
+   "tutmadı": 33,
+   "bekleyen": 12,
+   "yatırılan": 3125.7,
+   "net": -1344.15,
+   "isabet": 0.327,
+   "getiri_oranı": -0.43
   },
   "Temkinli": {
    "tanım": "Kazanma odaklı kasa. Model ve piyasanın uyuştuğu (fark ≤ 4 puan), olasılığı ≥ %55 ve oranı 1,50–2,10 olan tekliler + sistemin ~3 kuponu. Bahis başına bakiyenin %2'si.",
    "başlangıç": 10000.0,
-   "bakiye": 10040.97,
+   "bakiye": 9730.41,
    "bahis": 34,
-   "tuttu": 13,
-   "tutmadı": 8,
-   "bekleyen": 13,
-   "yatırılan": 4160.8,
-   "net": 40.97,
-   "isabet": 0.619,
-   "getiri_oranı": 0.01
+   "tuttu": 17,
+   "tutmadı": 12,
+   "bekleyen": 5,
+   "yatırılan": 5762.5,
+   "net": -269.59,
+   "isabet": 0.586,
+   "getiri_oranı": -0.047
   }
  },
  "günler": [
@@ -83,14 +83,14 @@
        "bahis": "OFI Crete-Kalamata MS X + Estrela-Maritimo MS 2",
        "oran": 12.6,
        "pay": 1766.6,
-       "sonuç": "bekliyor",
+       "sonuç": "tutmadı",
        "sabitlenen_pay": 2737.8,
        "pay_düzeltme_nedeni": "Pay, geçersiz sayılan 19 Aralık kuponu henüz düşülmemiş bakiyeden (27.378) hesaplanmıştı; doğru bakiye 17.666 → %10 = 1.766,6 (sıralama hatası düzeltildi)."
       }
      ],
-     "net": 0.0,
-     "bekleyen": 1,
-     "gün_sonu_bakiye": 17666.1,
+     "net": -1766.6,
+     "bekleyen": 0,
+     "gün_sonu_bakiye": 15899.5,
      "model_beklenen_net": 156.44
     },
     "Kalibre": {
@@ -325,13 +325,13 @@
        "bahis": "Freiburg-Stuttgart 2,5 Üst",
        "oran": 1.59,
        "pay": 50.0,
-       "sonuç": "bekliyor"
+       "sonuç": "tuttu"
       },
       {
        "bahis": "Union Berlin-Hoffenheim 2,5 Alt",
        "oran": 2.7,
        "pay": 105.1,
-       "sonuç": "bekliyor"
+       "sonuç": "tutmadı"
       },
       {
        "bahis": "Schalke 04-M'gladbach MS 2",
@@ -343,31 +343,31 @@
        "bahis": "Heidenheim-Braunschweig 2,5 Alt",
        "oran": 2.58,
        "pay": 50.0,
-       "sonuç": "bekliyor"
+       "sonuç": "tutmadı"
       },
       {
        "bahis": "Darmstadt-Greuther Furth 2,5 Üst",
        "oran": 1.75,
        "pay": 50.0,
-       "sonuç": "bekliyor"
+       "sonuç": "tutmadı"
       },
       {
        "bahis": "Brighton-Ipswich 2,5 Alt",
        "oran": 2.51,
        "pay": 50.0,
-       "sonuç": "bekliyor"
+       "sonuç": "tutmadı"
       },
       {
        "bahis": "Fiorentina-Bologna 2,5 Alt",
        "oran": 1.9,
        "pay": 72.9,
-       "sonuç": "bekliyor"
+       "sonuç": "tutmadı"
       },
       {
        "bahis": "Torino-Cagliari MS 1",
        "oran": 2.03,
        "pay": 50.0,
-       "sonuç": "bekliyor"
+       "sonuç": "tuttu"
       },
       {
        "bahis": "Genoa-Udinese MS 1",
@@ -391,13 +391,13 @@
        "bahis": "Celta-Ath Madrid 2,5 Üst",
        "oran": 1.98,
        "pay": 50.0,
-       "sonuç": "bekliyor"
+       "sonuç": "tutmadı"
       },
       {
        "bahis": "Albacete-Mallorca MS 1",
        "oran": 2.53,
        "pay": 50.0,
-       "sonuç": "bekliyor"
+       "sonuç": "tutmadı"
       },
       {
        "bahis": "Genclerbirligi-Corum 2,5 Üst",
@@ -418,9 +418,9 @@
        "sonuç": "bekliyor"
       }
      ],
-     "net": -70.0,
-     "bekleyen": 16,
-     "gün_sonu_bakiye": 9002.85,
+     "net": -417.0,
+     "bekleyen": 7,
+     "gün_sonu_bakiye": 8655.85,
      "model_beklenen_net": 18.73
     },
     "Temkinli": {
@@ -569,25 +569,25 @@
        "bahis": "Freiburg-Stuttgart 2,5 Üst",
        "oran": 1.59,
        "pay": 200.8,
-       "sonuç": "bekliyor"
+       "sonuç": "tuttu"
       },
       {
        "bahis": "Darmstadt-Greuther Furth 2,5 Üst",
        "oran": 1.75,
        "pay": 200.8,
-       "sonuç": "bekliyor"
+       "sonuç": "tutmadı"
       },
       {
        "bahis": "Brighton-Ipswich 2,5 Üst",
        "oran": 1.55,
        "pay": 200.8,
-       "sonuç": "bekliyor"
+       "sonuç": "tuttu"
       },
       {
        "bahis": "Torino-Cagliari 2,5 Alt",
        "oran": 1.73,
        "pay": 200.8,
-       "sonuç": "bekliyor"
+       "sonuç": "tuttu"
       },
       {
        "bahis": "Genoa-Udinese 2,5 Alt",
@@ -599,7 +599,7 @@
        "bahis": "Go Ahead Eagles-Ajax MS 2",
        "oran": 1.56,
        "pay": 200.8,
-       "sonuç": "bekliyor"
+       "sonuç": "tutmadı"
       },
       {
        "bahis": "Getafe-Levante 2,5 Alt",
@@ -611,7 +611,7 @@
        "bahis": "Tenerife-Oviedo 2,5 Alt",
        "oran": 1.56,
        "pay": 200.8,
-       "sonuç": "bekliyor"
+       "sonuç": "tuttu"
       },
       {
        "bahis": "Sp Gijon-Leganes 2,5 Alt",
@@ -626,9 +626,9 @@
        "sonuç": "bekliyor"
       }
      ],
-     "net": 0.0,
-     "bekleyen": 11,
-     "gün_sonu_bakiye": 10040.97,
+     "net": 86.34,
+     "bekleyen": 5,
+     "gün_sonu_bakiye": 9730.41,
      "model_beklenen_net": -105.02
     }
    }
@@ -1567,12 +1567,12 @@
        "bahis": "Go Ahead Eagles-Ajax MS 2 + Stockport-Milton Keynes Dons MS 1",
        "oran": 2.64,
        "pay": 197.7,
-       "sonuç": "bekliyor"
+       "sonuç": "tutmadı"
       }
      ],
-     "net": 353.88,
-     "bekleyen": 1,
-     "gün_sonu_bakiye": 10040.97,
+     "net": 156.18,
+     "bekleyen": 0,
+     "gün_sonu_bakiye": 9644.07,
      "model_beklenen_net": -233.58
     }
    }
@@ -1825,12 +1825,12 @@
        "bahis": "Go Ahead Eagles-Ajax MS 2 + Aris-AEK MS 2",
        "oran": 2.61,
        "pay": 199.2,
-       "sonuç": "bekliyor"
+       "sonuç": "tutmadı"
       }
      ],
-     "net": -71.71,
-     "bekleyen": 1,
-     "gün_sonu_bakiye": 9687.09,
+     "net": -270.91,
+     "bekleyen": 0,
+     "gün_sonu_bakiye": 9487.89,
      "model_beklenen_net": -39.4
     }
    }
