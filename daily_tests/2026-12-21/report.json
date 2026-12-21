@@ -1,0 +1,179 @@
+{
+ "gün": "2026-12-21",
+ "kesit_utc": "2026-12-21T00:25:45.387252+00:00",
+ "değerlendirildi_utc": "2026-12-21T00:26:22+00:00",
+ "bütünlük": "SHA-256 eşleşti; sabitlenmiş tahminler değişmedi",
+ "maç": 6,
+ "sonuçlanan_maç": 0,
+ "sonuç_kaynakları": {
+  "football-data.co.uk": 0,
+  "işçi_/results+Wikipedia": 0,
+  "Wikipedia": 0,
+  "işçi_kaynak_durumu": null,
+  "işçi_hatası": null
+ },
+ "çelişkili_maçlar": [],
+ "gerçek_maç_önü_vs_sonradan": {
+  "maç önü kayıt": 0,
+  "sonradan üretilmiş kör tahmin": 0
+ },
+ "tahminler": {
+  "n": 0
+ },
+ "tüm_seçenekler_olasılık_puanı": {
+  "n": 0
+ },
+ "açıklama": "'tahminler': modelin her pazarda öne çıkardığı taraf (1X2'de en olası sonuç, alt/üstte olasılığı %50'yi aşan taraf). İsabet oranı bunlardan hesaplanır. Brier/log-loss ayrıca bütün seçenek olasılıkları üzerinden verilir.",
+ "tahmin_türüne_göre": {},
+ "oranlı_tercihler(ana liste)": {
+  "n": 0
+ },
+ "sonuç_türüne_göre": {
+  "Maç sonucu": {
+   "n": 0
+  },
+  "Çifte şans": {
+   "n": 0
+  },
+  "İlk yarı sonucu": {
+   "n": 0
+  },
+  "Toplam gol": {
+   "n": 0
+  },
+  "İlk/ikinci yarı gol": {
+   "n": 0
+  },
+  "Takım golleri": {
+   "n": 0
+  },
+  "Karşılıklı gol": {
+   "n": 0
+  }
+ },
+ "lige_göre": {},
+ "olasılık_aralığı": [],
+ "oran_aralığı": [],
+ "kalibrasyon_tüm_seçenekler": [],
+ "maç_sonucu_1x2": {
+  "n": 0,
+  "RPS": null,
+  "log_loss": null,
+  "Brier(3 sınıf)": null
+ },
+ "piyasa_referansı": {
+  "n": 0,
+  "model_RPS": null,
+  "piyasa_RPS": null,
+  "model_log_loss": null,
+  "piyasa_log_loss": null
+ },
+ "skor": {
+  "maç_sonu": {
+   "n": 0
+  },
+  "ilk_yarı": {
+   "n": 0
+  }
+ },
+ "maç_önü_kayıtlı_bülten_tahminleri": {
+  "n": 0
+ },
+ "kayıtlı_kuponlar": [
+  {
+   "kaydedildi": "2026-12-21T00:25:10+00:00",
+   "hedef": 15.0,
+   "toplam_oran": 14.96,
+   "birleşik_olasılık": 0.0699,
+   "maç_önü": true,
+   "sonuç": "bekliyor",
+   "ayaklar": [
+    {
+     "ev": "Celta B",
+     "deplasman": "Eldense",
+     "seçenek": "MS X",
+     "piyasa_oranı": 3.28,
+     "y": null
+    },
+    {
+     "ev": "Sp Braga",
+     "deplasman": "Academico Viseu",
+     "seçenek": "MS X",
+     "piyasa_oranı": 4.56,
+     "y": null
+    }
+   ]
+  }
+ ],
+ "x12_kayıtları": [],
+ "x12_piyasa_kayıtları": [],
+ "skor_kayıtları": {
+  "maç_sonu": [],
+  "ilk_yarı": []
+ },
+ "seçim_kayıtları": [],
+ "hata_incelemeleri": [],
+ "hata_nedenleri": {},
+ "test_edilemeyenler": [
+  "Karşılıklı gol: doğrulanmış model yok (onay testinde geçmedi); olasılık üretilmedi ve test edilmedi.",
+  "Korner ve kart: doğrulanmış model yok.",
+  "Canlı tahminler: canlı veri kaynağı askıda; kayıt yok."
+ ],
+ "uyarı": "Tek günlük sonuçlar kesin başarı/başarısızlık kanıtı değildir; maçlar ve seçenekler birbirinden bağımsız değildir (aynı maçın birçok seçeneği). Model bu sonuçlara göre değiştirilmez.",
+ "maçlar": [
+  {
+   "lig": "Premier League",
+   "ev": "Chelsea",
+   "deplasman": "Aston Villa",
+   "başlama_utc": "2026-12-21T20:00:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2026-12-21T00:25:45.387252+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "Primeira Liga",
+   "ev": "Rio Ave",
+   "deplasman": "Benfica",
+   "başlama_utc": "2026-12-21T18:45:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2026-12-21T00:25:45.387252+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "Primeira Liga",
+   "ev": "Famalicao",
+   "deplasman": "Porto",
+   "başlama_utc": "2026-12-21T20:45:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2026-12-21T00:25:45.387252+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "La Liga",
+   "ev": "Ath Bilbao",
+   "deplasman": "Betis",
+   "başlama_utc": "2026-12-21T20:00:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2026-12-21T00:25:45.387252+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "La Liga 2",
+   "ev": "Celta B",
+   "deplasman": "Eldense",
+   "başlama_utc": "2026-12-21T19:30:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2026-12-21T00:25:45.387252+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "Süper Lig",
+   "ev": "Trabzonspor",
+   "deplasman": "Kocaelispor",
+   "başlama_utc": "2026-12-21T17:00:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2026-12-21T00:25:45.387252+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  }
+ ]
+}

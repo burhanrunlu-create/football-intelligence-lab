@@ -1,17 +1,17 @@
 {
  "açıklama": "Model–ilk piyasa farkının yönü, piyasanın kapanışa kadarki hareketini öngörüyor mu (H29). Parasız araştırma; küçük örneklemde karar verilmez.",
- "anlık_görüntü": 56,
- "karşılaştırılan": 550,
- "maç": 143,
- "hareket_eden": 518,
- "yön_uyumu": 0.514,
+ "anlık_görüntü": 61,
+ "karşılaştırılan": 558,
+ "maç": 146,
+ "hareket_eden": 524,
+ "yön_uyumu": 0.515,
  "yön_uyumu_95_aralık": [
-  0.47,
-  0.557
+  0.472,
+  0.558
  ],
- "eğim(hareket~fark)": 0.006,
- "ortalama_hareket_seçilenlerde": -0.0001,
- "oran_kısalan_payı": 0.309,
+ "eğim(hareket~fark)": 0.009,
+ "ortalama_hareket_seçilenlerde": -0.0002,
+ "oran_kısalan_payı": 0.305,
  "karar": "öngörü kanıtlanamadı",
  "örnek": [
   {
@@ -261,14 +261,14 @@
    "ana_liste": false,
    "model": 0.6787,
    "p_ilk": 0.6492,
-   "p_kapanış": 0.6447,
+   "p_kapanış": 0.6411,
    "oran_ilk": 1.41,
-   "oran_kapanış": 1.43,
+   "oran_kapanış": 1.45,
    "ilk_zaman": "2026-12-18 00:00:55.588000+00:00",
-   "kapanış_zaman": "2026-12-20 07:30:55.581000+00:00",
-   "saat_aralığı": 55.5,
+   "kapanış_zaman": "2026-12-21 00:00:55.470000+00:00",
+   "saat_aralığı": 72.0,
    "fark": 0.02949999999999997,
-   "hareket": -0.0044999999999999485
+   "hareket": -0.008099999999999996
   },
   {
    "match_id": "T1-20262027-20261221-Trabzonspor-Kocaelispor",
@@ -277,14 +277,14 @@
    "ana_liste": false,
    "model": 0.565,
    "p_ilk": 0.4052,
-   "p_kapanış": 0.4125,
+   "p_kapanış": 0.4252,
    "oran_ilk": 2.29,
-   "oran_kapanış": 2.25,
+   "oran_kapanış": 2.19,
    "ilk_zaman": "2026-12-18 00:00:55.588000+00:00",
-   "kapanış_zaman": "2026-12-20 07:30:55.581000+00:00",
-   "saat_aralığı": 55.5,
+   "kapanış_zaman": "2026-12-21 00:00:55.470000+00:00",
+   "saat_aralığı": 72.0,
    "fark": 0.15979999999999994,
-   "hareket": 0.007299999999999973
+   "hareket": 0.020000000000000018
   },
   {
    "match_id": "T1-20262027-20261221-Trabzonspor-Kocaelispor",
@@ -293,14 +293,14 @@
    "ana_liste": true,
    "model": 0.435,
    "p_ilk": 0.5948,
-   "p_kapanış": 0.5875,
+   "p_kapanış": 0.5748,
    "oran_ilk": 1.56,
-   "oran_kapanış": 1.58,
+   "oran_kapanış": 1.62,
    "ilk_zaman": "2026-12-18 00:00:55.588000+00:00",
-   "kapanış_zaman": "2026-12-20 07:30:55.581000+00:00",
-   "saat_aralığı": 55.5,
+   "kapanış_zaman": "2026-12-21 00:00:55.470000+00:00",
+   "saat_aralığı": 72.0,
    "fark": -0.1598,
-   "hareket": -0.007299999999999973
+   "hareket": -0.020000000000000018
   },
   {
    "match_id": "T1-20262027-20261221-Trabzonspor-Kocaelispor",
@@ -309,14 +309,14 @@
    "ana_liste": true,
    "model": 0.2183,
    "p_ilk": 0.203,
-   "p_kapanış": 0.2053,
+   "p_kapanış": 0.208,
    "oran_ilk": 4.51,
-   "oran_kapanış": 4.49,
+   "oran_kapanış": 4.47,
    "ilk_zaman": "2026-12-18 00:00:55.588000+00:00",
-   "kapanış_zaman": "2026-12-20 07:30:55.581000+00:00",
-   "saat_aralığı": 55.5,
+   "kapanış_zaman": "2026-12-21 00:00:55.470000+00:00",
+   "saat_aralığı": 72.0,
    "fark": 0.01529999999999998,
-   "hareket": 0.0022999999999999965
+   "hareket": 0.004999999999999977
   },
   {
    "match_id": "T1-20262027-20261221-Trabzonspor-Kocaelispor",
@@ -325,14 +325,14 @@
    "ana_liste": true,
    "model": 0.103,
    "p_ilk": 0.1479,
-   "p_kapanış": 0.1499,
+   "p_kapanış": 0.1509,
    "oran_ilk": 6.19,
-   "oran_kapanış": 6.15,
+   "oran_kapanış": 6.16,
    "ilk_zaman": "2026-12-18 00:00:55.588000+00:00",
-   "kapanış_zaman": "2026-12-20 07:30:55.581000+00:00",
-   "saat_aralığı": 55.5,
+   "kapanış_zaman": "2026-12-21 00:00:55.470000+00:00",
+   "saat_aralığı": 72.0,
    "fark": -0.04490000000000001,
-   "hareket": 0.0020000000000000018
+   "hareket": 0.0030000000000000027
   }
  ]
 }

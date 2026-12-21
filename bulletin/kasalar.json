@@ -6,10 +6,10 @@
    "tanım": "Risk alan kasa; amaç bakiyeyi kısa sürede 5 katına (50.000) çıkarmak. Sistemin 15 ve üzeri kuponu (en fazla 8 maç); kupon başına güncel bakiyenin %10'u.",
    "başlangıç": 10000.0,
    "bakiye": 15899.5,
-   "bahis": 4,
+   "bahis": 5,
    "tuttu": 1,
    "tutmadı": 3,
-   "bekleyen": 0,
+   "bekleyen": 1,
    "yatırılan": 4476.6,
    "net": 5899.5,
    "hedef_bakiye": 50000.0,
@@ -21,10 +21,10 @@
    "tanım": "Orta halli kasa. Sistemin ~5 kuponu (bakiyenin %2'si) + modelin piyasadan 2–7 puan yüksek olasılık verdiği tekliler (oran 1,50–3,50). Daha büyük farklar geçmişte yanıltıcı çıktığı için (H20) alınmaz. Pay: çeyrek Kelly, bakiyenin en fazla %3'ü, en az 50 birim.",
    "başlangıç": 10000.0,
    "bakiye": 8082.35,
-   "bahis": 61,
+   "bahis": 62,
    "tuttu": 16,
    "tutmadı": 38,
-   "bekleyen": 7,
+   "bekleyen": 8,
    "yatırılan": 3699.2000000000003,
    "net": -1917.65,
    "isabet": 0.296,
@@ -45,6 +45,90 @@
   }
  },
  "günler": [
+  {
+   "gün": "2026-12-21",
+   "sabitlendi_utc": "2026-12-21T00:26:22+00:00",
+   "kasalar": {
+    "Cesur": {
+     "bahisler": [
+      {
+       "kategori": "15 oran ve üzeri",
+       "toplam_oran": 14.96,
+       "olasılık": 0.0699,
+       "pay": 1590.0,
+       "ayaklar": [
+        {
+         "match_id": "SP2-20262027-20261221-Celta_B-Eldense",
+         "ev": "Celta B",
+         "deplasman": "Eldense",
+         "başlama_utc": "2026-12-21T19:30:00+00:00",
+         "seçenek": "MS X",
+         "olasılık": 0.2957,
+         "piyasa_oranı": 3.28
+        },
+        {
+         "match_id": "P1-20262027-20261222-Sp_Braga-Academico_Viseu",
+         "ev": "Sp Braga",
+         "deplasman": "Academico Viseu",
+         "başlama_utc": "2026-12-22T18:45:00+00:00",
+         "seçenek": "MS X",
+         "olasılık": 0.2364,
+         "piyasa_oranı": 4.56
+        }
+       ]
+      }
+     ],
+     "satırlar": [
+      {
+       "bahis": "Celta B-Eldense MS X + Sp Braga-Academico Viseu MS X",
+       "oran": 14.96,
+       "pay": 1590.0,
+       "sonuç": "bekliyor"
+      }
+     ],
+     "net": 0.0,
+     "bekleyen": 1,
+     "gün_sonu_bakiye": 15899.5,
+     "model_beklenen_net": 72.67
+    },
+    "Kalibre": {
+     "bahisler": [
+      {
+       "match_id": "E0-20262027-20261221-Chelsea-Aston_Villa",
+       "lig": "Premier League",
+       "ev": "Chelsea",
+       "deplasman": "Aston Villa",
+       "başlama_utc": "2026-12-21T20:00:00+00:00",
+       "seçenek": "2,5 Alt",
+       "olasılık": 0.4132,
+       "oran": 2.59,
+       "piyasa_olasılığı": 0.3683,
+       "pay": 89.2
+      }
+     ],
+     "satırlar": [
+      {
+       "bahis": "Chelsea-Aston Villa 2,5 Alt",
+       "oran": 2.59,
+       "pay": 89.2,
+       "sonuç": "bekliyor"
+      }
+     ],
+     "net": 0.0,
+     "bekleyen": 1,
+     "gün_sonu_bakiye": 8082.35,
+     "model_beklenen_net": 6.26
+    },
+    "Temkinli": {
+     "bahisler": [],
+     "satırlar": [],
+     "net": 0.0,
+     "bekleyen": 0,
+     "gün_sonu_bakiye": 9909.13,
+     "model_beklenen_net": 0
+    }
+   }
+  },
   {
    "gün": "2026-12-20",
    "sabitlendi_utc": "2026-12-20T01:30:33+00:00",
