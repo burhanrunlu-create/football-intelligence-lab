@@ -1,6 +1,6 @@
 {
  "gün": "2026-12-21",
- "değerlendirildi_utc": "2026-12-21T21:06:08+00:00",
+ "değerlendirildi_utc": "2026-12-21T23:50:32+00:00",
  "kasalar": {
   "Cesur": {
    "satırlar": [
@@ -8,12 +8,12 @@
      "bahis": "Celta B-Eldense MS X + Sp Braga-Academico Viseu MS X",
      "oran": 14.96,
      "pay": 1590.0,
-     "sonuç": "bekliyor"
+     "sonuç": "tutmadı"
     }
    ],
-   "net": 0.0,
-   "kasa": 10000.0,
-   "bekleyen": 1
+   "net": -1590.0,
+   "kasa": 8410.0,
+   "bekleyen": 0
   },
   "Kalibre": {
    "satırlar": [
@@ -21,12 +21,12 @@
      "bahis": "Chelsea-Aston Villa 2,5 Alt",
      "oran": 2.59,
      "pay": 89.2,
-     "sonuç": "bekliyor"
+     "sonuç": "tuttu"
     }
    ],
-   "net": 0.0,
-   "kasa": 10000.0,
-   "bekleyen": 1
+   "net": 141.83,
+   "kasa": 10141.83,
+   "bekleyen": 0
   },
   "Temkinli": {
    "satırlar": [],

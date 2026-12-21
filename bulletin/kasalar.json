@@ -5,30 +5,30 @@
   "Cesur": {
    "tanım": "Risk alan kasa; amaç bakiyeyi kısa sürede 5 katına (50.000) çıkarmak. Sistemin 15 ve üzeri kuponu (en fazla 8 maç); kupon başına güncel bakiyenin %10'u.",
    "başlangıç": 10000.0,
-   "bakiye": 15899.5,
+   "bakiye": 14309.5,
    "bahis": 5,
    "tuttu": 1,
-   "tutmadı": 3,
-   "bekleyen": 1,
-   "yatırılan": 4476.6,
-   "net": 5899.5,
+   "tutmadı": 4,
+   "bekleyen": 0,
+   "yatırılan": 6066.6,
+   "net": 4309.5,
    "hedef_bakiye": 50000.0,
-   "hedefe_ilerleme": 0.147,
-   "isabet": 0.25,
-   "getiri_oranı": 1.318
+   "hedefe_ilerleme": 0.108,
+   "isabet": 0.2,
+   "getiri_oranı": 0.71
   },
   "Kalibre": {
    "tanım": "Orta halli kasa. Sistemin ~5 kuponu (bakiyenin %2'si) + modelin piyasadan 2–7 puan yüksek olasılık verdiği tekliler (oran 1,50–3,50). Daha büyük farklar geçmişte yanıltıcı çıktığı için (H20) alınmaz. Pay: çeyrek Kelly, bakiyenin en fazla %3'ü, en az 50 birim.",
    "başlangıç": 10000.0,
-   "bakiye": 8082.35,
+   "bakiye": 8224.18,
    "bahis": 62,
-   "tuttu": 16,
+   "tuttu": 17,
    "tutmadı": 38,
-   "bekleyen": 8,
-   "yatırılan": 3699.2000000000003,
-   "net": -1917.65,
-   "isabet": 0.296,
-   "getiri_oranı": -0.518
+   "bekleyen": 7,
+   "yatırılan": 3788.4,
+   "net": -1775.82,
+   "isabet": 0.309,
+   "getiri_oranı": -0.469
   },
   "Temkinli": {
    "tanım": "Kazanma odaklı kasa. Model ve piyasanın uyuştuğu (fark ≤ 4 puan), olasılığı ≥ %55 ve oranı 1,50–2,10 olan tekliler + sistemin ~3 kuponu. Bahis başına bakiyenin %2'si.",
@@ -83,12 +83,12 @@
        "bahis": "Celta B-Eldense MS X + Sp Braga-Academico Viseu MS X",
        "oran": 14.96,
        "pay": 1590.0,
-       "sonuç": "bekliyor"
+       "sonuç": "tutmadı"
       }
      ],
-     "net": 0.0,
-     "bekleyen": 1,
-     "gün_sonu_bakiye": 15899.5,
+     "net": -1590.0,
+     "bekleyen": 0,
+     "gün_sonu_bakiye": 14309.5,
      "model_beklenen_net": 72.67
     },
     "Kalibre": {
@@ -111,12 +111,12 @@
        "bahis": "Chelsea-Aston Villa 2,5 Alt",
        "oran": 2.59,
        "pay": 89.2,
-       "sonuç": "bekliyor"
+       "sonuç": "tuttu"
       }
      ],
-     "net": 0.0,
-     "bekleyen": 1,
-     "gün_sonu_bakiye": 8082.35,
+     "net": 141.83,
+     "bekleyen": 0,
+     "gün_sonu_bakiye": 8224.18,
      "model_beklenen_net": 6.26
     },
     "Temkinli": {
