@@ -1,0 +1,56 @@
+{
+ "gün": "2026-12-22",
+ "sabitlendi_utc": "2026-12-22T02:42:22+00:00",
+ "kural": "Her kasa 10.000 sanal birimle başladı ve bakiyesiyle devam eder. Gerçek para yok.",
+ "kasa_başlangıç": 10000.0,
+ "oran_kaynağı": null,
+ "oran_notu": "Oranlar fikstür dosyasının son güncellendiği andaki piyasa ortalamasıdır; güncel değildir.",
+ "kasalar": {
+  "Cesur": {
+   "tanım": "Risk alan kasa; amaç bakiyeyi kısa sürede 5 katına (50.000) çıkarmak. Sistemin 15 ve üzeri kuponu (en fazla 8 maç); kupon başına güncel bakiyenin %10'u.",
+   "bahisler": [],
+   "bahis": 0,
+   "yatırılan": 0,
+   "model_beklenen_net": 0
+  },
+  "Kalibre": {
+   "tanım": "Orta halli kasa. Sistemin ~5 kuponu (bakiyenin %2'si) + modelin piyasadan 2–5 puan yüksek olasılık verdiği tekliler (oran 1,50–3,50). Daha büyük farklar geçmişte yanıltıcı çıktığı için (H20) alınmaz. Pay: çeyrek Kelly, bakiyenin en fazla %3'ü, en az 50 birim.",
+   "bahisler": [
+    {
+     "match_id": "E2-20262027-20261222-Mansfield-Leyton_Orient",
+     "lig": "League One",
+     "ev": "Mansfield",
+     "deplasman": "Leyton Orient",
+     "başlama_utc": "2026-12-22T19:45:00+00:00",
+     "seçenek": "MS 2",
+     "olasılık": 0.3159,
+     "oran": 3.34,
+     "piyasa_olasılığı": 0.2803,
+     "pay": 50.0
+    },
+    {
+     "match_id": "P1-20262027-20261222-Sp_Braga-Academico_Viseu",
+     "lig": "Primeira Liga",
+     "ev": "Sp Braga",
+     "deplasman": "Academico Viseu",
+     "başlama_utc": "2026-12-22T18:45:00+00:00",
+     "seçenek": "2,5 Alt",
+     "olasılık": 0.4805,
+     "oran": 2.12,
+     "piyasa_olasılığı": 0.4362,
+     "pay": 50.0
+    }
+   ],
+   "bahis": 2,
+   "yatırılan": 100.0,
+   "model_beklenen_net": 3.69
+  },
+  "Temkinli": {
+   "tanım": "Kazanma odaklı kasa. Model ve piyasanın uyuştuğu (fark ≤ 4 puan), olasılığı ≥ %55 ve oranı 1,50–2,10 olan tekliler + sistemin ~3 kuponu. Bahis başına bakiyenin %2'si.",
+   "bahisler": [],
+   "bahis": 0,
+   "yatırılan": 0,
+   "model_beklenen_net": 0
+  }
+ }
+}

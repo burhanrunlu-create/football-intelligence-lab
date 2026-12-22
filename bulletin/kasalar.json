@@ -21,10 +21,10 @@
    "tanım": "Orta halli kasa. Sistemin ~5 kuponu (bakiyenin %2'si) + modelin piyasadan 2–7 puan yüksek olasılık verdiği tekliler (oran 1,50–3,50). Daha büyük farklar geçmişte yanıltıcı çıktığı için (H20) alınmaz. Pay: çeyrek Kelly, bakiyenin en fazla %3'ü, en az 50 birim.",
    "başlangıç": 10000.0,
    "bakiye": 8224.18,
-   "bahis": 62,
+   "bahis": 64,
    "tuttu": 17,
    "tutmadı": 38,
-   "bekleyen": 7,
+   "bekleyen": 9,
    "yatırılan": 3788.4,
    "net": -1775.82,
    "isabet": 0.309,
@@ -45,6 +45,74 @@
   }
  },
  "günler": [
+  {
+   "gün": "2026-12-22",
+   "sabitlendi_utc": "2026-12-22T02:42:22+00:00",
+   "kasalar": {
+    "Cesur": {
+     "bahisler": [],
+     "satırlar": [],
+     "net": 0.0,
+     "bekleyen": 0,
+     "gün_sonu_bakiye": 14309.5,
+     "model_beklenen_net": 0
+    },
+    "Kalibre": {
+     "bahisler": [
+      {
+       "match_id": "E2-20262027-20261222-Mansfield-Leyton_Orient",
+       "lig": "League One",
+       "ev": "Mansfield",
+       "deplasman": "Leyton Orient",
+       "başlama_utc": "2026-12-22T19:45:00+00:00",
+       "seçenek": "MS 2",
+       "olasılık": 0.3159,
+       "oran": 3.34,
+       "piyasa_olasılığı": 0.2803,
+       "pay": 50.0
+      },
+      {
+       "match_id": "P1-20262027-20261222-Sp_Braga-Academico_Viseu",
+       "lig": "Primeira Liga",
+       "ev": "Sp Braga",
+       "deplasman": "Academico Viseu",
+       "başlama_utc": "2026-12-22T18:45:00+00:00",
+       "seçenek": "2,5 Alt",
+       "olasılık": 0.4805,
+       "oran": 2.12,
+       "piyasa_olasılığı": 0.4362,
+       "pay": 50.0
+      }
+     ],
+     "satırlar": [
+      {
+       "bahis": "Mansfield-Leyton Orient MS 2",
+       "oran": 3.34,
+       "pay": 50.0,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "Sp Braga-Academico Viseu 2,5 Alt",
+       "oran": 2.12,
+       "pay": 50.0,
+       "sonuç": "bekliyor"
+      }
+     ],
+     "net": 0.0,
+     "bekleyen": 2,
+     "gün_sonu_bakiye": 8224.18,
+     "model_beklenen_net": 3.69
+    },
+    "Temkinli": {
+     "bahisler": [],
+     "satırlar": [],
+     "net": 0.0,
+     "bekleyen": 0,
+     "gün_sonu_bakiye": 9909.13,
+     "model_beklenen_net": 0
+    }
+   }
+  },
   {
    "gün": "2026-12-21",
    "sabitlendi_utc": "2026-12-21T00:26:22+00:00",
