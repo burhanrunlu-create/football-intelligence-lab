@@ -1,6 +1,6 @@
 {
  "gün": "2026-12-22",
- "değerlendirildi_utc": "2026-12-22T20:03:58+00:00",
+ "değerlendirildi_utc": "2026-12-22T23:50:08+00:00",
  "kasalar": {
   "Cesur": {
    "satırlar": [],
@@ -14,18 +14,18 @@
      "bahis": "Mansfield-Leyton Orient MS 2",
      "oran": 3.34,
      "pay": 50.0,
-     "sonuç": "bekliyor"
+     "sonuç": "tutmadı"
     },
     {
      "bahis": "Sp Braga-Academico Viseu 2,5 Alt",
      "oran": 2.12,
      "pay": 50.0,
-     "sonuç": "bekliyor"
+     "sonuç": "tutmadı"
     }
    ],
-   "net": 0.0,
-   "kasa": 10000.0,
-   "bekleyen": 2
+   "net": -100.0,
+   "kasa": 9900.0,
+   "bekleyen": 0
   },
   "Temkinli": {
    "satırlar": [],

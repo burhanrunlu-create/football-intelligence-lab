@@ -20,15 +20,15 @@
   "Kalibre": {
    "tanım": "Orta halli kasa. Sistemin ~5 kuponu (bakiyenin %2'si) + modelin piyasadan 2–7 puan yüksek olasılık verdiği tekliler (oran 1,50–3,50). Daha büyük farklar geçmişte yanıltıcı çıktığı için (H20) alınmaz. Pay: çeyrek Kelly, bakiyenin en fazla %3'ü, en az 50 birim.",
    "başlangıç": 10000.0,
-   "bakiye": 8224.18,
+   "bakiye": 8124.18,
    "bahis": 64,
    "tuttu": 17,
-   "tutmadı": 38,
-   "bekleyen": 9,
-   "yatırılan": 3788.4,
-   "net": -1775.82,
-   "isabet": 0.309,
-   "getiri_oranı": -0.469
+   "tutmadı": 40,
+   "bekleyen": 7,
+   "yatırılan": 3888.4,
+   "net": -1875.82,
+   "isabet": 0.298,
+   "getiri_oranı": -0.482
   },
   "Temkinli": {
    "tanım": "Kazanma odaklı kasa. Model ve piyasanın uyuştuğu (fark ≤ 4 puan), olasılığı ≥ %55 ve oranı 1,50–2,10 olan tekliler + sistemin ~3 kuponu. Bahis başına bakiyenin %2'si.",
@@ -89,18 +89,18 @@
        "bahis": "Mansfield-Leyton Orient MS 2",
        "oran": 3.34,
        "pay": 50.0,
-       "sonuç": "bekliyor"
+       "sonuç": "tutmadı"
       },
       {
        "bahis": "Sp Braga-Academico Viseu 2,5 Alt",
        "oran": 2.12,
        "pay": 50.0,
-       "sonuç": "bekliyor"
+       "sonuç": "tutmadı"
       }
      ],
-     "net": 0.0,
-     "bekleyen": 2,
-     "gün_sonu_bakiye": 8224.18,
+     "net": -100.0,
+     "bekleyen": 0,
+     "gün_sonu_bakiye": 8124.18,
      "model_beklenen_net": 3.69
     },
     "Temkinli": {
