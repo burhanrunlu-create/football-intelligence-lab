@@ -502,5 +502,28 @@
 "oran_güncellendi": "2026-12-23T00:00:55Z"
 }
 ]
+},
+{
+"sport": "soccer_greece_super_league",
+"div": "G1",
+"tür": "kapanış",
+"alındı": "2026-12-23T15:00:55.554Z",
+"maçlar": [
+{
+"id": "cfbfb43e7ffde821b9f5377284a52e5b",
+"div": "G1",
+"başlama": "2026-12-23T18:00:00Z",
+"ev": "Olympiakos Piraeus",
+"deplasman": "AEK Athens",
+"AvgH": 1.77,
+"AvgD": 3.57,
+"AvgA": 4.19,
+"Avg>2.5": 1.82,
+"Avg<2.5": 1.92,
+"şirket_1x2": 19,
+"şirket_altüst": 12,
+"oran_güncellendi": "2026-12-23T15:00:55Z"
+}
+]
 }
 ]
