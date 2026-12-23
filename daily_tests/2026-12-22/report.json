@@ -1,17 +1,17 @@
 {
  "gün": "2026-12-22",
  "kesit_utc": "2026-12-22T02:41:58.946362+00:00",
- "değerlendirildi_utc": "2026-12-23T01:27:18+00:00",
+ "değerlendirildi_utc": "2026-12-23T02:58:55+00:00",
  "bütünlük": "SHA-256 eşleşti; sabitlenmiş tahminler değişmedi",
  "maç": 3,
  "sonuçlanan_maç": 3,
  "sonuç_kaynakları": {
   "football-data.co.uk": 0,
-  "işçi_/results+Wikipedia": 6,
+  "işçi_/results+Wikipedia": 4,
   "Wikipedia": 2,
   "işçi_kaynak_durumu": {
    "openligadb": "tamam (0 biten maç)",
-   "thesportsdb": "tamam (2 biten maç)",
+   "thesportsdb": "hata: 429 HTTP 429",
    "football-data.org": "tamam (2 biten maç)"
   },
   "işçi_hatası": null
@@ -821,17 +821,8 @@
    "tahmin_oluşturuldu": "2026-12-22T02:41:58.946362+00:00",
    "sonuç_kaynakları": [
     {
-     "kaynak": "thesportsdb",
-     "alındı": "2026-12-23T00:50:56.065Z",
-     "ms": [
-      1,
-      1
-     ],
-     "iy": null
-    },
-    {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-23T01:27:18+00:00",
+     "alındı": "2026-12-23T02:58:55+00:00",
      "sayfa": "2026–27 EFL League One",
      "revizyon": "2026-12-22T21:40:44Z"
     }
@@ -1009,7 +1000,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.org",
-     "alındı": "2026-12-23T00:50:56.068Z",
+     "alındı": "2026-12-23T02:50:55.823Z",
      "ms": [
       3,
       2
@@ -1021,7 +1012,7 @@
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-23T01:27:18+00:00",
+     "alındı": "2026-12-23T02:58:55+00:00",
      "sayfa": "2026–27 Primeira Liga",
      "revizyon": "2026-12-22T21:22:43Z"
     }
@@ -1199,7 +1190,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.org",
-     "alındı": "2026-12-23T00:50:56.068Z",
+     "alındı": "2026-12-23T02:50:55.823Z",
      "ms": [
       3,
       1
