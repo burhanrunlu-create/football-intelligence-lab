@@ -1,7 +1,7 @@
 {
  "gün": "2026-12-18",
  "kesit_utc": "2026-12-18T05:28:34.783466+00:00",
- "değerlendirildi_utc": "2026-12-24T10:28:14+00:00",
+ "değerlendirildi_utc": "2026-12-24T17:28:50+00:00",
  "bütünlük": "SHA-256 eşleşti; sabitlenmiş tahminler değişmedi",
  "maç": 12,
  "sonuçlanan_maç": 11,
@@ -2434,7 +2434,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-24T10:28:14+00:00",
+     "alındı": "2026-12-24T17:28:50+00:00",
      "sayfa": "2026–27 Belgian Pro League",
      "revizyon": "2026-12-20T23:37:32Z"
     }
@@ -2567,7 +2567,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-24T10:28:14+00:00",
+     "alındı": "2026-12-24T17:28:50+00:00",
      "sayfa": "Template:2026–27 Bundesliga table",
      "revizyon": "2026-12-20T20:23:49Z"
     }
@@ -2958,7 +2958,7 @@
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-24T10:28:14+00:00",
+     "alındı": "2026-12-24T17:28:50+00:00",
      "sayfa": "Template:2026–27 2. Bundesliga table",
      "revizyon": "2026-12-20T14:40:19Z"
     }
@@ -3141,9 +3141,9 @@
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-24T10:28:14+00:00",
+     "alındı": "2026-12-24T17:28:50+00:00",
      "sayfa": "2026–27 EFL Championship",
-     "revizyon": "2026-12-23T21:09:58Z"
+     "revizyon": "2026-12-24T12:29:36Z"
     }
    ],
    "durum": "sonuçlandı",
@@ -3326,7 +3326,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-24T10:28:14+00:00",
+     "alındı": "2026-12-24T17:28:50+00:00",
      "sayfa": "2026–27 EFL League One",
      "revizyon": "2026-12-23T21:20:14Z"
     }
@@ -3498,7 +3498,7 @@
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-24T10:28:14+00:00",
+     "alındı": "2026-12-24T17:28:50+00:00",
      "sayfa": "2026–27 Serie A",
      "revizyon": "2026-12-23T15:40:29Z"
     }
@@ -3695,7 +3695,7 @@
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-24T10:28:14+00:00",
+     "alındı": "2026-12-24T17:28:50+00:00",
      "sayfa": "2026–27 Serie A",
      "revizyon": "2026-12-23T15:40:29Z"
     }
@@ -3880,7 +3880,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-24T10:28:14+00:00",
+     "alındı": "2026-12-24T17:28:50+00:00",
      "sayfa": "2026–27 Serie B",
      "revizyon": "2026-12-20T19:42:44Z"
     }
@@ -4045,7 +4045,7 @@
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-24T10:28:14+00:00",
+     "alındı": "2026-12-24T17:28:50+00:00",
      "sayfa": "2026–27 Eredivisie",
      "revizyon": "2026-12-24T09:45:56Z"
     }
@@ -4246,7 +4246,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-24T10:28:14+00:00",
+     "alındı": "2026-12-24T17:28:50+00:00",
      "sayfa": "2026–27 Süper Lig",
      "revizyon": "2026-12-23T11:44:55Z"
     }
