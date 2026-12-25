@@ -1,7 +1,7 @@
 {
  "gün": "2026-12-22",
  "kesit_utc": "2026-12-22T02:41:58.946362+00:00",
- "değerlendirildi_utc": "2026-12-25T18:46:18+00:00",
+ "değerlendirildi_utc": "2026-12-25T23:36:39+00:00",
  "bütünlük": "SHA-256 eşleşti; sabitlenmiş tahminler değişmedi",
  "maç": 3,
  "sonuçlanan_maç": 3,
@@ -822,7 +822,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-25T18:46:18+00:00",
+     "alındı": "2026-12-25T23:36:39+00:00",
      "sayfa": "2026–27 EFL League One",
      "revizyon": "2026-12-23T21:20:14Z"
     }
@@ -1012,7 +1012,7 @@
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-25T18:46:18+00:00",
+     "alındı": "2026-12-25T23:36:39+00:00",
      "sayfa": "2026–27 Primeira Liga",
      "revizyon": "2026-12-25T01:19:02Z"
     }
@@ -1202,7 +1202,7 @@
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-25T18:46:18+00:00",
+     "alındı": "2026-12-25T23:36:39+00:00",
      "sayfa": "2026–27 Primeira Liga",
      "revizyon": "2026-12-25T01:19:02Z"
     }
