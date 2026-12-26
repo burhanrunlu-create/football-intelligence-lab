@@ -20,15 +20,15 @@
   "Kalibre": {
    "tanım": "Orta halli kasa. Sistemin ~5 kuponu (bakiyenin %2'si) + modelin piyasadan 2–7 puan yüksek olasılık verdiği tekliler (oran 1,50–3,50). Daha büyük farklar geçmişte yanıltıcı çıktığı için (H20) alınmaz. Pay: çeyrek Kelly, bakiyenin en fazla %3'ü, en az 50 birim.",
    "başlangıç": 10000.0,
-   "bakiye": 8327.46,
+   "bakiye": 8371.95,
    "bahis": 80,
-   "tuttu": 24,
+   "tuttu": 25,
    "tutmadı": 46,
-   "bekleyen": 10,
-   "yatırılan": 4562.1,
-   "net": -1672.54,
-   "isabet": 0.343,
-   "getiri_oranı": -0.367
+   "bekleyen": 9,
+   "yatırılan": 4612.1,
+   "net": -1628.05,
+   "isabet": 0.352,
+   "getiri_oranı": -0.353
   },
   "Temkinli": {
    "tanım": "Kazanma odaklı kasa. Model ve piyasanın uyuştuğu (fark ≤ 4 puan), olasılığı ≥ %55 ve oranı 1,50–2,10 olan tekliler + sistemin ~3 kuponu. Bahis başına bakiyenin %2'si.",
@@ -317,7 +317,7 @@
        "bahis": "Newcastle-Man City MS 2",
        "oran": 1.89,
        "pay": 50.0,
-       "sonuç": "bekliyor"
+       "sonuç": "tuttu"
       },
       {
        "bahis": "Sheffield United-Middlesbrough MS 1",
@@ -398,9 +398,9 @@
        "sonuç": "bekliyor"
       }
      ],
-     "net": 203.28,
-     "bekleyen": 3,
-     "gün_sonu_bakiye": 8327.46,
+     "net": 247.77,
+     "bekleyen": 2,
+     "gün_sonu_bakiye": 8371.95,
      "model_beklenen_net": 18.04
     },
     "Temkinli": {

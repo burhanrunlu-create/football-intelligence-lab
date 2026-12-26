@@ -1,113 +1,113 @@
 {
  "gün": "2026-12-26",
  "kesit_utc": "2026-12-26T01:14:24.583398+00:00",
- "değerlendirildi_utc": "2026-12-26T21:55:36+00:00",
+ "değerlendirildi_utc": "2026-12-26T23:50:51+00:00",
  "bütünlük": "SHA-256 eşleşti; sabitlenmiş tahminler değişmedi",
  "maç": 54,
- "sonuçlanan_maç": 43,
+ "sonuçlanan_maç": 44,
  "sonuç_kaynakları": {
   "football-data.co.uk": 0,
-  "işçi_/results+Wikipedia": 51,
-  "Wikipedia": 33,
+  "işçi_/results+Wikipedia": 53,
+  "Wikipedia": 34,
   "işçi_kaynak_durumu": {
    "openligadb": "tamam (0 biten maç)",
    "thesportsdb": "hata: 429 HTTP 429",
-   "football-data.org": "tamam (18 biten maç)"
+   "football-data.org": "tamam (19 biten maç)"
   },
   "işçi_hatası": null
  },
  "çelişkili_maçlar": [],
  "gerçek_maç_önü_vs_sonradan": {
-  "maç önü kayıt": 43,
+  "maç önü kayıt": 44,
   "sonradan üretilmiş kör tahmin": 0
  },
  "tahminler": {
-  "n": 373,
-  "başarılı": 251,
-  "başarısız": 122,
-  "isabet": 0.673,
+  "n": 383,
+  "başarılı": 260,
+  "başarısız": 123,
+  "isabet": 0.679,
   "ort_olasılık": 0.684,
-  "Brier": 0.1868,
-  "log_loss": 0.5522
+  "Brier": 0.1848,
+  "log_loss": 0.5477
  },
  "tüm_seçenekler_olasılık_puanı": {
-  "n": 887,
-  "başarılı": 439,
-  "başarısız": 448,
-  "isabet": 0.495,
+  "n": 910,
+  "başarılı": 452,
+  "başarısız": 458,
+  "isabet": 0.497,
   "ort_olasılık": 0.493,
-  "Brier": 0.1963,
-  "log_loss": 0.5746
+  "Brier": 0.1948,
+  "log_loss": 0.5711
  },
  "açıklama": "'tahminler': modelin her pazarda öne çıkardığı taraf (1X2'de en olası sonuç, alt/üstte olasılığı %50'yi aşan taraf). İsabet oranı bunlardan hesaplanır. Brier/log-loss ayrıca bütün seçenek olasılıkları üzerinden verilir.",
  "tahmin_türüne_göre": {
   "maç önü kayıt (kesit)": {
-   "n": 373,
-   "başarılı": 251,
-   "başarısız": 122,
-   "isabet": 0.673,
+   "n": 383,
+   "başarılı": 260,
+   "başarısız": 123,
+   "isabet": 0.679,
    "ort_olasılık": 0.684,
-   "Brier": 0.1868,
-   "log_loss": 0.5522
+   "Brier": 0.1848,
+   "log_loss": 0.5477
   }
  },
  "oranlı_tercihler(ana liste)": {
-  "n": 150,
-  "başarılı": 61,
-  "başarısız": 89,
-  "isabet": 0.407,
+  "n": 154,
+  "başarılı": 63,
+  "başarısız": 91,
+  "isabet": 0.409,
   "ort_olasılık": 0.38,
-  "Brier": 0.2467,
-  "log_loss": 0.6894
+  "Brier": 0.2437,
+  "log_loss": 0.683
  },
  "sonuç_türüne_göre": {
   "Maç sonucu": {
-   "n": 43,
-   "başarılı": 15,
+   "n": 44,
+   "başarılı": 16,
    "başarısız": 28,
-   "isabet": 0.349,
-   "ort_olasılık": 0.465,
-   "Brier": 0.2445,
-   "log_loss": 0.6824
+   "isabet": 0.364,
+   "ort_olasılık": 0.466,
+   "Brier": 0.2441,
+   "log_loss": 0.6816
   },
   "Çifte şans": {
-   "n": 43,
-   "başarılı": 27,
+   "n": 44,
+   "başarılı": 28,
    "başarısız": 16,
-   "isabet": 0.628,
-   "ort_olasılık": 0.753,
-   "Brier": 0.2459,
-   "log_loss": 0.6892
+   "isabet": 0.636,
+   "ort_olasılık": 0.754,
+   "Brier": 0.2415,
+   "log_loss": 0.6795
   },
   "İlk yarı sonucu": {
-   "n": 18,
+   "n": 19,
    "başarılı": 6,
-   "başarısız": 12,
-   "isabet": 0.333,
-   "ort_olasılık": 0.434,
-   "Brier": 0.2384,
-   "log_loss": 0.6699
+   "başarısız": 13,
+   "isabet": 0.316,
+   "ort_olasılık": 0.431,
+   "Brier": 0.2334,
+   "log_loss": 0.6598
   },
   "Toplam gol": {
-   "n": 174,
-   "başarılı": 134,
+   "n": 178,
+   "başarılı": 138,
    "başarısız": 40,
-   "isabet": 0.77,
+   "isabet": 0.775,
    "ort_olasılık": 0.731,
-   "Brier": 0.1535,
-   "log_loss": 0.473
+   "Brier": 0.152,
+   "log_loss": 0.4696
   },
   "İlk/ikinci yarı gol": {
    "n": 0
   },
   "Takım golleri": {
-   "n": 95,
-   "başarılı": 69,
+   "n": 98,
+   "başarılı": 72,
    "başarısız": 26,
-   "isabet": 0.726,
-   "ort_olasılık": 0.714,
-   "Brier": 0.1851,
-   "log_loss": 0.554
+   "isabet": 0.735,
+   "ort_olasılık": 0.713,
+   "Brier": 0.1827,
+   "log_loss": 0.5485
   },
   "Karşılıklı gol": {
    "n": 0
@@ -151,51 +151,51 @@
    "log_loss": 0.4973
   },
   "Premier League": {
-   "n": 55,
-   "başarılı": 28,
-   "başarısız": 27,
-   "isabet": 0.509,
-   "ort_olasılık": 0.67,
-   "Brier": 0.2386,
-   "log_loss": 0.6859
+   "n": 65,
+   "başarılı": 37,
+   "başarısız": 28,
+   "isabet": 0.569,
+   "ort_olasılık": 0.671,
+   "Brier": 0.2188,
+   "log_loss": 0.6387
   }
  },
  "olasılık_aralığı": [
   {
    "aralık": "0.3–0.5",
-   "n": 48,
-   "ort_olasılık": 0.424,
-   "gerçekleşme": 0.333
+   "n": 49,
+   "ort_olasılık": 0.423,
+   "gerçekleşme": 0.327
   },
   {
    "aralık": "0.5–0.6",
-   "n": 63,
+   "n": 66,
    "ort_olasılık": 0.541,
-   "gerçekleşme": 0.524
+   "gerçekleşme": 0.545
   },
   {
    "aralık": "0.6–0.7",
-   "n": 55,
+   "n": 56,
    "ort_olasılık": 0.662,
-   "gerçekleşme": 0.6
+   "gerçekleşme": 0.607
   },
   {
    "aralık": "0.7–0.8",
-   "n": 137,
+   "n": 140,
    "ort_olasılık": 0.744,
-   "gerçekleşme": 0.774
+   "gerçekleşme": 0.779
   },
   {
    "aralık": "0.8–0.9",
-   "n": 28,
+   "n": 29,
    "ort_olasılık": 0.836,
-   "gerçekleşme": 0.821
+   "gerçekleşme": 0.828
   },
   {
    "aralık": "0.9–1.01",
-   "n": 42,
+   "n": 43,
    "ort_olasılık": 0.93,
-   "gerçekleşme": 0.952
+   "gerçekleşme": 0.953
   }
  ],
  "oran_aralığı": [
@@ -213,15 +213,15 @@
   },
   {
    "oran": "1.5–1.8",
-   "n": 25,
-   "ort_olasılık": 0.541,
-   "gerçekleşme": 0.48
+   "n": 26,
+   "ort_olasılık": 0.542,
+   "gerçekleşme": 0.5
   },
   {
    "oran": "1.8–2.2",
-   "n": 37,
-   "ort_olasılık": 0.483,
-   "gerçekleşme": 0.405
+   "n": 38,
+   "ort_olasılık": 0.484,
+   "gerçekleşme": 0.421
   },
   {
    "oran": "2.2–3",
@@ -239,9 +239,9 @@
  "kalibrasyon_tüm_seçenekler": [
   {
    "aralık": "0–0.1",
-   "n": 40,
+   "n": 41,
    "ort_olasılık": 0.069,
-   "gerçekleşme": 0.05
+   "gerçekleşme": 0.049
   },
   {
    "aralık": "0.1–0.2",
@@ -251,90 +251,90 @@
   },
   {
    "aralık": "0.2–0.3",
-   "n": 156,
+   "n": 160,
    "ort_olasılık": 0.258,
-   "gerçekleşme": 0.256
+   "gerçekleşme": 0.25
   },
   {
    "aralık": "0.3–0.4",
-   "n": 130,
+   "n": 135,
    "ort_olasılık": 0.346,
-   "gerçekleşme": 0.362
+   "gerçekleşme": 0.363
   },
   {
    "aralık": "0.4–0.5",
-   "n": 143,
+   "n": 146,
    "ort_olasılık": 0.447,
-   "gerçekleşme": 0.427
+   "gerçekleşme": 0.425
   },
   {
    "aralık": "0.5–0.6",
-   "n": 81,
-   "ort_olasılık": 0.546,
-   "gerçekleşme": 0.556
+   "n": 84,
+   "ort_olasılık": 0.545,
+   "gerçekleşme": 0.571
   },
   {
    "aralık": "0.6–0.7",
-   "n": 87,
+   "n": 88,
    "ort_olasılık": 0.657,
-   "gerçekleşme": 0.621
+   "gerçekleşme": 0.625
   },
   {
    "aralık": "0.7–0.8",
-   "n": 159,
+   "n": 163,
    "ort_olasılık": 0.744,
-   "gerçekleşme": 0.774
+   "gerçekleşme": 0.779
   },
   {
    "aralık": "0.8–0.9",
-   "n": 28,
+   "n": 29,
    "ort_olasılık": 0.836,
-   "gerçekleşme": 0.821
+   "gerçekleşme": 0.828
   },
   {
    "aralık": "0.9–1.01",
-   "n": 42,
+   "n": 43,
    "ort_olasılık": 0.93,
-   "gerçekleşme": 0.952
+   "gerçekleşme": 0.953
   }
  ],
  "maç_sonucu_1x2": {
-  "n": 42,
-  "RPS": 0.2262,
-  "log_loss": 1.1175,
-  "Brier(3 sınıf)": 0.6811
+  "n": 43,
+  "RPS": 0.2242,
+  "log_loss": 1.1066,
+  "Brier(3 sınıf)": 0.6732
  },
  "piyasa_referansı": {
-  "n": 42,
-  "model_RPS": 0.2262,
-  "piyasa_RPS": 0.2209,
-  "model_log_loss": 1.1175,
-  "piyasa_log_loss": 1.1011
+  "n": 43,
+  "model_RPS": 0.2242,
+  "piyasa_RPS": 0.2194,
+  "model_log_loss": 1.1066,
+  "piyasa_log_loss": 1.0915
  },
  "skor": {
   "maç_sonu": {
-   "n": 43,
-   "birinci_skor_isabeti": 0.186,
-   "birinci_skor_ort_olasılık": 0.124,
-   "ilk_üç_kapsama": 0.372,
-   "ilk_üç_ort_olasılık": 0.328
+   "n": 44,
+   "birinci_skor_isabeti": 0.182,
+   "birinci_skor_ort_olasılık": 0.123,
+   "ilk_üç_kapsama": 0.386,
+   "ilk_üç_ort_olasılık": 0.327
   },
   "ilk_yarı": {
-   "n": 18,
-   "birinci_skor_isabeti": 0.278,
-   "birinci_skor_ort_olasılık": 0.307,
-   "ilk_üç_kapsama": 0.778,
-   "ilk_üç_ort_olasılık": 0.666
+   "n": 19,
+   "birinci_skor_isabeti": 0.263,
+   "birinci_skor_ort_olasılık": 0.304,
+   "ilk_üç_kapsama": 0.737,
+   "ilk_üç_ort_olasılık": 0.662
   }
  },
  "maç_önü_kayıtlı_bülten_tahminleri": {
-  "n": 525,
-  "başarılı": 334,
-  "başarısız": 191,
-  "isabet": 0.636,
+  "n": 537,
+  "başarılı": 344,
+  "başarısız": 193,
+  "isabet": 0.641,
   "ort_olasılık": 0.622,
-  "Brier": 0.2,
-  "log_loss": 0.5835
+  "Brier": 0.1976,
+  "log_loss": 0.5782
  },
  "kayıtlı_kuponlar": [
   {
@@ -446,6 +446,12 @@
    "RPS": 0.13597,
    "log_loss": 1.28917,
    "Brier": 0.79683
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "RPS": 0.14068,
+   "log_loss": 0.64798,
+   "Brier": 0.34123
   },
   {
    "tür": "maç önü kayıt (kesit)",
@@ -706,6 +712,13 @@
    "piyasa_RPS": 0.21862,
    "model_log_loss": 1.28917,
    "piyasa_log_loss": 1.60197
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "model_RPS": 0.14068,
+   "piyasa_RPS": 0.1565,
+   "model_log_loss": 0.64798,
+   "piyasa_log_loss": 0.68717
   },
   {
    "tür": "maç önü kayıt (kesit)",
@@ -1014,6 +1027,13 @@
    [
     false,
     true,
+    0.106,
+    0.281,
+    "maç önü kayıt (kesit)"
+   ],
+   [
+    false,
+    true,
     0.122,
     0.303,
     "maç önü kayıt (kesit)"
@@ -1305,6 +1325,13 @@
     true,
     0.337,
     0.704,
+    "maç önü kayıt (kesit)"
+   ],
+   [
+    false,
+    false,
+    0.249,
+    0.596,
     "maç önü kayıt (kesit)"
    ],
    [
@@ -2161,6 +2188,126 @@
    "oran": 1.48,
    "y": 0,
    "neden": "form değişimi"
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
+   "lig": "Premier League",
+   "aile": "Toplam gol",
+   "seçenek": "0,5 Üst",
+   "p": 0.9465,
+   "q": null,
+   "oran": null,
+   "y": 1,
+   "neden": null
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
+   "lig": "Premier League",
+   "aile": "Takım golleri",
+   "seçenek": "Dep 0,5 Üst",
+   "p": 0.8336,
+   "q": null,
+   "oran": null,
+   "y": 1,
+   "neden": null
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
+   "lig": "Premier League",
+   "aile": "Toplam gol",
+   "seçenek": "1,5 Üst",
+   "p": 0.7899,
+   "q": null,
+   "oran": null,
+   "y": 1,
+   "neden": null
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
+   "lig": "Premier League",
+   "aile": "Çifte şans",
+   "seçenek": "ÇŞ X2",
+   "p": 0.7678,
+   "q": 0.7431,
+   "oran": null,
+   "y": 1,
+   "neden": null
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
+   "lig": "Premier League",
+   "aile": "Takım golleri",
+   "seçenek": "Ev 0,5 Üst",
+   "p": 0.7313,
+   "q": null,
+   "oran": null,
+   "y": 1,
+   "neden": null
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
+   "lig": "Premier League",
+   "aile": "Toplam gol",
+   "seçenek": "3,5 Alt",
+   "p": 0.6632,
+   "q": null,
+   "oran": null,
+   "y": 1,
+   "neden": null
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": true,
+   "lig": "Premier League",
+   "aile": "Toplam gol",
+   "seçenek": "2,5 Üst",
+   "p": 0.5606,
+   "q": 0.6182,
+   "oran": 1.55,
+   "y": 1,
+   "neden": null
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
+   "lig": "Premier League",
+   "aile": "Takım golleri",
+   "seçenek": "Dep 1,5 Üst",
+   "p": 0.5351,
+   "q": null,
+   "oran": null,
+   "y": 1,
+   "neden": null
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": true,
+   "lig": "Premier League",
+   "aile": "Maç sonucu",
+   "seçenek": "MS 2",
+   "p": 0.5231,
+   "q": 0.503,
+   "oran": 1.89,
+   "y": 1,
+   "neden": null
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
+   "lig": "Premier League",
+   "aile": "İlk yarı sonucu",
+   "seçenek": "İY X",
+   "p": 0.3805,
+   "q": null,
+   "oran": null,
+   "y": 0,
+   "neden": "açıklanamadı (istatistik bekleniyor)"
   },
   {
    "tür": "maç önü kayıt (kesit)",
@@ -6478,7 +6625,7 @@
   }
  ],
  "hata_nedenleri": {
-  "açıklanamadı (istatistik bekleniyor)": 106,
+  "açıklanamadı (istatistik bekleniyor)": 107,
   "form değişimi": 10,
   "model–piyasa ayrışması": 6
  },
@@ -6499,7 +6646,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-26T21:55:36+00:00",
+     "alındı": "2026-12-26T23:50:51+00:00",
      "sayfa": "2026–27 Belgian Pro League",
      "revizyon": "2026-12-26T14:44:19Z"
     }
@@ -6675,7 +6822,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.org",
-     "alındı": "2026-12-26T21:50:56.483Z",
+     "alındı": "2026-12-26T23:45:55.762Z",
      "ms": [
       2,
       0
@@ -6687,9 +6834,9 @@
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-26T21:55:36+00:00",
+     "alındı": "2026-12-26T23:50:51+00:00",
      "sayfa": "2026–27 Premier League",
-     "revizyon": "2026-12-26T19:30:41Z"
+     "revizyon": "2026-12-26T22:29:32Z"
     }
    ],
    "durum": "sonuçlandı",
@@ -6872,7 +7019,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.org",
-     "alındı": "2026-12-26T21:50:56.483Z",
+     "alındı": "2026-12-26T23:45:55.762Z",
      "ms": [
       0,
       4
@@ -6884,9 +7031,9 @@
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-26T21:55:36+00:00",
+     "alındı": "2026-12-26T23:50:51+00:00",
      "sayfa": "2026–27 Premier League",
-     "revizyon": "2026-12-26T19:30:41Z"
+     "revizyon": "2026-12-26T22:29:32Z"
     }
    ],
    "durum": "sonuçlandı",
@@ -7062,7 +7209,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.org",
-     "alındı": "2026-12-26T21:50:56.483Z",
+     "alındı": "2026-12-26T23:45:55.762Z",
      "ms": [
       1,
       0
@@ -7074,9 +7221,9 @@
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-26T21:55:36+00:00",
+     "alındı": "2026-12-26T23:50:51+00:00",
      "sayfa": "2026–27 Premier League",
-     "revizyon": "2026-12-26T19:30:41Z"
+     "revizyon": "2026-12-26T22:29:32Z"
     }
    ],
    "durum": "sonuçlandı",
@@ -7259,7 +7406,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.org",
-     "alındı": "2026-12-26T21:50:56.483Z",
+     "alındı": "2026-12-26T23:45:55.762Z",
      "ms": [
       0,
       2
@@ -7271,9 +7418,9 @@
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-26T21:55:36+00:00",
+     "alındı": "2026-12-26T23:50:51+00:00",
      "sayfa": "2026–27 Premier League",
-     "revizyon": "2026-12-26T19:30:41Z"
+     "revizyon": "2026-12-26T22:29:32Z"
     }
    ],
    "durum": "sonuçlandı",
@@ -7456,7 +7603,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.org",
-     "alındı": "2026-12-26T21:50:56.483Z",
+     "alındı": "2026-12-26T23:45:55.762Z",
      "ms": [
       0,
       0
@@ -7468,9 +7615,9 @@
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-26T21:55:36+00:00",
+     "alındı": "2026-12-26T23:50:51+00:00",
      "sayfa": "2026–27 Premier League",
-     "revizyon": "2026-12-26T19:30:41Z"
+     "revizyon": "2026-12-26T22:29:32Z"
     }
    ],
    "durum": "sonuçlandı",
@@ -7660,7 +7807,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.org",
-     "alındı": "2026-12-26T21:50:56.483Z",
+     "alındı": "2026-12-26T23:45:55.762Z",
      "ms": [
       1,
       1
@@ -7672,9 +7819,9 @@
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-26T21:55:36+00:00",
+     "alındı": "2026-12-26T23:50:51+00:00",
      "sayfa": "2026–27 Premier League",
-     "revizyon": "2026-12-26T19:30:41Z"
+     "revizyon": "2026-12-26T22:29:32Z"
     }
    ],
    "durum": "sonuçlandı",
@@ -7847,7 +7994,188 @@
    "başlama_utc": "2026-12-26T20:00:00+00:00",
    "tahmin_türü": "maç önü kayıt (kesit)",
    "tahmin_oluşturuldu": "2026-12-26T01:14:24.583398+00:00",
-   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+   "sonuç_kaynakları": [
+    {
+     "kaynak": "football-data.org",
+     "alındı": "2026-12-26T23:45:55.762Z",
+     "ms": [
+      1,
+      2
+     ],
+     "iy": [
+      1,
+      2
+     ]
+    },
+    {
+     "kaynak": "Wikipedia (CC BY-SA)",
+     "alındı": "2026-12-26T23:50:51+00:00",
+     "sayfa": "2026–27 Premier League",
+     "revizyon": "2026-12-26T22:29:32Z"
+    }
+   ],
+   "durum": "sonuçlandı",
+   "sonuç": "1-2 (İY 1-2)",
+   "model_1x2": {
+    "MS 1": 0.232,
+    "MS X": 0.245,
+    "MS 2": 0.523
+   },
+   "piyasa_1x2_oranları": [
+    3.7,
+    3.96,
+    1.89
+   ],
+   "model_tahmini": "MS 2",
+   "olasılık": 0.523,
+   "başarılı": true,
+   "skor_ilk3": [
+    "1-1",
+    "1-2",
+    "0-1"
+   ],
+   "türler": {
+    "Maç sonucu": {
+     "n": 3,
+     "başarılı": 1,
+     "başarısız": 2,
+     "isabet": 0.333,
+     "ort_olasılık": 0.333,
+     "Brier": 0.1137,
+     "log_loss": 0.3976
+    },
+    "Takım golleri": {
+     "n": 4,
+     "başarılı": 3,
+     "başarısız": 1,
+     "isabet": 0.75,
+     "ort_olasılık": 0.62,
+     "Brier": 0.1147,
+     "log_loss": 0.3988
+    },
+    "Toplam gol": {
+     "n": 9,
+     "başarılı": 5,
+     "başarısız": 4,
+     "isabet": 0.556,
+     "ort_olasılık": 0.498,
+     "Brier": 0.1086,
+     "log_loss": 0.3661
+    },
+    "Çifte şans": {
+     "n": 3,
+     "başarılı": 2,
+     "başarısız": 1,
+     "isabet": 0.667,
+     "ort_olasılık": 0.667,
+     "Brier": 0.1137,
+     "log_loss": 0.3976
+    },
+    "İlk yarı sonucu": {
+     "n": 3,
+     "başarılı": 1,
+     "başarısız": 2,
+     "isabet": 0.333,
+     "ort_olasılık": 0.333,
+     "Brier": 0.1988,
+     "log_loss": 0.5809
+    },
+    "İlk/ikinci yarı gol": {
+     "n": 1,
+     "başarılı": 1,
+     "başarısız": 0,
+     "isabet": 1.0,
+     "ort_olasılık": 0.378,
+     "Brier": 0.387,
+     "log_loss": 0.9731
+    }
+   },
+   "maç_önü_bülten": [
+    {
+     "seçenek": "0,5 Üst",
+     "olasılık": 0.9471,
+     "piyasa_oranı": null,
+     "kaydedildi": "2026-12-23T01:26:32+00:00",
+     "y": 1
+    },
+    {
+     "seçenek": "Dep 0,5 Üst",
+     "olasılık": 0.8319,
+     "piyasa_oranı": null,
+     "kaydedildi": "2026-12-23T01:26:32+00:00",
+     "y": 1
+    },
+    {
+     "seçenek": "1,5 Üst",
+     "olasılık": 0.7916,
+     "piyasa_oranı": null,
+     "kaydedildi": "2026-12-23T01:26:32+00:00",
+     "y": 1
+    },
+    {
+     "seçenek": "ÇŞ X2",
+     "olasılık": 0.7681,
+     "piyasa_oranı": null,
+     "kaydedildi": "2026-12-23T01:26:32+00:00",
+     "y": 1
+    },
+    {
+     "seçenek": "ÇŞ 12",
+     "olasılık": 0.7522,
+     "piyasa_oranı": null,
+     "kaydedildi": "2026-12-23T01:26:32+00:00",
+     "y": 1
+    },
+    {
+     "seçenek": "Ev 0,5 Üst",
+     "olasılık": 0.7394,
+     "piyasa_oranı": null,
+     "kaydedildi": "2026-12-23T01:26:32+00:00",
+     "y": 1
+    },
+    {
+     "seçenek": "3,5 Alt",
+     "olasılık": 0.6609,
+     "piyasa_oranı": null,
+     "kaydedildi": "2026-12-23T01:26:32+00:00",
+     "y": 1
+    },
+    {
+     "seçenek": "2,5 Üst",
+     "olasılık": 0.563,
+     "piyasa_oranı": 1.51,
+     "kaydedildi": "2026-12-23T01:26:32+00:00",
+     "y": 1
+    },
+    {
+     "seçenek": "Dep 1,5 Üst",
+     "olasılık": 0.5322,
+     "piyasa_oranı": null,
+     "kaydedildi": "2026-12-23T01:26:32+00:00",
+     "y": 1
+    },
+    {
+     "seçenek": "MS 2",
+     "olasılık": 0.5203,
+     "piyasa_oranı": 1.83,
+     "kaydedildi": "2026-12-23T01:26:32+00:00",
+     "y": 1
+    },
+    {
+     "seçenek": "MS X",
+     "olasılık": 0.2478,
+     "piyasa_oranı": 4.03,
+     "kaydedildi": "2026-12-23T01:26:32+00:00",
+     "y": 0
+    },
+    {
+     "seçenek": "MS 1",
+     "olasılık": 0.2319,
+     "piyasa_oranı": 3.8,
+     "kaydedildi": "2026-12-23T01:26:32+00:00",
+     "y": 0
+    }
+   ]
   },
   {
    "lig": "Championship",
@@ -7859,7 +8187,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.org",
-     "alındı": "2026-12-26T21:50:56.483Z",
+     "alındı": "2026-12-26T23:45:55.762Z",
      "ms": [
       1,
       0
@@ -7871,7 +8199,7 @@
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-26T21:55:36+00:00",
+     "alındı": "2026-12-26T23:50:51+00:00",
      "sayfa": "2026–27 EFL Championship",
      "revizyon": "2026-12-26T20:28:47Z"
     }
@@ -8063,7 +8391,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.org",
-     "alındı": "2026-12-26T21:50:56.483Z",
+     "alındı": "2026-12-26T23:45:55.762Z",
      "ms": [
       2,
       1
@@ -8075,7 +8403,7 @@
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-26T21:55:36+00:00",
+     "alındı": "2026-12-26T23:50:51+00:00",
      "sayfa": "2026–27 EFL Championship",
      "revizyon": "2026-12-26T20:28:47Z"
     }
@@ -8260,7 +8588,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.org",
-     "alındı": "2026-12-26T21:50:56.483Z",
+     "alındı": "2026-12-26T23:45:55.762Z",
      "ms": [
       1,
       1
@@ -8458,7 +8786,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.org",
-     "alındı": "2026-12-26T21:50:56.483Z",
+     "alındı": "2026-12-26T23:45:55.762Z",
      "ms": [
       1,
       1
@@ -8663,7 +8991,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.org",
-     "alındı": "2026-12-26T21:50:56.483Z",
+     "alındı": "2026-12-26T23:45:55.762Z",
      "ms": [
       0,
       1
@@ -8854,7 +9182,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.org",
-     "alındı": "2026-12-26T21:50:56.483Z",
+     "alındı": "2026-12-26T23:45:55.762Z",
      "ms": [
       2,
       1
@@ -9052,7 +9380,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.org",
-     "alındı": "2026-12-26T21:50:56.483Z",
+     "alındı": "2026-12-26T23:45:55.762Z",
      "ms": [
       0,
       2
@@ -9236,7 +9564,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.org",
-     "alındı": "2026-12-26T21:50:56.483Z",
+     "alındı": "2026-12-26T23:45:55.762Z",
      "ms": [
       0,
       0
@@ -9434,7 +9762,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.org",
-     "alındı": "2026-12-26T21:50:56.483Z",
+     "alındı": "2026-12-26T23:45:55.762Z",
      "ms": [
       1,
       2
@@ -9618,7 +9946,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.org",
-     "alındı": "2026-12-26T21:50:56.483Z",
+     "alındı": "2026-12-26T23:45:55.762Z",
      "ms": [
       1,
       1
@@ -9809,7 +10137,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.org",
-     "alındı": "2026-12-26T21:50:56.483Z",
+     "alındı": "2026-12-26T23:45:55.762Z",
      "ms": [
       2,
       2
@@ -10000,7 +10328,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.org",
-     "alındı": "2026-12-26T21:50:56.483Z",
+     "alındı": "2026-12-26T23:45:55.762Z",
      "ms": [
       4,
       4
@@ -10191,7 +10519,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-26T21:55:36+00:00",
+     "alındı": "2026-12-26T23:50:51+00:00",
      "sayfa": "2026–27 EFL League One",
      "revizyon": "2026-12-26T17:02:47Z"
     }
@@ -10358,7 +10686,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-26T21:55:36+00:00",
+     "alındı": "2026-12-26T23:50:51+00:00",
      "sayfa": "2026–27 EFL League One",
      "revizyon": "2026-12-26T17:02:47Z"
     }
@@ -10532,7 +10860,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-26T21:55:36+00:00",
+     "alındı": "2026-12-26T23:50:51+00:00",
      "sayfa": "2026–27 EFL League One",
      "revizyon": "2026-12-26T17:02:47Z"
     }
@@ -10706,7 +11034,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-26T21:55:36+00:00",
+     "alındı": "2026-12-26T23:50:51+00:00",
      "sayfa": "2026–27 EFL League One",
      "revizyon": "2026-12-26T17:02:47Z"
     }
@@ -10852,7 +11180,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-26T21:55:36+00:00",
+     "alındı": "2026-12-26T23:50:51+00:00",
      "sayfa": "2026–27 EFL League One",
      "revizyon": "2026-12-26T17:02:47Z"
     }
@@ -11012,7 +11340,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-26T21:55:36+00:00",
+     "alındı": "2026-12-26T23:50:51+00:00",
      "sayfa": "2026–27 EFL League One",
      "revizyon": "2026-12-26T17:02:47Z"
     }
@@ -11172,7 +11500,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-26T21:55:36+00:00",
+     "alındı": "2026-12-26T23:50:51+00:00",
      "sayfa": "2026–27 EFL League One",
      "revizyon": "2026-12-26T17:02:47Z"
     }
@@ -11339,7 +11667,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-26T21:55:36+00:00",
+     "alındı": "2026-12-26T23:50:51+00:00",
      "sayfa": "2026–27 EFL League One",
      "revizyon": "2026-12-26T17:02:47Z"
     }
@@ -11506,7 +11834,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-26T21:55:36+00:00",
+     "alındı": "2026-12-26T23:50:51+00:00",
      "sayfa": "2026–27 EFL League One",
      "revizyon": "2026-12-26T17:02:47Z"
     }
@@ -11673,7 +12001,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-26T21:55:36+00:00",
+     "alındı": "2026-12-26T23:50:51+00:00",
      "sayfa": "2026–27 EFL League One",
      "revizyon": "2026-12-26T17:02:47Z"
     }
@@ -11844,7 +12172,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-26T21:55:36+00:00",
+     "alındı": "2026-12-26T23:50:51+00:00",
      "sayfa": "2026–27 EFL League One",
      "revizyon": "2026-12-26T17:02:47Z"
     }
@@ -12011,7 +12339,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-26T21:55:36+00:00",
+     "alındı": "2026-12-26T23:50:51+00:00",
      "sayfa": "2026–27 EFL League One",
      "revizyon": "2026-12-26T17:02:47Z"
     }
@@ -12178,7 +12506,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-26T21:55:36+00:00",
+     "alındı": "2026-12-26T23:50:51+00:00",
      "sayfa": "2026–27 EFL League Two",
      "revizyon": "2026-12-26T18:55:35Z"
     }
@@ -12345,7 +12673,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-26T21:55:36+00:00",
+     "alındı": "2026-12-26T23:50:51+00:00",
      "sayfa": "2026–27 EFL League Two",
      "revizyon": "2026-12-26T18:55:35Z"
     }
@@ -12505,7 +12833,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-26T21:55:36+00:00",
+     "alındı": "2026-12-26T23:50:51+00:00",
      "sayfa": "2026–27 EFL League Two",
      "revizyon": "2026-12-26T18:55:35Z"
     }
@@ -12672,7 +13000,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-26T21:55:36+00:00",
+     "alındı": "2026-12-26T23:50:51+00:00",
      "sayfa": "2026–27 EFL League Two",
      "revizyon": "2026-12-26T18:55:35Z"
     }
@@ -12839,7 +13167,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-26T21:55:36+00:00",
+     "alındı": "2026-12-26T23:50:51+00:00",
      "sayfa": "2026–27 EFL League Two",
      "revizyon": "2026-12-26T18:55:35Z"
     }
@@ -13006,7 +13334,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-26T21:55:36+00:00",
+     "alındı": "2026-12-26T23:50:51+00:00",
      "sayfa": "2026–27 EFL League Two",
      "revizyon": "2026-12-26T18:55:35Z"
     }
@@ -13187,7 +13515,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-26T21:55:36+00:00",
+     "alındı": "2026-12-26T23:50:51+00:00",
      "sayfa": "2026–27 EFL League Two",
      "revizyon": "2026-12-26T18:55:35Z"
     }
@@ -13354,7 +13682,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-26T21:55:36+00:00",
+     "alındı": "2026-12-26T23:50:51+00:00",
      "sayfa": "2026–27 EFL League Two",
      "revizyon": "2026-12-26T18:55:35Z"
     }
@@ -13521,7 +13849,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-26T21:55:36+00:00",
+     "alındı": "2026-12-26T23:50:51+00:00",
      "sayfa": "2026–27 EFL League Two",
      "revizyon": "2026-12-26T18:55:35Z"
     }
@@ -13681,7 +14009,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-26T21:55:36+00:00",
+     "alındı": "2026-12-26T23:50:51+00:00",
      "sayfa": "2026–27 EFL League Two",
      "revizyon": "2026-12-26T18:55:35Z"
     }
@@ -13848,7 +14176,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-26T21:55:36+00:00",
+     "alındı": "2026-12-26T23:50:51+00:00",
      "sayfa": "2026–27 EFL League Two",
      "revizyon": "2026-12-26T18:55:35Z"
     }
@@ -14001,7 +14329,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-26T21:55:36+00:00",
+     "alındı": "2026-12-26T23:50:51+00:00",
      "sayfa": "2026–27 EFL League Two",
      "revizyon": "2026-12-26T18:55:35Z"
     }
