@@ -20,28 +20,28 @@
   "Kalibre": {
    "tanım": "Orta halli kasa. Sistemin ~5 kuponu (bakiyenin %2'si) + modelin piyasadan 2–7 puan yüksek olasılık verdiği tekliler (oran 1,50–3,50). Daha büyük farklar geçmişte yanıltıcı çıktığı için (H20) alınmaz. Pay: çeyrek Kelly, bakiyenin en fazla %3'ü, en az 50 birim.",
    "başlangıç": 10000.0,
-   "bakiye": 8181.96,
+   "bakiye": 8327.46,
    "bahis": 80,
-   "tuttu": 22,
+   "tuttu": 24,
    "tutmadı": 46,
-   "bekleyen": 12,
-   "yatırılan": 4462.1,
-   "net": -1818.04,
-   "isabet": 0.324,
-   "getiri_oranı": -0.407
+   "bekleyen": 10,
+   "yatırılan": 4562.1,
+   "net": -1672.54,
+   "isabet": 0.343,
+   "getiri_oranı": -0.367
   },
   "Temkinli": {
    "tanım": "Kazanma odaklı kasa. Model ve piyasanın uyuştuğu (fark ≤ 4 puan), olasılığı ≥ %55 ve oranı 1,50–2,10 olan tekliler + sistemin ~3 kuponu. Bahis başına bakiyenin %2'si.",
    "başlangıç": 10000.0,
-   "bakiye": 9592.01,
+   "bakiye": 9393.81,
    "bahis": 40,
    "tuttu": 22,
-   "tutmadı": 16,
-   "bekleyen": 2,
-   "yatırılan": 7556.7,
-   "net": -407.99,
-   "isabet": 0.579,
-   "getiri_oranı": -0.054
+   "tutmadı": 17,
+   "bekleyen": 1,
+   "yatırılan": 7754.9,
+   "net": -606.19,
+   "isabet": 0.564,
+   "getiri_oranı": -0.078
   }
  },
  "günler": [
@@ -335,13 +335,13 @@
        "bahis": "Preston-Derby 2,5 Alt",
        "oran": 1.83,
        "pay": 50.0,
-       "sonuç": "bekliyor"
+       "sonuç": "tuttu"
       },
       {
        "bahis": "Cardiff-Millwall MS 2",
        "oran": 3.08,
        "pay": 50.0,
-       "sonuç": "bekliyor"
+       "sonuç": "tuttu"
       },
       {
        "bahis": "Doncaster-Wigan MS 2",
@@ -398,9 +398,9 @@
        "sonuç": "bekliyor"
       }
      ],
-     "net": 57.78,
-     "bekleyen": 5,
-     "gün_sonu_bakiye": 8181.96,
+     "net": 203.28,
+     "bekleyen": 3,
+     "gün_sonu_bakiye": 8327.46,
      "model_beklenen_net": 18.04
     },
     "Temkinli": {
@@ -509,7 +509,7 @@
        "bahis": "West Ham-Norwich 2,5 Üst",
        "oran": 1.56,
        "pay": 198.2,
-       "sonuç": "bekliyor"
+       "sonuç": "tutmadı"
       },
       {
        "bahis": "Oxford-Plymouth 2,5 Üst",
@@ -530,9 +530,9 @@
        "sonuç": "tutmadı"
       }
      ],
-     "net": -317.12,
-     "bekleyen": 1,
-     "gün_sonu_bakiye": 9592.01,
+     "net": -515.32,
+     "bekleyen": 0,
+     "gün_sonu_bakiye": 9393.81,
      "model_beklenen_net": -74.11
     }
    }

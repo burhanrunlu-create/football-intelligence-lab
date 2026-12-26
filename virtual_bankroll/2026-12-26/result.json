@@ -1,6 +1,6 @@
 {
  "gün": "2026-12-26",
- "değerlendirildi_utc": "2026-12-26T20:31:27+00:00",
+ "değerlendirildi_utc": "2026-12-26T21:54:00+00:00",
  "kasalar": {
   "Cesur": {
    "satırlar": [
@@ -51,13 +51,13 @@
      "bahis": "Preston-Derby 2,5 Alt",
      "oran": 1.83,
      "pay": 50.0,
-     "sonuç": "bekliyor"
+     "sonuç": "tuttu"
     },
     {
      "bahis": "Cardiff-Millwall MS 2",
      "oran": 3.08,
      "pay": 50.0,
-     "sonuç": "bekliyor"
+     "sonuç": "tuttu"
     },
     {
      "bahis": "Doncaster-Wigan MS 2",
@@ -114,9 +114,9 @@
      "sonuç": "bekliyor"
     }
    ],
-   "net": 57.78,
-   "kasa": 10057.77,
-   "bekleyen": 5
+   "net": 203.28,
+   "kasa": 10203.27,
+   "bekleyen": 3
   },
   "Temkinli": {
    "satırlar": [
@@ -136,7 +136,7 @@
      "bahis": "West Ham-Norwich 2,5 Üst",
      "oran": 1.56,
      "pay": 198.2,
-     "sonuç": "bekliyor"
+     "sonuç": "tutmadı"
     },
     {
      "bahis": "Oxford-Plymouth 2,5 Üst",
@@ -157,9 +157,9 @@
      "sonuç": "tutmadı"
     }
    ],
-   "net": -317.12,
-   "kasa": 9682.88,
-   "bekleyen": 1
+   "net": -515.32,
+   "kasa": 9484.68,
+   "bekleyen": 0
   }
  }
 }
