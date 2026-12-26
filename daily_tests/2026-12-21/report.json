@@ -1,7 +1,7 @@
 {
  "gün": "2026-12-21",
  "kesit_utc": "2026-12-21T00:25:45.387252+00:00",
- "değerlendirildi_utc": "2026-12-26T10:06:16+00:00",
+ "değerlendirildi_utc": "2026-12-26T16:42:12+00:00",
  "bütünlük": "SHA-256 eşleşti; sabitlenmiş tahminler değişmedi",
  "maç": 6,
  "sonuçlanan_maç": 5,
@@ -1326,9 +1326,9 @@
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-26T10:06:16+00:00",
+     "alındı": "2026-12-26T16:42:12+00:00",
      "sayfa": "2026–27 Premier League",
-     "revizyon": "2026-12-23T22:51:39Z"
+     "revizyon": "2026-12-26T14:36:13Z"
     }
    ],
    "durum": "sonuçlandı",
@@ -1537,7 +1537,7 @@
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-26T10:06:16+00:00",
+     "alındı": "2026-12-26T16:42:12+00:00",
      "sayfa": "2026–27 Primeira Liga",
      "revizyon": "2026-12-25T01:19:02Z"
     }
@@ -1734,7 +1734,7 @@
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-26T10:06:16+00:00",
+     "alındı": "2026-12-26T16:42:12+00:00",
      "sayfa": "2026–27 Primeira Liga",
      "revizyon": "2026-12-25T01:19:02Z"
     }
@@ -1924,7 +1924,7 @@
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-26T10:06:16+00:00",
+     "alındı": "2026-12-26T16:42:12+00:00",
      "sayfa": "Template:2026–27 La Liga table",
      "revizyon": "2026-12-24T22:55:44Z"
     }
@@ -2102,7 +2102,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-26T10:06:16+00:00",
+     "alındı": "2026-12-26T16:42:12+00:00",
      "sayfa": "2026–27 Segunda División",
      "revizyon": "2026-12-22T00:24:41Z"
     }

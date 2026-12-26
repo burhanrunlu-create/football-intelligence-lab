@@ -20,15 +20,15 @@
   "Kalibre": {
    "tanım": "Orta halli kasa. Sistemin ~5 kuponu (bakiyenin %2'si) + modelin piyasadan 2–7 puan yüksek olasılık verdiği tekliler (oran 1,50–3,50). Daha büyük farklar geçmişte yanıltıcı çıktığı için (H20) alınmaz. Pay: çeyrek Kelly, bakiyenin en fazla %3'ü, en az 50 birim.",
    "başlangıç": 10000.0,
-   "bakiye": 8124.18,
+   "bakiye": 8220.65,
    "bahis": 80,
-   "tuttu": 17,
-   "tutmadı": 40,
-   "bekleyen": 23,
-   "yatırılan": 3888.4,
-   "net": -1875.82,
-   "isabet": 0.298,
-   "getiri_oranı": -0.482
+   "tuttu": 18,
+   "tutmadı": 41,
+   "bekleyen": 21,
+   "yatırılan": 4005.9,
+   "net": -1779.35,
+   "isabet": 0.305,
+   "getiri_oranı": -0.444
   },
   "Temkinli": {
    "tanım": "Kazanma odaklı kasa. Model ve piyasanın uyuştuğu (fark ≤ 4 puan), olasılığı ≥ %55 ve oranı 1,50–2,10 olan tekliler + sistemin ~3 kuponu. Bahis başına bakiyenin %2'si.",
@@ -323,13 +323,13 @@
        "bahis": "Sheffield United-Middlesbrough MS 1",
        "oran": 3.17,
        "pay": 67.5,
-       "sonuç": "bekliyor"
+       "sonuç": "tuttu"
       },
       {
        "bahis": "Bolton-Burnley 2,5 Alt",
        "oran": 2.21,
        "pay": 50.0,
-       "sonuç": "bekliyor"
+       "sonuç": "tutmadı"
       },
       {
        "bahis": "Preston-Derby 2,5 Alt",
@@ -398,9 +398,9 @@
        "sonuç": "bekliyor"
       }
      ],
-     "net": 0.0,
-     "bekleyen": 16,
-     "gün_sonu_bakiye": 8124.18,
+     "net": 96.47,
+     "bekleyen": 14,
+     "gün_sonu_bakiye": 8220.65,
      "model_beklenen_net": 18.04
     },
     "Temkinli": {

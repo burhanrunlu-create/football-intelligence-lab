@@ -1,6 +1,6 @@
 {
  "gün": "2026-12-26",
- "değerlendirildi_utc": "2026-12-26T10:06:17+00:00",
+ "değerlendirildi_utc": "2026-12-26T16:42:13+00:00",
  "kasalar": {
   "Cesur": {
    "satırlar": [
@@ -39,13 +39,13 @@
      "bahis": "Sheffield United-Middlesbrough MS 1",
      "oran": 3.17,
      "pay": 67.5,
-     "sonuç": "bekliyor"
+     "sonuç": "tuttu"
     },
     {
      "bahis": "Bolton-Burnley 2,5 Alt",
      "oran": 2.21,
      "pay": 50.0,
-     "sonuç": "bekliyor"
+     "sonuç": "tutmadı"
     },
     {
      "bahis": "Preston-Derby 2,5 Alt",
@@ -114,9 +114,9 @@
      "sonuç": "bekliyor"
     }
    ],
-   "net": 0.0,
-   "kasa": 10000.0,
-   "bekleyen": 16
+   "net": 96.47,
+   "kasa": 10096.48,
+   "bekleyen": 14
   },
   "Temkinli": {
    "satırlar": [
