@@ -1,6 +1,6 @@
 {
  "gün": "2026-12-26",
- "değerlendirildi_utc": "2026-12-26T17:42:40+00:00",
+ "değerlendirildi_utc": "2026-12-26T20:31:27+00:00",
  "kasalar": {
   "Cesur": {
    "satırlar": [
@@ -81,25 +81,25 @@
      "bahis": "Salford-Grimsby MS 1",
      "oran": 2.3,
      "pay": 50.0,
-     "sonuç": "bekliyor"
+     "sonuç": "tutmadı"
     },
     {
      "bahis": "Rotherham-Rochdale 2,5 Üst",
      "oran": 1.69,
      "pay": 50.0,
-     "sonuç": "bekliyor"
+     "sonuç": "tuttu"
     },
     {
      "bahis": "Bristol Rvs-Walsall MS 2",
      "oran": 2.62,
      "pay": 50.0,
-     "sonuç": "bekliyor"
+     "sonuç": "tuttu"
     },
     {
      "bahis": "Tranmere-Accrington 2,5 Alt",
      "oran": 1.94,
      "pay": 50.0,
-     "sonuç": "bekliyor"
+     "sonuç": "tutmadı"
     },
     {
      "bahis": "St Johnstone-Aberdeen 2,5 Alt",
@@ -114,9 +114,9 @@
      "sonuç": "bekliyor"
     }
    ],
-   "net": 42.27,
-   "kasa": 10042.27,
-   "bekleyen": 9
+   "net": 57.78,
+   "kasa": 10057.77,
+   "bekleyen": 5
   },
   "Temkinli": {
    "satırlar": [
@@ -148,7 +148,7 @@
      "bahis": "Rotherham-Rochdale 2,5 Üst",
      "oran": 1.69,
      "pay": 198.2,
-     "sonuç": "bekliyor"
+     "sonuç": "tuttu"
     },
     {
      "bahis": "Reading-Peterboro MS 1 + Ipswich-Brentford MS 2",
@@ -157,9 +157,9 @@
      "sonuç": "tutmadı"
     }
    ],
-   "net": -453.88,
-   "kasa": 9546.12,
-   "bekleyen": 2
+   "net": -317.12,
+   "kasa": 9682.88,
+   "bekleyen": 1
   }
  }
 }
