@@ -1,6 +1,6 @@
 {
  "gün": "2026-12-26",
- "değerlendirildi_utc": "2026-12-26T16:42:13+00:00",
+ "değerlendirildi_utc": "2026-12-26T17:42:40+00:00",
  "kasalar": {
   "Cesur": {
    "satırlar": [
@@ -21,13 +21,13 @@
      "bahis": "Fulham-Brighton 2,5 Alt",
      "oran": 2.01,
      "pay": 50.0,
-     "sonuç": "bekliyor"
+     "sonuç": "tutmadı"
     },
     {
      "bahis": "Ipswich-Brentford 2,5 Alt",
      "oran": 2.35,
      "pay": 50.0,
-     "sonuç": "bekliyor"
+     "sonuç": "tuttu"
     },
     {
      "bahis": "Newcastle-Man City MS 2",
@@ -63,19 +63,19 @@
      "bahis": "Doncaster-Wigan MS 2",
      "oran": 3.19,
      "pay": 51.8,
-     "sonuç": "bekliyor"
+     "sonuç": "tutmadı"
     },
     {
      "bahis": "Notts County-Cambridge 2,5 Alt",
      "oran": 1.69,
      "pay": 50.0,
-     "sonuç": "bekliyor"
+     "sonuç": "tuttu"
     },
     {
      "bahis": "Bradford-Stockport MS 1",
      "oran": 3.17,
      "pay": 54.4,
-     "sonuç": "bekliyor"
+     "sonuç": "tutmadı"
     },
     {
      "bahis": "Salford-Grimsby MS 1",
@@ -114,9 +114,9 @@
      "sonuç": "bekliyor"
     }
    ],
-   "net": 96.47,
-   "kasa": 10096.48,
-   "bekleyen": 14
+   "net": 42.27,
+   "kasa": 10042.27,
+   "bekleyen": 9
   },
   "Temkinli": {
    "satırlar": [
@@ -124,13 +124,13 @@
      "bahis": "Everton-Sunderland 2,5 Alt",
      "oran": 1.71,
      "pay": 198.2,
-     "sonuç": "bekliyor"
+     "sonuç": "tuttu"
     },
     {
      "bahis": "Ipswich-Brentford 2,5 Üst",
      "oran": 1.58,
      "pay": 198.2,
-     "sonuç": "bekliyor"
+     "sonuç": "tutmadı"
     },
     {
      "bahis": "West Ham-Norwich 2,5 Üst",
@@ -142,7 +142,7 @@
      "bahis": "Oxford-Plymouth 2,5 Üst",
      "oran": 1.63,
      "pay": 198.2,
-     "sonuç": "bekliyor"
+     "sonuç": "tutmadı"
     },
     {
      "bahis": "Rotherham-Rochdale 2,5 Üst",
@@ -154,12 +154,12 @@
      "bahis": "Reading-Peterboro MS 1 + Ipswich-Brentford MS 2",
      "oran": 2.62,
      "pay": 198.2,
-     "sonuç": "bekliyor"
+     "sonuç": "tutmadı"
     }
    ],
-   "net": 0.0,
-   "kasa": 10000.0,
-   "bekleyen": 6
+   "net": -453.88,
+   "kasa": 9546.12,
+   "bekleyen": 2
   }
  }
 }
