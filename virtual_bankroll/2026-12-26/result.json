@@ -1,0 +1,165 @@
+{
+ "gün": "2026-12-26",
+ "değerlendirildi_utc": "2026-12-26T01:15:05+00:00",
+ "kasalar": {
+  "Cesur": {
+   "satırlar": [
+    {
+     "bahis": "Man United-Nott'm Forest MS 2 + York-Fleetwood Town MS 2",
+     "oran": 12.51,
+     "pay": 1431.0,
+     "sonuç": "bekliyor"
+    }
+   ],
+   "net": 0.0,
+   "kasa": 10000.0,
+   "bekleyen": 1
+  },
+  "Kalibre": {
+   "satırlar": [
+    {
+     "bahis": "Fulham-Brighton 2,5 Alt",
+     "oran": 2.01,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Ipswich-Brentford 2,5 Alt",
+     "oran": 2.35,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Newcastle-Man City MS 2",
+     "oran": 1.89,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Sheffield United-Middlesbrough MS 1",
+     "oran": 3.17,
+     "pay": 67.5,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Bolton-Burnley 2,5 Alt",
+     "oran": 2.21,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Preston-Derby 2,5 Alt",
+     "oran": 1.83,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Cardiff-Millwall MS 2",
+     "oran": 3.08,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Doncaster-Wigan MS 2",
+     "oran": 3.19,
+     "pay": 51.8,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Notts County-Cambridge 2,5 Alt",
+     "oran": 1.69,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Bradford-Stockport MS 1",
+     "oran": 3.17,
+     "pay": 54.4,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Salford-Grimsby MS 1",
+     "oran": 2.3,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Rotherham-Rochdale 2,5 Üst",
+     "oran": 1.69,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Bristol Rvs-Walsall MS 2",
+     "oran": 2.62,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Tranmere-Accrington 2,5 Alt",
+     "oran": 1.94,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "St Johnstone-Aberdeen 2,5 Alt",
+     "oran": 2.08,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Aston Villa-Leeds MS 1 + Cambridge-Doncaster MS 1",
+     "oran": 4.32,
+     "pay": 162.5,
+     "sonuç": "bekliyor"
+    }
+   ],
+   "net": 0.0,
+   "kasa": 10000.0,
+   "bekleyen": 16
+  },
+  "Temkinli": {
+   "satırlar": [
+    {
+     "bahis": "Everton-Sunderland 2,5 Alt",
+     "oran": 1.71,
+     "pay": 198.2,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Ipswich-Brentford 2,5 Üst",
+     "oran": 1.58,
+     "pay": 198.2,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "West Ham-Norwich 2,5 Üst",
+     "oran": 1.56,
+     "pay": 198.2,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Oxford-Plymouth 2,5 Üst",
+     "oran": 1.63,
+     "pay": 198.2,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Rotherham-Rochdale 2,5 Üst",
+     "oran": 1.69,
+     "pay": 198.2,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Reading-Peterboro MS 1 + Ipswich-Brentford MS 2",
+     "oran": 2.62,
+     "pay": 198.2,
+     "sonuç": "bekliyor"
+    }
+   ],
+   "net": 0.0,
+   "kasa": 10000.0,
+   "bekleyen": 6
+  }
+ }
+}
