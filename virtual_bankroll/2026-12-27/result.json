@@ -1,6 +1,6 @@
 {
  "gün": "2026-12-27",
- "değerlendirildi_utc": "2026-12-27T13:24:35+00:00",
+ "değerlendirildi_utc": "2026-12-27T18:38:37+00:00",
  "kasalar": {
   "Cesur": {
    "satırlar": [],
@@ -93,7 +93,7 @@
      "bahis": "Coventry-Chelsea 2,5 Üst",
      "oran": 1.59,
      "pay": 187.9,
-     "sonuç": "bekliyor"
+     "sonuç": "tuttu"
     },
     {
      "bahis": "Virtus Entella-Benevento 2,5 Alt",
@@ -126,9 +126,9 @@
      "sonuç": "bekliyor"
     }
    ],
-   "net": 0.0,
-   "kasa": 10000.0,
-   "bekleyen": 8
+   "net": 110.86,
+   "kasa": 10110.86,
+   "bekleyen": 7
   }
  }
 }

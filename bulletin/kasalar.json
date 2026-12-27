@@ -33,15 +33,15 @@
   "Temkinli": {
    "tanım": "Kazanma odaklı kasa. Model ve piyasanın uyuştuğu (fark ≤ 4 puan), olasılığı ≥ %55 ve oranı 1,50–2,10 olan tekliler + sistemin ~3 kuponu. Bahis başına bakiyenin %2'si.",
    "başlangıç": 10000.0,
-   "bakiye": 9393.81,
+   "bakiye": 9504.67,
    "bahis": 48,
-   "tuttu": 22,
+   "tuttu": 23,
    "tutmadı": 17,
-   "bekleyen": 9,
-   "yatırılan": 7754.9,
-   "net": -606.19,
-   "isabet": 0.564,
-   "getiri_oranı": -0.078
+   "bekleyen": 8,
+   "yatırılan": 7942.799999999999,
+   "net": -495.33,
+   "isabet": 0.575,
+   "getiri_oranı": -0.062
   }
  },
  "günler": [
@@ -391,7 +391,7 @@
        "bahis": "Coventry-Chelsea 2,5 Üst",
        "oran": 1.59,
        "pay": 187.9,
-       "sonuç": "bekliyor"
+       "sonuç": "tuttu"
       },
       {
        "bahis": "Virtus Entella-Benevento 2,5 Alt",
@@ -424,9 +424,9 @@
        "sonuç": "bekliyor"
       }
      ],
-     "net": 0.0,
-     "bekleyen": 8,
-     "gün_sonu_bakiye": 9393.81,
+     "net": 110.86,
+     "bekleyen": 7,
+     "gün_sonu_bakiye": 9504.67,
      "model_beklenen_net": -114.61
     }
    }
