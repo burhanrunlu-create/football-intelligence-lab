@@ -1,0 +1,134 @@
+{
+ "gün": "2026-12-27",
+ "değerlendirildi_utc": "2026-12-27T01:58:52+00:00",
+ "kasalar": {
+  "Cesur": {
+   "satırlar": [],
+   "net": 0.0,
+   "kasa": 10000.0,
+   "bekleyen": 0
+  },
+  "Kalibre": {
+   "satırlar": [
+    {
+     "bahis": "Mechelen-Waregem MS 1",
+     "oran": 2.86,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Man United-Nott'm Forest MS 2",
+     "oran": 3.37,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Arezzo-Vicenza MS 1",
+     "oran": 2.18,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Cremonese-Ascoli MS 2",
+     "oran": 3.49,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Virtus Entella-Benevento MS X",
+     "oran": 3.11,
+     "pay": 73.3,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Sudtirol-Carrarese MS 1",
+     "oran": 2.83,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Cesena-Pisa MS 1",
+     "oran": 3.2,
+     "pay": 62.1,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Sampdoria-Verona MS 1",
+     "oran": 2.83,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Hearts-Hibernian 2,5 Alt",
+     "oran": 2.29,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Coventry-Brentford MS 2 + Tottenham-Brighton MS 2",
+     "oran": 4.5,
+     "pay": 167.4,
+     "sonuç": "bekliyor"
+    }
+   ],
+   "net": 0.0,
+   "kasa": 10000.0,
+   "bekleyen": 10
+  },
+  "Temkinli": {
+   "satırlar": [
+    {
+     "bahis": "Gent-Antwerp MS 1",
+     "oran": 1.58,
+     "pay": 187.9,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Mechelen-Waregem 2,5 Üst",
+     "oran": 1.75,
+     "pay": 187.9,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Coventry-Chelsea 2,5 Üst",
+     "oran": 1.59,
+     "pay": 187.9,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Virtus Entella-Benevento 2,5 Alt",
+     "oran": 1.68,
+     "pay": 187.9,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Sudtirol-Carrarese 2,5 Alt",
+     "oran": 1.6,
+     "pay": 187.9,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Catanzaro-Empoli 2,5 Üst",
+     "oran": 1.66,
+     "pay": 187.9,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Hearts-Hibernian 2,5 Üst",
+     "oran": 1.59,
+     "pay": 187.9,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Everton-Man City MS 2 + Man United-Sunderland MS 1",
+     "oran": 2.67,
+     "pay": 187.9,
+     "sonuç": "bekliyor"
+    }
+   ],
+   "net": 0.0,
+   "kasa": 10000.0,
+   "bekleyen": 8
+  }
+ }
+}
