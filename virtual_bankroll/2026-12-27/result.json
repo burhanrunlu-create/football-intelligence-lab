@@ -1,6 +1,6 @@
 {
  "gün": "2026-12-27",
- "değerlendirildi_utc": "2026-12-27T18:38:37+00:00",
+ "değerlendirildi_utc": "2026-12-27T19:51:01+00:00",
  "kasalar": {
   "Cesur": {
    "satırlar": [],
@@ -20,7 +20,7 @@
      "bahis": "Man United-Nott'm Forest MS 2",
      "oran": 3.37,
      "pay": 50.0,
-     "sonuç": "bekliyor"
+     "sonuç": "tutmadı"
     },
     {
      "bahis": "Arezzo-Vicenza MS 1",
@@ -71,9 +71,9 @@
      "sonuç": "bekliyor"
     }
    ],
-   "net": 0.0,
-   "kasa": 10000.0,
-   "bekleyen": 10
+   "net": -50.0,
+   "kasa": 9950.0,
+   "bekleyen": 9
   },
   "Temkinli": {
    "satırlar": [

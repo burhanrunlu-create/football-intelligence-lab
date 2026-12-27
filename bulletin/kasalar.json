@@ -5,30 +5,30 @@
   "Cesur": {
    "tanım": "Risk alan kasa; amaç bakiyeyi kısa sürede 5 katına (50.000) çıkarmak. Sistemin 15 ve üzeri kuponu (en fazla 8 maç); kupon başına güncel bakiyenin %10'u.",
    "başlangıç": 10000.0,
-   "bakiye": 14309.5,
+   "bakiye": 12878.5,
    "bahis": 6,
    "tuttu": 1,
-   "tutmadı": 4,
-   "bekleyen": 1,
-   "yatırılan": 6066.6,
-   "net": 4309.5,
+   "tutmadı": 5,
+   "bekleyen": 0,
+   "yatırılan": 7497.6,
+   "net": 2878.5,
    "hedef_bakiye": 50000.0,
-   "hedefe_ilerleme": 0.108,
-   "isabet": 0.2,
-   "getiri_oranı": 0.71
+   "hedefe_ilerleme": 0.072,
+   "isabet": 0.167,
+   "getiri_oranı": 0.384
   },
   "Kalibre": {
    "tanım": "Orta halli kasa. Sistemin ~5 kuponu (bakiyenin %2'si) + modelin piyasadan 2–7 puan yüksek olasılık verdiği tekliler (oran 1,50–3,50). Daha büyük farklar geçmişte yanıltıcı çıktığı için (H20) alınmaz. Pay: çeyrek Kelly, bakiyenin en fazla %3'ü, en az 50 birim.",
    "başlangıç": 10000.0,
-   "bakiye": 8371.95,
+   "bakiye": 8321.95,
    "bahis": 90,
    "tuttu": 25,
-   "tutmadı": 46,
-   "bekleyen": 19,
-   "yatırılan": 4612.1,
-   "net": -1628.05,
-   "isabet": 0.352,
-   "getiri_oranı": -0.353
+   "tutmadı": 47,
+   "bekleyen": 18,
+   "yatırılan": 4662.1,
+   "net": -1678.05,
+   "isabet": 0.347,
+   "getiri_oranı": -0.36
   },
   "Temkinli": {
    "tanım": "Kazanma odaklı kasa. Model ve piyasanın uyuştuğu (fark ≤ 4 puan), olasılığı ≥ %55 ve oranı 1,50–2,10 olan tekliler + sistemin ~3 kuponu. Bahis başına bakiyenin %2'si.",
@@ -54,7 +54,7 @@
      "satırlar": [],
      "net": 0.0,
      "bekleyen": 0,
-     "gün_sonu_bakiye": 14309.5,
+     "gün_sonu_bakiye": 12878.5,
      "model_beklenen_net": 0
     },
     "Kalibre": {
@@ -205,7 +205,7 @@
        "bahis": "Man United-Nott'm Forest MS 2",
        "oran": 3.37,
        "pay": 50.0,
-       "sonuç": "bekliyor"
+       "sonuç": "tutmadı"
       },
       {
        "bahis": "Arezzo-Vicenza MS 1",
@@ -256,9 +256,9 @@
        "sonuç": "bekliyor"
       }
      ],
-     "net": 0.0,
-     "bekleyen": 10,
-     "gün_sonu_bakiye": 8371.95,
+     "net": -50.0,
+     "bekleyen": 9,
+     "gün_sonu_bakiye": 8321.95,
      "model_beklenen_net": 21.09
     },
     "Temkinli": {
@@ -469,12 +469,12 @@
        "bahis": "Man United-Nott'm Forest MS 2 + York-Fleetwood Town MS 2",
        "oran": 12.51,
        "pay": 1431.0,
-       "sonuç": "bekliyor"
+       "sonuç": "tutmadı"
       }
      ],
-     "net": 0.0,
-     "bekleyen": 1,
-     "gün_sonu_bakiye": 14309.5,
+     "net": -1431.0,
+     "bekleyen": 0,
+     "gün_sonu_bakiye": 12878.5,
      "model_beklenen_net": 196.27
     },
     "Kalibre": {

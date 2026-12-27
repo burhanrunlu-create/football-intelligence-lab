@@ -1,6 +1,6 @@
 {
  "gün": "2026-12-26",
- "değerlendirildi_utc": "2026-12-27T18:38:37+00:00",
+ "değerlendirildi_utc": "2026-12-27T19:51:01+00:00",
  "kasalar": {
   "Cesur": {
    "satırlar": [
@@ -8,12 +8,12 @@
      "bahis": "Man United-Nott'm Forest MS 2 + York-Fleetwood Town MS 2",
      "oran": 12.51,
      "pay": 1431.0,
-     "sonuç": "bekliyor"
+     "sonuç": "tutmadı"
     }
    ],
-   "net": 0.0,
-   "kasa": 10000.0,
-   "bekleyen": 1
+   "net": -1431.0,
+   "kasa": 8569.0,
+   "bekleyen": 0
   },
   "Kalibre": {
    "satırlar": [
