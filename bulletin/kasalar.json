@@ -20,28 +20,28 @@
   "Kalibre": {
    "tanım": "Orta halli kasa. Sistemin ~5 kuponu (bakiyenin %2'si) + modelin piyasadan 2–7 puan yüksek olasılık verdiği tekliler (oran 1,50–3,50). Daha büyük farklar geçmişte yanıltıcı çıktığı için (H20) alınmaz. Pay: çeyrek Kelly, bakiyenin en fazla %3'ü, en az 50 birim.",
    "başlangıç": 10000.0,
-   "bakiye": 8321.95,
+   "bakiye": 8414.95,
    "bahis": 90,
-   "tuttu": 25,
+   "tuttu": 26,
    "tutmadı": 47,
-   "bekleyen": 18,
-   "yatırılan": 4662.1,
-   "net": -1678.05,
-   "isabet": 0.347,
-   "getiri_oranı": -0.36
+   "bekleyen": 17,
+   "yatırılan": 4712.1,
+   "net": -1585.05,
+   "isabet": 0.356,
+   "getiri_oranı": -0.336
   },
   "Temkinli": {
    "tanım": "Kazanma odaklı kasa. Model ve piyasanın uyuştuğu (fark ≤ 4 puan), olasılığı ≥ %55 ve oranı 1,50–2,10 olan tekliler + sistemin ~3 kuponu. Bahis başına bakiyenin %2'si.",
    "başlangıç": 10000.0,
-   "bakiye": 9504.67,
+   "bakiye": 9754.58,
    "bahis": 48,
-   "tuttu": 23,
+   "tuttu": 25,
    "tutmadı": 17,
-   "bekleyen": 8,
-   "yatırılan": 7942.799999999999,
-   "net": -495.33,
-   "isabet": 0.575,
-   "getiri_oranı": -0.062
+   "bekleyen": 6,
+   "yatırılan": 8318.6,
+   "net": -245.42,
+   "isabet": 0.595,
+   "getiri_oranı": -0.03
   }
  },
  "günler": [
@@ -199,7 +199,7 @@
        "bahis": "Mechelen-Waregem MS 1",
        "oran": 2.86,
        "pay": 50.0,
-       "sonuç": "bekliyor"
+       "sonuç": "tuttu"
       },
       {
        "bahis": "Man United-Nott'm Forest MS 2",
@@ -256,9 +256,9 @@
        "sonuç": "bekliyor"
       }
      ],
-     "net": -50.0,
-     "bekleyen": 9,
-     "gün_sonu_bakiye": 8321.95,
+     "net": 43.0,
+     "bekleyen": 8,
+     "gün_sonu_bakiye": 8414.95,
      "model_beklenen_net": 21.09
     },
     "Temkinli": {
@@ -379,13 +379,13 @@
        "bahis": "Gent-Antwerp MS 1",
        "oran": 1.58,
        "pay": 187.9,
-       "sonuç": "bekliyor"
+       "sonuç": "tuttu"
       },
       {
        "bahis": "Mechelen-Waregem 2,5 Üst",
        "oran": 1.75,
        "pay": 187.9,
-       "sonuç": "bekliyor"
+       "sonuç": "tuttu"
       },
       {
        "bahis": "Coventry-Chelsea 2,5 Üst",
@@ -424,9 +424,9 @@
        "sonuç": "bekliyor"
       }
      ],
-     "net": 110.86,
-     "bekleyen": 7,
-     "gün_sonu_bakiye": 9504.67,
+     "net": 360.77,
+     "bekleyen": 5,
+     "gün_sonu_bakiye": 9754.58,
      "model_beklenen_net": -114.61
     }
    }

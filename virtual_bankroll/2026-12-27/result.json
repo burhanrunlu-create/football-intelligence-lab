@@ -1,6 +1,6 @@
 {
  "gün": "2026-12-27",
- "değerlendirildi_utc": "2026-12-27T19:51:01+00:00",
+ "değerlendirildi_utc": "2026-12-27T23:19:51+00:00",
  "kasalar": {
   "Cesur": {
    "satırlar": [],
@@ -14,7 +14,7 @@
      "bahis": "Mechelen-Waregem MS 1",
      "oran": 2.86,
      "pay": 50.0,
-     "sonuç": "bekliyor"
+     "sonuç": "tuttu"
     },
     {
      "bahis": "Man United-Nott'm Forest MS 2",
@@ -71,9 +71,9 @@
      "sonuç": "bekliyor"
     }
    ],
-   "net": -50.0,
-   "kasa": 9950.0,
-   "bekleyen": 9
+   "net": 43.0,
+   "kasa": 10043.0,
+   "bekleyen": 8
   },
   "Temkinli": {
    "satırlar": [
@@ -81,13 +81,13 @@
      "bahis": "Gent-Antwerp MS 1",
      "oran": 1.58,
      "pay": 187.9,
-     "sonuç": "bekliyor"
+     "sonuç": "tuttu"
     },
     {
      "bahis": "Mechelen-Waregem 2,5 Üst",
      "oran": 1.75,
      "pay": 187.9,
-     "sonuç": "bekliyor"
+     "sonuç": "tuttu"
     },
     {
      "bahis": "Coventry-Chelsea 2,5 Üst",
@@ -126,9 +126,9 @@
      "sonuç": "bekliyor"
     }
    ],
-   "net": 110.86,
-   "kasa": 10110.86,
-   "bekleyen": 7
+   "net": 360.77,
+   "kasa": 10360.77,
+   "bekleyen": 5
   }
  }
 }
