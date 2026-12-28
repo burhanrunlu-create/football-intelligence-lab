@@ -1,6 +1,6 @@
 {
  "gün": "2026-12-20",
- "değerlendirildi_utc": "2026-12-28T11:38:18+00:00",
+ "değerlendirildi_utc": "2026-12-28T21:12:54+00:00",
  "kasalar": {
   "Cesur": {
    "satırlar": [
@@ -83,7 +83,7 @@
      "bahis": "Catanzaro-Arezzo MS X",
      "oran": 3.45,
      "pay": 62.6,
-     "sonuç": "bekliyor"
+     "sonuç": "tuttu"
     },
     {
      "bahis": "Nijmegen-Den Haag 2,5 Alt",
@@ -122,9 +122,9 @@
      "sonuç": "tutmadı"
     }
    ],
-   "net": -795.6,
-   "kasa": 9204.4,
-   "bekleyen": 3
+   "net": -642.23,
+   "kasa": 9357.77,
+   "bekleyen": 2
   },
   "Temkinli": {
    "satırlar": [

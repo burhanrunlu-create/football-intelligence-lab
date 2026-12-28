@@ -1,17 +1,17 @@
 {
  "açıklama": "Model–ilk piyasa farkının yönü, piyasanın kapanışa kadarki hareketini öngörüyor mu (H29). Parasız araştırma; küçük örneklemde karar verilmez.",
- "anlık_görüntü": 120,
+ "anlık_görüntü": 123,
  "karşılaştırılan": 1100,
  "maç": 276,
- "hareket_eden": 1047,
- "yön_uyumu": 0.533,
+ "hareket_eden": 1049,
+ "yön_uyumu": 0.536,
  "yön_uyumu_95_aralık": [
-  0.503,
-  0.563
+  0.505,
+  0.566
  ],
- "eğim(hareket~fark)": 0.037,
+ "eğim(hareket~fark)": 0.038,
  "ortalama_hareket_seçilenlerde": -0.0009,
- "oran_kısalan_payı": 0.318,
+ "oran_kısalan_payı": 0.319,
  "karar": "model piyasanın hareketini öngörüyor",
  "örnek": [
   {

@@ -1,6 +1,6 @@
 {
  "gün": "2026-12-27",
- "değerlendirildi_utc": "2026-12-28T11:38:18+00:00",
+ "değerlendirildi_utc": "2026-12-28T21:12:54+00:00",
  "kasalar": {
   "Cesur": {
    "satırlar": [],
@@ -26,19 +26,19 @@
      "bahis": "Arezzo-Vicenza MS 1",
      "oran": 2.18,
      "pay": 50.0,
-     "sonuç": "bekliyor"
+     "sonuç": "tutmadı"
     },
     {
      "bahis": "Cremonese-Ascoli MS 2",
      "oran": 3.49,
      "pay": 50.0,
-     "sonuç": "bekliyor"
+     "sonuç": "tutmadı"
     },
     {
      "bahis": "Virtus Entella-Benevento MS X",
      "oran": 3.11,
      "pay": 73.3,
-     "sonuç": "bekliyor"
+     "sonuç": "tutmadı"
     },
     {
      "bahis": "Sudtirol-Carrarese MS 1",
@@ -50,13 +50,13 @@
      "bahis": "Cesena-Pisa MS 1",
      "oran": 3.2,
      "pay": 62.1,
-     "sonuç": "bekliyor"
+     "sonuç": "tuttu"
     },
     {
      "bahis": "Sampdoria-Verona MS 1",
      "oran": 2.83,
      "pay": 50.0,
-     "sonuç": "bekliyor"
+     "sonuç": "tutmadı"
     },
     {
      "bahis": "Hearts-Hibernian 2,5 Alt",
@@ -71,9 +71,9 @@
      "sonuç": "bekliyor"
     }
    ],
-   "net": 43.0,
-   "kasa": 10043.0,
-   "bekleyen": 8
+   "net": -43.68,
+   "kasa": 9956.32,
+   "bekleyen": 3
   },
   "Temkinli": {
    "satırlar": [
@@ -99,7 +99,7 @@
      "bahis": "Virtus Entella-Benevento 2,5 Alt",
      "oran": 1.68,
      "pay": 187.9,
-     "sonuç": "bekliyor"
+     "sonuç": "tuttu"
     },
     {
      "bahis": "Sudtirol-Carrarese 2,5 Alt",
@@ -111,7 +111,7 @@
      "bahis": "Catanzaro-Empoli 2,5 Üst",
      "oran": 1.66,
      "pay": 187.9,
-     "sonuç": "bekliyor"
+     "sonuç": "tutmadı"
     },
     {
      "bahis": "Hearts-Hibernian 2,5 Üst",
@@ -126,9 +126,9 @@
      "sonuç": "bekliyor"
     }
    ],
-   "net": 360.77,
-   "kasa": 10360.77,
-   "bekleyen": 5
+   "net": 300.64,
+   "kasa": 10300.64,
+   "bekleyen": 3
   }
  }
 }

@@ -1,14 +1,14 @@
 {
  "gün": "2026-12-20",
  "kesit_utc": "2026-12-20T01:29:40.370688+00:00",
- "değerlendirildi_utc": "2026-12-28T11:38:15+00:00",
+ "değerlendirildi_utc": "2026-12-28T21:12:52+00:00",
  "bütünlük": "SHA-256 eşleşti; sabitlenmiş tahminler değişmedi",
  "maç": 48,
- "sonuçlanan_maç": 41,
+ "sonuçlanan_maç": 43,
  "sonuç_kaynakları": {
   "football-data.co.uk": 0,
-  "işçi_/results+Wikipedia": 67,
-  "Wikipedia": 39,
+  "işçi_/results+Wikipedia": 69,
+  "Wikipedia": 41,
   "işçi_kaynak_durumu": {
    "openligadb": "tamam (6 biten maç)",
    "thesportsdb": "hata: 429 HTTP 429",
@@ -18,66 +18,66 @@
  },
  "çelişkili_maçlar": [],
  "gerçek_maç_önü_vs_sonradan": {
-  "maç önü kayıt": 41,
+  "maç önü kayıt": 43,
   "sonradan üretilmiş kör tahmin": 0
  },
  "tahminler": {
-  "n": 375,
-  "başarılı": 263,
-  "başarısız": 112,
+  "n": 391,
+  "başarılı": 274,
+  "başarısız": 117,
   "isabet": 0.701,
-  "ort_olasılık": 0.683,
-  "Brier": 0.1819,
-  "log_loss": 0.5408
+  "ort_olasılık": 0.685,
+  "Brier": 0.1802,
+  "log_loss": 0.5364
  },
  "tüm_seçenekler_olasılık_puanı": {
-  "n": 861,
-  "başarılı": 430,
-  "başarısız": 431,
+  "n": 897,
+  "başarılı": 448,
+  "başarısız": 449,
   "isabet": 0.499,
-  "ort_olasılık": 0.489,
-  "Brier": 0.1852,
-  "log_loss": 0.5489
+  "ort_olasılık": 0.49,
+  "Brier": 0.184,
+  "log_loss": 0.5456
  },
  "açıklama": "'tahminler': modelin her pazarda öne çıkardığı taraf (1X2'de en olası sonuç, alt/üstte olasılığı %50'yi aşan taraf). İsabet oranı bunlardan hesaplanır. Brier/log-loss ayrıca bütün seçenek olasılıkları üzerinden verilir.",
  "tahmin_türüne_göre": {
   "maç önü kayıt (kesit)": {
-   "n": 375,
-   "başarılı": 263,
-   "başarısız": 112,
+   "n": 391,
+   "başarılı": 274,
+   "başarısız": 117,
    "isabet": 0.701,
-   "ort_olasılık": 0.683,
-   "Brier": 0.1819,
-   "log_loss": 0.5408
+   "ort_olasılık": 0.685,
+   "Brier": 0.1802,
+   "log_loss": 0.5364
   }
  },
  "oranlı_tercihler(ana liste)": {
-  "n": 141,
-  "başarılı": 48,
-  "başarısız": 93,
-  "isabet": 0.34,
+  "n": 149,
+  "başarılı": 51,
+  "başarısız": 98,
+  "isabet": 0.342,
   "ort_olasılık": 0.354,
-  "Brier": 0.1879,
-  "log_loss": 0.5557
+  "Brier": 0.1886,
+  "log_loss": 0.5566
  },
  "sonuç_türüne_göre": {
   "Maç sonucu": {
-   "n": 41,
-   "başarılı": 24,
-   "başarısız": 17,
-   "isabet": 0.585,
-   "ort_olasılık": 0.478,
-   "Brier": 0.2148,
-   "log_loss": 0.6177
+   "n": 43,
+   "başarılı": 25,
+   "başarısız": 18,
+   "isabet": 0.581,
+   "ort_olasılık": 0.483,
+   "Brier": 0.2119,
+   "log_loss": 0.6119
   },
   "Çifte şans": {
-   "n": 41,
-   "başarılı": 33,
+   "n": 43,
+   "başarılı": 35,
    "başarısız": 8,
-   "isabet": 0.805,
-   "ort_olasılık": 0.774,
-   "Brier": 0.1425,
-   "log_loss": 0.4463
+   "isabet": 0.814,
+   "ort_olasılık": 0.777,
+   "Brier": 0.1371,
+   "log_loss": 0.4332
   },
   "İlk yarı sonucu": {
    "n": 26,
@@ -89,13 +89,13 @@
    "log_loss": 0.6452
   },
   "Toplam gol": {
-   "n": 173,
-   "başarılı": 129,
-   "başarısız": 44,
-   "isabet": 0.746,
+   "n": 181,
+   "başarılı": 134,
+   "başarısız": 47,
+   "isabet": 0.74,
    "ort_olasılık": 0.73,
-   "Brier": 0.1792,
-   "log_loss": 0.5335
+   "Brier": 0.1784,
+   "log_loss": 0.5311
   },
   "İlk/ikinci yarı gol": {
    "n": 1,
@@ -107,13 +107,13 @@
    "log_loss": 0.7097
   },
   "Takım golleri": {
-   "n": 93,
-   "başarılı": 68,
-   "başarısız": 25,
-   "isabet": 0.731,
-   "ort_olasılık": 0.715,
-   "Brier": 0.1766,
-   "log_loss": 0.5312
+   "n": 97,
+   "başarılı": 71,
+   "başarısız": 26,
+   "isabet": 0.732,
+   "ort_olasılık": 0.716,
+   "Brier": 0.1755,
+   "log_loss": 0.5278
   },
   "Karşılıklı gol": {
    "n": 0
@@ -210,6 +210,15 @@
    "Brier": 0.1957,
    "log_loss": 0.5694
   },
+  "Serie B": {
+   "n": 16,
+   "başarılı": 11,
+   "başarısız": 5,
+   "isabet": 0.688,
+   "ort_olasılık": 0.731,
+   "Brier": 0.1409,
+   "log_loss": 0.434
+  },
   "Yunanistan Super League": {
    "n": 25,
    "başarılı": 12,
@@ -229,39 +238,39 @@
   },
   {
    "aralık": "0.3–0.5",
-   "n": 47,
-   "ort_olasılık": 0.427,
-   "gerçekleşme": 0.383
+   "n": 48,
+   "ort_olasılık": 0.429,
+   "gerçekleşme": 0.375
   },
   {
    "aralık": "0.5–0.6",
-   "n": 70,
+   "n": 73,
    "ort_olasılık": 0.548,
-   "gerçekleşme": 0.629
+   "gerçekleşme": 0.616
   },
   {
    "aralık": "0.6–0.7",
-   "n": 65,
+   "n": 67,
    "ort_olasılık": 0.656,
-   "gerçekleşme": 0.615
+   "gerçekleşme": 0.612
   },
   {
    "aralık": "0.7–0.8",
-   "n": 106,
+   "n": 111,
    "ort_olasılık": 0.745,
-   "gerçekleşme": 0.783
+   "gerçekleşme": 0.784
   },
   {
    "aralık": "0.8–0.9",
-   "n": 38,
-   "ort_olasılık": 0.852,
-   "gerçekleşme": 0.895
+   "n": 40,
+   "ort_olasılık": 0.854,
+   "gerçekleşme": 0.9
   },
   {
    "aralık": "0.9–1.01",
-   "n": 46,
+   "n": 49,
    "ort_olasılık": 0.935,
-   "gerçekleşme": 0.935
+   "gerçekleşme": 0.939
   }
  ],
  "oran_aralığı": [
@@ -273,21 +282,21 @@
   },
   {
    "oran": "1.3–1.5",
-   "n": 15,
-   "ort_olasılık": 0.621,
-   "gerçekleşme": 0.933
+   "n": 16,
+   "ort_olasılık": 0.627,
+   "gerçekleşme": 0.938
   },
   {
    "oran": "1.5–1.8",
-   "n": 23,
-   "ort_olasılık": 0.555,
-   "gerçekleşme": 0.739
+   "n": 24,
+   "ort_olasılık": 0.551,
+   "gerçekleşme": 0.708
   },
   {
    "oran": "1.8–2.2",
-   "n": 22,
-   "ort_olasılık": 0.499,
-   "gerçekleşme": 0.545
+   "n": 24,
+   "ort_olasılık": 0.5,
+   "gerçekleşme": 0.5
   },
   {
    "oran": "2.2–3",
@@ -311,85 +320,85 @@
  "kalibrasyon_tüm_seçenekler": [
   {
    "aralık": "0–0.1",
-   "n": 43,
+   "n": 46,
    "ort_olasılık": 0.065,
-   "gerçekleşme": 0.07
+   "gerçekleşme": 0.065
   },
   {
    "aralık": "0.1–0.2",
-   "n": 35,
+   "n": 36,
    "ort_olasılık": 0.153,
-   "gerçekleşme": 0.114
+   "gerçekleşme": 0.111
   },
   {
    "aralık": "0.2–0.3",
-   "n": 148,
-   "ort_olasılık": 0.258,
-   "gerçekleşme": 0.223
+   "n": 155,
+   "ort_olasılık": 0.257,
+   "gerçekleşme": 0.219
   },
   {
    "aralık": "0.3–0.4",
-   "n": 125,
-   "ort_olasılık": 0.348,
-   "gerçekleşme": 0.368
+   "n": 127,
+   "ort_olasılık": 0.347,
+   "gerçekleşme": 0.37
   },
   {
    "aralık": "0.4–0.5",
-   "n": 123,
+   "n": 128,
    "ort_olasılık": 0.448,
-   "gerçekleşme": 0.463
+   "gerçekleşme": 0.469
   },
   {
    "aralık": "0.5–0.6",
-   "n": 87,
+   "n": 91,
    "ort_olasılık": 0.548,
-   "gerçekleşme": 0.598
+   "gerçekleşme": 0.593
   },
   {
    "aralık": "0.6–0.7",
-   "n": 85,
-   "ort_olasılık": 0.655,
-   "gerçekleşme": 0.635
+   "n": 88,
+   "ort_olasılık": 0.656,
+   "gerçekleşme": 0.625
   },
   {
    "aralık": "0.7–0.8",
-   "n": 127,
-   "ort_olasılık": 0.743,
-   "gerçekleşme": 0.787
+   "n": 133,
+   "ort_olasılık": 0.744,
+   "gerçekleşme": 0.789
   },
   {
    "aralık": "0.8–0.9",
-   "n": 42,
-   "ort_olasılık": 0.851,
-   "gerçekleşme": 0.905
+   "n": 44,
+   "ort_olasılık": 0.852,
+   "gerçekleşme": 0.909
   },
   {
    "aralık": "0.9–1.01",
-   "n": 46,
+   "n": 49,
    "ort_olasılık": 0.935,
-   "gerçekleşme": 0.935
+   "gerçekleşme": 0.939
   }
  ],
  "maç_sonucu_1x2": {
-  "n": 34,
-  "RPS": 0.1647,
-  "log_loss": 0.862,
-  "Brier(3 sınıf)": 0.5014
+  "n": 36,
+  "RPS": 0.1605,
+  "log_loss": 0.8561,
+  "Brier(3 sınıf)": 0.498
  },
  "piyasa_referansı": {
-  "n": 33,
-  "model_RPS": 0.1651,
-  "piyasa_RPS": 0.1669,
-  "model_log_loss": 0.8488,
-  "piyasa_log_loss": 0.8541
+  "n": 35,
+  "model_RPS": 0.1608,
+  "piyasa_RPS": 0.164,
+  "model_log_loss": 0.8435,
+  "piyasa_log_loss": 0.8554
  },
  "skor": {
   "maç_sonu": {
-   "n": 41,
-   "birinci_skor_isabeti": 0.098,
-   "birinci_skor_ort_olasılık": 0.12,
-   "ilk_üç_kapsama": 0.22,
-   "ilk_üç_ort_olasılık": 0.327
+   "n": 43,
+   "birinci_skor_isabeti": 0.093,
+   "birinci_skor_ort_olasılık": 0.121,
+   "ilk_üç_kapsama": 0.209,
+   "ilk_üç_ort_olasılık": 0.328
   },
   "ilk_yarı": {
    "n": 26,
@@ -400,13 +409,13 @@
   }
  },
  "maç_önü_kayıtlı_bülten_tahminleri": {
-  "n": 509,
-  "başarılı": 321,
-  "başarısız": 188,
+  "n": 534,
+  "başarılı": 337,
+  "başarısız": 197,
   "isabet": 0.631,
   "ort_olasılık": 0.62,
-  "Brier": 0.1775,
-  "log_loss": 0.5316
+  "Brier": 0.1768,
+  "log_loss": 0.5295
  },
  "kayıtlı_kuponlar": [
   {
@@ -578,6 +587,18 @@
    "RPS": 0.12739,
    "log_loss": 1.25106,
    "Brier": 0.76428
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "RPS": 0.1364,
+   "log_loss": 1.17441,
+   "Brier": 0.75033
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "RPS": 0.04437,
+   "log_loss": 0.33771,
+   "Brier": 0.1309
   },
   {
    "tür": "maç önü kayıt (kesit)",
@@ -800,6 +821,20 @@
    "piyasa_RPS": 0.14182,
    "model_log_loss": 1.25106,
    "piyasa_log_loss": 1.39796
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "model_RPS": 0.1364,
+   "piyasa_RPS": 0.15989,
+   "model_log_loss": 1.17441,
+   "piyasa_log_loss": 1.32051
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "model_RPS": 0.04437,
+   "piyasa_RPS": 0.07125,
+   "model_log_loss": 0.33771,
+   "piyasa_log_loss": 0.43186
   },
   {
    "tür": "maç önü kayıt (kesit)",
@@ -1082,6 +1117,20 @@
     false,
     0.126,
     0.322,
+    "maç önü kayıt (kesit)"
+   ],
+   [
+    false,
+    false,
+    0.116,
+    0.321,
+    "maç önü kayıt (kesit)"
+   ],
+   [
+    false,
+    false,
+    0.134,
+    0.363,
     "maç önü kayıt (kesit)"
    ],
    [
@@ -3908,6 +3957,198 @@
   {
    "tür": "maç önü kayıt (kesit)",
    "ana_liste": false,
+   "lig": "Serie B",
+   "aile": "Toplam gol",
+   "seçenek": "0,5 Üst",
+   "p": 0.9383,
+   "q": null,
+   "oran": null,
+   "y": 1,
+   "neden": null
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
+   "lig": "Serie B",
+   "aile": "Takım golleri",
+   "seçenek": "Ev 0,5 Üst",
+   "p": 0.8845,
+   "q": null,
+   "oran": null,
+   "y": 1,
+   "neden": null
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
+   "lig": "Serie B",
+   "aile": "Çifte şans",
+   "seçenek": "ÇŞ 1X",
+   "p": 0.7849,
+   "q": 0.7934,
+   "oran": null,
+   "y": 1,
+   "neden": null
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
+   "lig": "Serie B",
+   "aile": "Toplam gol",
+   "seçenek": "1,5 Üst",
+   "p": 0.7664,
+   "q": null,
+   "oran": null,
+   "y": 1,
+   "neden": null
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
+   "lig": "Serie B",
+   "aile": "Toplam gol",
+   "seçenek": "3,5 Alt",
+   "p": 0.6952,
+   "q": null,
+   "oran": null,
+   "y": 1,
+   "neden": null
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
+   "lig": "Serie B",
+   "aile": "Takım golleri",
+   "seçenek": "Ev 1,5 Üst",
+   "p": 0.6352,
+   "q": null,
+   "oran": null,
+   "y": 0,
+   "neden": "açıklanamadı (istatistik bekleniyor)"
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": true,
+   "lig": "Serie B",
+   "aile": "Toplam gol",
+   "seçenek": "2,5 Üst",
+   "p": 0.527,
+   "q": 0.4919,
+   "oran": 1.88,
+   "y": 0,
+   "neden": "açıklanamadı (istatistik bekleniyor)"
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": true,
+   "lig": "Serie B",
+   "aile": "Maç sonucu",
+   "seçenek": "MS 1",
+   "p": 0.476,
+   "q": 0.5264,
+   "oran": 1.75,
+   "y": 0,
+   "neden": "açıklanamadı (istatistik bekleniyor)"
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
+   "lig": "Serie B",
+   "aile": "Toplam gol",
+   "seçenek": "0,5 Üst",
+   "p": 0.9282,
+   "q": null,
+   "oran": null,
+   "y": 1,
+   "neden": null
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
+   "lig": "Serie B",
+   "aile": "Çifte şans",
+   "seçenek": "ÇŞ 1X",
+   "p": 0.9187,
+   "q": 0.8603,
+   "oran": null,
+   "y": 1,
+   "neden": null
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
+   "lig": "Serie B",
+   "aile": "Takım golleri",
+   "seçenek": "Ev 0,5 Üst",
+   "p": 0.8646,
+   "q": null,
+   "oran": null,
+   "y": 1,
+   "neden": null
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
+   "lig": "Serie B",
+   "aile": "Toplam gol",
+   "seçenek": "1,5 Üst",
+   "p": 0.7391,
+   "q": null,
+   "oran": null,
+   "y": 1,
+   "neden": null
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
+   "lig": "Serie B",
+   "aile": "Toplam gol",
+   "seçenek": "3,5 Alt",
+   "p": 0.7286,
+   "q": null,
+   "oran": null,
+   "y": 0,
+   "neden": "açıklanamadı (istatistik bekleniyor)"
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
+   "lig": "Serie B",
+   "aile": "Maç sonucu",
+   "seçenek": "MS 1",
+   "p": 0.7134,
+   "q": 0.6493,
+   "oran": 1.42,
+   "y": 1,
+   "neden": null
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
+   "lig": "Serie B",
+   "aile": "Takım golleri",
+   "seçenek": "Ev 1,5 Üst",
+   "p": 0.5939,
+   "q": null,
+   "oran": null,
+   "y": 1,
+   "neden": null
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
+   "lig": "Serie B",
+   "aile": "Toplam gol",
+   "seçenek": "2,5 Alt",
+   "p": 0.5099,
+   "q": 0.4545,
+   "oran": 2.04,
+   "y": 0,
+   "neden": "açıklanamadı (istatistik bekleniyor)"
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
    "lig": "Eredivisie",
    "aile": "Toplam gol",
    "seçenek": "0,5 Üst",
@@ -5990,6 +6231,21 @@
    ]
   },
   {
+   "maç": "Catanzaro – Arezzo",
+   "lig": "Serie B",
+   "tahmin": "2,5 Üst",
+   "olasılık": 0.527,
+   "oran": 1.88,
+   "sonuç": "1-1",
+   "ana_neden": "açıklanamadı (istatistik bekleniyor)",
+   "bulgular": [
+    {
+     "sınıf": "açıklanamadı (istatistik bekleniyor)",
+     "kanıt": "maç istatistikleri (şut, kart, kapanış oranı) henüz yayımlanmadı; yayımlanınca yeniden incelenir"
+    }
+   ]
+  },
+  {
    "maç": "Andorra – Cadiz",
    "lig": "La Liga 2",
    "tahmin": "2,5 Üst",
@@ -6026,6 +6282,21 @@
    "olasılık": 0.504,
    "oran": 1.6,
    "sonuç": "1-0",
+   "ana_neden": "açıklanamadı (istatistik bekleniyor)",
+   "bulgular": [
+    {
+     "sınıf": "açıklanamadı (istatistik bekleniyor)",
+     "kanıt": "maç istatistikleri (şut, kart, kapanış oranı) henüz yayımlanmadı; yayımlanınca yeniden incelenir"
+    }
+   ]
+  },
+  {
+   "maç": "Catanzaro – Arezzo",
+   "lig": "Serie B",
+   "tahmin": "MS 1",
+   "olasılık": 0.476,
+   "oran": 1.75,
+   "sonuç": "1-1",
    "ana_neden": "açıklanamadı (istatistik bekleniyor)",
    "bulgular": [
     {
@@ -6468,40 +6739,10 @@
      "kanıt": "maç istatistikleri (şut, kart, kapanış oranı) henüz yayımlanmadı; yayımlanınca yeniden incelenir"
     }
    ]
-  },
-  {
-   "maç": "Genoa – Udinese",
-   "lig": "Serie A",
-   "tahmin": "ÇŞ 1X",
-   "olasılık": 0.733,
-   "oran": null,
-   "sonuç": "0-2 (İY 0-0)",
-   "ana_neden": "açıklanamadı (istatistik bekleniyor)",
-   "bulgular": [
-    {
-     "sınıf": "açıklanamadı (istatistik bekleniyor)",
-     "kanıt": "maç istatistikleri (şut, kart, kapanış oranı) henüz yayımlanmadı; yayımlanınca yeniden incelenir"
-    }
-   ]
-  },
-  {
-   "maç": "Sunderland – Crystal Palace",
-   "lig": "Premier League",
-   "tahmin": "ÇŞ 12",
-   "olasılık": 0.725,
-   "oran": null,
-   "sonuç": "2-2 (İY 0-2)",
-   "ana_neden": "açıklanamadı (istatistik bekleniyor)",
-   "bulgular": [
-    {
-     "sınıf": "açıklanamadı (istatistik bekleniyor)",
-     "kanıt": "maç istatistikleri (şut, kart, kapanış oranı) henüz yayımlanmadı; yayımlanınca yeniden incelenir"
-    }
-   ]
   }
  ],
  "hata_nedenleri": {
-  "açıklanamadı (istatistik bekleniyor)": 108,
+  "açıklanamadı (istatistik bekleniyor)": 113,
   "model–piyasa ayrışması": 3,
   "form değişimi": 1
  },
@@ -6522,7 +6763,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-28T11:38:15+00:00",
+     "alındı": "2026-12-28T21:12:51+00:00",
      "sayfa": "2026–27 Belgian Pro League",
      "revizyon": "2026-12-27T20:20:47Z"
     }
@@ -6662,7 +6903,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-28T11:38:15+00:00",
+     "alındı": "2026-12-28T21:12:51+00:00",
      "sayfa": "2026–27 Belgian Pro League",
      "revizyon": "2026-12-27T20:20:47Z"
     }
@@ -6802,7 +7043,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-28T11:38:15+00:00",
+     "alındı": "2026-12-28T21:12:51+00:00",
      "sayfa": "2026–27 Belgian Pro League",
      "revizyon": "2026-12-27T20:20:47Z"
     }
@@ -6935,7 +7176,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-28T11:38:15+00:00",
+     "alındı": "2026-12-28T21:12:51+00:00",
      "sayfa": "2026–27 Belgian Pro League",
      "revizyon": "2026-12-27T20:20:47Z"
     }
@@ -7099,7 +7340,7 @@
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-28T11:38:15+00:00",
+     "alındı": "2026-12-28T21:12:51+00:00",
      "sayfa": "Template:2026–27 Bundesliga table",
      "revizyon": "2026-12-20T20:23:49Z"
     }
@@ -7308,7 +7549,7 @@
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-28T11:38:15+00:00",
+     "alındı": "2026-12-28T21:12:51+00:00",
      "sayfa": "Template:2026–27 Bundesliga table",
      "revizyon": "2026-12-20T20:23:49Z"
     }
@@ -7708,7 +7949,7 @@
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-28T11:38:15+00:00",
+     "alındı": "2026-12-28T21:12:51+00:00",
      "sayfa": "Template:2026–27 2. Bundesliga table",
      "revizyon": "2026-12-20T14:40:19Z"
     }
@@ -7905,7 +8146,7 @@
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-28T11:38:15+00:00",
+     "alındı": "2026-12-28T21:12:51+00:00",
      "sayfa": "Template:2026–27 2. Bundesliga table",
      "revizyon": "2026-12-20T14:40:19Z"
     }
@@ -8307,9 +8548,9 @@
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-28T11:38:15+00:00",
+     "alındı": "2026-12-28T21:12:51+00:00",
      "sayfa": "2026–27 Premier League",
-     "revizyon": "2026-12-28T05:25:49Z"
+     "revizyon": "2026-12-28T16:24:10Z"
     }
    ],
    "durum": "sonuçlandı",
@@ -8518,9 +8759,9 @@
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-28T11:38:15+00:00",
+     "alındı": "2026-12-28T21:12:51+00:00",
      "sayfa": "2026–27 Premier League",
-     "revizyon": "2026-12-28T05:25:49Z"
+     "revizyon": "2026-12-28T16:24:10Z"
     }
    ],
    "durum": "sonuçlandı",
@@ -8715,9 +8956,9 @@
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-28T11:38:15+00:00",
+     "alındı": "2026-12-28T21:12:51+00:00",
      "sayfa": "2026–27 Premier League",
-     "revizyon": "2026-12-28T05:25:49Z"
+     "revizyon": "2026-12-28T16:24:10Z"
     }
    ],
    "durum": "sonuçlandı",
@@ -8919,9 +9160,9 @@
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-28T11:38:15+00:00",
+     "alındı": "2026-12-28T21:12:51+00:00",
      "sayfa": "2026–27 Premier League",
-     "revizyon": "2026-12-28T05:25:49Z"
+     "revizyon": "2026-12-28T16:24:10Z"
     }
    ],
    "durum": "sonuçlandı",
@@ -9104,9 +9345,9 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-28T11:38:15+00:00",
+     "alındı": "2026-12-28T21:12:51+00:00",
      "sayfa": "2026–27 EFL League Two",
-     "revizyon": "2026-12-28T07:20:00Z"
+     "revizyon": "2026-12-28T13:57:39Z"
     }
    ],
    "durum": "sonuçlandı",
@@ -9271,7 +9512,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-28T11:38:15+00:00",
+     "alındı": "2026-12-28T21:12:51+00:00",
      "sayfa": "2026–27 Super League Greece",
      "revizyon": "2026-12-24T08:24:43Z"
     }
@@ -9411,7 +9652,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-28T11:38:15+00:00",
+     "alındı": "2026-12-28T21:12:51+00:00",
      "sayfa": "2026–27 Super League Greece",
      "revizyon": "2026-12-24T08:24:43Z"
     }
@@ -9551,7 +9792,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-28T11:38:15+00:00",
+     "alındı": "2026-12-28T21:12:51+00:00",
      "sayfa": "2026–27 Super League Greece",
      "revizyon": "2026-12-24T08:24:43Z"
     }
@@ -9696,7 +9937,7 @@
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-28T11:38:15+00:00",
+     "alındı": "2026-12-28T21:12:51+00:00",
      "sayfa": "2026–27 Serie A",
      "revizyon": "2026-12-27T07:02:49Z"
     }
@@ -9886,7 +10127,7 @@
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-28T11:38:15+00:00",
+     "alındı": "2026-12-28T21:12:51+00:00",
      "sayfa": "2026–27 Serie A",
      "revizyon": "2026-12-27T07:02:49Z"
     }
@@ -10083,7 +10324,7 @@
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-28T11:38:15+00:00",
+     "alındı": "2026-12-28T21:12:51+00:00",
      "sayfa": "2026–27 Serie A",
      "revizyon": "2026-12-27T07:02:49Z"
     }
@@ -10273,7 +10514,7 @@
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-28T11:38:15+00:00",
+     "alındı": "2026-12-28T21:12:51+00:00",
      "sayfa": "2026–27 Serie A",
      "revizyon": "2026-12-27T07:02:49Z"
     }
@@ -10477,7 +10718,7 @@
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-28T11:38:15+00:00",
+     "alındı": "2026-12-28T21:12:51+00:00",
      "sayfa": "2026–27 Serie A",
      "revizyon": "2026-12-27T07:02:49Z"
     }
@@ -10659,7 +10900,172 @@
    "başlama_utc": "2026-12-20T14:00:00+00:00",
    "tahmin_türü": "maç önü kayıt (kesit)",
    "tahmin_oluşturuldu": "2026-12-20T01:29:40.370688+00:00",
-   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+   "sonuç_kaynakları": [
+    {
+     "kaynak": "Wikipedia (CC BY-SA)",
+     "alındı": "2026-12-28T21:12:51+00:00",
+     "sayfa": "2026–27 Serie B",
+     "revizyon": "2026-12-28T17:11:28Z"
+    }
+   ],
+   "durum": "sonuçlandı",
+   "sonuç": "1-1",
+   "model_1x2": {
+    "MS 1": 0.476,
+    "MS X": 0.309,
+    "MS 2": 0.215
+   },
+   "piyasa_1x2_oranları": [
+    1.75,
+    3.45,
+    4.46
+   ],
+   "model_tahmini": "MS 1",
+   "olasılık": 0.476,
+   "başarılı": false,
+   "olası_neden": "açıklanamadı (istatistik bekleniyor)",
+   "bulgular": [
+    {
+     "sınıf": "açıklanamadı (istatistik bekleniyor)",
+     "kanıt": "maç istatistikleri (şut, kart, kapanış oranı) henüz yayımlanmadı; yayımlanınca yeniden incelenir"
+    }
+   ],
+   "skor_ilk3": [
+    "2-0",
+    "1-0",
+    "2-1"
+   ],
+   "türler": {
+    "Maç sonucu": {
+     "n": 3,
+     "başarılı": 1,
+     "başarısız": 2,
+     "isabet": 0.333,
+     "ort_olasılık": 0.333,
+     "Brier": 0.2501,
+     "log_loss": 0.6876
+    },
+    "Takım golleri": {
+     "n": 3,
+     "başarılı": 1,
+     "başarısız": 2,
+     "isabet": 0.333,
+     "ort_olasılık": 0.577,
+     "Brier": 0.1536,
+     "log_loss": 0.4556
+    },
+    "Toplam gol": {
+     "n": 9,
+     "başarılı": 4,
+     "başarısız": 5,
+     "isabet": 0.444,
+     "ort_olasılık": 0.494,
+     "Brier": 0.1177,
+     "log_loss": 0.3866
+    },
+    "Çifte şans": {
+     "n": 3,
+     "başarılı": 2,
+     "başarısız": 1,
+     "isabet": 0.667,
+     "ort_olasılık": 0.667,
+     "Brier": 0.2501,
+     "log_loss": 0.6876
+    }
+   },
+   "maç_önü_bülten": [
+    {
+     "seçenek": "0,5 Üst",
+     "olasılık": 0.9383,
+     "piyasa_oranı": null,
+     "kaydedildi": "2026-12-17T09:55:39+00:00",
+     "y": 1
+    },
+    {
+     "seçenek": "Ev 0,5 Üst",
+     "olasılık": 0.8845,
+     "piyasa_oranı": null,
+     "kaydedildi": "2026-12-17T09:55:39+00:00",
+     "y": 1
+    },
+    {
+     "seçenek": "ÇŞ 1X",
+     "olasılık": 0.7849,
+     "piyasa_oranı": null,
+     "kaydedildi": "2026-12-17T09:55:39+00:00",
+     "y": 1
+    },
+    {
+     "seçenek": "1,5 Üst",
+     "olasılık": 0.7664,
+     "piyasa_oranı": null,
+     "kaydedildi": "2026-12-17T09:55:39+00:00",
+     "y": 1
+    },
+    {
+     "seçenek": "3,5 Alt",
+     "olasılık": 0.6952,
+     "piyasa_oranı": null,
+     "kaydedildi": "2026-12-17T09:55:39+00:00",
+     "y": 1
+    },
+    {
+     "seçenek": "ÇŞ 12",
+     "olasılık": 0.691,
+     "piyasa_oranı": null,
+     "kaydedildi": "2026-12-17T09:55:39+00:00",
+     "y": 0
+    },
+    {
+     "seçenek": "Ev 1,5 Üst",
+     "olasılık": 0.6352,
+     "piyasa_oranı": null,
+     "kaydedildi": "2026-12-17T09:55:39+00:00",
+     "y": 0
+    },
+    {
+     "seçenek": "2,5 Üst",
+     "olasılık": 0.527,
+     "piyasa_oranı": 1.88,
+     "kaydedildi": "2026-12-17T09:55:39+00:00",
+     "y": 0
+    },
+    {
+     "seçenek": "ÇŞ X2",
+     "olasılık": 0.524,
+     "piyasa_oranı": null,
+     "kaydedildi": "2026-12-17T09:55:39+00:00",
+     "y": 1
+    },
+    {
+     "seçenek": "MS 1",
+     "olasılık": 0.476,
+     "piyasa_oranı": 1.74,
+     "kaydedildi": "2026-12-17T09:55:39+00:00",
+     "y": 0
+    },
+    {
+     "seçenek": "2,5 Alt",
+     "olasılık": 0.473,
+     "piyasa_oranı": 1.82,
+     "kaydedildi": "2026-12-17T09:55:39+00:00",
+     "y": 1
+    },
+    {
+     "seçenek": "MS X",
+     "olasılık": 0.309,
+     "piyasa_oranı": 3.43,
+     "kaydedildi": "2026-12-17T09:55:39+00:00",
+     "y": 1
+    },
+    {
+     "seçenek": "MS 2",
+     "olasılık": 0.2151,
+     "piyasa_oranı": 4.3,
+     "kaydedildi": "2026-12-17T09:55:39+00:00",
+     "y": 0
+    }
+   ]
   },
   {
    "lig": "Serie B",
@@ -10668,7 +11074,158 @@
    "başlama_utc": "2026-12-20T16:15:00+00:00",
    "tahmin_türü": "maç önü kayıt (kesit)",
    "tahmin_oluşturuldu": "2026-12-20T01:29:40.370688+00:00",
-   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+   "sonuç_kaynakları": [
+    {
+     "kaynak": "Wikipedia (CC BY-SA)",
+     "alındı": "2026-12-28T21:12:51+00:00",
+     "sayfa": "2026–27 Serie B",
+     "revizyon": "2026-12-28T17:11:28Z"
+    }
+   ],
+   "durum": "sonuçlandı",
+   "sonuç": "5-0",
+   "model_1x2": {
+    "MS 1": 0.713,
+    "MS X": 0.205,
+    "MS 2": 0.081
+   },
+   "piyasa_1x2_oranları": [
+    1.42,
+    4.37,
+    6.6
+   ],
+   "model_tahmini": "MS 1",
+   "olasılık": 0.713,
+   "başarılı": true,
+   "skor_ilk3": [
+    "1-0",
+    "2-0",
+    "1-1"
+   ],
+   "türler": {
+    "Maç sonucu": {
+     "n": 3,
+     "başarılı": 1,
+     "başarısız": 2,
+     "isabet": 0.333,
+     "ort_olasılık": 0.333,
+     "Brier": 0.0436,
+     "log_loss": 0.2174
+    },
+    "Takım golleri": {
+     "n": 3,
+     "başarılı": 2,
+     "başarısız": 1,
+     "isabet": 0.667,
+     "ort_olasılık": 0.539,
+     "Brier": 0.0695,
+     "log_loss": 0.2797
+    },
+    "Toplam gol": {
+     "n": 9,
+     "başarılı": 5,
+     "başarısız": 4,
+     "isabet": 0.556,
+     "ort_olasılık": 0.491,
+     "Brier": 0.2293,
+     "log_loss": 0.6282
+    },
+    "Çifte şans": {
+     "n": 3,
+     "başarılı": 2,
+     "başarısız": 1,
+     "isabet": 0.667,
+     "ort_olasılık": 0.667,
+     "Brier": 0.0436,
+     "log_loss": 0.2174
+    }
+   },
+   "maç_önü_bülten": [
+    {
+     "seçenek": "0,5 Üst",
+     "olasılık": 0.9282,
+     "piyasa_oranı": null,
+     "kaydedildi": "2026-12-17T09:55:39+00:00",
+     "y": 1
+    },
+    {
+     "seçenek": "ÇŞ 1X",
+     "olasılık": 0.9187,
+     "piyasa_oranı": null,
+     "kaydedildi": "2026-12-17T09:55:39+00:00",
+     "y": 1
+    },
+    {
+     "seçenek": "Ev 0,5 Üst",
+     "olasılık": 0.8646,
+     "piyasa_oranı": null,
+     "kaydedildi": "2026-12-17T09:55:39+00:00",
+     "y": 1
+    },
+    {
+     "seçenek": "ÇŞ 12",
+     "olasılık": 0.7947,
+     "piyasa_oranı": null,
+     "kaydedildi": "2026-12-17T09:55:39+00:00",
+     "y": 1
+    },
+    {
+     "seçenek": "1,5 Üst",
+     "olasılık": 0.7391,
+     "piyasa_oranı": null,
+     "kaydedildi": "2026-12-17T09:55:39+00:00",
+     "y": 1
+    },
+    {
+     "seçenek": "3,5 Alt",
+     "olasılık": 0.7286,
+     "piyasa_oranı": null,
+     "kaydedildi": "2026-12-17T09:55:39+00:00",
+     "y": 0
+    },
+    {
+     "seçenek": "MS 1",
+     "olasılık": 0.7134,
+     "piyasa_oranı": 1.45,
+     "kaydedildi": "2026-12-17T09:55:39+00:00",
+     "y": 1
+    },
+    {
+     "seçenek": "Ev 1,5 Üst",
+     "olasılık": 0.5939,
+     "piyasa_oranı": null,
+     "kaydedildi": "2026-12-17T09:55:39+00:00",
+     "y": 1
+    },
+    {
+     "seçenek": "2,5 Alt",
+     "olasılık": 0.5099,
+     "piyasa_oranı": 2.04,
+     "kaydedildi": "2026-12-17T09:55:39+00:00",
+     "y": 0
+    },
+    {
+     "seçenek": "2,5 Üst",
+     "olasılık": 0.4901,
+     "piyasa_oranı": 1.68,
+     "kaydedildi": "2026-12-17T09:55:39+00:00",
+     "y": 1
+    },
+    {
+     "seçenek": "MS X",
+     "olasılık": 0.2053,
+     "piyasa_oranı": 4.16,
+     "kaydedildi": "2026-12-17T09:55:39+00:00",
+     "y": 0
+    },
+    {
+     "seçenek": "MS 2",
+     "olasılık": 0.0813,
+     "piyasa_oranı": 5.94,
+     "kaydedildi": "2026-12-17T09:55:39+00:00",
+     "y": 0
+    }
+   ]
   },
   {
    "lig": "Eredivisie",
@@ -10692,7 +11249,7 @@
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-28T11:38:15+00:00",
+     "alındı": "2026-12-28T21:12:51+00:00",
      "sayfa": "2026–27 Eredivisie",
      "revizyon": "2026-12-25T22:40:13Z"
     }
@@ -10903,7 +11460,7 @@
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-28T11:38:15+00:00",
+     "alındı": "2026-12-28T21:12:51+00:00",
      "sayfa": "2026–27 Eredivisie",
      "revizyon": "2026-12-25T22:40:13Z"
     }
@@ -11128,7 +11685,7 @@
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-28T11:38:15+00:00",
+     "alındı": "2026-12-28T21:12:51+00:00",
      "sayfa": "2026–27 Eredivisie",
      "revizyon": "2026-12-25T22:40:13Z"
     }
@@ -11346,7 +11903,7 @@
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-28T11:38:15+00:00",
+     "alındı": "2026-12-28T21:12:51+00:00",
      "sayfa": "2026–27 Eredivisie",
      "revizyon": "2026-12-25T22:40:13Z"
     }
@@ -11550,7 +12107,7 @@
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-28T11:38:15+00:00",
+     "alındı": "2026-12-28T21:12:51+00:00",
      "sayfa": "2026–27 Eredivisie",
      "revizyon": "2026-12-25T22:40:13Z"
     }
@@ -11761,7 +12318,7 @@
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-28T11:38:15+00:00",
+     "alındı": "2026-12-28T21:12:51+00:00",
      "sayfa": "2026–27 Primeira Liga",
      "revizyon": "2026-12-27T19:08:05Z"
     }
@@ -11946,7 +12503,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-28T11:38:15+00:00",
+     "alındı": "2026-12-28T21:12:51+00:00",
      "sayfa": "2026–27 Primeira Liga",
      "revizyon": "2026-12-27T19:08:05Z"
     }
@@ -12120,7 +12677,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-28T11:38:15+00:00",
+     "alındı": "2026-12-28T21:12:51+00:00",
      "sayfa": "2026–27 Primeira Liga",
      "revizyon": "2026-12-27T19:08:05Z"
     }
@@ -12296,7 +12853,7 @@
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-28T11:38:15+00:00",
+     "alındı": "2026-12-28T21:12:51+00:00",
      "sayfa": "Template:2026–27 La Liga table",
      "revizyon": "2026-12-24T22:55:44Z"
     }
@@ -12486,7 +13043,7 @@
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-28T11:38:15+00:00",
+     "alındı": "2026-12-28T21:12:51+00:00",
      "sayfa": "Template:2026–27 La Liga table",
      "revizyon": "2026-12-24T22:55:44Z"
     }
@@ -12683,7 +13240,7 @@
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-28T11:38:15+00:00",
+     "alındı": "2026-12-28T21:12:51+00:00",
      "sayfa": "Template:2026–27 La Liga table",
      "revizyon": "2026-12-24T22:55:44Z"
     }
@@ -12880,7 +13437,7 @@
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-28T11:38:15+00:00",
+     "alındı": "2026-12-28T21:12:51+00:00",
      "sayfa": "Template:2026–27 La Liga table",
      "revizyon": "2026-12-24T22:55:44Z"
     }
@@ -13077,7 +13634,7 @@
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-28T11:38:15+00:00",
+     "alındı": "2026-12-28T21:12:51+00:00",
      "sayfa": "Template:2026–27 La Liga table",
      "revizyon": "2026-12-24T22:55:44Z"
     }
@@ -13248,7 +13805,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-28T11:38:15+00:00",
+     "alındı": "2026-12-28T21:12:51+00:00",
      "sayfa": "2026–27 Segunda División",
      "revizyon": "2026-12-22T00:24:41Z"
     }
@@ -13422,7 +13979,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-28T11:38:15+00:00",
+     "alındı": "2026-12-28T21:12:51+00:00",
      "sayfa": "2026–27 Segunda División",
      "revizyon": "2026-12-22T00:24:41Z"
     }
@@ -13589,7 +14146,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-28T11:38:15+00:00",
+     "alındı": "2026-12-28T21:12:51+00:00",
      "sayfa": "2026–27 Segunda División",
      "revizyon": "2026-12-22T00:24:41Z"
     }
@@ -13742,7 +14299,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-28T11:38:15+00:00",
+     "alındı": "2026-12-28T21:12:51+00:00",
      "sayfa": "2026–27 Segunda División",
      "revizyon": "2026-12-22T00:24:41Z"
     }
@@ -13902,7 +14459,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-28T11:38:15+00:00",
+     "alındı": "2026-12-28T21:12:51+00:00",
      "sayfa": "2026–27 Segunda División",
      "revizyon": "2026-12-22T00:24:41Z"
     }

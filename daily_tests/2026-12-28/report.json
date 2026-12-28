@@ -1,87 +1,280 @@
 {
  "gün": "2026-12-28",
  "kesit_utc": "2026-12-28T01:10:05.474137+00:00",
- "değerlendirildi_utc": "2026-12-28T11:38:18+00:00",
+ "değerlendirildi_utc": "2026-12-28T21:12:54+00:00",
  "bütünlük": "SHA-256 eşleşti; sabitlenmiş tahminler değişmedi",
  "maç": 3,
- "sonuçlanan_maç": 0,
+ "sonuçlanan_maç": 2,
  "sonuç_kaynakları": {
   "football-data.co.uk": 0,
-  "işçi_/results+Wikipedia": 0,
+  "işçi_/results+Wikipedia": 2,
   "Wikipedia": 0,
   "işçi_kaynak_durumu": {
    "openligadb": "tamam (0 biten maç)",
    "thesportsdb": "hata: 429 HTTP 429",
-   "football-data.org": "tamam (0 biten maç)"
+   "football-data.org": "tamam (2 biten maç)"
   },
   "işçi_hatası": null
  },
  "çelişkili_maçlar": [],
  "gerçek_maç_önü_vs_sonradan": {
-  "maç önü kayıt": 0,
+  "maç önü kayıt": 2,
   "sonradan üretilmiş kör tahmin": 0
  },
  "tahminler": {
-  "n": 0
+  "n": 19,
+  "başarılı": 14,
+  "başarısız": 5,
+  "isabet": 0.737,
+  "ort_olasılık": 0.688,
+  "Brier": 0.1553,
+  "log_loss": 0.4732
  },
  "tüm_seçenekler_olasılık_puanı": {
-  "n": 0
+  "n": 44,
+  "başarılı": 21,
+  "başarısız": 23,
+  "isabet": 0.477,
+  "ort_olasılık": 0.488,
+  "Brier": 0.1513,
+  "log_loss": 0.468
  },
  "açıklama": "'tahminler': modelin her pazarda öne çıkardığı taraf (1X2'de en olası sonuç, alt/üstte olasılığı %50'yi aşan taraf). İsabet oranı bunlardan hesaplanır. Brier/log-loss ayrıca bütün seçenek olasılıkları üzerinden verilir.",
- "tahmin_türüne_göre": {},
+ "tahmin_türüne_göre": {
+  "maç önü kayıt (kesit)": {
+   "n": 19,
+   "başarılı": 14,
+   "başarısız": 5,
+   "isabet": 0.737,
+   "ort_olasılık": 0.688,
+   "Brier": 0.1553,
+   "log_loss": 0.4732
+  }
+ },
  "oranlı_tercihler(ana liste)": {
-  "n": 0
+  "n": 8,
+  "başarılı": 3,
+  "başarısız": 5,
+  "isabet": 0.375,
+  "ort_olasılık": 0.349,
+  "Brier": 0.2009,
+  "log_loss": 0.5828
  },
  "sonuç_türüne_göre": {
   "Maç sonucu": {
-   "n": 0
+   "n": 2,
+   "başarılı": 1,
+   "başarısız": 1,
+   "isabet": 0.5,
+   "ort_olasılık": 0.524,
+   "Brier": 0.1536,
+   "log_loss": 0.497
   },
   "Çifte şans": {
-   "n": 0
+   "n": 2,
+   "başarılı": 1,
+   "başarısız": 1,
+   "isabet": 0.5,
+   "ort_olasılık": 0.79,
+   "Brier": 0.2652,
+   "log_loss": 0.7017
   },
   "İlk yarı sonucu": {
-   "n": 0
+   "n": 2,
+   "başarılı": 1,
+   "başarısız": 1,
+   "isabet": 0.5,
+   "ort_olasılık": 0.479,
+   "Brier": 0.2813,
+   "log_loss": 0.756
   },
   "Toplam gol": {
-   "n": 0
+   "n": 8,
+   "başarılı": 7,
+   "başarısız": 1,
+   "isabet": 0.875,
+   "ort_olasılık": 0.738,
+   "Brier": 0.1077,
+   "log_loss": 0.3612
   },
   "İlk/ikinci yarı gol": {
    "n": 0
   },
   "Takım golleri": {
-   "n": 0
+   "n": 5,
+   "başarılı": 4,
+   "başarısız": 1,
+   "isabet": 0.8,
+   "ort_olasılık": 0.718,
+   "Brier": 0.1377,
+   "log_loss": 0.4383
   },
   "Karşılıklı gol": {
    "n": 0
   }
  },
- "lige_göre": {},
- "olasılık_aralığı": [],
- "oran_aralığı": [],
- "kalibrasyon_tüm_seçenekler": [],
+ "lige_göre": {
+  "Primeira Liga": {
+   "n": 19,
+   "başarılı": 14,
+   "başarısız": 5,
+   "isabet": 0.737,
+   "ort_olasılık": 0.688,
+   "Brier": 0.1553,
+   "log_loss": 0.4732
+  }
+ },
+ "olasılık_aralığı": [
+  {
+   "aralık": "0.3–0.5",
+   "n": 2,
+   "ort_olasılık": 0.432,
+   "gerçekleşme": 0.5
+  },
+  {
+   "aralık": "0.5–0.6",
+   "n": 3,
+   "ort_olasılık": 0.541,
+   "gerçekleşme": 0.333
+  },
+  {
+   "aralık": "0.6–0.7",
+   "n": 5,
+   "ort_olasılık": 0.646,
+   "gerçekleşme": 0.8
+  },
+  {
+   "aralık": "0.7–0.8",
+   "n": 4,
+   "ort_olasılık": 0.73,
+   "gerçekleşme": 0.75
+  },
+  {
+   "aralık": "0.8–0.9",
+   "n": 2,
+   "ort_olasılık": 0.833,
+   "gerçekleşme": 1.0
+  },
+  {
+   "aralık": "0.9–1.01",
+   "n": 3,
+   "ort_olasılık": 0.925,
+   "gerçekleşme": 1.0
+  }
+ ],
+ "oran_aralığı": [
+  {
+   "oran": "1.5–1.8",
+   "n": 2,
+   "ort_olasılık": 0.585,
+   "gerçekleşme": 1.0
+  },
+  {
+   "oran": "1.8–2.2",
+   "n": 2,
+   "ort_olasılık": 0.496,
+   "gerçekleşme": 0.0
+  }
+ ],
+ "kalibrasyon_tüm_seçenekler": [
+  {
+   "aralık": "0–0.1",
+   "n": 2,
+   "ort_olasılık": 0.065,
+   "gerçekleşme": 0.0
+  },
+  {
+   "aralık": "0.1–0.2",
+   "n": 3,
+   "ort_olasılık": 0.162,
+   "gerçekleşme": 0.0
+  },
+  {
+   "aralık": "0.2–0.3",
+   "n": 6,
+   "ort_olasılık": 0.26,
+   "gerçekleşme": 0.167
+  },
+  {
+   "aralık": "0.3–0.4",
+   "n": 7,
+   "ort_olasılık": 0.34,
+   "gerçekleşme": 0.286
+  },
+  {
+   "aralık": "0.4–0.5",
+   "n": 6,
+   "ort_olasılık": 0.441,
+   "gerçekleşme": 0.333
+  },
+  {
+   "aralık": "0.5–0.6",
+   "n": 4,
+   "ort_olasılık": 0.552,
+   "gerçekleşme": 0.5
+  },
+  {
+   "aralık": "0.6–0.7",
+   "n": 6,
+   "ort_olasılık": 0.655,
+   "gerçekleşme": 0.833
+  },
+  {
+   "aralık": "0.7–0.8",
+   "n": 5,
+   "ort_olasılık": 0.737,
+   "gerçekleşme": 0.8
+  },
+  {
+   "aralık": "0.8–0.9",
+   "n": 2,
+   "ort_olasılık": 0.833,
+   "gerçekleşme": 1.0
+  },
+  {
+   "aralık": "0.9–1.01",
+   "n": 3,
+   "ort_olasılık": 0.925,
+   "gerçekleşme": 1.0
+  }
+ ],
  "maç_sonucu_1x2": {
-  "n": 0,
-  "RPS": null,
-  "log_loss": null,
-  "Brier(3 sınıf)": null
+  "n": 2,
+  "RPS": 0.104,
+  "log_loss": 0.8576,
+  "Brier(3 sınıf)": 0.4908
  },
  "piyasa_referansı": {
-  "n": 0,
-  "model_RPS": null,
-  "piyasa_RPS": null,
-  "model_log_loss": null,
-  "piyasa_log_loss": null
+  "n": 2,
+  "model_RPS": 0.104,
+  "piyasa_RPS": 0.1268,
+  "model_log_loss": 0.8576,
+  "piyasa_log_loss": 0.9213
  },
  "skor": {
   "maç_sonu": {
-   "n": 0
+   "n": 2,
+   "birinci_skor_isabeti": 1.0,
+   "birinci_skor_ort_olasılık": 0.116,
+   "ilk_üç_kapsama": 1.0,
+   "ilk_üç_ort_olasılık": 0.319
   },
   "ilk_yarı": {
-   "n": 0
+   "n": 2,
+   "birinci_skor_isabeti": 0.0,
+   "birinci_skor_ort_olasılık": 0.292,
+   "ilk_üç_kapsama": 0.5,
+   "ilk_üç_ort_olasılık": 0.652
   }
  },
  "maç_önü_kayıtlı_bülten_tahminleri": {
-  "n": 0
+  "n": 27,
+  "başarılı": 18,
+  "başarısız": 9,
+  "isabet": 0.667,
+  "ort_olasılık": 0.611,
+  "Brier": 0.1547,
+  "log_loss": 0.4753
  },
  "kayıtlı_kuponlar": [
   {
@@ -157,15 +350,381 @@
    ]
   }
  ],
- "x12_kayıtları": [],
- "x12_piyasa_kayıtları": [],
+ "x12_kayıtları": [
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "RPS": 0.0768,
+   "log_loss": 0.45823,
+   "Brier": 0.20718
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "RPS": 0.13124,
+   "log_loss": 1.25702,
+   "Brier": 0.77436
+  }
+ ],
+ "x12_piyasa_kayıtları": [
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "model_RPS": 0.0768,
+   "piyasa_RPS": 0.11684,
+   "model_log_loss": 0.45823,
+   "piyasa_log_loss": 0.58591
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "model_RPS": 0.13124,
+   "piyasa_RPS": 0.13669,
+   "model_log_loss": 1.25702,
+   "piyasa_log_loss": 1.25667
+  }
+ ],
  "skor_kayıtları": {
-  "maç_sonu": [],
-  "ilk_yarı": []
+  "maç_sonu": [
+   [
+    true,
+    true,
+    0.101,
+    0.28500000000000003,
+    "maç önü kayıt (kesit)"
+   ],
+   [
+    true,
+    true,
+    0.13,
+    0.352,
+    "maç önü kayıt (kesit)"
+   ]
+  ],
+  "ilk_yarı": [
+   [
+    false,
+    true,
+    0.239,
+    0.592,
+    "maç önü kayıt (kesit)"
+   ],
+   [
+    false,
+    false,
+    0.346,
+    0.713,
+    "maç önü kayıt (kesit)"
+   ]
+  ]
  },
- "seçim_kayıtları": [],
- "hata_incelemeleri": [],
- "hata_nedenleri": {},
+ "seçim_kayıtları": [
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
+   "lig": "Primeira Liga",
+   "aile": "Toplam gol",
+   "seçenek": "0,5 Üst",
+   "p": 0.9503,
+   "q": null,
+   "oran": null,
+   "y": 1,
+   "neden": null
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
+   "lig": "Primeira Liga",
+   "aile": "Takım golleri",
+   "seçenek": "Dep 0,5 Üst",
+   "p": 0.9052,
+   "q": null,
+   "oran": null,
+   "y": 1,
+   "neden": null
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
+   "lig": "Primeira Liga",
+   "aile": "Çifte şans",
+   "seçenek": "ÇŞ X2",
+   "p": 0.8638,
+   "q": 0.8072,
+   "oran": null,
+   "y": 1,
+   "neden": null
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
+   "lig": "Primeira Liga",
+   "aile": "Toplam gol",
+   "seçenek": "1,5 Üst",
+   "p": 0.8012,
+   "q": null,
+   "oran": null,
+   "y": 1,
+   "neden": null
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
+   "lig": "Primeira Liga",
+   "aile": "Takım golleri",
+   "seçenek": "Dep 1,5 Üst",
+   "p": 0.6819,
+   "q": null,
+   "oran": null,
+   "y": 1,
+   "neden": null
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
+   "lig": "Primeira Liga",
+   "aile": "Toplam gol",
+   "seçenek": "3,5 Alt",
+   "p": 0.6467,
+   "q": null,
+   "oran": null,
+   "y": 1,
+   "neden": null
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
+   "lig": "Primeira Liga",
+   "aile": "Maç sonucu",
+   "seçenek": "MS 2",
+   "p": 0.6324,
+   "q": 0.5566,
+   "oran": 1.67,
+   "y": 1,
+   "neden": null
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
+   "lig": "Primeira Liga",
+   "aile": "Takım golleri",
+   "seçenek": "Ev 0,5 Üst",
+   "p": 0.6191,
+   "q": null,
+   "oran": null,
+   "y": 0,
+   "neden": "açıklanamadı (istatistik bekleniyor)"
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
+   "lig": "Primeira Liga",
+   "aile": "Toplam gol",
+   "seçenek": "2,5 Üst",
+   "p": 0.5773,
+   "q": 0.5,
+   "oran": 1.87,
+   "y": 0,
+   "neden": "model–piyasa ayrışması"
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
+   "lig": "Primeira Liga",
+   "aile": "İlk yarı sonucu",
+   "seçenek": "İY 2",
+   "p": 0.509,
+   "q": null,
+   "oran": null,
+   "y": 0,
+   "neden": "açıklanamadı (istatistik bekleniyor)"
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
+   "lig": "Primeira Liga",
+   "aile": "Toplam gol",
+   "seçenek": "0,5 Üst",
+   "p": 0.9199,
+   "q": null,
+   "oran": null,
+   "y": 1,
+   "neden": null
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
+   "lig": "Primeira Liga",
+   "aile": "Toplam gol",
+   "seçenek": "3,5 Alt",
+   "p": 0.7524,
+   "q": null,
+   "oran": null,
+   "y": 1,
+   "neden": null
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
+   "lig": "Primeira Liga",
+   "aile": "Takım golleri",
+   "seçenek": "Ev 0,5 Üst",
+   "p": 0.7327,
+   "q": null,
+   "oran": null,
+   "y": 1,
+   "neden": null
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
+   "lig": "Primeira Liga",
+   "aile": "Toplam gol",
+   "seçenek": "1,5 Üst",
+   "p": 0.7177,
+   "q": null,
+   "oran": null,
+   "y": 1,
+   "neden": null
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
+   "lig": "Primeira Liga",
+   "aile": "Çifte şans",
+   "seçenek": "ÇŞ 12",
+   "p": 0.7155,
+   "q": 0.7154,
+   "oran": null,
+   "y": 0,
+   "neden": "açıklanamadı (istatistik bekleniyor)"
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
+   "lig": "Primeira Liga",
+   "aile": "Takım golleri",
+   "seçenek": "Dep 0,5 Üst",
+   "p": 0.6487,
+   "q": null,
+   "oran": null,
+   "y": 1,
+   "neden": null
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": true,
+   "lig": "Primeira Liga",
+   "aile": "Toplam gol",
+   "seçenek": "2,5 Alt",
+   "p": 0.5376,
+   "q": 0.5452,
+   "oran": 1.71,
+   "y": 1,
+   "neden": null
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
+   "lig": "Primeira Liga",
+   "aile": "İlk yarı sonucu",
+   "seçenek": "İY X",
+   "p": 0.449,
+   "q": null,
+   "oran": null,
+   "y": 1,
+   "neden": null
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": true,
+   "lig": "Primeira Liga",
+   "aile": "Maç sonucu",
+   "seçenek": "MS 1",
+   "p": 0.4148,
+   "q": 0.4512,
+   "oran": 2.05,
+   "y": 0,
+   "neden": "açıklanamadı (istatistik bekleniyor)"
+  }
+ ],
+ "hata_incelemeleri": [
+  {
+   "maç": "Gil Vicente – Arouca",
+   "lig": "Primeira Liga",
+   "tahmin": "MS 1",
+   "olasılık": 0.415,
+   "oran": 2.05,
+   "sonuç": "1-1 (İY 1-1)",
+   "ana_neden": "açıklanamadı (istatistik bekleniyor)",
+   "bulgular": [
+    {
+     "sınıf": "açıklanamadı (istatistik bekleniyor)",
+     "kanıt": "maç istatistikleri (şut, kart, kapanış oranı) henüz yayımlanmadı; yayımlanınca yeniden incelenir"
+    }
+   ]
+  },
+  {
+   "maç": "Gil Vicente – Arouca",
+   "lig": "Primeira Liga",
+   "tahmin": "ÇŞ 12",
+   "olasılık": 0.716,
+   "oran": null,
+   "sonuç": "1-1 (İY 1-1)",
+   "ana_neden": "açıklanamadı (istatistik bekleniyor)",
+   "bulgular": [
+    {
+     "sınıf": "açıklanamadı (istatistik bekleniyor)",
+     "kanıt": "maç istatistikleri (şut, kart, kapanış oranı) henüz yayımlanmadı; yayımlanınca yeniden incelenir"
+    }
+   ]
+  },
+  {
+   "maç": "Maritimo – Sp Braga",
+   "lig": "Primeira Liga",
+   "tahmin": "Ev 0,5 Üst",
+   "olasılık": 0.619,
+   "oran": null,
+   "sonuç": "0-2 (İY 0-0)",
+   "ana_neden": "açıklanamadı (istatistik bekleniyor)",
+   "bulgular": [
+    {
+     "sınıf": "açıklanamadı (istatistik bekleniyor)",
+     "kanıt": "maç istatistikleri (şut, kart, kapanış oranı) henüz yayımlanmadı; yayımlanınca yeniden incelenir"
+    }
+   ]
+  },
+  {
+   "maç": "Maritimo – Sp Braga",
+   "lig": "Primeira Liga",
+   "tahmin": "2,5 Üst",
+   "olasılık": 0.577,
+   "oran": 1.87,
+   "sonuç": "0-2 (İY 0-0)",
+   "ana_neden": "model–piyasa ayrışması",
+   "bulgular": [
+    {
+     "sınıf": "model–piyasa ayrışması",
+     "kanıt": "model 58%, piyasa 50% — piyasa daha temkinliydi"
+    }
+   ]
+  },
+  {
+   "maç": "Maritimo – Sp Braga",
+   "lig": "Primeira Liga",
+   "tahmin": "İY 2",
+   "olasılık": 0.509,
+   "oran": null,
+   "sonuç": "0-2 (İY 0-0)",
+   "ana_neden": "açıklanamadı (istatistik bekleniyor)",
+   "bulgular": [
+    {
+     "sınıf": "açıklanamadı (istatistik bekleniyor)",
+     "kanıt": "maç istatistikleri (şut, kart, kapanış oranı) henüz yayımlanmadı; yayımlanınca yeniden incelenir"
+    }
+   ]
+  }
+ ],
+ "hata_nedenleri": {
+  "açıklanamadı (istatistik bekleniyor)": 4,
+  "model–piyasa ayrışması": 1
+ },
  "test_edilemeyenler": [
   "Karşılıklı gol: doğrulanmış model yok (onay testinde geçmedi); olasılık üretilmedi ve test edilmedi.",
   "Korner ve kart: doğrulanmış model yok.",
@@ -180,7 +739,196 @@
    "başlama_utc": "2026-12-28T18:00:00+00:00",
    "tahmin_türü": "maç önü kayıt (kesit)",
    "tahmin_oluşturuldu": "2026-12-28T01:10:05.474137+00:00",
-   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+   "sonuç_kaynakları": [
+    {
+     "kaynak": "football-data.org",
+     "alındı": "2026-12-28T21:05:56.759Z",
+     "ms": [
+      0,
+      2
+     ],
+     "iy": [
+      0,
+      0
+     ]
+    }
+   ],
+   "durum": "sonuçlandı",
+   "sonuç": "0-2 (İY 0-0)",
+   "model_1x2": {
+    "MS 1": 0.136,
+    "MS X": 0.231,
+    "MS 2": 0.632
+   },
+   "piyasa_1x2_oranları": [
+    4.82,
+    3.71,
+    1.67
+   ],
+   "model_tahmini": "MS 2",
+   "olasılık": 0.632,
+   "başarılı": true,
+   "skor_ilk3": [
+    "0-2",
+    "1-2",
+    "0-1"
+   ],
+   "türler": {
+    "Maç sonucu": {
+     "n": 3,
+     "başarılı": 1,
+     "başarısız": 2,
+     "isabet": 0.333,
+     "ort_olasılık": 0.333,
+     "Brier": 0.0691,
+     "log_loss": 0.2892
+    },
+    "Takım golleri": {
+     "n": 3,
+     "başarılı": 2,
+     "başarısız": 1,
+     "isabet": 0.667,
+     "ort_olasılık": 0.735,
+     "Brier": 0.1645,
+     "log_loss": 0.4826
+    },
+    "Toplam gol": {
+     "n": 9,
+     "başarılı": 4,
+     "başarısız": 5,
+     "isabet": 0.444,
+     "ort_olasılık": 0.499,
+     "Brier": 0.1381,
+     "log_loss": 0.4242
+    },
+    "Çifte şans": {
+     "n": 3,
+     "başarılı": 2,
+     "başarısız": 1,
+     "isabet": 0.667,
+     "ort_olasılık": 0.667,
+     "Brier": 0.0691,
+     "log_loss": 0.2892
+    },
+    "İlk yarı sonucu": {
+     "n": 3,
+     "başarılı": 1,
+     "başarısız": 2,
+     "isabet": 0.333,
+     "ort_olasılık": 0.333,
+     "Brier": 0.2387,
+     "log_loss": 0.65
+    },
+    "İlk/ikinci yarı gol": {
+     "n": 1,
+     "başarılı": 0,
+     "başarısız": 1,
+     "isabet": 0.0,
+     "ort_olasılık": 0.39,
+     "Brier": 0.1519,
+     "log_loss": 0.4938
+    }
+   },
+   "maç_önü_bülten": [
+    {
+     "seçenek": "0,5 Üst",
+     "olasılık": 0.9492,
+     "piyasa_oranı": null,
+     "kaydedildi": "2026-12-25T01:21:58+00:00",
+     "y": 1
+    },
+    {
+     "seçenek": "Dep 0,5 Üst",
+     "olasılık": 0.9013,
+     "piyasa_oranı": null,
+     "kaydedildi": "2026-12-25T01:21:58+00:00",
+     "y": 1
+    },
+    {
+     "seçenek": "ÇŞ X2",
+     "olasılık": 0.867,
+     "piyasa_oranı": null,
+     "kaydedildi": "2026-12-25T01:21:58+00:00",
+     "y": 1
+    },
+    {
+     "seçenek": "1,5 Üst",
+     "olasılık": 0.7977,
+     "piyasa_oranı": null,
+     "kaydedildi": "2026-12-25T01:21:58+00:00",
+     "y": 1
+    },
+    {
+     "seçenek": "ÇŞ 12",
+     "olasılık": 0.77,
+     "piyasa_oranı": null,
+     "kaydedildi": "2026-12-25T01:21:58+00:00",
+     "y": 1
+    },
+    {
+     "seçenek": "Dep 1,5 Üst",
+     "olasılık": 0.6727,
+     "piyasa_oranı": null,
+     "kaydedildi": "2026-12-25T01:21:58+00:00",
+     "y": 1
+    },
+    {
+     "seçenek": "3,5 Alt",
+     "olasılık": 0.6519,
+     "piyasa_oranı": null,
+     "kaydedildi": "2026-12-25T01:21:58+00:00",
+     "y": 1
+    },
+    {
+     "seçenek": "MS 2",
+     "olasılık": 0.637,
+     "piyasa_oranı": 1.6,
+     "kaydedildi": "2026-12-25T01:21:58+00:00",
+     "y": 1
+    },
+    {
+     "seçenek": "Ev 0,5 Üst",
+     "olasılık": 0.617,
+     "piyasa_oranı": null,
+     "kaydedildi": "2026-12-25T01:21:58+00:00",
+     "y": 0
+    },
+    {
+     "seçenek": "2,5 Üst",
+     "olasılık": 0.5721,
+     "piyasa_oranı": 1.89,
+     "kaydedildi": "2026-12-25T01:21:58+00:00",
+     "y": 0
+    },
+    {
+     "seçenek": "İY 2",
+     "olasılık": 0.5034,
+     "piyasa_oranı": null,
+     "kaydedildi": "2026-12-25T01:21:58+00:00",
+     "y": 0
+    },
+    {
+     "seçenek": "2,5 Alt",
+     "olasılık": 0.4279,
+     "piyasa_oranı": 1.82,
+     "kaydedildi": "2026-12-25T01:21:58+00:00",
+     "y": 1
+    },
+    {
+     "seçenek": "MS X",
+     "olasılık": 0.23,
+     "piyasa_oranı": 3.66,
+     "kaydedildi": "2026-12-25T01:21:58+00:00",
+     "y": 0
+    },
+    {
+     "seçenek": "MS 1",
+     "olasılık": 0.133,
+     "piyasa_oranı": 5.1,
+     "kaydedildi": "2026-12-25T01:21:58+00:00",
+     "y": 0
+    }
+   ]
   },
   {
    "lig": "Primeira Liga",
@@ -189,7 +937,196 @@
    "başlama_utc": "2026-12-28T18:45:00+00:00",
    "tahmin_türü": "maç önü kayıt (kesit)",
    "tahmin_oluşturuldu": "2026-12-28T01:10:05.474137+00:00",
-   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+   "sonuç_kaynakları": [
+    {
+     "kaynak": "football-data.org",
+     "alındı": "2026-12-28T21:05:56.759Z",
+     "ms": [
+      1,
+      1
+     ],
+     "iy": [
+      1,
+      1
+     ]
+    }
+   ],
+   "durum": "sonuçlandı",
+   "sonuç": "1-1 (İY 1-1)",
+   "model_1x2": {
+    "MS 1": 0.415,
+    "MS X": 0.284,
+    "MS 2": 0.301
+   },
+   "piyasa_1x2_oranları": [
+    2.05,
+    3.25,
+    3.5
+   ],
+   "model_tahmini": "MS 1",
+   "olasılık": 0.415,
+   "başarılı": false,
+   "olası_neden": "açıklanamadı (istatistik bekleniyor)",
+   "bulgular": [
+    {
+     "sınıf": "açıklanamadı (istatistik bekleniyor)",
+     "kanıt": "maç istatistikleri (şut, kart, kapanış oranı) henüz yayımlanmadı; yayımlanınca yeniden incelenir"
+    }
+   ],
+   "skor_ilk3": [
+    "1-1",
+    "1-0",
+    "0-1"
+   ],
+   "türler": {
+    "Maç sonucu": {
+     "n": 3,
+     "başarılı": 1,
+     "başarısız": 2,
+     "isabet": 0.333,
+     "ort_olasılık": 0.333,
+     "Brier": 0.2581,
+     "log_loss": 0.7168
+    },
+    "Takım golleri": {
+     "n": 3,
+     "başarılı": 2,
+     "başarısız": 1,
+     "isabet": 0.667,
+     "ort_olasılık": 0.554,
+     "Brier": 0.0913,
+     "log_loss": 0.358
+    },
+    "Toplam gol": {
+     "n": 9,
+     "başarılı": 4,
+     "başarısız": 5,
+     "isabet": 0.444,
+     "ort_olasılık": 0.489,
+     "Brier": 0.0985,
+     "log_loss": 0.3512
+    },
+    "Çifte şans": {
+     "n": 3,
+     "başarılı": 2,
+     "başarısız": 1,
+     "isabet": 0.667,
+     "ort_olasılık": 0.667,
+     "Brier": 0.2581,
+     "log_loss": 0.7168
+    },
+    "İlk yarı sonucu": {
+     "n": 3,
+     "başarılı": 1,
+     "başarısız": 2,
+     "isabet": 0.333,
+     "ort_olasılık": 0.333,
+     "Brier": 0.1529,
+     "log_loss": 0.4828
+    },
+    "İlk/ikinci yarı gol": {
+     "n": 1,
+     "başarılı": 1,
+     "başarısız": 0,
+     "isabet": 1.0,
+     "ort_olasılık": 0.313,
+     "Brier": 0.4722,
+     "log_loss": 1.1622
+    }
+   },
+   "maç_önü_bülten": [
+    {
+     "seçenek": "0,5 Üst",
+     "olasılık": 0.9182,
+     "piyasa_oranı": null,
+     "kaydedildi": "2026-12-25T01:21:58+00:00",
+     "y": 1
+    },
+    {
+     "seçenek": "3,5 Alt",
+     "olasılık": 0.7569,
+     "piyasa_oranı": null,
+     "kaydedildi": "2026-12-25T01:21:58+00:00",
+     "y": 1
+    },
+    {
+     "seçenek": "Ev 0,5 Üst",
+     "olasılık": 0.7289,
+     "piyasa_oranı": null,
+     "kaydedildi": "2026-12-25T01:21:58+00:00",
+     "y": 1
+    },
+    {
+     "seçenek": "ÇŞ 1X",
+     "olasılık": 0.7205,
+     "piyasa_oranı": null,
+     "kaydedildi": "2026-12-25T01:21:58+00:00",
+     "y": 1
+    },
+    {
+     "seçenek": "ÇŞ 12",
+     "olasılık": 0.7162,
+     "piyasa_oranı": null,
+     "kaydedildi": "2026-12-25T01:21:58+00:00",
+     "y": 0
+    },
+    {
+     "seçenek": "1,5 Üst",
+     "olasılık": 0.7133,
+     "piyasa_oranı": null,
+     "kaydedildi": "2026-12-25T01:21:58+00:00",
+     "y": 1
+    },
+    {
+     "seçenek": "Dep 0,5 Üst",
+     "olasılık": 0.6386,
+     "piyasa_oranı": null,
+     "kaydedildi": "2026-12-25T01:21:58+00:00",
+     "y": 1
+    },
+    {
+     "seçenek": "ÇŞ X2",
+     "olasılık": 0.5633,
+     "piyasa_oranı": null,
+     "kaydedildi": "2026-12-25T01:21:58+00:00",
+     "y": 1
+    },
+    {
+     "seçenek": "2,5 Alt",
+     "olasılık": 0.543,
+     "piyasa_oranı": 1.7,
+     "kaydedildi": "2026-12-25T01:21:58+00:00",
+     "y": 1
+    },
+    {
+     "seçenek": "2,5 Üst",
+     "olasılık": 0.457,
+     "piyasa_oranı": 2.03,
+     "kaydedildi": "2026-12-25T01:21:58+00:00",
+     "y": 0
+    },
+    {
+     "seçenek": "MS 1",
+     "olasılık": 0.4367,
+     "piyasa_oranı": 2.0,
+     "kaydedildi": "2026-12-25T01:21:58+00:00",
+     "y": 0
+    },
+    {
+     "seçenek": "MS X",
+     "olasılık": 0.2838,
+     "piyasa_oranı": 3.23,
+     "kaydedildi": "2026-12-25T01:21:58+00:00",
+     "y": 1
+    },
+    {
+     "seçenek": "MS 2",
+     "olasılık": 0.2795,
+     "piyasa_oranı": 3.45,
+     "kaydedildi": "2026-12-25T01:21:58+00:00",
+     "y": 0
+    }
+   ]
   },
   {
    "lig": "Primeira Liga",

@@ -20,28 +20,28 @@
   "Kalibre": {
    "tanım": "Orta halli kasa. Sistemin ~5 kuponu (bakiyenin %2'si) + modelin piyasadan 2–7 puan yüksek olasılık verdiği tekliler (oran 1,50–3,50). Daha büyük farklar geçmişte yanıltıcı çıktığı için (H20) alınmaz. Pay: çeyrek Kelly, bakiyenin en fazla %3'ü, en az 50 birim.",
    "başlangıç": 10000.0,
-   "bakiye": 8414.95,
+   "bakiye": 8431.64,
    "bahis": 92,
-   "tuttu": 26,
-   "tutmadı": 47,
-   "bekleyen": 19,
-   "yatırılan": 4712.1,
-   "net": -1585.05,
-   "isabet": 0.356,
-   "getiri_oranı": -0.336
+   "tuttu": 28,
+   "tutmadı": 52,
+   "bekleyen": 12,
+   "yatırılan": 5110.099999999999,
+   "net": -1568.36,
+   "isabet": 0.35,
+   "getiri_oranı": -0.307
   },
   "Temkinli": {
    "tanım": "Kazanma odaklı kasa. Model ve piyasanın uyuştuğu (fark ≤ 4 puan), olasılığı ≥ %55 ve oranı 1,50–2,10 olan tekliler + sistemin ~3 kuponu. Bahis başına bakiyenin %2'si.",
    "başlangıç": 10000.0,
-   "bakiye": 9754.58,
+   "bakiye": 9694.45,
    "bahis": 48,
-   "tuttu": 25,
-   "tutmadı": 17,
-   "bekleyen": 6,
-   "yatırılan": 8318.6,
-   "net": -245.42,
-   "isabet": 0.595,
-   "getiri_oranı": -0.03
+   "tuttu": 26,
+   "tutmadı": 18,
+   "bekleyen": 4,
+   "yatırılan": 8694.4,
+   "net": -305.55,
+   "isabet": 0.591,
+   "getiri_oranı": -0.035
   }
  },
  "günler": [
@@ -137,7 +137,7 @@
        "bahis": "Gil Vicente-Arouca MS 2",
        "oran": 3.5,
        "pay": 50.0,
-       "sonuç": "bekliyor"
+       "sonuç": "tutmadı"
       },
       {
        "bahis": "Everton-Man City MS 2 + Aston Villa-Liverpool MS 1",
@@ -146,9 +146,9 @@
        "sonuç": "bekliyor"
       }
      ],
-     "net": 0.0,
-     "bekleyen": 2,
-     "gün_sonu_bakiye": 8414.95,
+     "net": -50.0,
+     "bekleyen": 1,
+     "gün_sonu_bakiye": 8431.64,
      "model_beklenen_net": 4.08
     },
     "Temkinli": {
@@ -156,7 +156,7 @@
      "satırlar": [],
      "net": 0.0,
      "bekleyen": 0,
-     "gün_sonu_bakiye": 9754.58,
+     "gün_sonu_bakiye": 9694.45,
      "model_beklenen_net": 0
     }
    }
@@ -327,19 +327,19 @@
        "bahis": "Arezzo-Vicenza MS 1",
        "oran": 2.18,
        "pay": 50.0,
-       "sonuç": "bekliyor"
+       "sonuç": "tutmadı"
       },
       {
        "bahis": "Cremonese-Ascoli MS 2",
        "oran": 3.49,
        "pay": 50.0,
-       "sonuç": "bekliyor"
+       "sonuç": "tutmadı"
       },
       {
        "bahis": "Virtus Entella-Benevento MS X",
        "oran": 3.11,
        "pay": 73.3,
-       "sonuç": "bekliyor"
+       "sonuç": "tutmadı"
       },
       {
        "bahis": "Sudtirol-Carrarese MS 1",
@@ -351,13 +351,13 @@
        "bahis": "Cesena-Pisa MS 1",
        "oran": 3.2,
        "pay": 62.1,
-       "sonuç": "bekliyor"
+       "sonuç": "tuttu"
       },
       {
        "bahis": "Sampdoria-Verona MS 1",
        "oran": 2.83,
        "pay": 50.0,
-       "sonuç": "bekliyor"
+       "sonuç": "tutmadı"
       },
       {
        "bahis": "Hearts-Hibernian 2,5 Alt",
@@ -372,9 +372,9 @@
        "sonuç": "bekliyor"
       }
      ],
-     "net": 43.0,
-     "bekleyen": 8,
-     "gün_sonu_bakiye": 8414.95,
+     "net": -43.68,
+     "bekleyen": 3,
+     "gün_sonu_bakiye": 8481.64,
      "model_beklenen_net": 21.09
     },
     "Temkinli": {
@@ -513,7 +513,7 @@
        "bahis": "Virtus Entella-Benevento 2,5 Alt",
        "oran": 1.68,
        "pay": 187.9,
-       "sonuç": "bekliyor"
+       "sonuç": "tuttu"
       },
       {
        "bahis": "Sudtirol-Carrarese 2,5 Alt",
@@ -525,7 +525,7 @@
        "bahis": "Catanzaro-Empoli 2,5 Üst",
        "oran": 1.66,
        "pay": 187.9,
-       "sonuç": "bekliyor"
+       "sonuç": "tutmadı"
       },
       {
        "bahis": "Hearts-Hibernian 2,5 Üst",
@@ -540,9 +540,9 @@
        "sonuç": "bekliyor"
       }
      ],
-     "net": 360.77,
-     "bekleyen": 5,
-     "gün_sonu_bakiye": 9754.58,
+     "net": 300.64,
+     "bekleyen": 3,
+     "gün_sonu_bakiye": 9694.45,
      "model_beklenen_net": -114.61
     }
    }
@@ -902,7 +902,7 @@
      ],
      "net": 247.77,
      "bekleyen": 2,
-     "gün_sonu_bakiye": 8371.95,
+     "gün_sonu_bakiye": 8525.32,
      "model_beklenen_net": 18.04
     },
     "Temkinli": {
@@ -1094,7 +1094,7 @@
      ],
      "net": -100.0,
      "bekleyen": 0,
-     "gün_sonu_bakiye": 8124.18,
+     "gün_sonu_bakiye": 8277.55,
      "model_beklenen_net": 3.69
     },
     "Temkinli": {
@@ -1178,7 +1178,7 @@
      ],
      "net": 141.83,
      "bekleyen": 0,
-     "gün_sonu_bakiye": 8224.18,
+     "gün_sonu_bakiye": 8377.55,
      "model_beklenen_net": 6.26
     },
     "Temkinli": {
@@ -1525,7 +1525,7 @@
        "bahis": "Catanzaro-Arezzo MS X",
        "oran": 3.45,
        "pay": 62.6,
-       "sonuç": "bekliyor"
+       "sonuç": "tuttu"
       },
       {
        "bahis": "Nijmegen-Den Haag 2,5 Alt",
@@ -1564,9 +1564,9 @@
        "sonuç": "tutmadı"
       }
      ],
-     "net": -795.6,
-     "bekleyen": 3,
-     "gün_sonu_bakiye": 8082.35,
+     "net": -642.23,
+     "bekleyen": 2,
+     "gün_sonu_bakiye": 8235.72,
      "model_beklenen_net": 18.73
     },
     "Temkinli": {
