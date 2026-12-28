@@ -1,18 +1,18 @@
 {
  "açıklama": "Model–ilk piyasa farkının yönü, piyasanın kapanışa kadarki hareketini öngörüyor mu (H29). Parasız araştırma; küçük örneklemde karar verilmez.",
- "anlık_görüntü": 115,
+ "anlık_görüntü": 116,
  "karşılaştırılan": 1099,
  "maç": 276,
- "hareket_eden": 980,
- "yön_uyumu": 0.533,
+ "hareket_eden": 983,
+ "yön_uyumu": 0.528,
  "yön_uyumu_95_aralık": [
-  0.501,
-  0.564
+  0.497,
+  0.559
  ],
- "eğim(hareket~fark)": 0.002,
+ "eğim(hareket~fark)": 0.001,
  "ortalama_hareket_seçilenlerde": -0.0003,
  "oran_kısalan_payı": 0.303,
- "karar": "model piyasanın hareketini öngörüyor",
+ "karar": "öngörü kanıtlanamadı",
  "örnek": [
   {
    "match_id": "T1-20262027-20261218-Kasimpasa-Fenerbahce",

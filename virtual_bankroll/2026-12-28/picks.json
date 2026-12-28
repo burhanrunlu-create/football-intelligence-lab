@@ -1,0 +1,97 @@
+{
+ "gün": "2026-12-28",
+ "sabitlendi_utc": "2026-12-28T01:10:22+00:00",
+ "kural": "Her kasa 10.000 sanal birimle başladı ve bakiyesiyle devam eder. Gerçek para yok.",
+ "kasa_başlangıç": 10000.0,
+ "oran_kaynağı": null,
+ "oran_notu": "Oranlar fikstür dosyasının son güncellendiği andaki piyasa ortalamasıdır; güncel değildir.",
+ "kasalar": {
+  "Cesur": {
+   "tanım": "Risk alan kasa; amaç bakiyeyi kısa sürede 5 katına (50.000) çıkarmak. Sistemin 15 ve üzeri kuponu (en fazla 8 maç); kupon başına güncel bakiyenin %10'u.",
+   "bahisler": [
+    {
+     "kategori": "15 oran ve üzeri",
+     "toplam_oran": 12.51,
+     "olasılık": 0.0865,
+     "pay": 1287.9,
+     "ayaklar": [
+      {
+       "match_id": "E1-20262027-20261229-Derby-Sheffield_United",
+       "ev": "Derby",
+       "deplasman": "Sheffield United",
+       "başlama_utc": "2026-12-29T19:45:00+00:00",
+       "seçenek": "MS 1",
+       "olasılık": 0.335,
+       "piyasa_oranı": 3.15
+      },
+      {
+       "match_id": "E2-20262027-20261229-AFC_Wimbledon-Luton",
+       "ev": "AFC Wimbledon",
+       "deplasman": "Luton",
+       "başlama_utc": "2026-12-29T19:45:00+00:00",
+       "seçenek": "MS X",
+       "olasılık": 0.2581,
+       "piyasa_oranı": 3.97
+      }
+     ]
+    }
+   ],
+   "bahis": 1,
+   "yatırılan": 1287.9,
+   "model_beklenen_net": 105.76
+  },
+  "Kalibre": {
+   "tanım": "Orta halli kasa. Sistemin ~5 kuponu (bakiyenin %2'si) + modelin piyasadan 2–5 puan yüksek olasılık verdiği tekliler (oran 1,50–3,50). Daha büyük farklar geçmişte yanıltıcı çıktığı için (H20) alınmaz. Pay: çeyrek Kelly, bakiyenin en fazla %3'ü, en az 50 birim.",
+   "bahisler": [
+    {
+     "match_id": "P1-20262027-20261228-Gil_Vicente-Arouca",
+     "lig": "Primeira Liga",
+     "ev": "Gil Vicente",
+     "deplasman": "Arouca",
+     "başlama_utc": "2026-12-28T18:45:00+00:00",
+     "seçenek": "MS 2",
+     "olasılık": 0.3006,
+     "oran": 3.5,
+     "piyasa_olasılığı": 0.2643,
+     "pay": 50.0
+    },
+    {
+     "kategori": "5 oran civarı",
+     "toplam_oran": 4.35,
+     "olasılık": 0.2319,
+     "pay": 168.3,
+     "ayaklar": [
+      {
+       "match_id": "E0-20262027-20261229-Everton-Man_City",
+       "ev": "Everton",
+       "deplasman": "Man City",
+       "başlama_utc": "2026-12-29T20:15:00+00:00",
+       "seçenek": "MS 2",
+       "olasılık": 0.5887,
+       "piyasa_oranı": 1.66
+      },
+      {
+       "match_id": "E0-20262027-20261230-Aston_Villa-Liverpool",
+       "ev": "Aston Villa",
+       "deplasman": "Liverpool",
+       "başlama_utc": "2026-12-30T20:15:00+00:00",
+       "seçenek": "MS 1",
+       "olasılık": 0.394,
+       "piyasa_oranı": 2.62
+      }
+     ]
+    }
+   ],
+   "bahis": 2,
+   "yatırılan": 218.3,
+   "model_beklenen_net": 4.08
+  },
+  "Temkinli": {
+   "tanım": "Kazanma odaklı kasa. Model ve piyasanın uyuştuğu (fark ≤ 4 puan), olasılığı ≥ %55 ve oranı 1,50–2,10 olan tekliler + sistemin ~3 kuponu. Bahis başına bakiyenin %2'si.",
+   "bahisler": [],
+   "bahis": 0,
+   "yatırılan": 0,
+   "model_beklenen_net": 0
+  }
+ }
+}
