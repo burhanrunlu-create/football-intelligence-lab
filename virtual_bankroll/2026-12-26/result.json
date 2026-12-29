@@ -1,6 +1,6 @@
 {
  "gün": "2026-12-26",
- "değerlendirildi_utc": "2026-12-29T20:59:48+00:00",
+ "değerlendirildi_utc": "2026-12-29T23:42:58+00:00",
  "kasalar": {
   "Cesur": {
    "satırlar": [
@@ -111,12 +111,12 @@
      "bahis": "Aston Villa-Leeds MS 1 + Cambridge-Doncaster MS 1",
      "oran": 4.32,
      "pay": 162.5,
-     "sonuç": "bekliyor"
+     "sonuç": "tuttu"
     }
    ],
-   "net": 247.77,
-   "kasa": 10247.77,
-   "bekleyen": 2
+   "net": 787.27,
+   "kasa": 10787.27,
+   "bekleyen": 1
   },
   "Temkinli": {
    "satırlar": [

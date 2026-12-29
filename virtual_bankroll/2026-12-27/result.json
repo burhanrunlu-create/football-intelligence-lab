@@ -1,6 +1,6 @@
 {
  "gün": "2026-12-27",
- "değerlendirildi_utc": "2026-12-29T20:59:48+00:00",
+ "değerlendirildi_utc": "2026-12-29T23:42:58+00:00",
  "kasalar": {
   "Cesur": {
    "satırlar": [],
@@ -68,12 +68,12 @@
      "bahis": "Coventry-Brentford MS 2 + Tottenham-Brighton MS 2",
      "oran": 4.5,
      "pay": 167.4,
-     "sonuç": "bekliyor"
+     "sonuç": "tutmadı"
     }
    ],
-   "net": -43.68,
-   "kasa": 9956.32,
-   "bekleyen": 3
+   "net": -211.08,
+   "kasa": 9788.92,
+   "bekleyen": 2
   },
   "Temkinli": {
    "satırlar": [
@@ -123,12 +123,12 @@
      "bahis": "Everton-Man City MS 2 + Man United-Sunderland MS 1",
      "oran": 2.67,
      "pay": 187.9,
-     "sonuç": "bekliyor"
+     "sonuç": "tutmadı"
     }
    ],
-   "net": 300.64,
-   "kasa": 10300.64,
-   "bekleyen": 3
+   "net": 112.74,
+   "kasa": 10112.74,
+   "bekleyen": 2
   }
  }
 }
