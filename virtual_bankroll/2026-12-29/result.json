@@ -1,0 +1,146 @@
+{
+ "gün": "2026-12-29",
+ "değerlendirildi_utc": "2026-12-29T04:27:27+00:00",
+ "kasalar": {
+  "Cesur": {
+   "satırlar": [],
+   "net": 0.0,
+   "kasa": 10000.0,
+   "bekleyen": 0
+  },
+  "Kalibre": {
+   "satırlar": [
+    {
+     "bahis": "Tottenham-Brighton MS 2",
+     "oran": 2.47,
+     "pay": 54.7,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Bristol City-Stoke 2,5 Alt",
+     "oran": 1.73,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Sheffield Weds-Mansfield MS 2",
+     "oran": 3.16,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Cambridge-Doncaster MS 1",
+     "oran": 2.07,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Bromley-Oxford 2,5 Üst",
+     "oran": 1.68,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Stockport-Huddersfield 2,5 Alt",
+     "oran": 2.08,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Crewe-Tranmere 2,5 Alt",
+     "oran": 2.01,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "York-Fleetwood Town 2,5 Alt",
+     "oran": 1.99,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Newport County-Shrewsbury 2,5 Üst",
+     "oran": 1.97,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Gillingham-Barnet 2,5 Alt",
+     "oran": 2.0,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Rochdale-Salford MS 1",
+     "oran": 3.44,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    }
+   ],
+   "net": 0.0,
+   "kasa": 10000.0,
+   "bekleyen": 11
+  },
+  "Temkinli": {
+   "satırlar": [
+    {
+     "bahis": "Hull-Leeds 2,5 Alt",
+     "oran": 1.74,
+     "pay": 193.9,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Everton-Man City MS 2",
+     "oran": 1.62,
+     "pay": 193.9,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Bristol City-Stoke 2,5 Alt",
+     "oran": 1.73,
+     "pay": 193.9,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Southampton-West Ham 2,5 Üst",
+     "oran": 1.53,
+     "pay": 193.9,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Plymouth-Milton Keynes Dons 2,5 Üst",
+     "oran": 1.61,
+     "pay": 193.9,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Bromley-Oxford 2,5 Üst",
+     "oran": 1.68,
+     "pay": 193.9,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Reading-Peterboro MS 1",
+     "oran": 1.51,
+     "pay": 193.9,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Rochdale-Salford 2,5 Üst",
+     "oran": 1.58,
+     "pay": 193.9,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Casa Pia-Famalicao 2,5 Alt",
+     "oran": 1.72,
+     "pay": 193.9,
+     "sonuç": "bekliyor"
+    }
+   ],
+   "net": 0.0,
+   "kasa": 10000.0,
+   "bekleyen": 9
+  }
+ }
+}

@@ -21,10 +21,10 @@
    "tanım": "Orta halli kasa. Sistemin ~5 kuponu (bakiyenin %2'si) + modelin piyasadan 2–7 puan yüksek olasılık verdiği tekliler (oran 1,50–3,50). Daha büyük farklar geçmişte yanıltıcı çıktığı için (H20) alınmaz. Pay: çeyrek Kelly, bakiyenin en fazla %3'ü, en az 50 birim.",
    "başlangıç": 10000.0,
    "bakiye": 8431.64,
-   "bahis": 92,
+   "bahis": 103,
    "tuttu": 28,
    "tutmadı": 52,
-   "bekleyen": 12,
+   "bekleyen": 23,
    "yatırılan": 5110.099999999999,
    "net": -1568.36,
    "isabet": 0.35,
@@ -34,10 +34,10 @@
    "tanım": "Kazanma odaklı kasa. Model ve piyasanın uyuştuğu (fark ≤ 4 puan), olasılığı ≥ %55 ve oranı 1,50–2,10 olan tekliler + sistemin ~3 kuponu. Bahis başına bakiyenin %2'si.",
    "başlangıç": 10000.0,
    "bakiye": 9694.45,
-   "bahis": 48,
+   "bahis": 57,
    "tuttu": 26,
    "tutmadı": 18,
-   "bekleyen": 4,
+   "bekleyen": 13,
    "yatırılan": 8694.4,
    "net": -305.55,
    "isabet": 0.591,
@@ -45,6 +45,400 @@
   }
  },
  "günler": [
+  {
+   "gün": "2026-12-29",
+   "sabitlendi_utc": "2026-12-29T04:27:27+00:00",
+   "kasalar": {
+    "Cesur": {
+     "bahisler": [],
+     "satırlar": [],
+     "net": 0.0,
+     "bekleyen": 0,
+     "gün_sonu_bakiye": 12878.5,
+     "model_beklenen_net": 0
+    },
+    "Kalibre": {
+     "bahisler": [
+      {
+       "match_id": "E0-20262027-20261229-Tottenham-Brighton",
+       "lig": "Premier League",
+       "ev": "Tottenham",
+       "deplasman": "Brighton",
+       "başlama_utc": "2026-12-29T19:30:00+00:00",
+       "seçenek": "MS 2",
+       "olasılık": 0.4203,
+       "oran": 2.47,
+       "piyasa_olasılığı": 0.3851,
+       "pay": 54.7
+      },
+      {
+       "match_id": "E1-20262027-20261229-Bristol_City-Stoke",
+       "lig": "Championship",
+       "ev": "Bristol City",
+       "deplasman": "Stoke",
+       "başlama_utc": "2026-12-29T19:45:00+00:00",
+       "seçenek": "2,5 Alt",
+       "olasılık": 0.5636,
+       "oran": 1.73,
+       "piyasa_olasılığı": 0.5374,
+       "pay": 50.0
+      },
+      {
+       "match_id": "E2-20262027-20261229-Sheffield_Weds-Mansfield",
+       "lig": "League One",
+       "ev": "Sheffield Weds",
+       "deplasman": "Mansfield",
+       "başlama_utc": "2026-12-29T19:45:00+00:00",
+       "seçenek": "MS 2",
+       "olasılık": 0.3197,
+       "oran": 3.16,
+       "piyasa_olasılığı": 0.2956,
+       "pay": 50.0
+      },
+      {
+       "match_id": "E2-20262027-20261229-Cambridge-Doncaster",
+       "lig": "League One",
+       "ev": "Cambridge",
+       "deplasman": "Doncaster",
+       "başlama_utc": "2026-12-29T19:45:00+00:00",
+       "seçenek": "MS 1",
+       "olasılık": 0.4906,
+       "oran": 2.07,
+       "piyasa_olasılığı": 0.4526,
+       "pay": 50.0
+      },
+      {
+       "match_id": "E2-20262027-20261229-Bromley-Oxford",
+       "lig": "League One",
+       "ev": "Bromley",
+       "deplasman": "Oxford",
+       "başlama_utc": "2026-12-29T19:45:00+00:00",
+       "seçenek": "2,5 Üst",
+       "olasılık": 0.5735,
+       "oran": 1.68,
+       "piyasa_olasılığı": 0.5532,
+       "pay": 50.0
+      },
+      {
+       "match_id": "E2-20262027-20261229-Stockport-Huddersfield",
+       "lig": "League One",
+       "ev": "Stockport",
+       "deplasman": "Huddersfield",
+       "başlama_utc": "2026-12-29T19:45:00+00:00",
+       "seçenek": "2,5 Alt",
+       "olasılık": 0.4874,
+       "oran": 2.08,
+       "piyasa_olasılığı": 0.4468,
+       "pay": 50.0
+      },
+      {
+       "match_id": "E3-20262027-20261229-Crewe-Tranmere",
+       "lig": "League Two",
+       "ev": "Crewe",
+       "deplasman": "Tranmere",
+       "başlama_utc": "2026-12-29T19:45:00+00:00",
+       "seçenek": "2,5 Alt",
+       "olasılık": 0.5036,
+       "oran": 2.01,
+       "piyasa_olasılığı": 0.4626,
+       "pay": 50.0
+      },
+      {
+       "match_id": "E3-20262027-20261229-York-Fleetwood_Town",
+       "lig": "League Two",
+       "ev": "York",
+       "deplasman": "Fleetwood Town",
+       "başlama_utc": "2026-12-29T19:45:00+00:00",
+       "seçenek": "2,5 Alt",
+       "olasılık": 0.4909,
+       "oran": 1.99,
+       "piyasa_olasılığı": 0.4651,
+       "pay": 50.0
+      },
+      {
+       "match_id": "E3-20262027-20261229-Newport_County-Shrewsbury",
+       "lig": "League Two",
+       "ev": "Newport County",
+       "deplasman": "Shrewsbury",
+       "başlama_utc": "2026-12-29T19:45:00+00:00",
+       "seçenek": "2,5 Üst",
+       "olasılık": 0.5113,
+       "oran": 1.97,
+       "piyasa_olasılığı": 0.4704,
+       "pay": 50.0
+      },
+      {
+       "match_id": "E3-20262027-20261229-Gillingham-Barnet",
+       "lig": "League Two",
+       "ev": "Gillingham",
+       "deplasman": "Barnet",
+       "başlama_utc": "2026-12-29T19:45:00+00:00",
+       "seçenek": "2,5 Alt",
+       "olasılık": 0.5111,
+       "oran": 2.0,
+       "piyasa_olasılığı": 0.4652,
+       "pay": 50.0
+      },
+      {
+       "match_id": "E3-20262027-20261229-Rochdale-Salford",
+       "lig": "League Two",
+       "ev": "Rochdale",
+       "deplasman": "Salford",
+       "başlama_utc": "2026-12-29T19:45:00+00:00",
+       "seçenek": "MS 1",
+       "olasılık": 0.3015,
+       "oran": 3.44,
+       "piyasa_olasılığı": 0.2696,
+       "pay": 50.0
+      }
+     ],
+     "satırlar": [
+      {
+       "bahis": "Tottenham-Brighton MS 2",
+       "oran": 2.47,
+       "pay": 54.7,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "Bristol City-Stoke 2,5 Alt",
+       "oran": 1.73,
+       "pay": 50.0,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "Sheffield Weds-Mansfield MS 2",
+       "oran": 3.16,
+       "pay": 50.0,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "Cambridge-Doncaster MS 1",
+       "oran": 2.07,
+       "pay": 50.0,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "Bromley-Oxford 2,5 Üst",
+       "oran": 1.68,
+       "pay": 50.0,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "Stockport-Huddersfield 2,5 Alt",
+       "oran": 2.08,
+       "pay": 50.0,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "Crewe-Tranmere 2,5 Alt",
+       "oran": 2.01,
+       "pay": 50.0,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "York-Fleetwood Town 2,5 Alt",
+       "oran": 1.99,
+       "pay": 50.0,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "Newport County-Shrewsbury 2,5 Üst",
+       "oran": 1.97,
+       "pay": 50.0,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "Gillingham-Barnet 2,5 Alt",
+       "oran": 2.0,
+       "pay": 50.0,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "Rochdale-Salford MS 1",
+       "oran": 3.44,
+       "pay": 50.0,
+       "sonuç": "bekliyor"
+      }
+     ],
+     "net": 0.0,
+     "bekleyen": 11,
+     "gün_sonu_bakiye": 8431.64,
+     "model_beklenen_net": 3.78
+    },
+    "Temkinli": {
+     "bahisler": [
+      {
+       "match_id": "E0-20262027-20261229-Hull-Leeds",
+       "lig": "Premier League",
+       "ev": "Hull",
+       "deplasman": "Leeds",
+       "başlama_utc": "2026-12-29T19:30:00+00:00",
+       "seçenek": "2,5 Alt",
+       "olasılık": 0.5616,
+       "oran": 1.74,
+       "piyasa_olasılığı": 0.5421,
+       "pay": 193.9
+      },
+      {
+       "match_id": "E0-20262027-20261229-Everton-Man_City",
+       "lig": "Premier League",
+       "ev": "Everton",
+       "deplasman": "Man City",
+       "başlama_utc": "2026-12-29T20:15:00+00:00",
+       "seçenek": "MS 2",
+       "olasılık": 0.5554,
+       "oran": 1.62,
+       "piyasa_olasılığı": 0.589,
+       "pay": 193.9
+      },
+      {
+       "match_id": "E1-20262027-20261229-Bristol_City-Stoke",
+       "lig": "Championship",
+       "ev": "Bristol City",
+       "deplasman": "Stoke",
+       "başlama_utc": "2026-12-29T19:45:00+00:00",
+       "seçenek": "2,5 Alt",
+       "olasılık": 0.5636,
+       "oran": 1.73,
+       "piyasa_olasılığı": 0.5374,
+       "pay": 193.9
+      },
+      {
+       "match_id": "E1-20262027-20261229-Southampton-West_Ham",
+       "lig": "Championship",
+       "ev": "Southampton",
+       "deplasman": "West Ham",
+       "başlama_utc": "2026-12-29T20:15:00+00:00",
+       "seçenek": "2,5 Üst",
+       "olasılık": 0.6021,
+       "oran": 1.53,
+       "piyasa_olasılığı": 0.6026,
+       "pay": 193.9
+      },
+      {
+       "match_id": "E2-20262027-20261229-Plymouth-Milton_Keynes_Dons",
+       "lig": "League One",
+       "ev": "Plymouth",
+       "deplasman": "Milton Keynes Dons",
+       "başlama_utc": "2026-12-29T19:45:00+00:00",
+       "seçenek": "2,5 Üst",
+       "olasılık": 0.5757,
+       "oran": 1.61,
+       "piyasa_olasılığı": 0.5752,
+       "pay": 193.9
+      },
+      {
+       "match_id": "E2-20262027-20261229-Bromley-Oxford",
+       "lig": "League One",
+       "ev": "Bromley",
+       "deplasman": "Oxford",
+       "başlama_utc": "2026-12-29T19:45:00+00:00",
+       "seçenek": "2,5 Üst",
+       "olasılık": 0.5735,
+       "oran": 1.68,
+       "piyasa_olasılığı": 0.5532,
+       "pay": 193.9
+      },
+      {
+       "match_id": "E2-20262027-20261229-Reading-Peterboro",
+       "lig": "League One",
+       "ev": "Reading",
+       "deplasman": "Peterboro",
+       "başlama_utc": "2026-12-29T20:00:00+00:00",
+       "seçenek": "MS 1",
+       "olasılık": 0.602,
+       "oran": 1.51,
+       "piyasa_olasılığı": 0.6194,
+       "pay": 193.9
+      },
+      {
+       "match_id": "E3-20262027-20261229-Rochdale-Salford",
+       "lig": "League Two",
+       "ev": "Rochdale",
+       "deplasman": "Salford",
+       "başlama_utc": "2026-12-29T19:45:00+00:00",
+       "seçenek": "2,5 Üst",
+       "olasılık": 0.5508,
+       "oran": 1.58,
+       "piyasa_olasılığı": 0.5885,
+       "pay": 193.9
+      },
+      {
+       "match_id": "P1-20262027-20261229-Casa_Pia-Famalicao",
+       "lig": "Primeira Liga",
+       "ev": "Casa Pia",
+       "deplasman": "Famalicao",
+       "başlama_utc": "2026-12-29T18:45:00+00:00",
+       "seçenek": "2,5 Alt",
+       "olasılık": 0.558,
+       "oran": 1.72,
+       "piyasa_olasılığı": 0.5413,
+       "pay": 193.9
+      }
+     ],
+     "satırlar": [
+      {
+       "bahis": "Hull-Leeds 2,5 Alt",
+       "oran": 1.74,
+       "pay": 193.9,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "Everton-Man City MS 2",
+       "oran": 1.62,
+       "pay": 193.9,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "Bristol City-Stoke 2,5 Alt",
+       "oran": 1.73,
+       "pay": 193.9,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "Southampton-West Ham 2,5 Üst",
+       "oran": 1.53,
+       "pay": 193.9,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "Plymouth-Milton Keynes Dons 2,5 Üst",
+       "oran": 1.61,
+       "pay": 193.9,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "Bromley-Oxford 2,5 Üst",
+       "oran": 1.68,
+       "pay": 193.9,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "Reading-Peterboro MS 1",
+       "oran": 1.51,
+       "pay": 193.9,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "Rochdale-Salford 2,5 Üst",
+       "oran": 1.58,
+       "pay": 193.9,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "Casa Pia-Famalicao 2,5 Alt",
+       "oran": 1.72,
+       "pay": 193.9,
+       "sonuç": "bekliyor"
+      }
+     ],
+     "net": 0.0,
+     "bekleyen": 9,
+     "gün_sonu_bakiye": 9694.45,
+     "model_beklenen_net": -115.84
+    }
+   }
+  },
   {
    "gün": "2026-12-28",
    "sabitlendi_utc": "2026-12-28T01:10:22+00:00",
