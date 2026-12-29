@@ -1,17 +1,17 @@
 {
  "gün": "2026-12-28",
  "kesit_utc": "2026-12-28T01:10:05.474137+00:00",
- "değerlendirildi_utc": "2026-12-29T13:10:01+00:00",
+ "değerlendirildi_utc": "2026-12-29T17:19:14+00:00",
  "bütünlük": "SHA-256 eşleşti; sabitlenmiş tahminler değişmedi",
  "maç": 3,
  "sonuçlanan_maç": 3,
  "sonuç_kaynakları": {
   "football-data.co.uk": 0,
-  "işçi_/results+Wikipedia": 7,
+  "işçi_/results+Wikipedia": 6,
   "Wikipedia": 3,
   "işçi_kaynak_durumu": {
    "openligadb": "tamam (0 biten maç)",
-   "thesportsdb": "tamam (3 biten maç)",
+   "thesportsdb": "hata: 429 HTTP 429",
    "football-data.org": "tamam (3 biten maç)"
   },
   "işçi_hatası": null
@@ -891,17 +891,8 @@
    "tahmin_oluşturuldu": "2026-12-28T01:10:05.474137+00:00",
    "sonuç_kaynakları": [
     {
-     "kaynak": "thesportsdb",
-     "alındı": "2026-12-29T12:25:59.077Z",
-     "ms": [
-      0,
-      2
-     ],
-     "iy": null
-    },
-    {
      "kaynak": "football-data.org",
-     "alındı": "2026-12-29T12:25:59.081Z",
+     "alındı": "2026-12-29T16:20:57.479Z",
      "ms": [
       0,
       2
@@ -913,7 +904,7 @@
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-29T13:10:01+00:00",
+     "alındı": "2026-12-29T17:19:14+00:00",
      "sayfa": "2026–27 Primeira Liga",
      "revizyon": "2026-12-29T10:35:26Z"
     }
@@ -1105,7 +1096,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.org",
-     "alındı": "2026-12-29T12:25:59.081Z",
+     "alındı": "2026-12-29T16:20:57.479Z",
      "ms": [
       1,
       1
@@ -1117,7 +1108,7 @@
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-29T13:10:01+00:00",
+     "alındı": "2026-12-29T17:19:14+00:00",
      "sayfa": "2026–27 Primeira Liga",
      "revizyon": "2026-12-29T10:35:26Z"
     }
@@ -1308,17 +1299,8 @@
    "tahmin_oluşturuldu": "2026-12-28T01:10:05.474137+00:00",
    "sonuç_kaynakları": [
     {
-     "kaynak": "thesportsdb",
-     "alındı": "2026-12-29T12:25:59.077Z",
-     "ms": [
-      3,
-      1
-     ],
-     "iy": null
-    },
-    {
      "kaynak": "football-data.org",
-     "alındı": "2026-12-29T12:25:59.081Z",
+     "alındı": "2026-12-29T16:20:57.479Z",
      "ms": [
       3,
       1
@@ -1330,7 +1312,7 @@
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-29T13:10:01+00:00",
+     "alındı": "2026-12-29T17:19:14+00:00",
      "sayfa": "2026–27 Primeira Liga",
      "revizyon": "2026-12-29T10:35:26Z"
     }
