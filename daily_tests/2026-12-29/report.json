@@ -1,87 +1,256 @@
 {
  "gün": "2026-12-29",
  "kesit_utc": "2026-12-29T04:26:58.179135+00:00",
- "değerlendirildi_utc": "2026-12-29T17:19:14+00:00",
+ "değerlendirildi_utc": "2026-12-29T20:59:48+00:00",
  "bütünlük": "SHA-256 eşleşti; sabitlenmiş tahminler değişmedi",
  "maç": 41,
- "sonuçlanan_maç": 0,
+ "sonuçlanan_maç": 1,
  "sonuç_kaynakları": {
   "football-data.co.uk": 0,
-  "işçi_/results+Wikipedia": 0,
-  "Wikipedia": 0,
+  "işçi_/results+Wikipedia": 2,
+  "Wikipedia": 1,
   "işçi_kaynak_durumu": {
    "openligadb": "tamam (0 biten maç)",
    "thesportsdb": "hata: 429 HTTP 429",
-   "football-data.org": "tamam (0 biten maç)"
+   "football-data.org": "tamam (1 biten maç)"
   },
   "işçi_hatası": null
  },
  "çelişkili_maçlar": [],
  "gerçek_maç_önü_vs_sonradan": {
-  "maç önü kayıt": 0,
+  "maç önü kayıt": 1,
   "sonradan üretilmiş kör tahmin": 0
  },
  "tahminler": {
-  "n": 0
+  "n": 9,
+  "başarılı": 5,
+  "başarısız": 4,
+  "isabet": 0.556,
+  "ort_olasılık": 0.669,
+  "Brier": 0.2995,
+  "log_loss": 0.7986
  },
  "tüm_seçenekler_olasılık_puanı": {
-  "n": 0
+  "n": 23,
+  "başarılı": 9,
+  "başarısız": 14,
+  "isabet": 0.391,
+  "ort_olasılık": 0.47,
+  "Brier": 0.2236,
+  "log_loss": 0.6342
  },
  "açıklama": "'tahminler': modelin her pazarda öne çıkardığı taraf (1X2'de en olası sonuç, alt/üstte olasılığı %50'yi aşan taraf). İsabet oranı bunlardan hesaplanır. Brier/log-loss ayrıca bütün seçenek olasılıkları üzerinden verilir.",
- "tahmin_türüne_göre": {},
+ "tahmin_türüne_göre": {
+  "maç önü kayıt (kesit)": {
+   "n": 9,
+   "başarılı": 5,
+   "başarısız": 4,
+   "isabet": 0.556,
+   "ort_olasılık": 0.669,
+   "Brier": 0.2995,
+   "log_loss": 0.7986
+  }
+ },
  "oranlı_tercihler(ana liste)": {
-  "n": 0
+  "n": 5,
+  "başarılı": 2,
+  "başarısız": 3,
+  "isabet": 0.4,
+  "ort_olasılık": 0.4,
+  "Brier": 0.2645,
+  "log_loss": 0.7306
  },
  "sonuç_türüne_göre": {
   "Maç sonucu": {
-   "n": 0
+   "n": 1,
+   "başarılı": 0,
+   "başarısız": 1,
+   "isabet": 0.0,
+   "ort_olasılık": 0.508,
+   "Brier": 0.2578,
+   "log_loss": 0.7087
   },
   "Çifte şans": {
-   "n": 0
+   "n": 1,
+   "başarılı": 0,
+   "başarısız": 1,
+   "isabet": 0.0,
+   "ort_olasılık": 0.756,
+   "Brier": 0.5714,
+   "log_loss": 1.4102
   },
   "İlk yarı sonucu": {
-   "n": 0
+   "n": 1,
+   "başarılı": 1,
+   "başarısız": 0,
+   "isabet": 1.0,
+   "ort_olasılık": 0.436,
+   "Brier": 0.3183,
+   "log_loss": 0.8306
   },
   "Toplam gol": {
-   "n": 0
+   "n": 4,
+   "başarılı": 3,
+   "başarısız": 1,
+   "isabet": 0.75,
+   "ort_olasılık": 0.731,
+   "Brier": 0.2004,
+   "log_loss": 0.5662
   },
   "İlk/ikinci yarı gol": {
    "n": 0
   },
   "Takım golleri": {
-   "n": 0
+   "n": 2,
+   "başarılı": 1,
+   "başarısız": 1,
+   "isabet": 0.5,
+   "ort_olasılık": 0.697,
+   "Brier": 0.3732,
+   "log_loss": 0.9867
   },
   "Karşılıklı gol": {
    "n": 0
   }
  },
- "lige_göre": {},
- "olasılık_aralığı": [],
- "oran_aralığı": [],
- "kalibrasyon_tüm_seçenekler": [],
+ "lige_göre": {
+  "Championship": {
+   "n": 9,
+   "başarılı": 5,
+   "başarısız": 4,
+   "isabet": 0.556,
+   "ort_olasılık": 0.669,
+   "Brier": 0.2995,
+   "log_loss": 0.7986
+  }
+ },
+ "olasılık_aralığı": [
+  {
+   "aralık": "0.3–0.5",
+   "n": 1,
+   "ort_olasılık": 0.436,
+   "gerçekleşme": 1.0
+  },
+  {
+   "aralık": "0.5–0.6",
+   "n": 2,
+   "ort_olasılık": 0.522,
+   "gerçekleşme": 0.5
+  },
+  {
+   "aralık": "0.6–0.7",
+   "n": 1,
+   "ort_olasılık": 0.619,
+   "gerçekleşme": 1.0
+  },
+  {
+   "aralık": "0.7–0.8",
+   "n": 4,
+   "ort_olasılık": 0.75,
+   "gerçekleşme": 0.25
+  },
+  {
+   "aralık": "0.9–1.01",
+   "n": 1,
+   "ort_olasılık": 0.92,
+   "gerçekleşme": 1.0
+  }
+ ],
+ "oran_aralığı": [
+  {
+   "oran": "1.5–1.8",
+   "n": 2,
+   "ort_olasılık": 0.522,
+   "gerçekleşme": 0.5
+  }
+ ],
+ "kalibrasyon_tüm_seçenekler": [
+  {
+   "aralık": "0–0.1",
+   "n": 1,
+   "ort_olasılık": 0.08,
+   "gerçekleşme": 0.0
+  },
+  {
+   "aralık": "0.2–0.3",
+   "n": 6,
+   "ort_olasılık": 0.247,
+   "gerçekleşme": 0.333
+  },
+  {
+   "aralık": "0.3–0.4",
+   "n": 2,
+   "ort_olasılık": 0.336,
+   "gerçekleşme": 0.0
+  },
+  {
+   "aralık": "0.4–0.5",
+   "n": 5,
+   "ort_olasılık": 0.448,
+   "gerçekleşme": 0.4
+  },
+  {
+   "aralık": "0.5–0.6",
+   "n": 2,
+   "ort_olasılık": 0.522,
+   "gerçekleşme": 0.5
+  },
+  {
+   "aralık": "0.6–0.7",
+   "n": 1,
+   "ort_olasılık": 0.619,
+   "gerçekleşme": 1.0
+  },
+  {
+   "aralık": "0.7–0.8",
+   "n": 5,
+   "ort_olasılık": 0.751,
+   "gerçekleşme": 0.4
+  },
+  {
+   "aralık": "0.9–1.01",
+   "n": 1,
+   "ort_olasılık": 0.92,
+   "gerçekleşme": 1.0
+  }
+ ],
  "maç_sonucu_1x2": {
-  "n": 0,
-  "RPS": null,
-  "log_loss": null,
-  "Brier(3 sınıf)": null
+  "n": 1,
+  "RPS": 0.4146,
+  "log_loss": 1.4102,
+  "Brier(3 sınıf)": 0.8907
  },
  "piyasa_referansı": {
-  "n": 0,
-  "model_RPS": null,
-  "piyasa_RPS": null,
-  "model_log_loss": null,
-  "piyasa_log_loss": null
+  "n": 1,
+  "model_RPS": 0.4146,
+  "piyasa_RPS": 0.4549,
+  "model_log_loss": 1.4102,
+  "piyasa_log_loss": 1.576
  },
  "skor": {
   "maç_sonu": {
-   "n": 0
+   "n": 1,
+   "birinci_skor_isabeti": 0.0,
+   "birinci_skor_ort_olasılık": 0.128,
+   "ilk_üç_kapsama": 0.0,
+   "ilk_üç_ort_olasılık": 0.346
   },
   "ilk_yarı": {
-   "n": 0
+   "n": 1,
+   "birinci_skor_isabeti": 1.0,
+   "birinci_skor_ort_olasılık": 0.333,
+   "ilk_üç_kapsama": 1.0,
+   "ilk_üç_ort_olasılık": 0.7
   }
  },
  "maç_önü_kayıtlı_bülten_tahminleri": {
-  "n": 0
+  "n": 12,
+  "başarılı": 6,
+  "başarısız": 6,
+  "isabet": 0.5,
+  "ort_olasılık": 0.61,
+  "Brier": 0.2789,
+  "log_loss": 0.7592
  },
  "kayıtlı_kuponlar": [
   {
@@ -90,7 +259,7 @@
    "toplam_oran": 2.66,
    "birleşik_olasılık": 0.3299,
    "maç_önü": true,
-   "sonuç": "bekliyor",
+   "sonuç": "tutmadı",
    "ayaklar": [
     {
      "ev": "Reading",
@@ -104,7 +273,7 @@
      "deplasman": "Blackburn",
      "seçenek": "MS 1",
      "piyasa_oranı": 1.76,
-     "y": null
+     "y": 0
     }
    ]
   },
@@ -164,15 +333,218 @@
    ]
   }
  ],
- "x12_kayıtları": [],
- "x12_piyasa_kayıtları": [],
+ "x12_kayıtları": [
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "RPS": 0.41457,
+   "log_loss": 1.41018,
+   "Brier": 0.89075
+  }
+ ],
+ "x12_piyasa_kayıtları": [
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "model_RPS": 0.41457,
+   "piyasa_RPS": 0.45493,
+   "model_log_loss": 1.41018,
+   "piyasa_log_loss": 1.576
+  }
+ ],
  "skor_kayıtları": {
-  "maç_sonu": [],
-  "ilk_yarı": []
+  "maç_sonu": [
+   [
+    false,
+    false,
+    0.128,
+    0.346,
+    "maç önü kayıt (kesit)"
+   ]
+  ],
+  "ilk_yarı": [
+   [
+    true,
+    true,
+    0.333,
+    0.7,
+    "maç önü kayıt (kesit)"
+   ]
+  ]
  },
- "seçim_kayıtları": [],
- "hata_incelemeleri": [],
- "hata_nedenleri": {},
+ "seçim_kayıtları": [
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
+   "lig": "Championship",
+   "aile": "Toplam gol",
+   "seçenek": "0,5 Üst",
+   "p": 0.9205,
+   "q": null,
+   "oran": null,
+   "y": 1,
+   "neden": null
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
+   "lig": "Championship",
+   "aile": "Takım golleri",
+   "seçenek": "Ev 0,5 Üst",
+   "p": 0.7756,
+   "q": null,
+   "oran": null,
+   "y": 0,
+   "neden": "açıklanamadı (istatistik bekleniyor)"
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
+   "lig": "Championship",
+   "aile": "Çifte şans",
+   "seçenek": "ÇŞ 1X",
+   "p": 0.7559,
+   "q": 0.7932,
+   "oran": null,
+   "y": 0,
+   "neden": "açıklanamadı (istatistik bekleniyor)"
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
+   "lig": "Championship",
+   "aile": "Toplam gol",
+   "seçenek": "3,5 Alt",
+   "p": 0.7506,
+   "q": null,
+   "oran": null,
+   "y": 1,
+   "neden": null
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
+   "lig": "Championship",
+   "aile": "Toplam gol",
+   "seçenek": "1,5 Üst",
+   "p": 0.7193,
+   "q": null,
+   "oran": null,
+   "y": 0,
+   "neden": "açıklanamadı (istatistik bekleniyor)"
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
+   "lig": "Championship",
+   "aile": "Takım golleri",
+   "seçenek": "Dep 0,5 Üst",
+   "p": 0.6193,
+   "q": null,
+   "oran": null,
+   "y": 1,
+   "neden": null
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": true,
+   "lig": "Championship",
+   "aile": "Toplam gol",
+   "seçenek": "2,5 Alt",
+   "p": 0.5355,
+   "q": 0.5282,
+   "oran": 1.76,
+   "y": 1,
+   "neden": null
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": true,
+   "lig": "Championship",
+   "aile": "Maç sonucu",
+   "seçenek": "MS 1",
+   "p": 0.5077,
+   "q": 0.5298,
+   "oran": 1.76,
+   "y": 0,
+   "neden": "açıklanamadı (istatistik bekleniyor)"
+  },
+  {
+   "tür": "maç önü kayıt (kesit)",
+   "ana_liste": false,
+   "lig": "Championship",
+   "aile": "İlk yarı sonucu",
+   "seçenek": "İY X",
+   "p": 0.4358,
+   "q": null,
+   "oran": null,
+   "y": 1,
+   "neden": null
+  }
+ ],
+ "hata_incelemeleri": [
+  {
+   "maç": "Wrexham – Blackburn",
+   "lig": "Championship",
+   "tahmin": "MS 1",
+   "olasılık": 0.508,
+   "oran": 1.76,
+   "sonuç": "0-1 (İY 0-0)",
+   "ana_neden": "açıklanamadı (istatistik bekleniyor)",
+   "bulgular": [
+    {
+     "sınıf": "açıklanamadı (istatistik bekleniyor)",
+     "kanıt": "maç istatistikleri (şut, kart, kapanış oranı) henüz yayımlanmadı; yayımlanınca yeniden incelenir"
+    }
+   ]
+  },
+  {
+   "maç": "Wrexham – Blackburn",
+   "lig": "Championship",
+   "tahmin": "Ev 0,5 Üst",
+   "olasılık": 0.776,
+   "oran": null,
+   "sonuç": "0-1 (İY 0-0)",
+   "ana_neden": "açıklanamadı (istatistik bekleniyor)",
+   "bulgular": [
+    {
+     "sınıf": "açıklanamadı (istatistik bekleniyor)",
+     "kanıt": "maç istatistikleri (şut, kart, kapanış oranı) henüz yayımlanmadı; yayımlanınca yeniden incelenir"
+    }
+   ]
+  },
+  {
+   "maç": "Wrexham – Blackburn",
+   "lig": "Championship",
+   "tahmin": "ÇŞ 1X",
+   "olasılık": 0.756,
+   "oran": null,
+   "sonuç": "0-1 (İY 0-0)",
+   "ana_neden": "açıklanamadı (istatistik bekleniyor)",
+   "bulgular": [
+    {
+     "sınıf": "açıklanamadı (istatistik bekleniyor)",
+     "kanıt": "maç istatistikleri (şut, kart, kapanış oranı) henüz yayımlanmadı; yayımlanınca yeniden incelenir"
+    }
+   ]
+  },
+  {
+   "maç": "Wrexham – Blackburn",
+   "lig": "Championship",
+   "tahmin": "1,5 Üst",
+   "olasılık": 0.719,
+   "oran": null,
+   "sonuç": "0-1 (İY 0-0)",
+   "ana_neden": "açıklanamadı (istatistik bekleniyor)",
+   "bulgular": [
+    {
+     "sınıf": "açıklanamadı (istatistik bekleniyor)",
+     "kanıt": "maç istatistikleri (şut, kart, kapanış oranı) henüz yayımlanmadı; yayımlanınca yeniden incelenir"
+    }
+   ]
+  }
+ ],
+ "hata_nedenleri": {
+  "açıklanamadı (istatistik bekleniyor)": 4
+ },
  "test_edilemeyenler": [
   "Karşılıklı gol: doğrulanmış model yok (onay testinde geçmedi); olasılık üretilmedi ve test edilmedi.",
   "Korner ve kart: doğrulanmış model yok.",
@@ -214,7 +586,195 @@
    "başlama_utc": "2026-12-29T18:00:00+00:00",
    "tahmin_türü": "maç önü kayıt (kesit)",
    "tahmin_oluşturuldu": "2026-12-29T04:26:58.179135+00:00",
-   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+   "sonuç_kaynakları": [
+    {
+     "kaynak": "football-data.org",
+     "alındı": "2026-12-29T20:15:56.866Z",
+     "ms": [
+      0,
+      1
+     ],
+     "iy": [
+      0,
+      0
+     ]
+    },
+    {
+     "kaynak": "Wikipedia (CC BY-SA)",
+     "alındı": "2026-12-29T20:59:48+00:00",
+     "sayfa": "2026–27 EFL Championship",
+     "revizyon": "2026-12-29T20:24:39Z"
+    }
+   ],
+   "durum": "sonuçlandı",
+   "sonuç": "0-1 (İY 0-0)",
+   "model_1x2": {
+    "MS 1": 0.508,
+    "MS X": 0.248,
+    "MS 2": 0.244
+   },
+   "piyasa_1x2_oranları": [
+    1.76,
+    3.54,
+    4.51
+   ],
+   "model_tahmini": "MS 1",
+   "olasılık": 0.508,
+   "başarılı": false,
+   "olası_neden": "açıklanamadı (istatistik bekleniyor)",
+   "bulgular": [
+    {
+     "sınıf": "açıklanamadı (istatistik bekleniyor)",
+     "kanıt": "maç istatistikleri (şut, kart, kapanış oranı) henüz yayımlanmadı; yayımlanınca yeniden incelenir"
+    }
+   ],
+   "skor_ilk3": [
+    "1-0",
+    "1-1",
+    "2-0"
+   ],
+   "türler": {
+    "Maç sonucu": {
+     "n": 3,
+     "başarılı": 1,
+     "başarısız": 2,
+     "isabet": 0.333,
+     "ort_olasılık": 0.333,
+     "Brier": 0.2969,
+     "log_loss": 0.8014
+    },
+    "Takım golleri": {
+     "n": 4,
+     "başarılı": 1,
+     "başarısız": 3,
+     "isabet": 0.25,
+     "ort_olasılık": 0.522,
+     "Brier": 0.2509,
+     "log_loss": 0.7109
+    },
+    "Toplam gol": {
+     "n": 9,
+     "başarılı": 4,
+     "başarısız": 5,
+     "isabet": 0.444,
+     "ort_olasılık": 0.49,
+     "Brier": 0.1966,
+     "log_loss": 0.5615
+    },
+    "Çifte şans": {
+     "n": 3,
+     "başarılı": 2,
+     "başarısız": 1,
+     "isabet": 0.667,
+     "ort_olasılık": 0.667,
+     "Brier": 0.2969,
+     "log_loss": 0.8014
+    },
+    "İlk yarı sonucu": {
+     "n": 3,
+     "başarılı": 1,
+     "başarısız": 2,
+     "isabet": 0.333,
+     "ort_olasılık": 0.333,
+     "Brier": 0.1631,
+     "log_loss": 0.5017
+    },
+    "İlk/ikinci yarı gol": {
+     "n": 1,
+     "başarılı": 0,
+     "başarısız": 1,
+     "isabet": 0.0,
+     "ort_olasılık": 0.313,
+     "Brier": 0.0982,
+     "log_loss": 0.3759
+    }
+   },
+   "maç_önü_bülten": [
+    {
+     "seçenek": "0,5 Üst",
+     "olasılık": 0.9217,
+     "piyasa_oranı": null,
+     "kaydedildi": "2026-12-26T01:13:48+00:00",
+     "y": 1
+    },
+    {
+     "seçenek": "Ev 0,5 Üst",
+     "olasılık": 0.7796,
+     "piyasa_oranı": null,
+     "kaydedildi": "2026-12-26T01:13:48+00:00",
+     "y": 0
+    },
+    {
+     "seçenek": "ÇŞ 1X",
+     "olasılık": 0.7665,
+     "piyasa_oranı": null,
+     "kaydedildi": "2026-12-26T01:13:48+00:00",
+     "y": 0
+    },
+    {
+     "seçenek": "ÇŞ 12",
+     "olasılık": 0.7547,
+     "piyasa_oranı": null,
+     "kaydedildi": "2026-12-26T01:13:48+00:00",
+     "y": 1
+    },
+    {
+     "seçenek": "3,5 Alt",
+     "olasılık": 0.7474,
+     "piyasa_oranı": null,
+     "kaydedildi": "2026-12-26T01:13:48+00:00",
+     "y": 1
+    },
+    {
+     "seçenek": "1,5 Üst",
+     "olasılık": 0.7223,
+     "piyasa_oranı": null,
+     "kaydedildi": "2026-12-26T01:13:48+00:00",
+     "y": 0
+    },
+    {
+     "seçenek": "Dep 0,5 Üst",
+     "olasılık": 0.6236,
+     "piyasa_oranı": null,
+     "kaydedildi": "2026-12-26T01:13:48+00:00",
+     "y": 1
+    },
+    {
+     "seçenek": "2,5 Alt",
+     "olasılık": 0.5318,
+     "piyasa_oranı": 1.79,
+     "kaydedildi": "2026-12-26T01:13:48+00:00",
+     "y": 1
+    },
+    {
+     "seçenek": "MS 1",
+     "olasılık": 0.5212,
+     "piyasa_oranı": 1.83,
+     "kaydedildi": "2026-12-26T01:13:48+00:00",
+     "y": 0
+    },
+    {
+     "seçenek": "2,5 Üst",
+     "olasılık": 0.4682,
+     "piyasa_oranı": 1.89,
+     "kaydedildi": "2026-12-26T01:13:48+00:00",
+     "y": 0
+    },
+    {
+     "seçenek": "MS X",
+     "olasılık": 0.2453,
+     "piyasa_oranı": 3.38,
+     "kaydedildi": "2026-12-26T01:13:48+00:00",
+     "y": 0
+    },
+    {
+     "seçenek": "MS 2",
+     "olasılık": 0.2335,
+     "piyasa_oranı": 3.94,
+     "kaydedildi": "2026-12-26T01:13:48+00:00",
+     "y": 1
+    }
+   ]
   },
   {
    "lig": "Championship",
