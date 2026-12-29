@@ -1,7 +1,7 @@
 {
  "gün": "2026-12-28",
  "kesit_utc": "2026-12-28T01:10:05.474137+00:00",
- "değerlendirildi_utc": "2026-12-29T04:27:27+00:00",
+ "değerlendirildi_utc": "2026-12-29T07:13:48+00:00",
  "bütünlük": "SHA-256 eşleşti; sabitlenmiş tahminler değişmedi",
  "maç": 3,
  "sonuçlanan_maç": 3,
@@ -892,7 +892,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.org",
-     "alındı": "2026-12-29T03:40:55.823Z",
+     "alındı": "2026-12-29T06:30:59.095Z",
      "ms": [
       0,
       2
@@ -904,7 +904,7 @@
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-29T04:27:27+00:00",
+     "alındı": "2026-12-29T07:13:48+00:00",
      "sayfa": "2026–27 Primeira Liga",
      "revizyon": "2026-12-28T22:47:01Z"
     }
@@ -1096,7 +1096,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.org",
-     "alındı": "2026-12-29T03:40:55.823Z",
+     "alındı": "2026-12-29T06:30:59.095Z",
      "ms": [
       1,
       1
@@ -1108,7 +1108,7 @@
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2026-12-29T04:27:27+00:00",
+     "alındı": "2026-12-29T07:13:48+00:00",
      "sayfa": "2026–27 Primeira Liga",
      "revizyon": "2026-12-28T22:47:01Z"
     }
@@ -1300,7 +1300,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.org",
-     "alındı": "2026-12-29T03:40:55.823Z",
+     "alındı": "2026-12-29T06:30:59.095Z",
      "ms": [
       3,
       1
