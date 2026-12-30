@@ -121,6 +121,7 @@ U01 oynanmış maçın skoru yok · U02 oran eksik · U03 oran kayıt zamanı bi
 | H25b | Yalnızca modelin kendi favorisine (≥%60) uygulanan küçük logit düzeltmesi tahmini iyileştirir. | Ön kayıtlı; δ=0,05, t=0,60 (2021/22–22/23'te seçildi) | **Desteklenmedi (pratik):** 3 sezonun üçünde de yön iyileşme, RPS −0,00007 [−0,00013, −0,00002] ama eşik (−0,0005) altında; modele eklenmedi |
 | H29 | Model–piyasa farkının yönü, oranın kapanışa kadarki hareketini öngörür (kapanış oranı karşılaştırması, CLV). | İleriye dönük ölçüm kuruldu (The Odds API açılış + kapanış görüntüleri, bulletin/clv.json) | **Veri bekleniyor:** en az 300 hareket eden seçenek; yön uyumunun %95 alt sınırı > 0,5 ise beceri kanıtı sayılır |
 | H30 | Model piyasadan >5 puan iyimserken seçenek ana listeye/kupona alınmamalı (H20'nin uygulaması). | H20a: 3 sezonun üçünde ≈9 puan fazla iyimserlik (16.213 seçenek) | **Uygulandı (filtre):** olasılıkları değiştirmez; ana liste, kupon ve Kalibre kasası eşiği 7→5 puan |
+| H31 | İlk yarı gol modeli golü belirgin düşük tahmin ediyor (ileriye dönük 176 maç: İY 1,5 Üst model %35, gerçek %46; sabit tahminden kötü) | Açık. Geçmiş sezonlarda ilk yarı gol payı ve dağılımı (ör. sabit f_first yerine lig/sezon bazlı) test edilecek; doğrulanana kadar İY gol türleri listelere ve ek tercihlere girmez. |
 | H10 | Basit güç farkı modeli piyasa olasılıklarına yakın doğrulukta olabilir. | Kilitli sette piyasa referansı | Desteklenmedi: v1 kapanış öncesi piyasadan ≈0,006 RPS geride |
 
 ## 6. İşlevsel gereksinimler
