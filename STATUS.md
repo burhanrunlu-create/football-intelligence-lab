@@ -289,3 +289,12 @@ ana listedeki piyasadan >5 puan iyimser seçeneklerin sayısını izle (fark bak
 | Kadro/sakatlık verisi | **Beklemede** (izinli kaynak yok) |
 | football-data.co.uk otomatik indirme | **Durduruldu** (kullanıcı kararı; izin e-postası taslağı hazır) |
 
+
+## 20. Sanal kasa kuralları güncellemesi (30 Aralık 2026, kullanıcı onayı)
+- **Alt eşiği:** Temkinli ve Kalibre 2,5/x,5 Alt seçeneklerini yalnızca model olasılığı ≥ %58 ise oynar. Gerekçe: 304 maçlık ileriye dönük
+  günlükte model 2,5 Üst'e ortalama %51 verdi, gerçekleşme %56 (z≈1,6, henüz anlamlı değil). Strateji kuralıdır, model değişmedi.
+- **Günlük toplam pay sınırı:** Temkinli ve Kalibre günde bakiyenin en fazla %10'unu riske eder; en yüksek olasılıklı bahisler tutulur.
+- **Tekli–kupon çakışması:** Bir kasada açık ya da bugünkü kupona girmiş maç aynı kasada tekli olarak oynanmaz.
+- Geçerlilik: 31 Aralık sabitlemesinden itibaren. Önceden sabitlenmiş seçimler ve sonuçlar değiştirilmedi.
+- **H21 gölge modeli:** Ön kayıt (`research/preregistration_H21_shadow.md`) ara bakışı yasaklar; karşılaştırma 1.500 maçta ya da
+  31 Mayıs 2027'de tek seferde yapılacak. 30 Aralık itibarıyla 249 değerlendirilebilir maç birikti (yalnızca sayı izlendi).
