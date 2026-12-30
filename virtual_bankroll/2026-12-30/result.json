@@ -1,0 +1,87 @@
+{
+ "gün": "2026-12-30",
+ "değerlendirildi_utc": "2026-12-30T03:04:18+00:00",
+ "kasalar": {
+  "Cesur": {
+   "satırlar": [
+    {
+     "bahis": "Valladolid-Burgos MS X + Vallecano-Ath Madrid MS X",
+     "oran": 12.85,
+     "pay": 1159.1,
+     "sonuç": "bekliyor"
+    }
+   ],
+   "net": 0.0,
+   "kasa": 10000.0,
+   "bekleyen": 1
+  },
+  "Kalibre": {
+   "satırlar": [
+    {
+     "bahis": "Crystal Palace-Bournemouth 2,5 Alt",
+     "oran": 2.19,
+     "pay": 53.7,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Newcastle-Nott'm Forest MS 2",
+     "oran": 3.43,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Estoril-Alverca MS 2",
+     "oran": 2.64,
+     "pay": 72.3,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "West Brom-Stoke MS 1 + Newport County-Barnet MS 2",
+     "oran": 4.33,
+     "pay": 169.5,
+     "sonuç": "bekliyor"
+    }
+   ],
+   "net": 0.0,
+   "kasa": 10000.0,
+   "bekleyen": 4
+  },
+  "Temkinli": {
+   "satırlar": [
+    {
+     "bahis": "Coventry-Brentford 2,5 Üst",
+     "oran": 1.58,
+     "pay": 173.9,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Ipswich-Chelsea 2,5 Üst",
+     "oran": 1.58,
+     "pay": 173.9,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "St Johnstone-Hearts MS 2",
+     "oran": 1.57,
+     "pay": 173.9,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Hibernian-St Mirren MS 1",
+     "oran": 1.67,
+     "pay": 173.9,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Monza-Milan MS 2 + St Johnstone-Hearts MS 2",
+     "oran": 2.67,
+     "pay": 173.9,
+     "sonuç": "bekliyor"
+    }
+   ],
+   "net": 0.0,
+   "kasa": 10000.0,
+   "bekleyen": 5
+  }
+ }
+}

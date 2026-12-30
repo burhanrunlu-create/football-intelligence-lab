@@ -6,10 +6,10 @@
    "tanım": "Risk alan kasa; amaç bakiyeyi kısa sürede 5 katına (50.000) çıkarmak. Sistemin 15 ve üzeri kuponu (en fazla 8 maç); kupon başına güncel bakiyenin %10'u.",
    "başlangıç": 10000.0,
    "bakiye": 11590.6,
-   "bahis": 7,
+   "bahis": 8,
    "tuttu": 1,
    "tutmadı": 6,
-   "bekleyen": 0,
+   "bekleyen": 1,
    "yatırılan": 8785.5,
    "net": 1590.6,
    "hedef_bakiye": 50000.0,
@@ -21,10 +21,10 @@
    "tanım": "Orta halli kasa. Sistemin ~5 kuponu (bakiyenin %2'si) + modelin piyasadan 2–7 puan yüksek olasılık verdiği tekliler (oran 1,50–3,50). Daha büyük farklar geçmişte yanıltıcı çıktığı için (H20) alınmaz. Pay: çeyrek Kelly, bakiyenin en fazla %3'ü, en az 50 birim.",
    "başlangıç": 10000.0,
    "bakiye": 8472.74,
-   "bahis": 103,
+   "bahis": 107,
    "tuttu": 33,
    "tutmadı": 61,
-   "bekleyen": 9,
+   "bekleyen": 13,
    "yatırılan": 6163.0,
    "net": -1527.26,
    "isabet": 0.351,
@@ -34,10 +34,10 @@
    "tanım": "Kazanma odaklı kasa. Model ve piyasanın uyuştuğu (fark ≤ 4 puan), olasılığı ≥ %55 ve oranı 1,50–2,10 olan tekliler + sistemin ~3 kuponu. Bahis başına bakiyenin %2'si.",
    "başlangıç": 10000.0,
    "bakiye": 8696.05,
-   "bahis": 57,
+   "bahis": 62,
    "tuttu": 29,
    "tutmadı": 25,
-   "bekleyen": 3,
+   "bekleyen": 8,
    "yatırılan": 10627.4,
    "net": -1303.95,
    "isabet": 0.537,
@@ -45,6 +45,264 @@
   }
  },
  "günler": [
+  {
+   "gün": "2026-12-30",
+   "sabitlendi_utc": "2026-12-30T03:04:18+00:00",
+   "kasalar": {
+    "Cesur": {
+     "bahisler": [
+      {
+       "kategori": "15 oran ve üzeri",
+       "toplam_oran": 12.85,
+       "olasılık": 0.0835,
+       "pay": 1159.1,
+       "ayaklar": [
+        {
+         "match_id": "SP2-20262027-20270102-Valladolid-Burgos",
+         "ev": "Valladolid",
+         "deplasman": "Burgos",
+         "başlama_utc": "2027-01-02T17:30:00+00:00",
+         "seçenek": "MS X",
+         "olasılık": 0.2966,
+         "piyasa_oranı": 3.32
+        },
+        {
+         "match_id": "SP1-20262027-20270102-Vallecano-Ath_Madrid",
+         "ev": "Vallecano",
+         "deplasman": "Ath Madrid",
+         "başlama_utc": "2027-01-02T13:00:00+00:00",
+         "seçenek": "MS X",
+         "olasılık": 0.2814,
+         "piyasa_oranı": 3.87
+        }
+       ]
+      }
+     ],
+     "satırlar": [
+      {
+       "bahis": "Valladolid-Burgos MS X + Vallecano-Ath Madrid MS X",
+       "oran": 12.85,
+       "pay": 1159.1,
+       "sonuç": "bekliyor"
+      }
+     ],
+     "net": 0.0,
+     "bekleyen": 1,
+     "gün_sonu_bakiye": 11590.6,
+     "model_beklenen_net": 84.59
+    },
+    "Kalibre": {
+     "bahisler": [
+      {
+       "match_id": "E0-20262027-20261230-Crystal_Palace-Bournemouth",
+       "lig": "Premier League",
+       "ev": "Crystal Palace",
+       "deplasman": "Bournemouth",
+       "başlama_utc": "2026-12-30T19:30:00+00:00",
+       "seçenek": "2,5 Alt",
+       "olasılık": 0.4704,
+       "oran": 2.19,
+       "piyasa_olasılığı": 0.4297,
+       "pay": 53.7
+      },
+      {
+       "match_id": "E0-20262027-20261230-Newcastle-Nott'm_Forest",
+       "lig": "Premier League",
+       "ev": "Newcastle",
+       "deplasman": "Nott'm Forest",
+       "başlama_utc": "2026-12-30T19:30:00+00:00",
+       "seçenek": "MS 2",
+       "olasılık": 0.3011,
+       "oran": 3.43,
+       "piyasa_olasılığı": 0.2776,
+       "pay": 50.0
+      },
+      {
+       "match_id": "P1-20262027-20261230-Estoril-Alverca",
+       "lig": "Primeira Liga",
+       "ev": "Estoril",
+       "deplasman": "Alverca",
+       "başlama_utc": "2026-12-30T20:15:00+00:00",
+       "seçenek": "MS 2",
+       "olasılık": 0.4,
+       "oran": 2.64,
+       "piyasa_olasılığı": 0.3501,
+       "pay": 72.3
+      },
+      {
+       "kategori": "5 oran civarı",
+       "toplam_oran": 4.33,
+       "olasılık": 0.2354,
+       "pay": 169.5,
+       "ayaklar": [
+        {
+         "match_id": "E1-20262027-20270101-West_Brom-Stoke",
+         "ev": "West Brom",
+         "deplasman": "Stoke",
+         "başlama_utc": "2027-01-01T15:00:00+00:00",
+         "seçenek": "MS 1",
+         "olasılık": 0.5149,
+         "piyasa_oranı": 1.94
+        },
+        {
+         "match_id": "E3-20262027-20270101-Newport_County-Barnet",
+         "ev": "Newport County",
+         "deplasman": "Barnet",
+         "başlama_utc": "2027-01-01T15:00:00+00:00",
+         "seçenek": "MS 2",
+         "olasılık": 0.4571,
+         "piyasa_oranı": 2.23
+        }
+       ]
+      }
+     ],
+     "satırlar": [
+      {
+       "bahis": "Crystal Palace-Bournemouth 2,5 Alt",
+       "oran": 2.19,
+       "pay": 53.7,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "Newcastle-Nott'm Forest MS 2",
+       "oran": 3.43,
+       "pay": 50.0,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "Estoril-Alverca MS 2",
+       "oran": 2.64,
+       "pay": 72.3,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "West Brom-Stoke MS 1 + Newport County-Barnet MS 2",
+       "oran": 4.33,
+       "pay": 169.5,
+       "sonuç": "bekliyor"
+      }
+     ],
+     "net": 0.0,
+     "bekleyen": 4,
+     "gün_sonu_bakiye": 8472.74,
+     "model_beklenen_net": 10.58
+    },
+    "Temkinli": {
+     "bahisler": [
+      {
+       "match_id": "E0-20262027-20261230-Coventry-Brentford",
+       "lig": "Premier League",
+       "ev": "Coventry",
+       "deplasman": "Brentford",
+       "başlama_utc": "2026-12-30T19:30:00+00:00",
+       "seçenek": "2,5 Üst",
+       "olasılık": 0.5938,
+       "oran": 1.58,
+       "piyasa_olasılığı": 0.5949,
+       "pay": 173.9
+      },
+      {
+       "match_id": "E0-20262027-20261230-Ipswich-Chelsea",
+       "lig": "Premier League",
+       "ev": "Ipswich",
+       "deplasman": "Chelsea",
+       "başlama_utc": "2026-12-30T20:15:00+00:00",
+       "seçenek": "2,5 Üst",
+       "olasılık": 0.6039,
+       "oran": 1.58,
+       "piyasa_olasılığı": 0.5969,
+       "pay": 173.9
+      },
+      {
+       "match_id": "SC0-20262027-20261230-St_Johnstone-Hearts",
+       "lig": "İskoçya Premiership",
+       "ev": "St Johnstone",
+       "deplasman": "Hearts",
+       "başlama_utc": "2026-12-30T19:45:00+00:00",
+       "seçenek": "MS 2",
+       "olasılık": 0.5708,
+       "oran": 1.57,
+       "piyasa_olasılığı": 0.5919,
+       "pay": 173.9
+      },
+      {
+       "match_id": "SC0-20262027-20261230-Hibernian-St_Mirren",
+       "lig": "İskoçya Premiership",
+       "ev": "Hibernian",
+       "deplasman": "St Mirren",
+       "başlama_utc": "2026-12-30T19:45:00+00:00",
+       "seçenek": "MS 1",
+       "olasılık": 0.5627,
+       "oran": 1.67,
+       "piyasa_olasılığı": 0.5545,
+       "pay": 173.9
+      },
+      {
+       "kategori": "3 oran civarı",
+       "toplam_oran": 2.67,
+       "olasılık": 0.3325,
+       "pay": 173.9,
+       "ayaklar": [
+        {
+         "match_id": "I1-20262027-20270102-Monza-Milan",
+         "ev": "Monza",
+         "deplasman": "Milan",
+         "başlama_utc": "2027-01-02T19:45:00+00:00",
+         "seçenek": "MS 2",
+         "olasılık": 0.5825,
+         "piyasa_oranı": 1.7
+        },
+        {
+         "match_id": "SC0-20262027-20261230-St_Johnstone-Hearts",
+         "ev": "St Johnstone",
+         "deplasman": "Hearts",
+         "başlama_utc": "2026-12-30T19:45:00+00:00",
+         "seçenek": "MS 2",
+         "olasılık": 0.5708,
+         "piyasa_oranı": 1.57
+        }
+       ]
+      }
+     ],
+     "satırlar": [
+      {
+       "bahis": "Coventry-Brentford 2,5 Üst",
+       "oran": 1.58,
+       "pay": 173.9,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "Ipswich-Chelsea 2,5 Üst",
+       "oran": 1.58,
+       "pay": 173.9,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "St Johnstone-Hearts MS 2",
+       "oran": 1.57,
+       "pay": 173.9,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "Hibernian-St Mirren MS 1",
+       "oran": 1.67,
+       "pay": 173.9,
+       "sonuç": "bekliyor"
+      },
+      {
+       "bahis": "Monza-Milan MS 2 + St Johnstone-Hearts MS 2",
+       "oran": 2.67,
+       "pay": 173.9,
+       "sonuç": "bekliyor"
+      }
+     ],
+     "net": 0.0,
+     "bekleyen": 5,
+     "gün_sonu_bakiye": 8696.05,
+     "model_beklenen_net": -66.78
+    }
+   }
+  },
   {
    "gün": "2026-12-29",
    "sabitlendi_utc": "2026-12-29T04:27:27+00:00",
