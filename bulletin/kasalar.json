@@ -20,28 +20,28 @@
   "Kalibre": {
    "tanım": "Orta halli kasa. Sistemin ~5 kuponu (bakiyenin %2'si) + modelin piyasadan 2–7 puan yüksek olasılık verdiği tekliler (oran 1,50–3,50). Daha büyük farklar geçmişte yanıltıcı çıktığı için (H20) alınmaz. Pay: çeyrek Kelly, bakiyenin en fazla %3'ü, en az 50 birim.",
    "başlangıç": 10000.0,
-   "bakiye": 8472.74,
+   "bakiye": 8414.34,
    "bahis": 107,
-   "tuttu": 33,
-   "tutmadı": 61,
-   "bekleyen": 13,
-   "yatırılan": 6163.0,
-   "net": -1527.26,
+   "tuttu": 34,
+   "tutmadı": 63,
+   "bekleyen": 10,
+   "yatırılan": 6339.0,
+   "net": -1585.66,
    "isabet": 0.351,
-   "getiri_oranı": -0.248
+   "getiri_oranı": -0.25
   },
   "Temkinli": {
    "tanım": "Kazanma odaklı kasa. Model ve piyasanın uyuştuğu (fark ≤ 4 puan), olasılığı ≥ %55 ve oranı 1,50–2,10 olan tekliler + sistemin ~3 kuponu. Bahis başına bakiyenin %2'si.",
    "başlangıç": 10000.0,
-   "bakiye": 8696.05,
+   "bakiye": 8897.77,
    "bahis": 62,
-   "tuttu": 29,
+   "tuttu": 31,
    "tutmadı": 25,
-   "bekleyen": 8,
-   "yatırılan": 10627.4,
-   "net": -1303.95,
-   "isabet": 0.537,
-   "getiri_oranı": -0.123
+   "bekleyen": 6,
+   "yatırılan": 10975.199999999999,
+   "net": -1102.23,
+   "isabet": 0.554,
+   "getiri_oranı": -0.1
   }
  },
  "günler": [
@@ -161,19 +161,19 @@
        "bahis": "Crystal Palace-Bournemouth 2,5 Alt",
        "oran": 2.19,
        "pay": 53.7,
-       "sonuç": "bekliyor"
+       "sonuç": "tuttu"
       },
       {
        "bahis": "Newcastle-Nott'm Forest MS 2",
        "oran": 3.43,
        "pay": 50.0,
-       "sonuç": "bekliyor"
+       "sonuç": "tutmadı"
       },
       {
        "bahis": "Estoril-Alverca MS 2",
        "oran": 2.64,
        "pay": 72.3,
-       "sonuç": "bekliyor"
+       "sonuç": "tutmadı"
       },
       {
        "bahis": "West Brom-Stoke MS 1 + Newport County-Barnet MS 2",
@@ -182,9 +182,9 @@
        "sonuç": "bekliyor"
       }
      ],
-     "net": 0.0,
-     "bekleyen": 4,
-     "gün_sonu_bakiye": 8472.74,
+     "net": -58.4,
+     "bekleyen": 1,
+     "gün_sonu_bakiye": 8414.34,
      "model_beklenen_net": 10.58
     },
     "Temkinli": {
@@ -269,13 +269,13 @@
        "bahis": "Coventry-Brentford 2,5 Üst",
        "oran": 1.58,
        "pay": 173.9,
-       "sonuç": "bekliyor"
+       "sonuç": "tuttu"
       },
       {
        "bahis": "Ipswich-Chelsea 2,5 Üst",
        "oran": 1.58,
        "pay": 173.9,
-       "sonuç": "bekliyor"
+       "sonuç": "tuttu"
       },
       {
        "bahis": "St Johnstone-Hearts MS 2",
@@ -296,9 +296,9 @@
        "sonuç": "bekliyor"
       }
      ],
-     "net": 0.0,
-     "bekleyen": 5,
-     "gün_sonu_bakiye": 8696.05,
+     "net": 201.72,
+     "bekleyen": 3,
+     "gün_sonu_bakiye": 8897.77,
      "model_beklenen_net": -66.78
     }
    }

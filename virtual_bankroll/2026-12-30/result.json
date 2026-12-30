@@ -1,6 +1,6 @@
 {
  "gün": "2026-12-30",
- "değerlendirildi_utc": "2026-12-30T20:29:06+00:00",
+ "değerlendirildi_utc": "2026-12-30T23:41:10+00:00",
  "kasalar": {
   "Cesur": {
    "satırlar": [
@@ -21,19 +21,19 @@
      "bahis": "Crystal Palace-Bournemouth 2,5 Alt",
      "oran": 2.19,
      "pay": 53.7,
-     "sonuç": "bekliyor"
+     "sonuç": "tuttu"
     },
     {
      "bahis": "Newcastle-Nott'm Forest MS 2",
      "oran": 3.43,
      "pay": 50.0,
-     "sonuç": "bekliyor"
+     "sonuç": "tutmadı"
     },
     {
      "bahis": "Estoril-Alverca MS 2",
      "oran": 2.64,
      "pay": 72.3,
-     "sonuç": "bekliyor"
+     "sonuç": "tutmadı"
     },
     {
      "bahis": "West Brom-Stoke MS 1 + Newport County-Barnet MS 2",
@@ -42,9 +42,9 @@
      "sonuç": "bekliyor"
     }
    ],
-   "net": 0.0,
-   "kasa": 10000.0,
-   "bekleyen": 4
+   "net": -58.4,
+   "kasa": 9941.6,
+   "bekleyen": 1
   },
   "Temkinli": {
    "satırlar": [
@@ -52,13 +52,13 @@
      "bahis": "Coventry-Brentford 2,5 Üst",
      "oran": 1.58,
      "pay": 173.9,
-     "sonuç": "bekliyor"
+     "sonuç": "tuttu"
     },
     {
      "bahis": "Ipswich-Chelsea 2,5 Üst",
      "oran": 1.58,
      "pay": 173.9,
-     "sonuç": "bekliyor"
+     "sonuç": "tuttu"
     },
     {
      "bahis": "St Johnstone-Hearts MS 2",
@@ -79,9 +79,9 @@
      "sonuç": "bekliyor"
     }
    ],
-   "net": 0.0,
-   "kasa": 10000.0,
-   "bekleyen": 5
+   "net": 201.72,
+   "kasa": 10201.72,
+   "bekleyen": 3
   }
  }
 }
