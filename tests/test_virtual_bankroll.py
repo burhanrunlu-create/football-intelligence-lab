@@ -45,3 +45,22 @@ def test_integrity_blocks_changed_picks(tmp_path):
     except AssertionError:
         return
     raise AssertionError("bütünlük kontrolü çalışmadı")
+
+
+def test_freeze_rules_alt_cap_overlap(tmp_path):
+    ko = "2099-01-01T15:00:00+00:00"
+    def opt(sel, p, o, q): return {"seçenek": sel, "olasılık": p, "piyasa_oranı": o, "piyasa_olasılığı": q, "ana_liste": True}
+    ms = [{"match_id": f"M{i}", "lig": "L", "ev": f"E{i}", "deplasman": f"D{i}", "başlama_utc": ko,
+           "seçenekler": [opt("2,5 Üst", 0.60 - i * 0.001, 1.60, 0.59)]} for i in range(8)]
+    ms.append({"match_id": "ALT", "lig": "L", "ev": "X", "deplasman": "Y", "başlama_utc": ko,
+               "seçenekler": [opt("2,5 Alt", 0.56, 1.70, 0.55)]})  # %58 altında alt → oynanmaz
+    snap = tmp_path / "s.json"; snap.write_text(json.dumps({"maçlar": ms}))
+    leg = lambda mid: {"match_id": mid, "ev": "E", "deplasman": "D", "başlama_utc": ko, "seçenek": "MS 1", "olasılık": 0.6, "piyasa_oranı": 1.6}
+    bull = tmp_path / "b.json"; bull.write_text(json.dumps({"kaynak": {}, "kombinasyonlar": [
+        {"durum": "üretildi", "kategori": "3 oran civarı", "toplam_oran": 2.6, "birleşik_olasılık": 0.36, "ayaklar": [leg("M0"), leg("Z")]}]}))
+    out = vb.freeze("2026-12-30", snap, bull, tmp_path)["kasalar"]["Temkinli"]
+    ids = [b.get("match_id") for b in out["bahisler"] if "ayaklar" not in b]
+    assert "ALT" not in ids                       # alt eşiği
+    assert "M0" not in ids                        # kupondaki maç teklide oynanmaz
+    assert out["yatırılan"] <= vb.KASA * vb.GÜNLÜK_SINIR["Temkinli"] + 1e-6  # günlük sınır
+    assert len(out["bahisler"]) == 5              # %2 pay → en fazla 5 bahis

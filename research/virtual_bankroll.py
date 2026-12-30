@@ -12,6 +12,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent / "virtual_bankroll"
 VOIDS = Path(__file__).resolve().parent / "virtual_bankroll_voids.json"  # geçersiz sayılan bahisler (sabitlenmiş seçimler değişmez)
 KASA, PAY = 10000.0, 200.0
+ALT_EN_AZ = 0.58  # 30 Ara 2026: ileriye dönük günlükte model golü düşük tahmin ediyor; altlar yalnızca belirgin güvende oynanır (strateji kuralı, model değişikliği değil)
+GÜNLÜK_SINIR = {"Temkinli": 0.10, "Kalibre": 0.10, "Cesur": 1.0}
 PAY_ORANI = {"Temkinli": 0.02, "Kalibre": 0.02, "Cesur": 0.10}  # güncel bakiyenin payı
 HEDEF_KASA = {"Cesur": 5 * KASA}
 
@@ -52,24 +54,6 @@ def freeze(day, snap_p, bull_p, root=ROOT):
     B = _balances(root)
     bal = B.get("Kalibre", KASA)
     stake = {n: round(B.get(n, KASA) * PAY_ORANI[n], 1) for n in PAY_ORANI}
-    ms = [m for m in s["maçlar"] if dt.datetime.fromisoformat(m["başlama_utc"]) > now]
-    tem, kal = [], []
-    for m in ms:
-        base = {"match_id": m["match_id"], "lig": m["lig"], "ev": m["ev"], "deplasman": m["deplasman"],
-                "başlama_utc": m["başlama_utc"]}
-        ops = [o for o in m["seçenekler"] if o["ana_liste"] and o["piyasa_oranı"] and o["piyasa_olasılığı"] is not None]
-        row = lambda o, pay: {**base, "seçenek": o["seçenek"], "olasılık": o["olasılık"], "oran": o["piyasa_oranı"],
-                              "piyasa_olasılığı": o["piyasa_olasılığı"], "pay": pay}
-        t = [o for o in ops if TEMKİNLİ["oran"][0] <= o["piyasa_oranı"] <= TEMKİNLİ["oran"][1]
-             and abs(o["olasılık"] - o["piyasa_olasılığı"]) <= TEMKİNLİ["en_fark"] and o["olasılık"] >= TEMKİNLİ["en_az_olasılık"]]
-        if t:
-            tem.append(row(max(t, key=lambda o: o["olasılık"]), stake["Temkinli"]))
-        k = [o for o in ops if KALİBRE["oran"][0] <= o["piyasa_oranı"] <= KALİBRE["oran"][1]
-             and KALİBRE["fark"][0] <= o["olasılık"] - o["piyasa_olasılığı"] <= KALİBRE["fark"][1]]
-        if k:
-            o = max(k, key=lambda o: o["olasılık"] * o["piyasa_oranı"])
-            f = max(0.0, (o["olasılık"] * o["piyasa_oranı"] - 1) / (o["piyasa_oranı"] - 1)) * KALİBRE["kelly"]
-            kal.append(row(o, round(max(KALİBRE["taban"], min(f, KALİBRE["tavan"]) * bal), 1)))
     HEDEF = {"3 oran civarı": "Temkinli", "5 oran civarı": "Kalibre", "15 oran ve üzeri": "Cesur"}
     ces, cps = [], {"Cesur": [], "Kalibre": [], "Temkinli": []}
     used = {"Cesur": set(), "Kalibre": set(), "Temkinli": set()}  # önceki günlerde kupona girmiş maçlar: aynı maç ikinci kez oynanmaz
@@ -88,15 +72,47 @@ def freeze(day, snap_p, bull_p, root=ROOT):
                     "ayaklar": [{k: a[k] for k in ("match_id", "ev", "deplasman", "başlama_utc", "seçenek",
                                                    "olasılık", "piyasa_oranı")} for a in c["ayaklar"]]})
 
+    # Kasa içinde aynı maç hem teklide hem kuponda oynanmaz (açık ve bugünkü kupon ayakları).
+    blok = {kn: used[kn] | {a["match_id"] for c in cps[kn] for a in c["ayaklar"]} for kn in used}
+    ms = [m for m in s["maçlar"] if dt.datetime.fromisoformat(m["başlama_utc"]) > now]
+    tem, kal = [], []
+    for m in ms:
+        base = {"match_id": m["match_id"], "lig": m["lig"], "ev": m["ev"], "deplasman": m["deplasman"],
+                "başlama_utc": m["başlama_utc"]}
+        ops = [o for o in m["seçenekler"] if o["ana_liste"] and o["piyasa_oranı"] and o["piyasa_olasılığı"] is not None
+               and not (o["seçenek"].endswith("Alt") and o["olasılık"] < ALT_EN_AZ)]
+        row = lambda o, pay: {**base, "seçenek": o["seçenek"], "olasılık": o["olasılık"], "oran": o["piyasa_oranı"],
+                              "piyasa_olasılığı": o["piyasa_olasılığı"], "pay": pay}
+        t = [o for o in ops if TEMKİNLİ["oran"][0] <= o["piyasa_oranı"] <= TEMKİNLİ["oran"][1]
+             and abs(o["olasılık"] - o["piyasa_olasılığı"]) <= TEMKİNLİ["en_fark"] and o["olasılık"] >= TEMKİNLİ["en_az_olasılık"]]
+        if t and m["match_id"] not in blok["Temkinli"]:
+            tem.append(row(max(t, key=lambda o: o["olasılık"]), stake["Temkinli"]))
+        k = [o for o in ops if KALİBRE["oran"][0] <= o["piyasa_oranı"] <= KALİBRE["oran"][1]
+             and KALİBRE["fark"][0] <= o["olasılık"] - o["piyasa_olasılığı"] <= KALİBRE["fark"][1]]
+        if k and m["match_id"] not in blok["Kalibre"]:
+            o = max(k, key=lambda o: o["olasılık"] * o["piyasa_oranı"])
+            f = max(0.0, (o["olasılık"] * o["piyasa_oranı"] - 1) / (o["piyasa_oranı"] - 1)) * KALİBRE["kelly"]
+            kal.append(row(o, round(max(KALİBRE["taban"], min(f, KALİBRE["tavan"]) * bal), 1)))
+    # Günlük toplam pay sınırı: en yüksek olasılıklı bahisler tutulur, gerisi o gün oynanmaz.
+    def sınırla(kn, bs):
+        lim = B.get(kn, KASA) * GÜNLÜK_SINIR[kn]
+        keep, top = [], 0.0
+        for x in sorted(bs, key=lambda x: -x["olasılık"]):
+            if top + x["pay"] <= lim + 1e-6:
+                keep.append(x); top += x["pay"]
+        return keep
+    tem_all = sınırla("Temkinli", tem + cps["Temkinli"])
+    kal_all = sınırla("Kalibre", kal + cps["Kalibre"])
     def ozet(bs):
         return {"bahis": len(bs), "yatırılan": round(sum(x["pay"] for x in bs), 1),
                 "model_beklenen_net": round(sum(x["pay"] * (x["olasılık"] * (x.get("toplam_oran") or x["oran"]) - 1) for x in bs), 2)}
     out = {"gün": day, "sabitlendi_utc": now.isoformat(timespec="seconds"),
            "kural": "Her kasa 10.000 sanal birimle başladı ve bakiyesiyle devam eder. Gerçek para yok.", "kasa_başlangıç": KASA,
            "oran_kaynağı": b["kaynak"].get("oran_zamanı"),
-           "oran_notu": "Oranlar fikstür dosyasının son güncellendiği andaki piyasa ortalamasıdır; güncel değildir.",
+           "oran_notu": "Oranlar sabitleme anında elde olan en son piyasa ortalamasıdır (The Odds API, alınma zamanı bültende).",
+           "kurallar": {"alt_en_az_olasılık": ALT_EN_AZ, "günlük_toplam_pay_sınırı": GÜNLÜK_SINIR, "tekli_kupon_çakışması": "yasak"},
            "kasalar": {n: {"tanım": TANIM[n], "bahisler": bs, **ozet(bs)}
-                       for n, bs in (("Cesur", cps["Cesur"]), ("Kalibre", kal + cps["Kalibre"]), ("Temkinli", tem + cps["Temkinli"]))}}
+                       for n, bs in (("Cesur", cps["Cesur"]), ("Kalibre", kal_all), ("Temkinli", tem_all))}}
     txt = json.dumps(out, ensure_ascii=False, indent=1)
     d = Path(root) / day; d.mkdir(parents=True, exist_ok=True)
     (d / "picks.json").write_text(txt)
