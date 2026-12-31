@@ -1,0 +1,17 @@
+{
+ "açıklama": "İzinli kaynaklara girmeyen maçlar için kullanıcının gönderdiği ekran görüntülerinden okunan skorlar. Yalnızca sanal kasa ve ek tercih değerlendirmesinde, izinli kaynak yoksa kullanılır; model kör test raporlarına (daily_tests) girmez. Her satır kaynağıyla işaretlenir.",
+ "maçlar": [
+  {"tarih": "2026-12-26", "ev": "Celtic", "deplasman": "Motherwell", "ms": [1, 1], "kaynak": "kullanıcı ekran görüntüsü (Mackolik), 31.12.2026"},
+  {"tarih": "2026-12-26", "ev": "Dundee", "deplasman": "St Mirren", "ms": [3, 2], "kaynak": "kullanıcı ekran görüntüsü (Mackolik), 31.12.2026"},
+  {"tarih": "2026-12-26", "ev": "Falkirk", "deplasman": "Dundee United", "ms": [0, 1], "kaynak": "kullanıcı ekran görüntüsü (Mackolik), 31.12.2026"},
+  {"tarih": "2026-12-26", "ev": "St Johnstone", "deplasman": "Aberdeen", "ms": [2, 3], "kaynak": "kullanıcı ekran görüntüsü (Mackolik), 31.12.2026"},
+  {"tarih": "2026-12-26", "ev": "Kilmarnock", "deplasman": "Rangers", "ms": [1, 4], "kaynak": "kullanıcı ekran görüntüsü (Mackolik), 31.12.2026"},
+  {"tarih": "2026-12-27", "ev": "Hearts", "deplasman": "Hibernian", "ms": [1, 0], "kaynak": "kullanıcı ekran görüntüsü (Mackolik), 31.12.2026"},
+  {"tarih": "2026-12-30", "ev": "Aberdeen", "deplasman": "Motherwell", "ms": [1, 1], "kaynak": "kullanıcı ekran görüntüsü (Mackolik), 31.12.2026"},
+  {"tarih": "2026-12-30", "ev": "Dundee United", "deplasman": "Celtic", "ms": [1, 2], "kaynak": "kullanıcı ekran görüntüsü (Mackolik), 31.12.2026"},
+  {"tarih": "2026-12-30", "ev": "Hibernian", "deplasman": "St Mirren", "ms": [1, 0], "kaynak": "kullanıcı ekran görüntüsü (Mackolik), 31.12.2026"},
+  {"tarih": "2026-12-30", "ev": "Kilmarnock", "deplasman": "Falkirk", "ms": [2, 1], "kaynak": "kullanıcı ekran görüntüsü (Mackolik), 31.12.2026"},
+  {"tarih": "2026-12-30", "ev": "Rangers", "deplasman": "Dundee", "ms": [3, 0], "kaynak": "kullanıcı ekran görüntüsü (Mackolik), 31.12.2026"},
+  {"tarih": "2026-12-30", "ev": "St Johnstone", "deplasman": "Hearts", "ms": [0, 0], "kaynak": "kullanıcı ekran görüntüsü (Mackolik), 31.12.2026"}
+ ]
+}

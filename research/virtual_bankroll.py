@@ -10,7 +10,15 @@ import hashlib, json, re, sys, datetime as dt
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent / "virtual_bankroll"
-VOIDS = Path(__file__).resolve().parent / "virtual_bankroll_voids.json"  # geçersiz sayılan bahisler (sabitlenmiş seçimler değişmez)
+VOIDS = Path(__file__).resolve().parent / "virtual_bankroll_voids.json"
+MANUAL = Path(__file__).resolve().parent / "manual_results.json"
+
+
+def manual_results():
+    """İzinli kaynak yoksa kullanılan, kaynağı işaretli kullanıcı bildirimleri: (ev, deplasman, tarih) → (skor, kaynak)."""
+    if not MANUAL.exists():
+        return {}
+    return {(m["ev"], m["deplasman"], m["tarih"]): (tuple(m["ms"]), m["kaynak"]) for m in json.loads(MANUAL.read_text())["maçlar"]}  # geçersiz sayılan bahisler (sabitlenmiş seçimler değişmez)
 KASA, PAY = 10000.0, 200.0
 ALT_EN_AZ = 0.58  # 30 Ara 2026: ileriye dönük günlükte model golü düşük tahmin ediyor; altlar yalnızca belirgin güvende oynanır (strateji kuralı, model değişikliği değil)
 GÜNLÜK_SINIR = {"Temkinli": 0.10, "Kalibre": 0.10, "Cesur": 1.0}
@@ -138,13 +146,17 @@ def evaluate(day, report_p, root=ROOT):
     vlist = [v for v in (json.loads(VOIDS.read_text()) if VOIDS.exists() else []) if v["gün"] == day]
     voids = {(v["kasa"], v["bahis"]): v["neden"] for v in vlist if "pay" not in v}
     fixes = {(v["kasa"], v["bahis"]): v for v in vlist if "pay" in v}  # pay düzeltmesi (hesap hatasıyla sabitlenmiş pay)
+    man = manual_results()
     for name, k in p["kasalar"].items():
         rows, net, acik = [], 0.0, 0
         for x in k["bahisler"]:
             legs = x.get("ayaklar") or [x]
-            st = []
+            st, src = [], set()
             for a in legs:
                 sc = res.get((a["ev"], a["deplasman"]))
+                if sc is None and (a["ev"], a["deplasman"], str(a.get("başlama_utc", ""))[:10]) in man:
+                    sc, kay = man[(a["ev"], a["deplasman"], str(a.get("başlama_utc", ""))[:10])]
+                    src.add(kay)
                 st.append(None if sc is None else won(a["seçenek"], *sc))
             if False in st: ok = False
             elif None in st: ok = None
@@ -162,6 +174,7 @@ def evaluate(day, report_p, root=ROOT):
             if ok is None: acik += 1
             else: net += pay * (o - 1) if ok else -pay
             rows.append({"bahis": label, "oran": o, "pay": pay, "sonuç": {True: "tuttu", False: "tutmadı", None: "bekliyor"}[ok],
+                         **({"sonuç_kaynağı": "; ".join(sorted(src))} if src else {}),
                          **({"sabitlenen_pay": x.get("pay", PAY), "pay_düzeltme_nedeni": fx["neden"]} if fx else {})})
         out["kasalar"][name] = {"satırlar": rows, "net": round(net, 2), "kasa": round(KASA + net, 2),
                                 "bekleyen": acik}

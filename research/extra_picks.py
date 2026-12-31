@@ -115,6 +115,10 @@ def results(tests_dir):
             mm = re.match(r"(\d+)-(\d+)", e.get("sonuç") or "")
             if mm:
                 res[(e["ev"], e["deplasman"], e["başlama_utc"][:10])] = (int(mm[1]), int(mm[2]))
+    man = Path(__file__).resolve().parent / "manual_results.json"
+    if man.exists():  # izinli kaynak yoksa kaynağı işaretli kullanıcı bildirimi
+        for m in json.loads(man.read_text())["maçlar"]:
+            res.setdefault((m["ev"], m["deplasman"], m["tarih"]), tuple(m["ms"]))
     return res
 
 
