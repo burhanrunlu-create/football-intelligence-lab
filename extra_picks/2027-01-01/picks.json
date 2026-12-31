@@ -1,0 +1,96 @@
+{
+ "gün": "2027-01-01",
+ "sabitlendi_utc": "2026-12-31T23:40:27+00:00",
+ "bülten": "2026-12-31T23:39:19+00:00",
+ "not": "Kasalara girmez. Gerçek oran yok; 'en az oran' = 1/olasılık. Bahis sitesindeki oran bunun üstündeyse model açısından değerli olabilir. Gerçek para yok.",
+ "tercihler": [
+  {
+   "match_id": "E1-20262027-20270101-Norwich-Lincoln",
+   "lig": "Championship",
+   "ev": "Norwich",
+   "deplasman": "Lincoln",
+   "başlama_utc": "2027-01-01T15:00:00+00:00",
+   "seçenek": "Ev 1,5 Üst",
+   "olasılık": 0.6006,
+   "en_az_oran": 1.67,
+   "güvenilirlik": "iyi ayarlı (ileriye dönük 290 maç: model %44, gerçek %46)"
+  },
+  {
+   "match_id": "E3-20262027-20270101-Rochdale-Chesterfield",
+   "lig": "League Two",
+   "ev": "Rochdale",
+   "deplasman": "Chesterfield",
+   "başlama_utc": "2027-01-01T15:00:00+00:00",
+   "seçenek": "Dep 1,5 Üst",
+   "olasılık": 0.5985,
+   "en_az_oran": 1.68,
+   "güvenilirlik": "iyi ayarlı, hafif düşük tahmin (312 maç: model %35, gerçek %38)"
+  },
+  {
+   "match_id": "E1-20262027-20270101-Wrexham-Bolton",
+   "lig": "Championship",
+   "ev": "Wrexham",
+   "deplasman": "Bolton",
+   "başlama_utc": "2027-01-01T15:00:00+00:00",
+   "seçenek": "Ev 1,5 Üst",
+   "olasılık": 0.5952,
+   "en_az_oran": 1.69,
+   "güvenilirlik": "iyi ayarlı (ileriye dönük 290 maç: model %44, gerçek %46)"
+  },
+  {
+   "match_id": "E3-20262027-20270101-Walsall-Cheltenham",
+   "lig": "League Two",
+   "ev": "Walsall",
+   "deplasman": "Cheltenham",
+   "başlama_utc": "2027-01-01T15:00:00+00:00",
+   "seçenek": "Ev 1,5 Üst",
+   "olasılık": 0.5856,
+   "en_az_oran": 1.71,
+   "güvenilirlik": "iyi ayarlı (ileriye dönük 290 maç: model %44, gerçek %46)"
+  },
+  {
+   "match_id": "E1-20262027-20270101-Middlesbrough-Preston",
+   "lig": "Championship",
+   "ev": "Middlesbrough",
+   "deplasman": "Preston",
+   "başlama_utc": "2027-01-01T15:00:00+00:00",
+   "seçenek": "Ev 1,5 Üst",
+   "olasılık": 0.5719,
+   "en_az_oran": 1.75,
+   "güvenilirlik": "iyi ayarlı (ileriye dönük 290 maç: model %44, gerçek %46)"
+  },
+  {
+   "match_id": "E3-20262027-20270101-Grimsby-Tranmere",
+   "lig": "League Two",
+   "ev": "Grimsby",
+   "deplasman": "Tranmere",
+   "başlama_utc": "2027-01-01T15:00:00+00:00",
+   "seçenek": "Ev 1,5 Üst",
+   "olasılık": 0.5507,
+   "en_az_oran": 1.82,
+   "güvenilirlik": "iyi ayarlı (ileriye dönük 290 maç: model %44, gerçek %46)"
+  },
+  {
+   "match_id": "E1-20262027-20270101-Bristol_City-West_Ham",
+   "lig": "Championship",
+   "ev": "Bristol City",
+   "deplasman": "West Ham",
+   "başlama_utc": "2027-01-01T15:00:00+00:00",
+   "seçenek": "Dep 1,5 Üst",
+   "olasılık": 0.5469,
+   "en_az_oran": 1.83,
+   "güvenilirlik": "iyi ayarlı, hafif düşük tahmin (312 maç: model %35, gerçek %38)"
+  },
+  {
+   "match_id": "E2-20262027-20270101-Reading-Milton_Keynes_Dons",
+   "lig": "League One",
+   "ev": "Reading",
+   "deplasman": "Milton Keynes Dons",
+   "başlama_utc": "2027-01-01T15:00:00+00:00",
+   "seçenek": "Ev 1,5 Üst",
+   "olasılık": 0.5433,
+   "en_az_oran": 1.85,
+   "güvenilirlik": "iyi ayarlı (ileriye dönük 290 maç: model %44, gerçek %46)"
+  }
+ ]
+}
