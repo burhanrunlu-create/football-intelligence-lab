@@ -1,6 +1,6 @@
 {
  "gün": "2026-12-30",
- "değerlendirildi_utc": "2026-12-31T03:09:13+00:00",
+ "değerlendirildi_utc": "2026-12-31T03:51:03+00:00",
  "kasalar": {
   "Cesur": {
    "satırlar": [
@@ -64,24 +64,27 @@
      "bahis": "St Johnstone-Hearts MS 2",
      "oran": 1.57,
      "pay": 173.9,
-     "sonuç": "bekliyor"
+     "sonuç": "tutmadı",
+     "sonuç_kaynağı": "kullanıcı ekran görüntüsü (Mackolik), 31.12.2026"
     },
     {
      "bahis": "Hibernian-St Mirren MS 1",
      "oran": 1.67,
      "pay": 173.9,
-     "sonuç": "bekliyor"
+     "sonuç": "tuttu",
+     "sonuç_kaynağı": "kullanıcı ekran görüntüsü (Mackolik), 31.12.2026"
     },
     {
      "bahis": "Monza-Milan MS 2 + St Johnstone-Hearts MS 2",
      "oran": 2.67,
      "pay": 173.9,
-     "sonuç": "bekliyor"
+     "sonuç": "tutmadı",
+     "sonuç_kaynağı": "kullanıcı ekran görüntüsü (Mackolik), 31.12.2026"
     }
    ],
-   "net": 201.72,
-   "kasa": 10201.72,
-   "bekleyen": 3
+   "net": -29.56,
+   "kasa": 9970.44,
+   "bekleyen": 0
   }
  }
 }

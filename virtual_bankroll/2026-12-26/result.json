@@ -1,6 +1,6 @@
 {
  "gün": "2026-12-26",
- "değerlendirildi_utc": "2026-12-31T03:09:13+00:00",
+ "değerlendirildi_utc": "2026-12-31T03:51:03+00:00",
  "kasalar": {
   "Cesur": {
    "satırlar": [
@@ -105,7 +105,8 @@
      "bahis": "St Johnstone-Aberdeen 2,5 Alt",
      "oran": 2.08,
      "pay": 50.0,
-     "sonuç": "bekliyor"
+     "sonuç": "tutmadı",
+     "sonuç_kaynağı": "kullanıcı ekran görüntüsü (Mackolik), 31.12.2026"
     },
     {
      "bahis": "Aston Villa-Leeds MS 1 + Cambridge-Doncaster MS 1",
@@ -114,9 +115,9 @@
      "sonuç": "tuttu"
     }
    ],
-   "net": 787.27,
-   "kasa": 10787.27,
-   "bekleyen": 1
+   "net": 737.27,
+   "kasa": 10737.27,
+   "bekleyen": 0
   },
   "Temkinli": {
    "satırlar": [

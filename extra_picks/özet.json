@@ -1,12 +1,19 @@
 {
- "güncellendi_utc": "2026-12-31T03:09:13+00:00",
+ "güncellendi_utc": "2026-12-31T03:51:04+00:00",
  "türe_göre": {
   "Dep 1,5 Üst": {
-   "n": 4,
-   "tuttu": 4,
+   "n": 6,
+   "tuttu": 5,
+   "isabet": 0.833,
+   "model_ort": 0.595,
+   "Brier": 0.21
+  },
+  "MS 1 & 2,5 Üst": {
+   "n": 1,
+   "tuttu": 1,
    "isabet": 1.0,
-   "model_ort": 0.569,
-   "Brier": 0.193
+   "model_ort": 0.571,
+   "Brier": 0.1839
   },
   "Ev 1,5 Üst": {
    "n": 1,
@@ -28,8 +35,8 @@
    "en_az_oran": 1.49,
    "güvenilirlik": "iyi ayarlı, hafif düşük tahmin (312 maç: model %35, gerçek %38)",
    "gün": "2026-12-30",
-   "sonuç": null,
-   "durum": "bekliyor"
+   "sonuç": "1-2",
+   "durum": "tuttu"
   },
   {
    "match_id": "E0-20262027-20261230-Ipswich-Chelsea",
@@ -70,8 +77,8 @@
    "en_az_oran": 1.62,
    "güvenilirlik": "iyi ayarlı, hafif düşük tahmin (312 maç: model %35, gerçek %38)",
    "gün": "2026-12-30",
-   "sonuç": null,
-   "durum": "bekliyor"
+   "sonuç": "0-0",
+   "durum": "tutmadı"
   },
   {
    "match_id": "SC0-20262027-20261230-Rangers-Dundee",
@@ -84,8 +91,8 @@
    "en_az_oran": 1.76,
    "güvenilirlik": "yeni kombinasyon, henüz sınanmadı",
    "gün": "2026-12-30",
-   "sonuç": null,
-   "durum": "bekliyor"
+   "sonuç": "3-0",
+   "durum": "tuttu"
   },
   {
    "match_id": "E0-20262027-20261230-Fulham-Arsenal",

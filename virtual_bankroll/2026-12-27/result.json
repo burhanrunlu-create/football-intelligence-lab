@@ -1,6 +1,6 @@
 {
  "gün": "2026-12-27",
- "değerlendirildi_utc": "2026-12-31T03:09:13+00:00",
+ "değerlendirildi_utc": "2026-12-31T03:51:03+00:00",
  "kasalar": {
   "Cesur": {
    "satırlar": [],
@@ -62,7 +62,8 @@
      "bahis": "Hearts-Hibernian 2,5 Alt",
      "oran": 2.29,
      "pay": 50.0,
-     "sonuç": "bekliyor"
+     "sonuç": "tuttu",
+     "sonuç_kaynağı": "kullanıcı ekran görüntüsü (Mackolik), 31.12.2026"
     },
     {
      "bahis": "Coventry-Brentford MS 2 + Tottenham-Brighton MS 2",
@@ -71,9 +72,9 @@
      "sonuç": "tutmadı"
     }
    ],
-   "net": -211.08,
-   "kasa": 9788.92,
-   "bekleyen": 2
+   "net": -146.58,
+   "kasa": 9853.42,
+   "bekleyen": 1
   },
   "Temkinli": {
    "satırlar": [
@@ -117,7 +118,8 @@
      "bahis": "Hearts-Hibernian 2,5 Üst",
      "oran": 1.59,
      "pay": 187.9,
-     "sonuç": "bekliyor"
+     "sonuç": "tutmadı",
+     "sonuç_kaynağı": "kullanıcı ekran görüntüsü (Mackolik), 31.12.2026"
     },
     {
      "bahis": "Everton-Man City MS 2 + Man United-Sunderland MS 1",
@@ -126,9 +128,9 @@
      "sonuç": "tutmadı"
     }
    ],
-   "net": 112.74,
-   "kasa": 10112.74,
-   "bekleyen": 2
+   "net": -75.16,
+   "kasa": 9924.84,
+   "bekleyen": 1
   }
  }
 }

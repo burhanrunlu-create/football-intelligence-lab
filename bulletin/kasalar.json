@@ -20,28 +20,28 @@
   "Kalibre": {
    "tanım": "Orta halli kasa. Sistemin ~5 kuponu (bakiyenin %2'si) + modelin piyasadan 2–7 puan yüksek olasılık verdiği tekliler (oran 1,50–3,50). Daha büyük farklar geçmişte yanıltıcı çıktığı için (H20) alınmaz. Pay: çeyrek Kelly, bakiyenin en fazla %3'ü, en az 50 birim.",
    "başlangıç": 10000.0,
-   "bakiye": 8414.34,
+   "bakiye": 8428.84,
    "bahis": 107,
-   "tuttu": 34,
-   "tutmadı": 63,
-   "bekleyen": 10,
-   "yatırılan": 6339.0,
-   "net": -1585.66,
-   "isabet": 0.351,
-   "getiri_oranı": -0.25
+   "tuttu": 35,
+   "tutmadı": 64,
+   "bekleyen": 8,
+   "yatırılan": 6439.0,
+   "net": -1571.16,
+   "isabet": 0.354,
+   "getiri_oranı": -0.244
   },
   "Temkinli": {
    "tanım": "Kazanma odaklı kasa. Model ve piyasanın uyuştuğu (fark ≤ 4 puan), olasılığı ≥ %55 ve oranı 1,50–2,10 olan tekliler + sistemin ~3 kuponu. Bahis başına bakiyenin %2'si.",
    "başlangıç": 10000.0,
-   "bakiye": 8897.77,
+   "bakiye": 8478.59,
    "bahis": 62,
-   "tuttu": 31,
-   "tutmadı": 25,
-   "bekleyen": 6,
-   "yatırılan": 10975.199999999999,
-   "net": -1102.23,
-   "isabet": 0.554,
-   "getiri_oranı": -0.1
+   "tuttu": 32,
+   "tutmadı": 28,
+   "bekleyen": 2,
+   "yatırılan": 11684.8,
+   "net": -1521.41,
+   "isabet": 0.533,
+   "getiri_oranı": -0.13
   }
  },
  "günler": [
@@ -184,7 +184,7 @@
      ],
      "net": -58.4,
      "bekleyen": 1,
-     "gün_sonu_bakiye": 8414.34,
+     "gün_sonu_bakiye": 8428.84,
      "model_beklenen_net": 10.58
     },
     "Temkinli": {
@@ -281,24 +281,27 @@
        "bahis": "St Johnstone-Hearts MS 2",
        "oran": 1.57,
        "pay": 173.9,
-       "sonuç": "bekliyor"
+       "sonuç": "tutmadı",
+       "sonuç_kaynağı": "kullanıcı ekran görüntüsü (Mackolik), 31.12.2026"
       },
       {
        "bahis": "Hibernian-St Mirren MS 1",
        "oran": 1.67,
        "pay": 173.9,
-       "sonuç": "bekliyor"
+       "sonuç": "tuttu",
+       "sonuç_kaynağı": "kullanıcı ekran görüntüsü (Mackolik), 31.12.2026"
       },
       {
        "bahis": "Monza-Milan MS 2 + St Johnstone-Hearts MS 2",
        "oran": 2.67,
        "pay": 173.9,
-       "sonuç": "bekliyor"
+       "sonuç": "tutmadı",
+       "sonuç_kaynağı": "kullanıcı ekran görüntüsü (Mackolik), 31.12.2026"
       }
      ],
-     "net": 201.72,
-     "bekleyen": 3,
-     "gün_sonu_bakiye": 8897.77,
+     "net": -29.56,
+     "bekleyen": 0,
+     "gün_sonu_bakiye": 8478.59,
      "model_beklenen_net": -66.78
     }
    }
@@ -520,7 +523,7 @@
      ],
      "net": -162.7,
      "bekleyen": 0,
-     "gün_sonu_bakiye": 8472.74,
+     "gün_sonu_bakiye": 8487.24,
      "model_beklenen_net": 3.78
     },
     "Temkinli": {
@@ -692,7 +695,7 @@
      ],
      "net": -810.5,
      "bekleyen": 0,
-     "gün_sonu_bakiye": 8696.05,
+     "gün_sonu_bakiye": 8508.15,
      "model_beklenen_net": -115.84
     }
    }
@@ -800,7 +803,7 @@
      ],
      "net": -218.3,
      "bekleyen": 0,
-     "gün_sonu_bakiye": 8635.44,
+     "gün_sonu_bakiye": 8649.94,
      "model_beklenen_net": 4.08
     },
     "Temkinli": {
@@ -808,7 +811,7 @@
      "satırlar": [],
      "net": 0.0,
      "bekleyen": 0,
-     "gün_sonu_bakiye": 9506.55,
+     "gün_sonu_bakiye": 9318.65,
      "model_beklenen_net": 0
     }
    }
@@ -1015,7 +1018,8 @@
        "bahis": "Hearts-Hibernian 2,5 Alt",
        "oran": 2.29,
        "pay": 50.0,
-       "sonuç": "bekliyor"
+       "sonuç": "tuttu",
+       "sonuç_kaynağı": "kullanıcı ekran görüntüsü (Mackolik), 31.12.2026"
       },
       {
        "bahis": "Coventry-Brentford MS 2 + Tottenham-Brighton MS 2",
@@ -1024,9 +1028,9 @@
        "sonuç": "tutmadı"
       }
      ],
-     "net": -211.08,
-     "bekleyen": 2,
-     "gün_sonu_bakiye": 8853.74,
+     "net": -146.58,
+     "bekleyen": 1,
+     "gün_sonu_bakiye": 8868.24,
      "model_beklenen_net": 21.09
     },
     "Temkinli": {
@@ -1183,7 +1187,8 @@
        "bahis": "Hearts-Hibernian 2,5 Üst",
        "oran": 1.59,
        "pay": 187.9,
-       "sonuç": "bekliyor"
+       "sonuç": "tutmadı",
+       "sonuç_kaynağı": "kullanıcı ekran görüntüsü (Mackolik), 31.12.2026"
       },
       {
        "bahis": "Everton-Man City MS 2 + Man United-Sunderland MS 1",
@@ -1192,9 +1197,9 @@
        "sonuç": "tutmadı"
       }
      ],
-     "net": 112.74,
-     "bekleyen": 2,
-     "gün_sonu_bakiye": 9506.55,
+     "net": -75.16,
+     "bekleyen": 1,
+     "gün_sonu_bakiye": 9318.65,
      "model_beklenen_net": -114.61
     }
    }
@@ -1543,7 +1548,8 @@
        "bahis": "St Johnstone-Aberdeen 2,5 Alt",
        "oran": 2.08,
        "pay": 50.0,
-       "sonuç": "bekliyor"
+       "sonuç": "tutmadı",
+       "sonuç_kaynağı": "kullanıcı ekran görüntüsü (Mackolik), 31.12.2026"
       },
       {
        "bahis": "Aston Villa-Leeds MS 1 + Cambridge-Doncaster MS 1",
@@ -1552,9 +1558,9 @@
        "sonuç": "tuttu"
       }
      ],
-     "net": 787.27,
-     "bekleyen": 1,
-     "gün_sonu_bakiye": 9064.82,
+     "net": 737.27,
+     "bekleyen": 0,
+     "gün_sonu_bakiye": 9014.82,
      "model_beklenen_net": 18.04
     },
     "Temkinli": {
