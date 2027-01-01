@@ -1,12 +1,12 @@
 {
- "güncellendi_utc": "2027-01-01T17:29:55+00:00",
+ "güncellendi_utc": "2027-01-01T21:03:30+00:00",
  "türe_göre": {
   "Dep 1,5 Üst": {
-   "n": 6,
-   "tuttu": 5,
-   "isabet": 0.833,
-   "model_ort": 0.595,
-   "Brier": 0.21
+   "n": 8,
+   "tuttu": 7,
+   "isabet": 0.875,
+   "model_ort": 0.589,
+   "Brier": 0.2033
   },
   "MS 1 & 2,5 Üst": {
    "n": 1,
@@ -16,11 +16,11 @@
    "Brier": 0.1839
   },
   "Ev 1,5 Üst": {
-   "n": 1,
-   "tuttu": 1,
-   "isabet": 1.0,
-   "model_ort": 0.508,
-   "Brier": 0.2421
+   "n": 7,
+   "tuttu": 5,
+   "isabet": 0.714,
+   "model_ort": 0.565,
+   "Brier": 0.2297
   }
  },
  "tercihler": [
@@ -147,8 +147,8 @@
    "en_az_oran": 1.67,
    "güvenilirlik": "iyi ayarlı (ileriye dönük 290 maç: model %44, gerçek %46)",
    "gün": "2027-01-01",
-   "sonuç": null,
-   "durum": "bekliyor"
+   "sonuç": "3-0",
+   "durum": "tuttu"
   },
   {
    "match_id": "E3-20262027-20270101-Rochdale-Chesterfield",
@@ -161,8 +161,8 @@
    "en_az_oran": 1.68,
    "güvenilirlik": "iyi ayarlı, hafif düşük tahmin (312 maç: model %35, gerçek %38)",
    "gün": "2027-01-01",
-   "sonuç": null,
-   "durum": "bekliyor"
+   "sonuç": "0-2",
+   "durum": "tuttu"
   },
   {
    "match_id": "E1-20262027-20270101-Wrexham-Bolton",
@@ -175,8 +175,8 @@
    "en_az_oran": 1.69,
    "güvenilirlik": "iyi ayarlı (ileriye dönük 290 maç: model %44, gerçek %46)",
    "gün": "2027-01-01",
-   "sonuç": null,
-   "durum": "bekliyor"
+   "sonuç": "1-2",
+   "durum": "tutmadı"
   },
   {
    "match_id": "E3-20262027-20270101-Walsall-Cheltenham",
@@ -189,8 +189,8 @@
    "en_az_oran": 1.71,
    "güvenilirlik": "iyi ayarlı (ileriye dönük 290 maç: model %44, gerçek %46)",
    "gün": "2027-01-01",
-   "sonuç": null,
-   "durum": "bekliyor"
+   "sonuç": "3-2",
+   "durum": "tuttu"
   },
   {
    "match_id": "E1-20262027-20270101-Middlesbrough-Preston",
@@ -203,8 +203,8 @@
    "en_az_oran": 1.75,
    "güvenilirlik": "iyi ayarlı (ileriye dönük 290 maç: model %44, gerçek %46)",
    "gün": "2027-01-01",
-   "sonuç": null,
-   "durum": "bekliyor"
+   "sonuç": "7-1",
+   "durum": "tuttu"
   },
   {
    "match_id": "E3-20262027-20270101-Grimsby-Tranmere",
@@ -217,8 +217,8 @@
    "en_az_oran": 1.82,
    "güvenilirlik": "iyi ayarlı (ileriye dönük 290 maç: model %44, gerçek %46)",
    "gün": "2027-01-01",
-   "sonuç": null,
-   "durum": "bekliyor"
+   "sonuç": "3-2",
+   "durum": "tuttu"
   },
   {
    "match_id": "E1-20262027-20270101-Bristol_City-West_Ham",
@@ -231,8 +231,8 @@
    "en_az_oran": 1.83,
    "güvenilirlik": "iyi ayarlı, hafif düşük tahmin (312 maç: model %35, gerçek %38)",
    "gün": "2027-01-01",
-   "sonuç": null,
-   "durum": "bekliyor"
+   "sonuç": "1-2",
+   "durum": "tuttu"
   },
   {
    "match_id": "E2-20262027-20270101-Reading-Milton_Keynes_Dons",
@@ -245,6 +245,118 @@
    "en_az_oran": 1.85,
    "güvenilirlik": "iyi ayarlı (ileriye dönük 290 maç: model %44, gerçek %46)",
    "gün": "2027-01-01",
+   "sonuç": "0-1",
+   "durum": "tutmadı"
+  },
+  {
+   "match_id": "SP1-20262027-20270102-Espanol-Barcelona",
+   "lig": "La Liga",
+   "ev": "Espanol",
+   "deplasman": "Barcelona",
+   "başlama_utc": "2027-01-02T20:00:00+00:00",
+   "seçenek": "Dep 1,5 Üst",
+   "olasılık": 0.6743,
+   "en_az_oran": 1.49,
+   "güvenilirlik": "iyi ayarlı, hafif düşük tahmin (312 maç: model %35, gerçek %38)",
+   "gün": "2027-01-02",
+   "sonuç": null,
+   "durum": "bekliyor"
+  },
+  {
+   "match_id": "F1-20262027-20270102-Troyes-Rennes",
+   "lig": "Ligue 1",
+   "ev": "Troyes",
+   "deplasman": "Rennes",
+   "başlama_utc": "2027-01-02T20:00:00+00:00",
+   "seçenek": "Dep 1,5 Üst",
+   "olasılık": 0.6026,
+   "en_az_oran": 1.66,
+   "güvenilirlik": "iyi ayarlı, hafif düşük tahmin (312 maç: model %35, gerçek %38)",
+   "gün": "2027-01-02",
+   "sonuç": null,
+   "durum": "bekliyor"
+  },
+  {
+   "match_id": "E2-20262027-20270102-Stockport-Burton",
+   "lig": "League One",
+   "ev": "Stockport",
+   "deplasman": "Burton",
+   "başlama_utc": "2027-01-02T15:00:00+00:00",
+   "seçenek": "Ev 1,5 Üst",
+   "olasılık": 0.5949,
+   "en_az_oran": 1.69,
+   "güvenilirlik": "iyi ayarlı (ileriye dönük 290 maç: model %44, gerçek %46)",
+   "gün": "2027-01-02",
+   "sonuç": null,
+   "durum": "bekliyor"
+  },
+  {
+   "match_id": "I1-20262027-20270102-Monza-Milan",
+   "lig": "Serie A",
+   "ev": "Monza",
+   "deplasman": "Milan",
+   "başlama_utc": "2027-01-02T19:45:00+00:00",
+   "seçenek": "Dep 1,5 Üst",
+   "olasılık": 0.5916,
+   "en_az_oran": 1.7,
+   "güvenilirlik": "iyi ayarlı, hafif düşük tahmin (312 maç: model %35, gerçek %38)",
+   "gün": "2027-01-02",
+   "sonuç": null,
+   "durum": "bekliyor"
+  },
+  {
+   "match_id": "E0-20262027-20270102-Arsenal-Ipswich",
+   "lig": "Premier League",
+   "ev": "Arsenal",
+   "deplasman": "Ipswich",
+   "başlama_utc": "2027-01-02T15:00:00+00:00",
+   "seçenek": "MS 1 & 2,5 Üst",
+   "olasılık": 0.5896,
+   "en_az_oran": 1.7,
+   "güvenilirlik": "yeni kombinasyon, henüz sınanmadı",
+   "gün": "2027-01-02",
+   "sonuç": null,
+   "durum": "bekliyor"
+  },
+  {
+   "match_id": "E0-20262027-20270102-Brentford-Crystal_Palace",
+   "lig": "Premier League",
+   "ev": "Brentford",
+   "deplasman": "Crystal Palace",
+   "başlama_utc": "2027-01-02T15:00:00+00:00",
+   "seçenek": "Ev 1,5 Üst",
+   "olasılık": 0.5736,
+   "en_az_oran": 1.75,
+   "güvenilirlik": "iyi ayarlı (ileriye dönük 290 maç: model %44, gerçek %46)",
+   "gün": "2027-01-02",
+   "sonuç": null,
+   "durum": "bekliyor"
+  },
+  {
+   "match_id": "F1-20262027-20270102-Monaco-Nice",
+   "lig": "Ligue 1",
+   "ev": "Monaco",
+   "deplasman": "Nice",
+   "başlama_utc": "2027-01-02T20:00:00+00:00",
+   "seçenek": "Ev 1,5 Üst",
+   "olasılık": 0.5589,
+   "en_az_oran": 1.79,
+   "güvenilirlik": "iyi ayarlı (ileriye dönük 290 maç: model %44, gerçek %46)",
+   "gün": "2027-01-02",
+   "sonuç": null,
+   "durum": "bekliyor"
+  },
+  {
+   "match_id": "E0-20262027-20270102-Brighton-Man_United",
+   "lig": "Premier League",
+   "ev": "Brighton",
+   "deplasman": "Man United",
+   "başlama_utc": "2027-01-02T12:30:00+00:00",
+   "seçenek": "Ev 1,5 Üst",
+   "olasılık": 0.5559,
+   "en_az_oran": 1.8,
+   "güvenilirlik": "iyi ayarlı (ileriye dönük 290 maç: model %44, gerçek %46)",
+   "gün": "2027-01-02",
    "sonuç": null,
    "durum": "bekliyor"
   }

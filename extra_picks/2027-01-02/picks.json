@@ -1,0 +1,96 @@
+{
+ "gün": "2027-01-02",
+ "sabitlendi_utc": "2027-01-01T21:03:25+00:00",
+ "bülten": "2027-01-01T21:02:15+00:00",
+ "not": "Kasalara girmez. Gerçek oran yok; 'en az oran' = 1/olasılık. Bahis sitesindeki oran bunun üstündeyse model açısından değerli olabilir. Gerçek para yok.",
+ "tercihler": [
+  {
+   "match_id": "SP1-20262027-20270102-Espanol-Barcelona",
+   "lig": "La Liga",
+   "ev": "Espanol",
+   "deplasman": "Barcelona",
+   "başlama_utc": "2027-01-02T20:00:00+00:00",
+   "seçenek": "Dep 1,5 Üst",
+   "olasılık": 0.6743,
+   "en_az_oran": 1.49,
+   "güvenilirlik": "iyi ayarlı, hafif düşük tahmin (312 maç: model %35, gerçek %38)"
+  },
+  {
+   "match_id": "F1-20262027-20270102-Troyes-Rennes",
+   "lig": "Ligue 1",
+   "ev": "Troyes",
+   "deplasman": "Rennes",
+   "başlama_utc": "2027-01-02T20:00:00+00:00",
+   "seçenek": "Dep 1,5 Üst",
+   "olasılık": 0.6026,
+   "en_az_oran": 1.66,
+   "güvenilirlik": "iyi ayarlı, hafif düşük tahmin (312 maç: model %35, gerçek %38)"
+  },
+  {
+   "match_id": "E2-20262027-20270102-Stockport-Burton",
+   "lig": "League One",
+   "ev": "Stockport",
+   "deplasman": "Burton",
+   "başlama_utc": "2027-01-02T15:00:00+00:00",
+   "seçenek": "Ev 1,5 Üst",
+   "olasılık": 0.5949,
+   "en_az_oran": 1.69,
+   "güvenilirlik": "iyi ayarlı (ileriye dönük 290 maç: model %44, gerçek %46)"
+  },
+  {
+   "match_id": "I1-20262027-20270102-Monza-Milan",
+   "lig": "Serie A",
+   "ev": "Monza",
+   "deplasman": "Milan",
+   "başlama_utc": "2027-01-02T19:45:00+00:00",
+   "seçenek": "Dep 1,5 Üst",
+   "olasılık": 0.5916,
+   "en_az_oran": 1.7,
+   "güvenilirlik": "iyi ayarlı, hafif düşük tahmin (312 maç: model %35, gerçek %38)"
+  },
+  {
+   "match_id": "E0-20262027-20270102-Arsenal-Ipswich",
+   "lig": "Premier League",
+   "ev": "Arsenal",
+   "deplasman": "Ipswich",
+   "başlama_utc": "2027-01-02T15:00:00+00:00",
+   "seçenek": "MS 1 & 2,5 Üst",
+   "olasılık": 0.5896,
+   "en_az_oran": 1.7,
+   "güvenilirlik": "yeni kombinasyon, henüz sınanmadı"
+  },
+  {
+   "match_id": "E0-20262027-20270102-Brentford-Crystal_Palace",
+   "lig": "Premier League",
+   "ev": "Brentford",
+   "deplasman": "Crystal Palace",
+   "başlama_utc": "2027-01-02T15:00:00+00:00",
+   "seçenek": "Ev 1,5 Üst",
+   "olasılık": 0.5736,
+   "en_az_oran": 1.75,
+   "güvenilirlik": "iyi ayarlı (ileriye dönük 290 maç: model %44, gerçek %46)"
+  },
+  {
+   "match_id": "F1-20262027-20270102-Monaco-Nice",
+   "lig": "Ligue 1",
+   "ev": "Monaco",
+   "deplasman": "Nice",
+   "başlama_utc": "2027-01-02T20:00:00+00:00",
+   "seçenek": "Ev 1,5 Üst",
+   "olasılık": 0.5589,
+   "en_az_oran": 1.79,
+   "güvenilirlik": "iyi ayarlı (ileriye dönük 290 maç: model %44, gerçek %46)"
+  },
+  {
+   "match_id": "E0-20262027-20270102-Brighton-Man_United",
+   "lig": "Premier League",
+   "ev": "Brighton",
+   "deplasman": "Man United",
+   "başlama_utc": "2027-01-02T12:30:00+00:00",
+   "seçenek": "Ev 1,5 Üst",
+   "olasılık": 0.5559,
+   "en_az_oran": 1.8,
+   "güvenilirlik": "iyi ayarlı (ileriye dönük 290 maç: model %44, gerçek %46)"
+  }
+ ]
+}

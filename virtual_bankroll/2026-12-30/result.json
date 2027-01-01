@@ -1,6 +1,6 @@
 {
  "gün": "2026-12-30",
- "değerlendirildi_utc": "2027-01-01T17:29:54+00:00",
+ "değerlendirildi_utc": "2027-01-01T21:03:25+00:00",
  "kasalar": {
   "Cesur": {
    "satırlar": [
@@ -39,12 +39,12 @@
      "bahis": "West Brom-Stoke MS 1 + Newport County-Barnet MS 2",
      "oran": 4.33,
      "pay": 169.5,
-     "sonuç": "bekliyor"
+     "sonuç": "tutmadı"
     }
    ],
-   "net": -58.4,
-   "kasa": 9941.6,
-   "bekleyen": 1
+   "net": -227.9,
+   "kasa": 9772.1,
+   "bekleyen": 0
   },
   "Temkinli": {
    "satırlar": [
