@@ -1,7 +1,7 @@
 {
  "gün": "2027-01-01",
  "kesit_utc": "2027-01-01T03:18:46.314390+00:00",
- "değerlendirildi_utc": "2027-01-01T03:19:11+00:00",
+ "değerlendirildi_utc": "2027-01-01T07:00:02+00:00",
  "bütünlük": "SHA-256 eşleşti; sabitlenmiş tahminler değişmedi",
  "maç": 32,
  "sonuçlanan_maç": 0,
@@ -11,7 +11,7 @@
   "Wikipedia": 0,
   "işçi_kaynak_durumu": {
    "openligadb": "tamam (0 biten maç)",
-   "thesportsdb": "tamam (0 biten maç)",
+   "thesportsdb": "hata: 429 HTTP 429",
    "football-data.org": "tamam (0 biten maç)"
   },
   "işçi_hatası": null
