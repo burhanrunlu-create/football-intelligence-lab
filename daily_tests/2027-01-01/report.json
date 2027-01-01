@@ -1,0 +1,465 @@
+{
+ "gün": "2027-01-01",
+ "kesit_utc": "2027-01-01T03:18:46.314390+00:00",
+ "değerlendirildi_utc": "2027-01-01T03:19:11+00:00",
+ "bütünlük": "SHA-256 eşleşti; sabitlenmiş tahminler değişmedi",
+ "maç": 32,
+ "sonuçlanan_maç": 0,
+ "sonuç_kaynakları": {
+  "football-data.co.uk": 0,
+  "işçi_/results+Wikipedia": 0,
+  "Wikipedia": 0,
+  "işçi_kaynak_durumu": {
+   "openligadb": "tamam (0 biten maç)",
+   "thesportsdb": "tamam (0 biten maç)",
+   "football-data.org": "tamam (0 biten maç)"
+  },
+  "işçi_hatası": null
+ },
+ "çelişkili_maçlar": [],
+ "gerçek_maç_önü_vs_sonradan": {
+  "maç önü kayıt": 0,
+  "sonradan üretilmiş kör tahmin": 0
+ },
+ "tahminler": {
+  "n": 0
+ },
+ "tüm_seçenekler_olasılık_puanı": {
+  "n": 0
+ },
+ "açıklama": "'tahminler': modelin her pazarda öne çıkardığı taraf (1X2'de en olası sonuç, alt/üstte olasılığı %50'yi aşan taraf). İsabet oranı bunlardan hesaplanır. Brier/log-loss ayrıca bütün seçenek olasılıkları üzerinden verilir.",
+ "tahmin_türüne_göre": {},
+ "oranlı_tercihler(ana liste)": {
+  "n": 0
+ },
+ "sonuç_türüne_göre": {
+  "Maç sonucu": {
+   "n": 0
+  },
+  "Çifte şans": {
+   "n": 0
+  },
+  "İlk yarı sonucu": {
+   "n": 0
+  },
+  "Toplam gol": {
+   "n": 0
+  },
+  "İlk/ikinci yarı gol": {
+   "n": 0
+  },
+  "Takım golleri": {
+   "n": 0
+  },
+  "Karşılıklı gol": {
+   "n": 0
+  }
+ },
+ "lige_göre": {},
+ "olasılık_aralığı": [],
+ "oran_aralığı": [],
+ "kalibrasyon_tüm_seçenekler": [],
+ "maç_sonucu_1x2": {
+  "n": 0,
+  "RPS": null,
+  "log_loss": null,
+  "Brier(3 sınıf)": null
+ },
+ "piyasa_referansı": {
+  "n": 0,
+  "model_RPS": null,
+  "piyasa_RPS": null,
+  "model_log_loss": null,
+  "piyasa_log_loss": null
+ },
+ "skor": {
+  "maç_sonu": {
+   "n": 0
+  },
+  "ilk_yarı": {
+   "n": 0
+  }
+ },
+ "maç_önü_kayıtlı_bülten_tahminleri": {
+  "n": 0
+ },
+ "kayıtlı_kuponlar": [
+  {
+   "kaydedildi": "2027-01-01T03:18:19+00:00",
+   "hedef": 3.0,
+   "toplam_oran": 2.83,
+   "birleşik_olasılık": 0.3367,
+   "maç_önü": true,
+   "sonuç": "bekliyor",
+   "ayaklar": [
+    {
+     "ev": "Monza",
+     "deplasman": "Milan",
+     "seçenek": "MS 2",
+     "piyasa_oranı": 1.76,
+     "y": null
+    },
+    {
+     "ev": "Norwich",
+     "deplasman": "Lincoln",
+     "seçenek": "MS 1",
+     "piyasa_oranı": 1.61,
+     "y": null
+    }
+   ]
+  },
+  {
+   "kaydedildi": "2027-01-01T03:18:19+00:00",
+   "hedef": 5.0,
+   "toplam_oran": 4.25,
+   "birleşik_olasılık": 0.2381,
+   "maç_önü": true,
+   "sonuç": "bekliyor",
+   "ayaklar": [
+    {
+     "ev": "Brighton",
+     "deplasman": "Man United",
+     "seçenek": "MS 1",
+     "piyasa_oranı": 1.8,
+     "y": null
+    },
+    {
+     "ev": "Crewe",
+     "deplasman": "Oldham",
+     "seçenek": "MS 1",
+     "piyasa_oranı": 2.36,
+     "y": null
+    }
+   ]
+  },
+  {
+   "kaydedildi": "2027-01-01T03:18:19+00:00",
+   "hedef": 15.0,
+   "toplam_oran": 12.99,
+   "birleşik_olasılık": 0.0916,
+   "maç_önü": true,
+   "sonuç": "bekliyor",
+   "ayaklar": [
+    {
+     "ev": "Wigan",
+     "deplasman": "Bradford",
+     "seçenek": "MS 1",
+     "piyasa_oranı": 3.24,
+     "y": null
+    },
+    {
+     "ev": "Vallecano",
+     "deplasman": "Ath Madrid",
+     "seçenek": "MS X",
+     "piyasa_oranı": 4.01,
+     "y": null
+    }
+   ]
+  }
+ ],
+ "x12_kayıtları": [],
+ "x12_piyasa_kayıtları": [],
+ "skor_kayıtları": {
+  "maç_sonu": [],
+  "ilk_yarı": []
+ },
+ "seçim_kayıtları": [],
+ "hata_incelemeleri": [],
+ "hata_nedenleri": {},
+ "test_edilemeyenler": [
+  "Karşılıklı gol: doğrulanmış model yok (onay testinde geçmedi); olasılık üretilmedi ve test edilmedi.",
+  "Korner ve kart: doğrulanmış model yok.",
+  "Canlı tahminler: canlı veri kaynağı askıda; kayıt yok."
+ ],
+ "uyarı": "Tek günlük sonuçlar kesin başarı/başarısızlık kanıtı değildir; maçlar ve seçenekler birbirinden bağımsız değildir (aynı maçın birçok seçeneği). Model bu sonuçlara göre değiştirilmez.",
+ "maçlar": [
+  {
+   "lig": "Premier League",
+   "ev": "Leeds",
+   "deplasman": "Everton",
+   "başlama_utc": "2027-01-01T20:00:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2027-01-01T03:18:46.314390+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "Championship",
+   "ev": "Millwall",
+   "deplasman": "Wolves",
+   "başlama_utc": "2027-01-01T12:30:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2027-01-01T03:18:46.314390+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "Championship",
+   "ev": "Wrexham",
+   "deplasman": "Bolton",
+   "başlama_utc": "2027-01-01T15:00:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2027-01-01T03:18:46.314390+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "Championship",
+   "ev": "Norwich",
+   "deplasman": "Lincoln",
+   "başlama_utc": "2027-01-01T15:00:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2027-01-01T03:18:46.314390+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "Championship",
+   "ev": "Bristol City",
+   "deplasman": "West Ham",
+   "başlama_utc": "2027-01-01T15:00:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2027-01-01T03:18:46.314390+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "Championship",
+   "ev": "Southampton",
+   "deplasman": "Cardiff",
+   "başlama_utc": "2027-01-01T15:00:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2027-01-01T03:18:46.314390+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "Championship",
+   "ev": "Swansea",
+   "deplasman": "Charlton",
+   "başlama_utc": "2027-01-01T15:00:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2027-01-01T03:18:46.314390+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "Championship",
+   "ev": "Derby",
+   "deplasman": "Blackburn",
+   "başlama_utc": "2027-01-01T15:00:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2027-01-01T03:18:46.314390+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "Championship",
+   "ev": "Watford",
+   "deplasman": "QPR",
+   "başlama_utc": "2027-01-01T15:00:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2027-01-01T03:18:46.314390+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "Championship",
+   "ev": "West Brom",
+   "deplasman": "Stoke",
+   "başlama_utc": "2027-01-01T15:00:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2027-01-01T03:18:46.314390+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "Championship",
+   "ev": "Birmingham",
+   "deplasman": "Portsmouth",
+   "başlama_utc": "2027-01-01T15:00:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2027-01-01T03:18:46.314390+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "Championship",
+   "ev": "Middlesbrough",
+   "deplasman": "Preston",
+   "başlama_utc": "2027-01-01T15:00:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2027-01-01T03:18:46.314390+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "Championship",
+   "ev": "Burnley",
+   "deplasman": "Sheffield United",
+   "başlama_utc": "2027-01-01T17:30:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2027-01-01T03:18:46.314390+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "League One",
+   "ev": "Reading",
+   "deplasman": "Milton Keynes Dons",
+   "başlama_utc": "2027-01-01T15:00:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2027-01-01T03:18:46.314390+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "League One",
+   "ev": "Barnsley",
+   "deplasman": "Notts County",
+   "başlama_utc": "2027-01-01T15:00:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2027-01-01T03:18:46.314390+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "League One",
+   "ev": "Blackpool",
+   "deplasman": "Doncaster",
+   "başlama_utc": "2027-01-01T15:00:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2027-01-01T03:18:46.314390+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "League One",
+   "ev": "Wigan",
+   "deplasman": "Bradford",
+   "başlama_utc": "2027-01-01T15:00:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2027-01-01T03:18:46.314390+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "League One",
+   "ev": "Bromley",
+   "deplasman": "Stevenage",
+   "başlama_utc": "2027-01-01T15:00:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2027-01-01T03:18:46.314390+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "League One",
+   "ev": "Sheffield Weds",
+   "deplasman": "Huddersfield",
+   "başlama_utc": "2027-01-01T15:00:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2027-01-01T03:18:46.314390+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "League One",
+   "ev": "Wycombe",
+   "deplasman": "Leicester",
+   "başlama_utc": "2027-01-01T15:00:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2027-01-01T03:18:46.314390+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "League One",
+   "ev": "Leyton Orient",
+   "deplasman": "Oxford",
+   "başlama_utc": "2027-01-01T15:00:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2027-01-01T03:18:46.314390+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "League One",
+   "ev": "AFC Wimbledon",
+   "deplasman": "Peterboro",
+   "başlama_utc": "2027-01-01T15:00:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2027-01-01T03:18:46.314390+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "League Two",
+   "ev": "Grimsby",
+   "deplasman": "Tranmere",
+   "başlama_utc": "2027-01-01T15:00:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2027-01-01T03:18:46.314390+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "League Two",
+   "ev": "Accrington",
+   "deplasman": "Shrewsbury",
+   "başlama_utc": "2027-01-01T15:00:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2027-01-01T03:18:46.314390+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "League Two",
+   "ev": "Newport County",
+   "deplasman": "Barnet",
+   "başlama_utc": "2027-01-01T15:00:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2027-01-01T03:18:46.314390+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "League Two",
+   "ev": "Walsall",
+   "deplasman": "Cheltenham",
+   "başlama_utc": "2027-01-01T15:00:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2027-01-01T03:18:46.314390+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "League Two",
+   "ev": "Rochdale",
+   "deplasman": "Chesterfield",
+   "başlama_utc": "2027-01-01T15:00:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2027-01-01T03:18:46.314390+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "League Two",
+   "ev": "Colchester",
+   "deplasman": "Rotherham",
+   "başlama_utc": "2027-01-01T15:00:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2027-01-01T03:18:46.314390+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "League Two",
+   "ev": "Swindon",
+   "deplasman": "Crawley Town",
+   "başlama_utc": "2027-01-01T15:00:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2027-01-01T03:18:46.314390+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "League Two",
+   "ev": "Crewe",
+   "deplasman": "Oldham",
+   "başlama_utc": "2027-01-01T15:00:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2027-01-01T03:18:46.314390+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "League Two",
+   "ev": "Port Vale",
+   "deplasman": "Fleetwood Town",
+   "başlama_utc": "2027-01-01T15:00:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2027-01-01T03:18:46.314390+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  },
+  {
+   "lig": "League Two",
+   "ev": "York",
+   "deplasman": "Salford",
+   "başlama_utc": "2027-01-01T15:00:00+00:00",
+   "tahmin_türü": "maç önü kayıt (kesit)",
+   "tahmin_oluşturuldu": "2027-01-01T03:18:46.314390+00:00",
+   "durum": "sonuç bekleniyor (izinli kaynaklarda henüz yok)"
+  }
+ ]
+}

@@ -1,0 +1,98 @@
+{
+ "gün": "2027-01-01",
+ "değerlendirildi_utc": "2027-01-01T03:19:11+00:00",
+ "kasalar": {
+  "Cesur": {
+   "satırlar": [],
+   "net": 0.0,
+   "kasa": 10000.0,
+   "bekleyen": 0
+  },
+  "Kalibre": {
+   "satırlar": [
+    {
+     "bahis": "Bristol City-West Ham 2,5 Üst",
+     "oran": 1.81,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Accrington-Shrewsbury MS 1",
+     "oran": 2.03,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Bromley-Stevenage MS 2",
+     "oran": 2.28,
+     "pay": 57.4,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Colchester-Rotherham MS 1",
+     "oran": 2.33,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Watford-QPR MS 2",
+     "oran": 2.34,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Leyton Orient-Oxford MS 2",
+     "oran": 2.51,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Burnley-Sheffield United MS 1",
+     "oran": 3.06,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Wigan-Bradford MS 1",
+     "oran": 3.24,
+     "pay": 51.1,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Brighton-Man United MS 1 + Crewe-Oldham MS 1",
+     "oran": 4.25,
+     "pay": 168.6,
+     "sonuç": "bekliyor"
+    }
+   ],
+   "net": 0.0,
+   "kasa": 10000.0,
+   "bekleyen": 9
+  },
+  "Temkinli": {
+   "satırlar": [
+    {
+     "bahis": "Reading-Milton Keynes Dons 2,5 Üst",
+     "oran": 1.63,
+     "pay": 169.6,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Rochdale-Chesterfield 2,5 Üst",
+     "oran": 1.59,
+     "pay": 169.6,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Norwich-Lincoln 2,5 Üst",
+     "oran": 1.69,
+     "pay": 169.6,
+     "sonuç": "bekliyor"
+    }
+   ],
+   "net": 0.0,
+   "kasa": 10000.0,
+   "bekleyen": 3
+  }
+ }
+}
