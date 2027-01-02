@@ -1,0 +1,110 @@
+{
+ "gün": "2027-01-02",
+ "değerlendirildi_utc": "2027-01-02T02:59:23+00:00",
+ "kasalar": {
+  "Cesur": {
+   "satırlar": [],
+   "net": 0.0,
+   "kasa": 10000.0,
+   "bekleyen": 0
+  },
+  "Kalibre": {
+   "satırlar": [
+    {
+     "bahis": "Girona-Sabadell MS 1",
+     "oran": 1.85,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Fiorentina-Lazio MS 2",
+     "oran": 2.02,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Motherwell-St Johnstone MS 1",
+     "oran": 1.97,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Brest-Marseille MS 2",
+     "oran": 2.48,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Levante-Valencia MS 1",
+     "oran": 2.62,
+     "pay": 54.9,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Cagliari-Genoa MS 2",
+     "oran": 2.86,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Grenoble-Sochaux MS 2",
+     "oran": 2.96,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Valladolid-Burgos MS X",
+     "oran": 3.45,
+     "pay": 50.0,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Monaco-Nice MS 1 + Everton-Aston Villa MS 2",
+     "oran": 4.28,
+     "pay": 166.5,
+     "sonuç": "bekliyor"
+    }
+   ],
+   "net": 0.0,
+   "kasa": 10000.0,
+   "bekleyen": 9
+  },
+  "Temkinli": {
+   "satırlar": [
+    {
+     "bahis": "Cagliari-Genoa 2,5 Alt",
+     "oran": 1.55,
+     "pay": 165.1,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Brentford-Crystal Palace MS 1",
+     "oran": 1.56,
+     "pay": 165.1,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Sunderland-Hull 2,5 Alt",
+     "oran": 1.57,
+     "pay": 165.1,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Brest-Marseille 2,5 Üst",
+     "oran": 1.67,
+     "pay": 165.1,
+     "sonuç": "bekliyor"
+    },
+    {
+     "bahis": "Troyes-Rennes 2,5 Üst",
+     "oran": 1.58,
+     "pay": 165.1,
+     "sonuç": "bekliyor"
+    }
+   ],
+   "net": 0.0,
+   "kasa": 10000.0,
+   "bekleyen": 5
+  }
+ }
+}

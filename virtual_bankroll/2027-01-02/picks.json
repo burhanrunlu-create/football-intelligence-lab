@@ -1,0 +1,224 @@
+{
+ "gün": "2027-01-02",
+ "sabitlendi_utc": "2027-01-02T02:59:23+00:00",
+ "kural": "Her kasa 10.000 sanal birimle başladı ve bakiyesiyle devam eder. Gerçek para yok.",
+ "kasa_başlangıç": 10000.0,
+ "oran_kaynağı": null,
+ "oran_notu": "Oranlar sabitleme anında elde olan en son piyasa ortalamasıdır (The Odds API, alınma zamanı bültende).",
+ "kurallar": {
+  "alt_en_az_olasılık": 0.58,
+  "günlük_toplam_pay_sınırı": {
+   "Temkinli": 0.1,
+   "Kalibre": 0.1,
+   "Cesur": 1.0
+  },
+  "tekli_kupon_çakışması": "yasak"
+ },
+ "kasalar": {
+  "Cesur": {
+   "tanım": "Risk alan kasa; amaç bakiyeyi kısa sürede 5 katına (50.000) çıkarmak. Sistemin 15 ve üzeri kuponu (en fazla 8 maç); kupon başına güncel bakiyenin %10'u.",
+   "bahisler": [],
+   "bahis": 0,
+   "yatırılan": 0,
+   "model_beklenen_net": 0
+  },
+  "Kalibre": {
+   "tanım": "Orta halli kasa. Sistemin ~5 kuponu (bakiyenin %2'si) + modelin piyasadan 2–5 puan yüksek olasılık verdiği tekliler (oran 1,50–3,50). Daha büyük farklar geçmişte yanıltıcı çıktığı için (H20) alınmaz. Pay: çeyrek Kelly, bakiyenin en fazla %3'ü, en az 50 birim.",
+   "bahisler": [
+    {
+     "match_id": "SP2-20262027-20270102-Girona-Sabadell",
+     "lig": "La Liga 2",
+     "ev": "Girona",
+     "deplasman": "Sabadell",
+     "başlama_utc": "2027-01-02T15:15:00+00:00",
+     "seçenek": "MS 1",
+     "olasılık": 0.5232,
+     "oran": 1.85,
+     "piyasa_olasılığı": 0.5023,
+     "pay": 50.0
+    },
+    {
+     "match_id": "I1-20262027-20270102-Fiorentina-Lazio",
+     "lig": "Serie A",
+     "ev": "Fiorentina",
+     "deplasman": "Lazio",
+     "başlama_utc": "2027-01-02T14:00:00+00:00",
+     "seçenek": "MS 2",
+     "olasılık": 0.4986,
+     "oran": 2.02,
+     "piyasa_olasılığı": 0.4705,
+     "pay": 50.0
+    },
+    {
+     "match_id": "SC0-20262027-20270102-Motherwell-St_Johnstone",
+     "lig": "İskoçya Premiership",
+     "ev": "Motherwell",
+     "deplasman": "St Johnstone",
+     "başlama_utc": "2027-01-02T15:00:00+00:00",
+     "seçenek": "MS 1",
+     "olasılık": 0.4958,
+     "oran": 1.97,
+     "piyasa_olasılığı": 0.4708,
+     "pay": 50.0
+    },
+    {
+     "match_id": "F1-20262027-20270102-Brest-Marseille",
+     "lig": "Ligue 1",
+     "ev": "Brest",
+     "deplasman": "Marseille",
+     "başlama_utc": "2027-01-02T16:00:00+00:00",
+     "seçenek": "MS 2",
+     "olasılık": 0.4105,
+     "oran": 2.48,
+     "piyasa_olasılığı": 0.381,
+     "pay": 50.0
+    },
+    {
+     "match_id": "SP1-20262027-20270102-Levante-Valencia",
+     "lig": "La Liga",
+     "ev": "Levante",
+     "deplasman": "Valencia",
+     "başlama_utc": "2027-01-02T15:15:00+00:00",
+     "seçenek": "MS 1",
+     "olasılık": 0.398,
+     "oran": 2.62,
+     "piyasa_olasılığı": 0.3639,
+     "pay": 54.9
+    },
+    {
+     "match_id": "I1-20262027-20270102-Cagliari-Genoa",
+     "lig": "Serie A",
+     "ev": "Cagliari",
+     "deplasman": "Genoa",
+     "başlama_utc": "2027-01-02T11:30:00+00:00",
+     "seçenek": "MS 2",
+     "olasılık": 0.3626,
+     "oran": 2.86,
+     "piyasa_olasılığı": 0.3327,
+     "pay": 50.0
+    },
+    {
+     "match_id": "F2-20262027-20270102-Grenoble-Sochaux",
+     "lig": "Ligue 2",
+     "ev": "Grenoble",
+     "deplasman": "Sochaux",
+     "başlama_utc": "2027-01-02T18:00:00+00:00",
+     "seçenek": "MS 2",
+     "olasılık": 0.3376,
+     "oran": 2.96,
+     "piyasa_olasılığı": 0.3124,
+     "pay": 50.0
+    },
+    {
+     "match_id": "SP2-20262027-20270102-Valladolid-Burgos",
+     "lig": "La Liga 2",
+     "ev": "Valladolid",
+     "deplasman": "Burgos",
+     "başlama_utc": "2027-01-02T17:30:00+00:00",
+     "seçenek": "MS X",
+     "olasılık": 0.2966,
+     "oran": 3.45,
+     "piyasa_olasılığı": 0.268,
+     "pay": 50.0
+    },
+    {
+     "kategori": "5 oran civarı",
+     "toplam_oran": 4.28,
+     "olasılık": 0.2376,
+     "pay": 166.5,
+     "ayaklar": [
+      {
+       "match_id": "F1-20262027-20270102-Monaco-Nice",
+       "ev": "Monaco",
+       "deplasman": "Nice",
+       "başlama_utc": "2027-01-02T20:00:00+00:00",
+       "seçenek": "MS 1",
+       "olasılık": 0.5316,
+       "piyasa_oranı": 1.92
+      },
+      {
+       "match_id": "E0-20262027-20270105-Everton-Aston_Villa",
+       "ev": "Everton",
+       "deplasman": "Aston Villa",
+       "başlama_utc": "2027-01-05T19:30:00+00:00",
+       "seçenek": "MS 2",
+       "olasılık": 0.447,
+       "piyasa_oranı": 2.23
+      }
+     ]
+    }
+   ],
+   "bahis": 9,
+   "yatırılan": 571.4,
+   "model_beklenen_net": 6.64
+  },
+  "Temkinli": {
+   "tanım": "Kazanma odaklı kasa. Model ve piyasanın uyuştuğu (fark ≤ 4 puan), olasılığı ≥ %55 ve oranı 1,50–2,10 olan tekliler + sistemin ~3 kuponu. Bahis başına bakiyenin %2'si.",
+   "bahisler": [
+    {
+     "match_id": "I1-20262027-20270102-Cagliari-Genoa",
+     "lig": "Serie A",
+     "ev": "Cagliari",
+     "deplasman": "Genoa",
+     "başlama_utc": "2027-01-02T11:30:00+00:00",
+     "seçenek": "2,5 Alt",
+     "olasılık": 0.5932,
+     "oran": 1.55,
+     "piyasa_olasılığı": 0.6096,
+     "pay": 165.1
+    },
+    {
+     "match_id": "E0-20262027-20270102-Brentford-Crystal_Palace",
+     "lig": "Premier League",
+     "ev": "Brentford",
+     "deplasman": "Crystal Palace",
+     "başlama_utc": "2027-01-02T15:00:00+00:00",
+     "seçenek": "MS 1",
+     "olasılık": 0.5904,
+     "oran": 1.56,
+     "piyasa_olasılığı": 0.61,
+     "pay": 165.1
+    },
+    {
+     "match_id": "E0-20262027-20270102-Sunderland-Hull",
+     "lig": "Premier League",
+     "ev": "Sunderland",
+     "deplasman": "Hull",
+     "başlama_utc": "2027-01-02T15:00:00+00:00",
+     "seçenek": "2,5 Alt",
+     "olasılık": 0.5837,
+     "oran": 1.57,
+     "piyasa_olasılığı": 0.6005,
+     "pay": 165.1
+    },
+    {
+     "match_id": "F1-20262027-20270102-Brest-Marseille",
+     "lig": "Ligue 1",
+     "ev": "Brest",
+     "deplasman": "Marseille",
+     "başlama_utc": "2027-01-02T16:00:00+00:00",
+     "seçenek": "2,5 Üst",
+     "olasılık": 0.583,
+     "oran": 1.67,
+     "piyasa_olasılığı": 0.564,
+     "pay": 165.1
+    },
+    {
+     "match_id": "F1-20262027-20270102-Troyes-Rennes",
+     "lig": "Ligue 1",
+     "ev": "Troyes",
+     "deplasman": "Rennes",
+     "başlama_utc": "2027-01-02T20:00:00+00:00",
+     "seçenek": "2,5 Üst",
+     "olasılık": 0.5814,
+     "oran": 1.58,
+     "piyasa_olasılığı": 0.5949,
+     "pay": 165.1
+    }
+   ],
+   "bahis": 5,
+   "yatırılan": 825.5,
+   "model_beklenen_net": -57.93
+  }
+ }
+}
