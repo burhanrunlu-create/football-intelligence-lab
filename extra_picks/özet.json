@@ -1,5 +1,5 @@
 {
- "güncellendi_utc": "2027-01-02T11:48:52+00:00",
+ "güncellendi_utc": "2027-01-02T16:20:14+00:00",
  "türe_göre": {
   "Dep 1,5 Üst": {
    "n": 8,
@@ -16,11 +16,11 @@
    "Brier": 0.1839
   },
   "Ev 1,5 Üst": {
-   "n": 7,
-   "tuttu": 5,
-   "isabet": 0.714,
-   "model_ort": 0.565,
-   "Brier": 0.2297
+   "n": 8,
+   "tuttu": 6,
+   "isabet": 0.75,
+   "model_ort": 0.564,
+   "Brier": 0.2256
   }
  },
  "tercihler": [
@@ -357,8 +357,8 @@
    "en_az_oran": 1.8,
    "güvenilirlik": "iyi ayarlı (ileriye dönük 290 maç: model %44, gerçek %46)",
    "gün": "2027-01-02",
-   "sonuç": null,
-   "durum": "bekliyor"
+   "sonuç": "4-2",
+   "durum": "tuttu"
   }
  ]
 }

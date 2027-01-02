@@ -1,6 +1,6 @@
 {
  "gün": "2026-12-30",
- "değerlendirildi_utc": "2027-01-02T11:48:51+00:00",
+ "değerlendirildi_utc": "2027-01-02T16:20:14+00:00",
  "kasalar": {
   "Cesur": {
    "satırlar": [
@@ -8,12 +8,12 @@
      "bahis": "Valladolid-Burgos MS X + Vallecano-Ath Madrid MS X",
      "oran": 12.85,
      "pay": 1159.1,
-     "sonuç": "bekliyor"
+     "sonuç": "tutmadı"
     }
    ],
-   "net": 0.0,
-   "kasa": 10000.0,
-   "bekleyen": 1
+   "net": -1159.1,
+   "kasa": 8840.9,
+   "bekleyen": 0
   },
   "Kalibre": {
    "satırlar": [

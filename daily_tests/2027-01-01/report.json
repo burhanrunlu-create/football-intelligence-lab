@@ -1,7 +1,7 @@
 {
  "gün": "2027-01-01",
  "kesit_utc": "2027-01-01T03:18:46.314390+00:00",
- "değerlendirildi_utc": "2027-01-02T11:48:51+00:00",
+ "değerlendirildi_utc": "2027-01-02T16:20:13+00:00",
  "bütünlük": "SHA-256 eşleşti; sabitlenmiş tahminler değişmedi",
  "maç": 32,
  "sonuçlanan_maç": 30,
@@ -4902,7 +4902,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.org",
-     "alındı": "2027-01-02T11:35:57.778Z",
+     "alındı": "2027-01-02T15:25:55.894Z",
      "ms": [
       3,
       1
@@ -4914,9 +4914,9 @@
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2027-01-02T11:48:51+00:00",
+     "alındı": "2027-01-02T16:20:13+00:00",
      "sayfa": "2026–27 Premier League",
-     "revizyon": "2027-01-02T11:14:49Z"
+     "revizyon": "2027-01-02T14:25:54Z"
     }
    ],
    "durum": "sonuçlandı",
@@ -5099,7 +5099,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.org",
-     "alındı": "2027-01-02T11:35:57.778Z",
+     "alındı": "2027-01-02T15:25:55.894Z",
      "ms": [
       2,
       0
@@ -5111,7 +5111,7 @@
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2027-01-02T11:48:51+00:00",
+     "alındı": "2027-01-02T16:20:13+00:00",
      "sayfa": "2026–27 EFL Championship",
      "revizyon": "2027-01-01T22:09:51Z"
     }
@@ -5296,7 +5296,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.org",
-     "alındı": "2027-01-02T11:35:57.778Z",
+     "alındı": "2027-01-02T15:25:55.894Z",
      "ms": [
       1,
       2
@@ -5308,7 +5308,7 @@
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2027-01-02T11:48:51+00:00",
+     "alındı": "2027-01-02T16:20:13+00:00",
      "sayfa": "2026–27 EFL Championship",
      "revizyon": "2027-01-01T22:09:51Z"
     }
@@ -5507,7 +5507,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.org",
-     "alındı": "2027-01-02T11:35:57.778Z",
+     "alındı": "2027-01-02T15:25:55.894Z",
      "ms": [
       3,
       0
@@ -5519,7 +5519,7 @@
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2027-01-02T11:48:51+00:00",
+     "alındı": "2027-01-02T16:20:13+00:00",
      "sayfa": "2026–27 EFL Championship",
      "revizyon": "2027-01-01T22:09:51Z"
     }
@@ -5704,7 +5704,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.org",
-     "alındı": "2027-01-02T11:35:57.778Z",
+     "alındı": "2027-01-02T15:25:55.894Z",
      "ms": [
       1,
       2
@@ -5716,7 +5716,7 @@
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2027-01-02T11:48:51+00:00",
+     "alındı": "2027-01-02T16:20:13+00:00",
      "sayfa": "2026–27 EFL Championship",
      "revizyon": "2027-01-01T22:09:51Z"
     }
@@ -5908,7 +5908,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.org",
-     "alındı": "2027-01-02T11:35:57.778Z",
+     "alındı": "2027-01-02T15:25:55.894Z",
      "ms": [
       2,
       1
@@ -5920,7 +5920,7 @@
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2027-01-02T11:48:51+00:00",
+     "alındı": "2027-01-02T16:20:13+00:00",
      "sayfa": "2026–27 EFL Championship",
      "revizyon": "2027-01-01T22:09:51Z"
     }
@@ -6112,7 +6112,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.org",
-     "alındı": "2027-01-02T11:35:57.778Z",
+     "alındı": "2027-01-02T15:25:55.894Z",
      "ms": [
       3,
       1
@@ -6124,7 +6124,7 @@
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2027-01-02T11:48:51+00:00",
+     "alındı": "2027-01-02T16:20:13+00:00",
      "sayfa": "2026–27 EFL Championship",
      "revizyon": "2027-01-01T22:09:51Z"
     }
@@ -6302,7 +6302,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.org",
-     "alındı": "2027-01-02T11:35:57.778Z",
+     "alındı": "2027-01-02T15:25:55.894Z",
      "ms": [
       1,
       1
@@ -6314,7 +6314,7 @@
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2027-01-02T11:48:51+00:00",
+     "alındı": "2027-01-02T16:20:13+00:00",
      "sayfa": "2026–27 EFL Championship",
      "revizyon": "2027-01-01T22:09:51Z"
     }
@@ -6506,7 +6506,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.org",
-     "alındı": "2027-01-02T11:35:57.778Z",
+     "alındı": "2027-01-02T15:25:55.894Z",
      "ms": [
       0,
       1
@@ -6518,7 +6518,7 @@
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2027-01-02T11:48:51+00:00",
+     "alındı": "2027-01-02T16:20:13+00:00",
      "sayfa": "2026–27 EFL Championship",
      "revizyon": "2027-01-01T22:09:51Z"
     }
@@ -6703,7 +6703,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.org",
-     "alındı": "2027-01-02T11:35:57.778Z",
+     "alındı": "2027-01-02T15:25:55.894Z",
      "ms": [
       1,
       0
@@ -6715,7 +6715,7 @@
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2027-01-02T11:48:51+00:00",
+     "alındı": "2027-01-02T16:20:13+00:00",
      "sayfa": "2026–27 EFL Championship",
      "revizyon": "2027-01-01T22:09:51Z"
     }
@@ -6900,7 +6900,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.org",
-     "alındı": "2027-01-02T11:35:57.778Z",
+     "alındı": "2027-01-02T15:25:55.894Z",
      "ms": [
       2,
       1
@@ -6912,7 +6912,7 @@
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2027-01-02T11:48:51+00:00",
+     "alındı": "2027-01-02T16:20:13+00:00",
      "sayfa": "2026–27 EFL Championship",
      "revizyon": "2027-01-01T22:09:51Z"
     }
@@ -7090,7 +7090,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.org",
-     "alındı": "2027-01-02T11:35:57.778Z",
+     "alındı": "2027-01-02T15:25:55.894Z",
      "ms": [
       7,
       1
@@ -7102,7 +7102,7 @@
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2027-01-02T11:48:51+00:00",
+     "alındı": "2027-01-02T16:20:13+00:00",
      "sayfa": "2026–27 EFL Championship",
      "revizyon": "2027-01-01T22:09:51Z"
     }
@@ -7280,7 +7280,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "football-data.org",
-     "alındı": "2027-01-02T11:35:57.778Z",
+     "alındı": "2027-01-02T15:25:55.894Z",
      "ms": [
       4,
       2
@@ -7292,7 +7292,7 @@
     },
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2027-01-02T11:48:51+00:00",
+     "alındı": "2027-01-02T16:20:13+00:00",
      "sayfa": "2026–27 EFL Championship",
      "revizyon": "2027-01-01T22:09:51Z"
     }
@@ -7484,7 +7484,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2027-01-02T11:48:51+00:00",
+     "alındı": "2027-01-02T16:20:13+00:00",
      "sayfa": "2026–27 EFL League One",
      "revizyon": "2027-01-01T22:17:30Z"
     }
@@ -7665,7 +7665,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2027-01-02T11:48:51+00:00",
+     "alındı": "2027-01-02T16:20:13+00:00",
      "sayfa": "2026–27 EFL League One",
      "revizyon": "2027-01-01T22:17:30Z"
     }
@@ -7825,7 +7825,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2027-01-02T11:48:51+00:00",
+     "alındı": "2027-01-02T16:20:13+00:00",
      "sayfa": "2026–27 EFL League One",
      "revizyon": "2027-01-01T22:17:30Z"
     }
@@ -7999,7 +7999,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2027-01-02T11:48:51+00:00",
+     "alındı": "2027-01-02T16:20:13+00:00",
      "sayfa": "2026–27 EFL League One",
      "revizyon": "2027-01-01T22:17:30Z"
     }
@@ -8180,7 +8180,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2027-01-02T11:48:51+00:00",
+     "alındı": "2027-01-02T16:20:13+00:00",
      "sayfa": "2026–27 EFL League One",
      "revizyon": "2027-01-01T22:17:30Z"
     }
@@ -8347,7 +8347,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2027-01-02T11:48:51+00:00",
+     "alındı": "2027-01-02T16:20:13+00:00",
      "sayfa": "2026–27 EFL League One",
      "revizyon": "2027-01-01T22:17:30Z"
     }
@@ -8521,7 +8521,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2027-01-02T11:48:51+00:00",
+     "alındı": "2027-01-02T16:20:13+00:00",
      "sayfa": "2026–27 EFL League One",
      "revizyon": "2027-01-01T22:17:30Z"
     }
@@ -8681,7 +8681,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2027-01-02T11:48:51+00:00",
+     "alındı": "2027-01-02T16:20:13+00:00",
      "sayfa": "2026–27 EFL League One",
      "revizyon": "2027-01-01T22:17:30Z"
     }
@@ -8855,7 +8855,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2027-01-02T11:48:51+00:00",
+     "alındı": "2027-01-02T16:20:13+00:00",
      "sayfa": "2026–27 EFL League One",
      "revizyon": "2027-01-01T22:17:30Z"
     }
@@ -9022,7 +9022,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2027-01-02T11:48:51+00:00",
+     "alındı": "2027-01-02T16:20:13+00:00",
      "sayfa": "2026–27 EFL League Two",
      "revizyon": "2027-01-01T23:39:44Z"
     }
@@ -9189,7 +9189,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2027-01-02T11:48:51+00:00",
+     "alındı": "2027-01-02T16:20:13+00:00",
      "sayfa": "2026–27 EFL League Two",
      "revizyon": "2027-01-01T23:39:44Z"
     }
@@ -9363,7 +9363,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2027-01-02T11:48:51+00:00",
+     "alındı": "2027-01-02T16:20:13+00:00",
      "sayfa": "2026–27 EFL League Two",
      "revizyon": "2027-01-01T23:39:44Z"
     }
@@ -9544,7 +9544,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2027-01-02T11:48:51+00:00",
+     "alındı": "2027-01-02T16:20:13+00:00",
      "sayfa": "2026–27 EFL League Two",
      "revizyon": "2027-01-01T23:39:44Z"
     }
@@ -9711,7 +9711,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2027-01-02T11:48:51+00:00",
+     "alındı": "2027-01-02T16:20:13+00:00",
      "sayfa": "2026–27 EFL League Two",
      "revizyon": "2027-01-01T23:39:44Z"
     }
@@ -9896,7 +9896,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2027-01-02T11:48:51+00:00",
+     "alındı": "2027-01-02T16:20:13+00:00",
      "sayfa": "2026–27 EFL League Two",
      "revizyon": "2027-01-01T23:39:44Z"
     }
@@ -10070,7 +10070,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2027-01-02T11:48:51+00:00",
+     "alındı": "2027-01-02T16:20:13+00:00",
      "sayfa": "2026–27 EFL League Two",
      "revizyon": "2027-01-01T23:39:44Z"
     }
@@ -10244,7 +10244,7 @@
    "sonuç_kaynakları": [
     {
      "kaynak": "Wikipedia (CC BY-SA)",
-     "alındı": "2027-01-02T11:48:51+00:00",
+     "alındı": "2027-01-02T16:20:13+00:00",
      "sayfa": "2026–27 EFL League Two",
      "revizyon": "2027-01-01T23:39:44Z"
     }

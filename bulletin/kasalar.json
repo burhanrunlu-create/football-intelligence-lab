@@ -5,43 +5,43 @@
   "Cesur": {
    "tanım": "Risk alan kasa; amaç bakiyeyi kısa sürede 5 katına (50.000) çıkarmak. Sistemin 15 ve üzeri kuponu (en fazla 8 maç); kupon başına güncel bakiyenin %10'u.",
    "başlangıç": 10000.0,
-   "bakiye": 11590.6,
+   "bakiye": 10431.5,
    "bahis": 8,
    "tuttu": 1,
-   "tutmadı": 6,
-   "bekleyen": 1,
-   "yatırılan": 8785.5,
-   "net": 1590.6,
+   "tutmadı": 7,
+   "bekleyen": 0,
+   "yatırılan": 9944.6,
+   "net": 431.5,
    "hedef_bakiye": 50000.0,
-   "hedefe_ilerleme": 0.04,
-   "isabet": 0.143,
-   "getiri_oranı": 0.181
+   "hedefe_ilerleme": 0.011,
+   "isabet": 0.125,
+   "getiri_oranı": 0.043
   },
   "Kalibre": {
    "tanım": "Orta halli kasa. Sistemin ~5 kuponu (bakiyenin %2'si) + modelin piyasadan 2–7 puan yüksek olasılık verdiği tekliler (oran 1,50–3,50). Daha büyük farklar geçmişte yanıltıcı çıktığı için (H20) alınmaz. Pay: çeyrek Kelly, bakiyenin en fazla %3'ü, en az 50 birim.",
    "başlangıç": 10000.0,
-   "bakiye": 8325.11,
+   "bakiye": 8275.11,
    "bahis": 125,
    "tuttu": 40,
-   "tutmadı": 68,
-   "bekleyen": 17,
-   "yatırılan": 7135.6,
-   "net": -1674.89,
-   "isabet": 0.37,
-   "getiri_oranı": -0.235
+   "tutmadı": 69,
+   "bekleyen": 16,
+   "yatırılan": 7185.6,
+   "net": -1724.89,
+   "isabet": 0.367,
+   "getiri_oranı": -0.24
   },
   "Temkinli": {
    "tanım": "Kazanma odaklı kasa. Model ve piyasanın uyuştuğu (fark ≤ 4 puan), olasılığı ≥ %55 ve oranı 1,50–2,10 olan tekliler + sistemin ~3 kuponu. Bahis başına bakiyenin %2'si.",
    "başlangıç": 10000.0,
-   "bakiye": 8256.41,
+   "bakiye": 8091.31,
    "bahis": 70,
    "tuttu": 33,
-   "tutmadı": 30,
-   "bekleyen": 7,
-   "yatırılan": 12193.599999999999,
-   "net": -1743.59,
-   "isabet": 0.524,
-   "getiri_oranı": -0.143
+   "tutmadı": 31,
+   "bekleyen": 6,
+   "yatırılan": 12358.699999999999,
+   "net": -1908.69,
+   "isabet": 0.516,
+   "getiri_oranı": -0.154
   }
  },
  "günler": [
@@ -54,7 +54,7 @@
      "satırlar": [],
      "net": 0.0,
      "bekleyen": 0,
-     "gün_sonu_bakiye": 11590.6,
+     "gün_sonu_bakiye": 10431.5,
      "model_beklenen_net": 0
     },
     "Kalibre": {
@@ -217,7 +217,7 @@
        "bahis": "Cagliari-Genoa MS 2",
        "oran": 2.86,
        "pay": 50.0,
-       "sonuç": "bekliyor"
+       "sonuç": "tutmadı"
       },
       {
        "bahis": "Grenoble-Sochaux MS 2",
@@ -238,9 +238,9 @@
        "sonuç": "bekliyor"
       }
      ],
-     "net": 0.0,
-     "bekleyen": 9,
-     "gün_sonu_bakiye": 8325.11,
+     "net": -50.0,
+     "bekleyen": 8,
+     "gün_sonu_bakiye": 8275.11,
      "model_beklenen_net": 6.64
     },
     "Temkinli": {
@@ -311,7 +311,7 @@
        "bahis": "Cagliari-Genoa 2,5 Alt",
        "oran": 1.55,
        "pay": 165.1,
-       "sonuç": "bekliyor"
+       "sonuç": "tutmadı"
       },
       {
        "bahis": "Brentford-Crystal Palace MS 1",
@@ -338,9 +338,9 @@
        "sonuç": "bekliyor"
       }
      ],
-     "net": 0.0,
-     "bekleyen": 5,
-     "gün_sonu_bakiye": 8256.41,
+     "net": -165.1,
+     "bekleyen": 4,
+     "gün_sonu_bakiye": 8091.31,
      "model_beklenen_net": -57.93
     }
    }
@@ -354,7 +354,7 @@
      "satırlar": [],
      "net": 0.0,
      "bekleyen": 0,
-     "gün_sonu_bakiye": 11590.6,
+     "gün_sonu_bakiye": 10431.5,
      "model_beklenen_net": 0
     },
     "Kalibre": {
@@ -647,12 +647,12 @@
        "bahis": "Valladolid-Burgos MS X + Vallecano-Ath Madrid MS X",
        "oran": 12.85,
        "pay": 1159.1,
-       "sonuç": "bekliyor"
+       "sonuç": "tutmadı"
       }
      ],
-     "net": 0.0,
-     "bekleyen": 1,
-     "gün_sonu_bakiye": 11590.6,
+     "net": -1159.1,
+     "bekleyen": 0,
+     "gün_sonu_bakiye": 10431.5,
      "model_beklenen_net": 84.59
     },
     "Kalibre": {
